@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attrition and replacement cost · demo</title>
+<meta name="description" content="Demo on synthetic data: how quickly people leave, why, how long replacing them takes and what it costs, with a raise simulator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--code:"JetBrains Mono",ui-monospace,Consolas,monospace;--r:18px;--r2:10px;--pill:999px;--hw:800;--ht:-.025em}
+:root{--page:#f4f5f9;--surf:#ffffff;--surf2:#f9fafc;--ink:#131722;--ink2:#4b5266;--ink3:#868da0;--rule:#e6e8ef;--rule2:#eef0f5;--acc:#1e222b;--acchover:#363b47;--accbg:#eceef3;--accbg2:#dde0e8;--acc2:#0e9f8a;--acc2bg:#e0f5f1;--ok:#0e8a6c;--okbg:#e1f4ee;--warn:#b7791f;--warnbg:#fbf0d9;--bad:#d1344b;--badbg:#fbe5e9;--info:#0284c7;--onacc:#ffffff;--s1:#0e9f8a;--s2:#1e222b;--s3:#8c93a6;--s4:#7ad3c6;--s5:#b7791f;--s6:#0284c7;--s7:#c5c9d4;--shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--acc:#eef0f6;--acchover:#ffffff;--accbg:#262a38;--accbg2:#343a4b;--acc2:#4fd6c0;--acc2bg:#12332e;--ok:#4fd6a8;--okbg:#0f3328;--warn:#f0c15a;--warnbg:#3a2e10;--bad:#ff7a8c;--badbg:#4a1622;--info:#5cc0f5;--onacc:#0e1016;--s1:#4fd6c0;--s2:#eef0f6;--s3:#8a91a6;--s4:#2a8f80;--s5:#f0c15a;--s6:#5cc0f5;--s7:#4a5063;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--acc:#eef0f6;--acchover:#ffffff;--accbg:#262a38;--accbg2:#343a4b;--acc2:#4fd6c0;--acc2bg:#12332e;--ok:#4fd6a8;--okbg:#0f3328;--warn:#f0c15a;--warnbg:#3a2e10;--bad:#ff7a8c;--badbg:#4a1622;--info:#5cc0f5;--onacc:#0e1016;--s1:#4fd6c0;--s2:#eef0f6;--s3:#8a91a6;--s4:#2a8f80;--s5:#f0c15a;--s6:#5cc0f5;--s7:#4a5063;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 14.5px/1.5 var(--sans);overflow-x:hidden}
+a{color:var(--acc)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
+.m,.num,.heat,.kpi b,.dr,.cell b,.cell .gp,table{font-variant-numeric:tabular-nums}
+.hd{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start;justify-content:space-between;padding-top:22px;padding-bottom:12px}
+.hd h1{font-size:30px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.1;margin:0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:0;color:var(--acc);background:var(--accbg);border-radius:var(--pill);padding:2px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.sub{color:var(--ink2);font-size:13.5px;margin:6px 0 0;max-width:860px}
+.hr{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.back{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--rule);background:transparent;border-radius:var(--r2);padding:5px 12px;white-space:nowrap}
+.back:hover{color:var(--acc);border-color:var(--acc)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:var(--r2);overflow:hidden;background:var(--surf);max-width:100%}
+.seg button{border:0;background:none;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--ink2);border-left:1px solid var(--rule);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accbg);color:var(--acc);font-weight:700}
+.seg button:disabled{opacity:.45;cursor:default}
+.lbl{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.bar{position:sticky;top:0;z-index:40;background:var(--page);border-bottom:1px solid var(--rule);padding-top:8px;padding-bottom:8px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.nav a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink2);padding:5px 11px;border-radius:var(--r2);white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:var(--acc);color:var(--onacc)}
+.nav .ftog{display:none;margin-left:auto;border:1px solid var(--rule);background:var(--surf);border-radius:var(--r2);padding:4px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.nav .ftog[aria-expanded="true"]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.flt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:8px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.mon{border:1px solid var(--rule);background:var(--surf);border-radius:var(--r2);padding:4px 8px;font-size:13px;max-width:150px}
+.num{border:1px solid var(--rule);background:var(--surf);border-radius:var(--r2);padding:4px 8px;font-size:13px;width:100%;min-width:0}
+.num:focus,.mon:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+.fxw{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--ink2)}
+.fxw .num{width:78px}
+.pick{position:relative}
+.pick>button{border:1px solid var(--rule);background:var(--surf);border-radius:var(--r2);padding:5px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.pick>button[aria-expanded="true"]{border-color:var(--acc);color:var(--acc)}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:60;background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;width:290px;max-width:calc(100vw - 32px);max-height:380px;overflow:auto}
+.pop label{display:flex;gap:8px;align-items:center;padding:3px 2px;font-size:13px;cursor:pointer}
+.pop label input{accent-color:var(--acc)}
+.pop .ph{font-size:11.5px;font-weight:600;color:var(--ink3);margin:8px 0 2px}
+.pop .pa{display:flex;gap:8px;margin-top:10px}
+.sbox{position:relative;display:flex;align-items:center;margin-bottom:6px}
+.sbox svg{position:absolute;left:11px;width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.sbox input{width:100%;font-size:13.5px;padding:7px 12px 7px 35px;border:2.5px solid var(--acc);border-radius:var(--r2);background:var(--surf);color:var(--ink)}
+.sbox input::placeholder{color:var(--ink3);font-style:italic;opacity:1}
+.sbox input:focus{outline:none;box-shadow:0 0 0 3px var(--accbg)}
+.btn{border:1px solid var(--rule);background:transparent;border-radius:var(--r2);padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+main{display:flex;flex-direction:column;gap:28px;padding-top:20px;padding-bottom:30px}
+section{scroll-margin-top:110px;min-width:0}
+h2{font-size:22px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.15;margin:0 0 6px}
+h3{font-size:17px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.2;margin:0 0 10px;color:var(--ink)}
+.lead{color:var(--ink2);margin:0 0 12px;max-width:920px;font-size:14.5px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px}
+.box{background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:15px 16px;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.kpi{background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;min-width:0}
+.kpi span{display:block;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.kpi b{display:block;font-size:30px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.15;margin:4px 0 2px;overflow-wrap:anywhere}
+.kpi i{font-style:normal;font-size:13px;color:var(--ink2)}
+.kpi.hi{background:var(--accbg)}
+.kpi.hi b{color:var(--acc)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-top:1px solid var(--rule);text-align:right;vertical-align:middle;white-space:nowrap}
+th{font-size:11.5px;font-weight:600;color:var(--ink3);border-top:0;border-bottom:1px solid var(--rule)}
+tbody tr:first-child td{border-top:0}
+th:first-child,td:first-child{text-align:left}
+td.l,th.l{text-align:left}
+td.wr{white-space:normal;min-width:220px;text-align:left;color:var(--ink2)}
+tr.tot td{font-weight:700;border-top:1px solid var(--rule)}
+tr.sub2 td{color:var(--ink2);font-size:12.5px}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--acc)}
+th[aria-sort="ascending"]::after{content:" \25B2"}
+th[aria-sort="descending"]::after{content:" \25BC"}
+.dr{background:none;border:0;padding:0 2px;cursor:pointer;color:var(--acc);font-size:13px;font-weight:700;text-decoration:underline dotted;text-underline-offset:3px}
+.dr:hover{color:var(--acchover)}
+.ib{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.ib i{display:block;height:8px;border-radius:0;background:var(--s1);min-width:1px}
+.ib i.v{background:var(--s2)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:var(--pill);padding:1px 9px;color:var(--ink2);background:var(--surf2);white-space:nowrap}
+.tag.f{color:var(--acc2);background:var(--acc2bg)}
+.tag.t{color:var(--acc);background:var(--accbg)}
+.note{font-size:13px;color:var(--ink3);margin:10px 0 0}
+.warnb{font-size:13px;color:var(--ink);background:var(--warnbg);border-left:4px solid var(--warn);border-radius:var(--r2);padding:7px 12px;margin:10px 0 0}
+.chart{position:relative;min-width:0}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);margin:0 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.c-grid{stroke:var(--rule);stroke-width:1}
+.c-base{stroke:var(--rule);stroke-width:1}
+.c-t{font:500 11px var(--sans);fill:var(--ink3);font-variant-numeric:tabular-nums}
+.c-tl{font:700 11px var(--sans);fill:var(--ink2)}
+.c-hit{fill:transparent;cursor:default}
+.c-hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.toggle{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--ink2);cursor:pointer}
+.toggle input{accent-color:var(--acc);width:15px;height:15px}
+.rng{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2)}
+.rng input{accent-color:var(--acc);width:150px;max-width:40vw}
+.ed td{padding:4px 4px}
+.ed input.num{width:72px}
+.ed input.nm{width:130px}
+.ed .seg{flex-wrap:nowrap}
+.ed .seg button{padding:3px 8px;font-size:12px}
+.xbtn{border:1px solid var(--rule);background:transparent;border-radius:var(--r2);width:26px;height:26px;cursor:pointer;color:var(--ink3);line-height:1}
+.xbtn:hover{color:var(--bad);border-color:var(--bad)}
+.heat{text-align:center}
+.chev{margin:4px 0 0}
+.chev svg{display:block;width:100%;height:auto}
+.ch-st{font:700 13.5px var(--sans);fill:var(--ink)}
+.ch-v{font:800 15px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ch-s{font:500 11.5px var(--sans);fill:var(--ink2)}
+.ch-br{stroke:var(--ink3);stroke-width:1.5;fill:none}
+.ch-tot{font:800 20px var(--sans);fill:var(--acc);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.inp fieldset{border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:0;background:var(--surf);min-width:0}
+.inp legend{font-size:11.5px;font-weight:600;color:var(--ink3);padding:0;margin:0 0 6px}
+.inp label{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;font-size:13px;color:var(--ink2);padding:2px 0}
+.inp label small{display:block;color:var(--ink3);font-size:11.5px}
+.rg{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
+.rg .rh{font-size:11.5px;font-weight:600;color:var(--ink3);align-self:end;padding:0 4px}
+.rg .gh{background:var(--surf2);border-radius:var(--r2);padding:7px 9px;font-size:12.5px;min-width:84px}
+.rg .gh b{display:block;font-size:14px;font-weight:var(--hw)}
+.rg .gh span{color:var(--ink3);font-size:11.5px;display:block}
+.cell{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r2);padding:7px 9px;font-size:12px;color:var(--ink2);min-width:0}
+.cell .r1{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.cell .r1 b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.cell .gp{font-size:12.5px;font-weight:700}
+.cell .rset{margin-top:5px;display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid var(--rule);padding-top:5px}
+.cell .rset b{font-size:13.5px;font-weight:800;color:var(--acc)}
+.cell .rset input{width:64px}
+.cell.nd{background:var(--surf2);border-color:transparent}
+.pos{color:var(--bad)}
+.neg{color:var(--ok)}
+.about{background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;max-width:1100px}
+.about p{margin:0 0 10px;color:var(--ink2)}
+.about dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 16px;margin:8px 0 0;font-size:13.5px}
+.about dt{font-weight:700}
+.about dd{margin:0;color:var(--ink2)}
+.about code{font:12.5px var(--code);background:var(--surf2);border-radius:6px;padding:1px 5px}
+footer{color:var(--ink3);font-size:13px;padding-top:14px;padding-bottom:30px;border-top:1px solid var(--rule)}
+#tip{position:fixed;z-index:120;pointer-events:none;background:var(--surf);border-radius:var(--r2);box-shadow:var(--shadow);padding:8px 11px;font-size:12.5px;max-width:300px;font-variant-numeric:tabular-nums}
+#tip b{font-weight:700}
+#drill .bk{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 30%,transparent);z-index:80}
+#drill aside{position:fixed;top:0;right:0;height:100%;width:min(780px,100vw);background:var(--page);box-shadow:var(--shadow);z-index:81;overflow:auto;padding:0 0 40px}
+#drill .dh{position:sticky;top:0;background:var(--surf);border-bottom:1px solid var(--rule);padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#drill .dh h3{margin:0;font-size:17px}
+#drill .db{padding:12px 16px}
+@media (max-width:760px){
+  .wrap{padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+  .bar{position:sticky}
+  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .nav .ftog{display:inline-block;position:sticky;right:0}
+  .flt{display:none}
+  .bar.open .flt{display:flex}
+  .hd h1{font-size:24px}
+  h2{font-size:20px}
+  .kpi b{font-size:24px}
+  .rg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rg .rh{display:none}
+  .rg .gh{grid-column:1/-1}
+  .about dl{grid-template-columns:minmax(0,1fr)}
+  .inp label{grid-template-columns:minmax(0,1fr) 96px}
+  .ed input.nm{width:100px}
+  .ed input.num{width:56px}
+}
+@media print{.bar{position:static}}
+</style>
+</head><body>
+<header class="wrap hd">
+  <div>
+    <h1>Attrition and replacement cost <span class="badge">Demo · synthetic data</span></h1>
+    <p class="sub">An invented technology company of about 1,000 people in four departments, Jan-2024 to Oct-2026. Money is in local currency (LC) with a switch to a reference currency (RC) at an invented rate. Every number below is computed in your browser from invented rows.</p>
+  </div>
+  <div class="hr">
+    <div class="seg" role="group" aria-label="Colour theme" id="thm"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
+    <a class="back" href="#s-about">About this demo</a>
+    <a class="back" href="../">Back to the portfolio</a>
+  </div>
+</header>
+<div class="bar wrap" id="bar">
+  <nav class="nav" aria-label="Sections">
+    <a href="#s-head">Headline</a><a href="#s-turn">Turnover</a><a href="#s-who">Who leaves</a><a href="#s-why">Why they leave</a><a href="#s-tth">Time to hire</a><a href="#s-cost">Cost to replace</a><a href="#s-roll">Roll-up</a><a href="#s-raise">Raise simulator</a><a href="#s-about">About</a>
+    <button type="button" class="ftog" id="ftog" aria-expanded="false">Filters</button>
+  </nav>
+  <div class="flt" id="flt"></div>
+</div>
+<main class="wrap">
+  <section id="s-head" aria-label="Headline">
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section id="s-turn">
+    <h2>Turnover</h2>
+    <p class="lead">Leavers against headcount, month by month. Headcount for a month is the month's snapshot minus that month's leavers, so a leaver is not in the base of the month they leave. The three measures give different answers for the same people; switch between them.</p>
+    <div class="ctl" id="c-turn"></div>
+    <div class="cols">
+      <div class="box"><h3 id="trh">Monthly turnover rate</h3><div class="legend" id="trleg"></div><div class="chart" id="trc"></div><div id="fcn"></div></div>
+      <div class="box"><h3>Joiners and leavers per month</h3><div class="legend"><span><i style="background:var(--s1)"></i>Joiners</span><span><i style="background:var(--s2)"></i>Leavers</span></div><div class="chart" id="jlc"></div></div>
+    </div>
+    <div class="box" style="margin-top:12px"><h3>By year</h3><div class="tw" id="yt"></div></div>
+  </section>
+
+  <section id="s-who">
+    <h2>Who leaves</h2>
+    <p class="lead">Each leaver's total experience (experience before joining plus tenure here) is looked up in the band table. Edit the bands on the right: add, remove or move bounds and change ranks. The leaver profile, the replacement levels and the per-leaver costs all follow.</p>
+    <div class="cols">
+      <div class="box"><h3>Leavers by experience band</h3><div class="tw" id="bt"></div><div id="tiers"></div></div>
+      <div class="box"><h3>Experience-band table</h3><div class="tw" id="be"></div><div id="bwarn"></div><div class="ctl" style="margin-top:8px"><button type="button" class="btn" id="badd">Add a band</button><button type="button" class="btn" id="breset">Reset bands</button></div></div>
+    </div>
+    <div class="cols" style="margin-top:12px">
+      <div class="box"><h3>Leavers by department</h3><div class="tw" id="dsplit"></div></div>
+      <div class="box"><h3>Retention bonus: share of the lock-in term left at exit</h3><div class="ctl" id="c-bonus"></div><div class="tw" id="bon"></div><div id="bonn"></div></div>
+    </div>
+  </section>
+
+  <section id="s-why">
+    <h2>Why they leave</h2>
+    <p class="lead">Pay-motivated leavers are split by the kind of offer they took: a competitor's offer or a remote employer's offer. The pay gap uses only leavers who disclosed the offer, and shows that count beside it.</p>
+    <div class="ctl" id="c-why"></div>
+    <div class="cols">
+      <div class="box"><h3>Leaving categories</h3><div class="tw" id="cat"></div></div>
+      <div class="box"><h3>Pay gap by department</h3><div class="tw" id="dgap"></div></div>
+    </div>
+    <div class="cols" style="margin-top:12px">
+      <div class="box"><h3>Where pay-motivated leavers went</h3><div class="tw" id="dest"></div></div>
+      <div class="box"><h3 id="rh">Other reasons</h3><div class="ctl" id="c-beta"></div><div class="tw" id="rsn"></div><div class="tw" id="cmb"></div></div>
+    </div>
+  </section>
+
+  <section id="s-tth">
+    <h2>Time to hire and replacement level</h2>
+    <p class="lead">For each leaver who was replaced: months to hire, and whether the replacement's experience band ranks below, level with or above the leaver's. Seats still waiting for a hire are counted as open requisitions.</p>
+    <div class="ctl" id="c-tth"></div>
+    <div class="box"><h3>Time to hire by department and replacement level (months)</h3><div class="tw" id="tth"></div></div>
+    <div class="cols" style="margin-top:12px">
+      <div class="box"><h3>Leaver band against replacement band</h3><div class="tw" id="mx"></div></div>
+      <div class="box"><h3>Pay and productivity</h3><div class="tw" id="pr"></div><div id="tfull"></div></div>
+    </div>
+    <div class="box" style="margin-top:12px"><h3>Hire mix in the window</h3><div class="tw" id="mix"></div></div>
+  </section>
+
+  <section id="s-cost">
+    <h2>Cost to replace one leaver</h2>
+    <p class="lead">Internal time is costed at each person's daily pay, scaled by the share of a working day the activity takes. Change any input; the stages and the total recompute. Blank fields showing "data" use the averages of the replacements in the current window and slice.</p>
+    <div class="ctl" id="c-cost"></div>
+    <div class="box"><div class="chev" id="chev"></div><div class="tw" id="cbk"></div></div>
+    <div class="inp" id="cin" style="margin-top:12px"></div>
+    <div class="ctl" style="margin-top:8px"><button type="button" class="btn" id="creset">Reset cost inputs</button></div>
+    <div class="box" style="margin-top:12px"><h3>Cost to replace by replacement level</h3><div class="tw" id="lvl"></div></div>
+  </section>
+
+  <section id="s-roll">
+    <h2>Roll-up by department and team</h2>
+    <p class="lead">Cost of all attrition in the window. "One unit cost" applies the same cost to every leaver. "Each leaver" costs every leaver with their band's time to hire, their replacement's own pay and a ramp scaled by tier, so the total moves when the band mix changes.</p>
+    <div class="ctl" id="c-roll"></div>
+    <div class="kpis" id="rk"></div>
+    <div class="box" style="margin-top:12px"><div class="tw" id="rt"></div></div>
+  </section>
+
+  <section id="s-raise">
+    <h2>Raise simulator</h2>
+    <p class="lead">Current employees on a grade × performance-rank grid, with the average offer that leavers in the same cell disclosed. The matrix rule gives the top rank the grade's measured gap and steps each lower rank down by the grade's step. Grades with no disclosed offer get no recommendation.</p>
+    <div class="ctl" id="c-raise"></div>
+    <div id="dl"></div>
+    <div class="box" style="margin-top:12px"><div id="rgrid"></div></div>
+    <div class="kpis" id="rout" style="margin-top:12px"></div>
+    <div class="box" style="margin-top:12px"><h3>Resigned and serving notice</h3><div class="tw" id="ont"></div></div>
+  </section>
+
+  <section id="s-about">
+    <h2>About this demo</h2>
+    <div class="about" id="about"></div>
+  </section>
+</main>
+<footer class="wrap">All data on this page is synthetic. <a href="../">Back to the portfolio</a></footer>
+<div id="tip" hidden></div>
+<div id="drill" hidden><div class="bk"></div><aside role="dialog" aria-modal="true" aria-label="Leaver rows" tabindex="-1"><div class="dh"><div><h3 id="dtt"></h3><p class="sub" id="dts"></p></div><button type="button" class="btn" id="dcl">Close</button></div><div class="db tw" id="dbd"></div></aside></div>
+<script type="application/json" id="data">{"meta":{"seed":20261215,"start":"2024-01-01","end":"2026-10-31","months":34,"fx":40.0,"generated":"synthetic"},"depts":["Engineering","Delivery","Infrastructure operations","Support"],"teams":[["Platform",0],["Integrations",0],["Data",0],["Mobile apps",0],["Web apps",0],["QA",0],["Release management",1],["Internal tools",1],["Usage analytics",1],["Documentation",1],["Cloud ops",2],["Networks",2],["Service desk",2],["Identity and access",2],["Customer help",3],["Technical support",3],["Client onboarding",3],["Support tooling",3]],"grades":["G1","G2","G3","G4","G5","G6"],"scale":[34700,52440,77340,113990,165540,239560],"subs":["Personal or family","Job role or technology stack","Further education","Relocation","Termination","Own business","Workload","Wish to work remotely","Career break"],"types":["Pay","Remote work","Career growth","Role or technology","Manager relationship","Workload","Relocation","Personal or family","Education","Own business","Career break","Recognition","Performance or conduct"],"nature":["resignation","resignation","resignation","resignation","resignation","resignation","resignation","resignation","resignation","resignation","resignation","resignation","termination"],"snap":[[70,70,68,69,69,68,69,69,71,72,72,71,73,75,76,76,75,75,77,78,79,81,80,81,82,81,81,81,84,83,84,83,82,83],[55,52,50,52,53,53,52,53,54,54,54,54,55,54,55,54,55,56,56,56,55,55,56,56,56,56,57,56,56,58,58,57,57,58],[60,60,60,59,58,57,58,63,62,62,63,64,62,59,62,62,63,65,66,67,67,67,68,67,67,68,70,69,69,70,70,69,70,69],[65,65,65,65,66,67,68,68,68,67,66,67,69,67,67,67,67,68,66,68,69,68,70,69,70,70,70,70,70,72,72,72,75,74],[76,76,77,77,77,77,76,76,78,78,79,79,80,80,80,80,81,83,83,82,85,85,84,85,85,85,87,87,91,92,90,91,92,92],[55,55,57,56,57,57,58,58,58,58,59,60,60,60,59,60,61,60,61,61,62,63,62,63,63,63,65,65,65,65,66,66,65,65],[30,30,30,29,30,29,30,31,31,32,32,32,32,31,31,33,32,32,32,32,33,33,33,34,32,32,31,31,31,32,32,33,33,33],[35,35,35,36,35,34,36,36,36,36,36,36,36,36,37,38,38,38,39,38,38,38,38,39,38,38,38,38,37,37,38,40,39,37],[40,42,42,42,42,42,42,41,42,42,42,42,42,41,40,41,41,41,41,42,41,41,40,41,42,42,42,42,42,43,43,43,44,43],[25,24,24,24,24,24,24,24,24,24,24,24,24,24,23,23,23,23,23,23,23,24,24,24,23,23,23,23,22,22,23,24,23,24],[57,56,56,56,56,56,56,56,56,56,55,56,55,54,56,54,54,55,55,54,54,53,52,53,53,53,53,54,55,55,55,55,55,55],[35,34,34,34,34,34,34,33,33,34,34,36,35,34,34,33,34,35,35,35,35,36,36,36,36,36,36,36,36,37,37,37,37,37],[50,49,48,48,48,49,51,51,51,50,51,51,52,52,51,51,53,52,52,53,53,52,53,53,52,54,54,54,54,54,53,54,54,55],[30,30,30,30,31,32,32,32,32,31,31,31,31,31,31,32,32,32,32,31,31,31,30,32,32,32,32,30,30,31,30,31,32,31],[80,79,80,79,81,82,82,82,83,84,83,82,84,85,85,85,85,85,85,84,85,85,85,86,88,88,88,88,87,89,89,92,91,94],[65,63,62,64,64,65,65,65,63,65,64,63,64,64,66,63,63,66,66,67,68,68,70,70,71,71,71,70,71,71,72,73,73,74],[45,44,43,43,43,43,43,44,45,44,45,44,45,45,46,45,45,46,47,46,46,46,46,47,46,45,45,46,47,47,47,46,46,46],[30,31,30,30,31,32,32,32,32,32,31,30,30,32,32,32,32,32,32,32,33,32,32,32,32,33,33,33,33,33,34,35,35,34]],"jadd":[[0,0,0,0,0,0,0,0,2,0,1,1,0,2,1,0,1,1,0,0,1,2,0,1,0,0,2,0,1,0,1,0,0,1],[0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,1,1,0,1,0,0,0,0,1,0,0,0,1],[0,0,0,0,0,0,0,3,0,0,1,1,0,0,0,1,0,0,1,1,0,0,1,0,0,1,1,0,0,0,0,0,0,0],[0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,2,1,0,1,0],[1,1,1,0,0,0,0,0,1,0,1,0,0,1,0,1,2,1,1,1,1,0,0,1,0,1,1,1,3,0,0,1,0,0],[0,0,1,0,1,0,1,0,1,0,0,1,0,0,0,0,1,0,1,1,0,2,0,0,0,0,1,1,1,0,0,0,1,0],[0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0],[0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1],[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1],[0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0],[0,0,2,0,1,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,1,0,0,1,2,0,0,0,0,1,0,2,0,2],[0,0,0,0,0,1,0,0,0,0,0,0,2,0,0,0,1,1,0,1,1,0,1,1,1,0,0,1,1,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,1,0],[0,2,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,1,0]],"lkeys":["id","team","grade","rank","join","resign","leave","prev","pay","rate","plan","bstat","served","allow","pbon","vol","cat","sub","det","disc","offer","why"],"leavers":[["L-0001",9,4,1,"2023-05-13","2023-12-05","2024-01-04",8.28,163930,0.08,24,"signed",1.7,11480,9840,1,"O",3,"moved",0,0,[[6,0.5],[3,0.5]]],["L-0002",1,1,1,"2021-07-06","2023-11-10","2024-01-09",0.13,57150,0.12,36,"signed",6.3,4080,5140,0,"O",4,"conduct",0,0,[[12,1.0]]],["L-0003",10,5,1,"2021-09-21","2023-12-01","2024-01-15",16.69,235670,0.08,24,"signed",6.5,16500,14140,1,"L",-1,"Undisclosed",0,0,[[0,0.65],[11,0.2],[4,0.15]]],["L-0004",15,4,1,"2022-01-20","2023-12-01","2024-01-15",7.53,165050,0.0,0,"declined",0.0,11550,8250,1,"O",5,"freelance work",0,0,[[9,1.0]]],["L-0005",15,1,3,"2021-04-07","2023-12-18","2024-01-17",0.04,50240,0.0,0,"declined",0.0,3520,4520,1,"O",0,"personal reasons",0,0,[[7,0.5],[4,0.3],[2,0.2]]],["L-0006",4,0,1,"2023-12-22","2023-11-20","2024-01-19",0.03,35190,0.0,0,"probation",0.0,2460,2110,1,"O",2,"professional certification",0,0,[[8,1.0]]],["L-0007",12,1,2,"2023-02-09","2023-12-21","2024-01-20",1.6,57710,0.08,24,"signed",5.3,4040,5190,1,"L",-1,"Competitor",1,72600,[[0,1.0]]],["L-0008",5,1,2,"2022-12-09","2023-12-22","2024-01-21",2.13,50160,0.12,36,"signed",6.7,3510,4510,1,"F",-1,"Remote employer",1,136380,[[0,0.8],[1,0.2]]],["L-0009",1,3,2,"2022-07-12","2023-12-23","2024-01-22",3.6,114470,0.12,36,"signed",6.7,8080,5720,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0010",7,2,3,"2021-12-30","2023-12-25","2024-01-24",1.34,73580,0.08,24,"signed",6.8,5150,4410,1,"L",-1,"Undisclosed",0,0,[[0,0.6],[5,0.4]]],["L-0011",17,2,2,"2020-07-17","2023-12-25","2024-01-24",2.03,78450,0.12,36,"signed",6.8,5490,7060,1,"O",7,"remote role",0,0,[[1,1.0]]],["L-0012",16,4,1,"2020-11-11","2023-12-12","2024-01-26",7.95,177540,0.08,24,"signed",6.9,12430,15980,1,"L",-1,"Competitor",1,186420,[[0,1.0]]],["L-0013",4,1,1,"2022-06-30","2023-12-13","2024-01-27",0.75,51990,0.08,24,"signed",6.9,3640,4680,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0014",11,0,0,"2023-12-29","2023-12-28","2024-01-27",0.0,37990,0.0,0,"probation",0.0,2660,1900,1,"O",1,"wanted a non-technical role",0,0,[[3,1.0]]],["L-0015",14,1,2,"2022-06-18","2023-12-01","2024-01-30",1.67,53720,0.0,0,"declined",0.0,3760,4830,1,"O",0,"personal reasons",0,0,[[7,0.8],[2,0.2]]],["L-0016",1,1,0,"2022-08-04","2023-12-02","2024-01-31",0.59,57090,0.08,24,"signed",7.0,4080,5140,0,"O",4,"performance",0,0,[[12,1.0]]],["L-0017",1,2,2,"2023-01-25","2023-12-02","2024-01-31",2.17,74880,0.12,36,"signed",6.2,5240,4490,1,"L",-1,"Competitor",1,90150,[[0,0.5],[3,0.5]]],["L-0018",1,1,0,"2023-06-20","2024-01-02","2024-02-01",2.85,54280,0.0,0,"declined",0.0,3800,3260,1,"O",6,"working hours",0,0,[[5,0.6],[0,0.2],[4,0.2]]],["L-0019",1,1,0,"2023-08-14","2024-01-02","2024-02-01",0.85,54460,0.0,0,"probation",0.0,3810,4900,1,"O",0,"personal reasons",0,0,[[7,1.0]]],["L-0020",1,2,1,"2021-05-28","2023-12-04","2024-02-02",0.57,83100,0.0,0,"declined",0.0,5820,7480,0,"O",4,"conduct",0,0,[[12,1.0]]],["L-0021",0,1,0,"2023-04-01","2024-01-07","2024-02-06",0.61,52940,0.08,24,"signed",4.2,3710,3180,1,"O",0,"personal reasons",0,0,[[7,0.75],[3,0.2],[2,0.05]]],["L-0022",3,1,2,"2022-07-03","2024-01-08","2024-02-07",0.62,51670,0.08,24,"signed",7.3,3620,3100,1,"O",2,"professional certification",0,0,[[8,0.55],[4,0.3],[11,0.15]]],["L-0023",15,2,1,"2022-06-11","2023-12-25","2024-02-08",1.82,79560,0.0,0,"declined",0.0,5570,3980,1,"L",-1,"Competitor",1,111970,[[0,0.6],[5,0.4]]],["L-0024",16,4,1,"2020-03-04","2023-12-13","2024-02-11",8.66,156050,0.08,24,"signed",7.4,10920,9360,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0025",1,1,1,"2022-07-12","2023-12-19","2024-02-17",0.39,55640,0.12,36,"signed",7.6,3890,5050,1,"O",5,"freelance work",0,0,[[9,0.65],[3,0.2],[1,0.15]]],["L-0026",4,0,2,"2023-08-12","2024-01-18","2024-02-17",0.66,37660,0.12,36,"signed",0.2,2640,3390,1,"O",5,"freelance work",0,0,[[9,1.0]]],["L-0027",12,0,2,"2023-12-17","2024-01-20","2024-02-19",0.04,38910,0.0,0,"probation",0.0,2720,2330,1,"L",-1,"Competitor",1,51210,[[0,0.55],[11,0.3],[3,0.15]]],["L-0028",4,0,2,"2023-12-08","2024-01-21","2024-02-20",0.02,32900,0.0,0,"probation",0.0,2300,1970,1,"L",-1,"Competitor",1,35610,[[0,1.0]]],["L-0029",17,1,2,"2023-02-02","2023-12-23","2024-02-21",1.89,54670,0.08,24,"signed",6.6,3830,4920,1,"O",2,"professional certification",0,0,[[8,1.0]]],["L-0030",14,2,2,"2022-07-26","2024-01-24","2024-02-23",1.78,74330,0.08,24,"signed",7.8,5200,3720,1,"L",-1,"Competitor",1,94580,[[0,1.0]]],["L-0031",0,2,2,"2020-04-17","2023-12-29","2024-02-27",0.27,74430,0.12,36,"signed",7.9,5210,4470,1,"O",6,"working hours",0,0,[[5,0.6],[4,0.25],[2,0.15]]],["L-0032",15,3,3,"2022-02-20","2024-01-13","2024-02-27",3.28,109080,0.0,0,"declined",0.0,7640,6540,1,"L",-1,"Competitor",1,148090,[[0,1.0]]],["L-0033",3,2,0,"2020-08-17","2024-02-03","2024-03-04",1.23,81680,0.0,0,"declined",0.0,5720,4080,1,"O",5,"freelance work",0,0,[[9,0.7],[3,0.15],[4,0.15]]],["L-0034",16,1,3,"2023-03-07","2024-02-05","2024-03-06",1.01,55980,0.08,24,"signed",6.0,3920,2800,1,"F",-1,"Remote employer",1,183090,[[0,1.0]]],["L-0035",6,2,1,"2022-02-25","2024-01-26","2024-03-11",1.92,70780,0.08,24,"signed",8.3,4950,4250,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0036",5,1,3,"2023-01-31","2024-01-12","2024-03-12",0.4,52460,0.08,24,"signed",7.3,3670,2620,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0037",14,3,1,"2021-10-22","2024-01-12","2024-03-12",3.96,105980,0.08,24,"signed",8.4,7420,6360,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0038",2,1,0,"2023-10-12","2024-02-12","2024-03-13",1.6,57650,0.0,0,"probation",0.0,4040,3460,1,"F",-1,"Remote employer",1,144690,[[0,1.0]]],["L-0039",3,3,1,"2021-04-24","2024-02-17","2024-03-18",4.54,122680,0.08,24,"signed",8.6,8590,7360,1,"L",-1,"Undisclosed",0,0,[[0,0.75],[2,0.25]]],["L-0040",11,0,2,"2023-02-19","2024-02-18","2024-03-19",0.05,34670,0.0,0,"declined",0.0,2430,1730,1,"O",2,"professional certification",0,0,[[8,1.0]]],["L-0041",3,1,1,"2023-06-08","2024-02-10","2024-03-26",1.88,54300,0.08,24,"signed",3.6,3800,3260,1,"O",5,"freelance work",0,0,[[9,1.0]]],["L-0042",1,3,2,"2022-04-02","2024-02-11","2024-03-27",6.1,112450,0.0,0,"declined",0.0,7870,6750,1,"L",-1,"Competitor",1,176790,[[0,1.0]]],["L-0043",12,2,3,"2021-07-10","2024-01-27","2024-03-27",0.95,80830,0.08,24,"signed",8.9,5660,4850,1,"O",1,"wanted a different stack",0,0,[[3,0.75],[11,0.25]]],["L-0044",7,2,0,"2020-06-27","2024-02-02","2024-04-02",0.78,88580,0.0,0,"declined",0.0,6200,5310,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0045",2,3,0,"2021-03-22","2024-03-08","2024-04-07",6.24,118370,0.12,36,"signed",9.2,8290,10650,1,"L",-1,"Competitor",1,172810,[[0,0.55],[4,0.45]]],["L-0046",6,2,2,"2019-12-30","2024-02-25","2024-04-10",0.27,73370,0.0,0,"declined",0.0,5140,4400,1,"O",3,"moved",0,0,[[6,0.65],[0,0.2],[4,0.15]]],["L-0047",2,1,1,"2022-09-02","2024-03-15","2024-04-14",0.42,54370,0.08,24,"signed",9.5,3810,3260,1,"L",-1,"Undisclosed",0,0,[[0,0.6],[1,0.2],[11,0.2]]],["L-0048",1,1,3,"2023-03-13","2024-03-17","2024-04-16",0.51,48610,0.0,0,"declined",0.0,3400,4370,1,"L",-1,"Competitor",1,61300,[[0,0.8],[11,0.2]]],["L-0049",0,2,1,"2023-04-18","2024-03-22","2024-05-06",4.98,76180,0.0,0,"declined",0.0,5330,4570,1,"F",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0050",2,4,3,"2021-09-02","2024-03-15","2024-05-14",10.17,169640,0.0,0,"declined",0.0,11870,8480,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0051",6,1,3,"2022-09-11","2024-03-24","2024-05-23",1.34,48910,0.12,36,"signed",10.7,3420,4400,1,"O",6,"working hours",0,0,[[5,1.0]]],["L-0052",7,3,1,"2022-05-11","2024-04-13","2024-05-28",4.28,127300,0.08,24,"signed",10.9,8910,6360,1,"O",1,"wanted a non-technical role",0,0,[[3,0.75],[0,0.1],[11,0.15]]],["L-0053",9,0,2,"2023-09-24","2024-05-07","2024-06-06",0.13,32410,0.12,36,"signed",2.4,2270,1620,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0054",13,1,3,"2023-02-26","2024-05-14","2024-06-13",0.27,49240,0.12,36,"signed",9.5,3450,2950,1,"O",7,"remote role",0,0,[[1,0.55],[2,0.3],[0,0.15]]],["L-0055",12,1,1,"2023-04-11","2024-04-15","2024-06-14",1.78,55430,0.12,36,"signed",8.1,3880,4990,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0056",1,4,2,"2021-07-17","2024-04-21","2024-06-20",8.33,169280,0.08,24,"signed",11.7,11850,10160,1,"O",6,"working hours",0,0,[[5,1.0]]],["L-0057",1,1,2,"2024-03-06","2024-05-23","2024-06-22",1.67,51930,0.0,0,"probation",0.0,3640,3120,1,"F",-1,"Remote employer",1,150800,[[0,1.0]]],["L-0058",16,1,0,"2023-12-09","2024-04-23","2024-06-22",2.59,52280,0.0,0,"declined",0.0,3660,2610,1,"F",-1,"Remote employer",1,162060,[[0,1.0]]],["L-0059",4,1,2,"2022-11-13","2024-05-25","2024-06-24",1.01,49460,0.08,24,"signed",11.8,3460,2470,1,"L",-1,"Competitor",1,71760,[[0,1.0]]],["L-0060",0,2,2,"2021-11-29","2024-05-28","2024-06-27",2.09,68260,0.12,36,"signed",11.9,4780,6140,1,"O",2,"professional certification",0,0,[[8,0.65],[5,0.35]]],["L-0061",0,0,1,"2023-06-03","2024-05-20","2024-07-04",0.24,37470,0.08,24,"signed",7.0,2620,1870,1,"L",-1,"Competitor",1,56240,[[0,1.0]]],["L-0062",4,1,0,"2022-12-20","2024-05-20","2024-07-04",0.9,58340,0.08,24,"signed",12.1,4080,5250,1,"L",-1,"Undisclosed",0,0,[[0,0.75],[1,0.15],[5,0.1]]],["L-0063",1,1,0,"2023-04-06","2024-06-06","2024-07-06",0.38,55200,0.08,24,"signed",9.0,3860,4970,1,"L",-1,"Undisclosed",0,0,[[0,0.75],[3,0.25]]],["L-0064",14,0,1,"2023-11-24","2024-06-07","2024-07-07",0.05,35610,0.0,0,"declined",0.0,2490,2140,1,"L",-1,"Competitor",1,40500,[[0,1.0]]],["L-0065",11,3,2,"2023-09-21","2024-05-14","2024-07-13",5.3,123780,0.08,24,"signed",3.7,8660,11140,1,"L",-1,"Undisclosed",0,0,[[0,0.55],[2,0.45]]],["L-0066",8,2,1,"2023-05-19","2024-05-19","2024-07-18",4.27,82140,0.08,24,"signed",8.0,5750,4930,1,"F",-1,"Remote employer",1,289080,[[0,0.75],[1,0.25]]],["L-0067",4,0,3,"2023-07-15","2024-06-19","2024-07-19",0.09,34900,0.12,36,"signed",6.1,2440,3140,1,"O",1,"wanted a different stack",0,0,[[3,0.7],[4,0.3]]],["L-0068",11,1,2,"2022-08-02","2024-06-29","2024-07-29",0.97,51240,0.0,0,"declined",0.0,3590,3070,1,"L",-1,"Competitor",1,66060,[[0,0.65],[11,0.35]]],["L-0069",2,0,1,"2023-05-07","2024-06-04","2024-08-03",0.64,34340,0.0,0,"declined",0.0,2400,1720,1,"O",1,"wanted a non-technical role",0,0,[[3,0.8],[1,0.2]]],["L-0070",0,1,1,"2021-11-22","2024-07-05","2024-08-04",1.28,61280,0.08,24,"signed",13.1,4290,3060,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0071",3,1,2,"2023-01-22","2024-07-05","2024-08-04",0.9,50050,0.0,0,"declined",0.0,3500,4500,1,"F",-1,"Relocated",0,0,[[0,0.8],[1,0.2]]],["L-0072",11,1,2,"2023-12-09","2024-07-05","2024-08-04",2.03,52930,0.08,24,"signed",1.8,3710,4760,1,"L",-1,"Undisclosed",0,0,[[0,0.55],[1,0.45]]],["L-0073",11,3,1,"2023-12-10","2024-07-06","2024-08-05",7.9,122140,0.12,36,"signed",1.8,8550,7330,1,"O",1,"wanted a non-technical role",0,0,[[3,0.7],[1,0.3]]],["L-0074",11,1,2,"2021-12-17","2024-06-08","2024-08-07",0.89,48680,0.0,0,"declined",0.0,3410,4380,0,"O",4,"conduct",0,0,[[12,1.0]]],["L-0075",5,1,1,"2021-09-18","2024-06-29","2024-08-13",0.04,55140,0.12,36,"signed",13.4,3860,4960,1,"L",-1,"Competitor",1,71750,[[0,0.7],[3,0.3]]],["L-0076",1,0,0,"2023-11-23","2024-07-16","2024-08-15",0.12,33390,0.12,36,"signed",2.7,2340,1670,1,"O",2,"professional certification",0,0,[[8,1.0]]],["L-0077",15,3,2,"2020-07-18","2024-07-16","2024-08-15",3.47,116750,0.12,36,"signed",13.5,8170,7060,1,"O",0,"personal reasons",0,0,[[7,0.6],[5,0.4]]],["L-0078",15,1,1,"2023-07-05","2024-07-17","2024-08-16",2.18,47690,0.08,24,"signed",7.4,3340,4290,1,"L",-1,"Competitor",1,67680,[[0,0.75],[11,0.25]]],["L-0079",6,2,3,"2022-04-16","2024-06-20","2024-08-19",3.76,74100,0.08,24,"signed",13.6,5190,4450,0,"O",4,"conduct",0,0,[[12,1.0]]],["L-0080",5,1,3,"2022-10-05","2024-07-23","2024-08-22",0.62,44440,0.0,0,"declined",0.0,3110,2670,1,"O",1,"wanted a non-technical role",0,0,[[3,0.6],[2,0.4]]],["L-0081",3,1,3,"2023-02-05","2024-07-03","2024-09-01",0.45,53840,0.08,24,"signed",12.8,3770,2690,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0082",16,1,0,"2022-06-12","2024-08-17","2024-09-16",1.34,56130,0.0,0,"declined",0.0,3930,3370,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0083",13,2,2,"2022-05-03","2024-08-06","2024-09-20",4.22,80070,0.12,36,"signed",14.7,5600,7210,1,"O",0,"personal reasons",0,0,[[7,0.7],[5,0.3]]],["L-0084",12,2,2,"2022-05-01","2024-08-30","2024-09-29",3.87,75040,0.12,36,"signed",15.0,5250,6750,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0085",14,1,2,"2024-03-19","2024-08-02","2024-10-01",2.3,53840,0.0,0,"declined",0.0,3770,4850,1,"O",3,"moved",0,0,[[6,0.6],[11,0.4]]],["L-0086",14,2,1,"2023-02-27","2024-09-02","2024-10-02",4.49,73290,0.12,36,"signed",13.1,5130,4400,1,"O",7,"remote role",0,0,[[1,0.55],[0,0.45]]],["L-0087",3,1,2,"2023-02-17","2024-09-07","2024-10-07",0.4,54540,0.12,36,"signed",13.6,3820,2730,1,"L",-1,"Competitor",1,84080,[[0,0.7],[4,0.3]]],["L-0088",17,0,1,"2023-06-11","2024-09-08","2024-10-08",0.51,38730,0.0,0,"declined",0.0,2710,3490,1,"O",7,"remote role",0,0,[[1,0.6],[0,0.4]]],["L-0089",15,1,1,"2023-11-20","2024-09-14","2024-10-14",2.17,58910,0.0,0,"declined",0.0,4120,3530,1,"O",2,"professional certification",0,0,[[8,0.6],[11,0.4]]],["L-0090",2,1,2,"2022-06-12","2024-09-05","2024-10-20",1.47,53120,0.08,24,"signed",15.7,3720,4780,1,"O",3,"moved",0,0,[[6,0.7],[0,0.2],[5,0.1]]],["L-0091",1,1,1,"2021-09-13","2024-08-25","2024-10-24",0.18,53360,0.0,0,"declined",0.0,3740,2670,1,"F",-1,"Undisclosed",0,0,[[0,0.6],[1,0.2],[2,0.2]]],["L-0092",10,4,2,"2023-09-13","2024-09-25","2024-10-25",11.11,157970,0.0,0,"declined",0.0,11060,7900,1,"F",-1,"Remote employer",1,363430,[[0,0.75],[1,0.25]]],["L-0093",0,3,1,"2022-05-17","2024-10-01","2024-10-31",3.57,125520,0.08,24,"signed",16.0,8790,6280,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0094",0,1,2,"2023-01-23","2024-09-17","2024-11-01",1.07,47140,0.12,36,"signed",15.3,3300,4240,1,"L",-1,"Competitor",1,68190,[[0,0.55],[11,0.3],[2,0.15]]],["L-0095",8,1,2,"2023-12-12","2024-10-05","2024-11-04",1.41,51140,0.08,24,"signed",4.8,3580,4600,1,"O",3,"moved",0,0,[[6,0.55],[4,0.2],[1,0.25]]],["L-0096",17,2,2,"2023-10-28","2024-10-09","2024-11-08",5.22,75910,0.08,24,"signed",6.4,5310,4550,1,"O",0,"personal reasons",0,0,[[7,1.0]]],["L-0097",0,1,0,"2022-12-09","2024-09-30","2024-11-14",1.5,48860,0.08,24,"signed",16.5,3420,2440,1,"F",-1,"Remote employer",1,111500,[[0,0.5],[1,0.5]]],["L-0098",3,3,2,"2022-06-26","2024-10-19","2024-11-18",6.15,104960,0.0,0,"declined",0.0,7350,5250,1,"F",-1,"Remote employer",1,320930,[[0,1.0]]],["L-0099",11,1,3,"2023-11-15","2024-10-19","2024-11-18",1.18,52190,0.08,24,"signed",6.1,3650,4700,1,"F",-1,"Undisclosed",0,0,[[0,0.8],[1,0.1],[11,0.1]]],["L-0100",14,1,1,"2021-02-12","2024-10-20","2024-11-19",0.53,55460,0.08,24,"signed",16.7,3880,2770,0,"O",4,"performance",0,0,[[12,1.0]]],["L-0101",1,3,1,"2022-05-16","2024-10-21","2024-11-20",4.52,121630,0.12,36,"signed",16.7,8510,6080,1,"F",-1,"Undisclosed",0,0,[[0,0.65],[1,0.2],[4,0.15]]],["L-0102",16,2,0,"2021-08-24","2024-10-27","2024-11-26",2.83,81720,0.08,24,"signed",16.9,5720,4900,1,"F",-1,"Relocated",0,0,[[0,1.0]]],["L-0103",15,2,1,"2021-11-01","2024-10-30","2024-11-29",1.09,73110,0.0,0,"declined",0.0,5120,3660,1,"L",-1,"Competitor",1,99640,[[0,1.0]]],["L-0104",10,2,1,"2022-08-23","2024-11-09","2024-12-09",2.87,78950,0.08,24,"signed",17.3,5530,4740,1,"O",1,"wanted a different stack",0,0,[[3,1.0]]],["L-0105",11,1,1,"2022-03-11","2024-10-12","2024-12-11",0.55,54050,0.08,24,"signed",17.4,3780,3240,1,"O",0,"personal reasons",0,0,[[7,0.65],[3,0.35]]],["L-0106",15,2,2,"2020-03-23","2024-11-19","2024-12-19",1.46,75070,0.12,36,"signed",17.6,5250,6760,1,"O",5,"freelance work",0,0,[[9,0.7],[4,0.3]]],["L-0107",2,1,0,"2024-08-13","2024-11-06","2024-12-21",3.49,53220,0.0,0,"probation",0.0,3730,2660,1,"O",6,"working hours",0,0,[[5,1.0]]],["L-0108",14,0,0,"2023-07-05","2024-10-24","2024-12-23",0.94,34500,0.12,36,"signed",11.6,2420,1720,1,"O",3,"moved",0,0,[[6,0.8],[11,0.2]]],["L-0109",11,4,2,"2024-10-28","2024-11-29","2024-12-29",9.47,155960,0.0,0,"probation",0.0,10920,9360,1,"L",-1,"Competitor",1,189490,[[0,0.65],[1,0.35]]],["L-0110",2,2,2,"2020-12-01","2024-12-01","2024-12-31",0.28,70460,0.08,24,"signed",18.0,4930,6340,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0111",2,2,0,"2021-09-10","2024-11-02","2025-01-01",1.11,78470,0.12,36,"signed",18.1,5490,4710,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0112",15,1,2,"2023-09-23","2024-12-05","2025-01-04",1.21,46990,0.0,0,"declined",0.0,3290,2820,1,"L",-1,"Competitor",1,56410,[[0,1.0]]],["L-0113",1,0,3,"2023-12-10","2024-12-07","2025-01-06",0.0,34280,0.08,24,"signed",6.9,2400,3090,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0114",2,4,0,"2022-10-01","2024-11-11","2025-01-10",7.33,172100,0.0,0,"declined",0.0,12050,10330,1,"L",-1,"Competitor",1,190040,[[0,1.0]]],["L-0115",8,2,3,"2023-05-27","2024-12-16","2025-01-15",2.74,75040,0.0,0,"declined",0.0,5250,3750,1,"O",1,"wanted a non-technical role",0,0,[[3,0.75],[11,0.25]]],["L-0116",3,2,1,"2021-11-01","2024-12-02","2025-01-16",1.48,80290,0.0,0,"declined",0.0,5620,4090,1,"O",2,"master's degree",0,0,[[8,0.6],[0,0.4]]],["L-0117",4,0,1,"2024-02-19","2024-11-20","2025-01-19",1.42,36540,0.12,36,"signed",5.0,2560,3290,1,"O",5,"freelance work",0,0,[[9,0.65],[11,0.2],[0,0.15]]],["L-0118",10,0,2,"2023-04-30","2024-11-20","2025-01-19",0.54,39700,0.08,24,"signed",14.7,2780,2380,1,"O",8,"sabbatical",0,0,[[10,1.0]]],["L-0119",11,2,1,"2022-05-17","2024-11-22","2025-01-21",2.86,82310,0.08,24,"signed",18.7,5760,4120,1,"L",-1,"Competitor",1,97250,[[0,1.0]]],["L-0120",6,1,3,"2023-09-09","2024-12-08","2025-01-22",2.07,54740,0.0,0,"declined",0.0,3830,4930,1,"F",-1,"Remote employer",1,123210,[[0,0.75],[1,0.1],[2,0.15]]],["L-0121",2,2,1,"2021-09-01","2024-12-13","2025-01-27",0.84,81140,0.0,0,"declined",0.0,5680,7300,1,"L",-1,"Competitor",1,100910,[[0,0.6],[11,0.4]]],["L-0122",3,2,1,"2022-06-30","2024-12-02","2025-01-31",2.06,83820,0.12,36,"signed",19.1,5870,5030,1,"F",-1,"Relocated",0,0,[[0,0.55],[1,0.45]]],["L-0123",5,1,1,"2023-08-18","2025-01-03","2025-02-02",2.99,51680,0.0,0,"declined",0.0,3620,2580,1,"O",3,"moved",0,0,[[6,0.55],[11,0.3],[2,0.15]]],["L-0124",12,0,2,"2023-06-22","2024-12-09","2025-02-07",0.61,35640,0.0,0,"declined",0.0,2490,1780,1,"F",-1,"Remote employer",1,125960,[[0,0.65],[1,0.35]]],["L-0125",8,0,1,"2023-07-12","2025-01-09","2025-02-08",0.16,37800,0.08,24,"signed",12.9,2650,3400,1,"L",-1,"Competitor",1,57520,[[0,0.8],[2,0.2]]],["L-0126",16,1,1,"2023-05-18","2025-01-09","2025-02-08",1.74,55230,0.08,24,"signed",14.8,3870,2760,1,"O",0,"personal reasons",0,0,[[7,0.55],[11,0.45]]],["L-0127",3,3,3,"2023-12-15","2025-01-14","2025-02-13",5.41,108360,0.12,36,"signed",8.0,7590,9750,1,"F",-1,"Remote employer",1,336050,[[0,0.55],[1,0.45]]],["L-0128",3,0,2,"2023-03-30","2024-12-19","2025-02-17",0.19,33030,0.0,0,"declined",0.0,2310,1650,1,"L",-1,"Undisclosed",0,0,[[0,0.5],[1,0.5]]],["L-0129",8,3,2,"2022-03-14","2025-01-18","2025-02-17",5.3,102330,0.12,36,"signed",19.6,7160,6140,1,"O",0,"personal reasons",0,0,[[7,0.8],[1,0.2]]],["L-0130",9,1,1,"2021-12-25","2025-01-26","2025-02-25",1.24,49630,0.08,24,"signed",19.9,3470,4470,1,"O",3,"moved",0,0,[[6,0.8],[11,0.2]]],["L-0131",16,1,2,"2022-09-24","2025-01-01","2025-03-02",1.58,55470,0.12,36,"signed",20.0,3880,4990,1,"L",-1,"Competitor",1,71430,[[0,1.0]]],["L-0132",10,2,0,"2021-12-10","2025-02-02","2025-03-04",2.65,78660,0.08,24,"signed",20.1,5510,7080,1,"O",1,"wanted a different stack",0,0,[[3,0.6],[5,0.4]]],["L-0133",2,0,0,"2023-04-09","2025-01-04","2025-03-05",0.27,38070,0.08,24,"signed",16.9,2660,3430,1,"O",6,"working hours",0,0,[[5,0.55],[11,0.25],[0,0.2]]],["L-0134",15,4,0,"2021-05-08","2025-01-04","2025-03-05",7.6,165550,0.08,24,"signed",20.1,11590,8280,1,"F",-1,"Remote employer",1,436700,[[0,1.0]]],["L-0135",15,4,0,"2023-03-29","2025-01-25","2025-03-11",11.13,171570,0.12,36,"signed",17.4,12070,10290,1,"O",0,"personal reasons",0,0,[[7,0.7],[1,0.3]]],["L-0136",14,2,0,"2022-08-20","2025-01-26","2025-03-12",1.67,84760,0.08,24,"signed",20.4,5930,5090,1,"O",6,"working hours",0,0,[[5,1.0]]],["L-0137",1,2,2,"2020-06-03","2025-02-11","2025-03-13",0.81,71380,0.0,0,"declined",0.0,5040,3570,1,"F",-1,"Remote employer",1,219780,[[0,0.55],[1,0.25],[4,0.2]]],["L-0138",0,1,2,"2023-02-01","2025-02-12","2025-03-14",0.1,51520,0.0,0,"declined",0.0,3610,3090,1,"L",-1,"Competitor",1,63950,[[0,1.0]]],["L-0139",15,0,3,"2022-09-12","2025-01-14","2025-03-15",0.04,33570,0.12,36,"signed",20.5,2350,3090,1,"L",-1,"Competitor",1,37720,[[0,0.55],[2,0.2],[11,0.25]]],["L-0140",11,1,2,"2023-04-08","2025-02-17","2025-03-19",0.26,51690,0.0,0,"declined",0.0,3620,3100,1,"O",5,"freelance work",0,0,[[9,1.0]]],["L-0141",11,3,1,"2020-04-30","2025-01-19","2025-03-20",3.52,105920,0.0,0,"declined",0.0,7410,9530,1,"L",-1,"Undisclosed",0,0,[[0,0.7],[11,0.3]]],["L-0142",10,1,3,"2022-10-21","2025-02-19","2025-03-21",1.85,48260,0.12,36,"signed",20.7,3380,2900,1,"O",3,"moved",0,0,[[6,0.8],[2,0.1],[11,0.1]]],["L-0143",3,2,2,"2023-06-14","2025-02-22","2025-03-24",3.85,79720,0.12,36,"signed",15.3,5580,4780,1,"F",-1,"Relocated",0,0,[[0,0.8],[1,0.2]]],["L-0144",14,2,1,"2020-03-27","2025-02-08","2025-03-25",1.92,80810,0.08,24,"signed",20.8,5660,4040,1,"L",-1,"Undisclosed",0,0,[[0,0.7],[5,0.2],[1,0.1]]],["L-0145",15,0,1,"2023-08-12","2025-01-24","2025-03-25",0.83,36350,0.0,0,"declined",0.0,2540,3270,1,"O",5,"started own company",0,0,[[9,1.0]]],["L-0146",4,2,0,"2020-09-17","2025-02-25","2025-03-27",1.29,86320,0.0,0,"declined",0.0,6040,5180,1,"F",-1,"Undisclosed",0,0,[[0,0.75],[1,0.25]]],["L-0147",9,1,2,"2023-02-23","2025-01-29","2025-03-30",0.69,54930,0.08,24,"signed",19.2,3850,4940,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0148",10,1,2,"2023-01-06","2025-03-08","2025-04-07",1.72,56790,0.08,24,"signed",21.0,3980,2840,1,"L",-1,"Competitor",1,78110,[[0,0.6],[11,0.3],[5,0.1]]],["L-0149",0,1,1,"2023-04-07","2025-03-10","2025-04-09",0.41,54860,0.12,36,"signed",18.1,3840,3290,1,"L",-1,"Competitor",1,66090,[[0,0.6],[3,0.4]]],["L-0150",4,1,3,"2023-01-13","2025-02-08","2025-04-09",0.62,50050,0.0,0,"declined",0.0,3500,2500,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0151",6,0,2,"2022-12-29","2025-02-08","2025-04-09",0.2,35980,0.08,24,"signed",21.3,2520,2160,1,"L",-1,"Competitor",1,52850,[[0,0.55],[11,0.3],[2,0.15]]],["L-0152",2,0,0,"2024-12-22","2025-02-24","2025-04-10",1.24,42520,0.0,0,"probation",0.0,2980,2550,1,"O",3,"moved",0,0,[[6,0.6],[11,0.2],[2,0.2]]],["L-0153",6,3,2,"2019-08-01","2025-03-13","2025-04-12",0.81,114170,0.08,24,"signed",21.4,7990,10280,1,"L",-1,"Competitor",1,171090,[[0,0.8],[5,0.2]]],["L-0154",0,3,0,"2022-04-12","2025-02-15","2025-04-16",6.25,130040,0.12,36,"signed",21.5,9100,7800,1,"O",7,"remote role",0,0,[[1,1.0]]],["L-0155",15,2,0,"2021-04-25","2025-03-20","2025-04-19",1.96,90070,0.0,0,"declined",0.0,6300,4500,1,"O",6,"working hours",0,0,[[5,0.8],[2,0.2]]],["L-0156",0,3,0,"2024-11-07","2025-02-22","2025-04-23",5.05,107200,0.0,0,"probation",0.0,7500,9650,1,"O",0,"personal reasons",0,0,[[7,0.7],[0,0.3]]],["L-0157",7,0,0,"2023-02-26","2025-02-26","2025-04-27",0.59,36910,0.08,24,"signed",20.0,2580,2210,1,"O",1,"wanted a different stack",0,0,[[3,1.0]]],["L-0158",0,1,2,"2023-03-27","2025-04-04","2025-05-04",0.25,53480,0.0,0,"declined",0.0,3740,2670,1,"L",-1,"Competitor",1,77650,[[0,1.0]]],["L-0159",3,2,3,"2020-07-22","2025-03-06","2025-05-05",2.3,73330,0.12,36,"signed",22.1,5130,3670,1,"L",-1,"Competitor",1,97810,[[0,0.75],[5,0.15],[4,0.1]]],["L-0160",11,0,0,"2023-08-28","2025-03-09","2025-05-08",0.59,38130,0.08,24,"signed",14.3,2670,1910,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0161",17,1,0,"2023-08-17","2025-03-20","2025-05-19",2.18,50530,0.12,36,"signed",15.0,3540,3030,1,"F",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0162",5,1,2,"2023-10-02","2025-04-08","2025-05-23",1.41,57820,0.0,0,"declined",0.0,4050,5200,1,"F",-1,"Remote employer",1,121290,[[0,0.5],[1,0.5]]],["L-0163",12,2,0,"2023-08-20","2025-04-24","2025-05-24",3.53,87590,0.12,36,"signed",15.1,6130,4380,1,"O",1,"wanted a non-technical role",0,0,[[3,1.0]]],["L-0164",3,3,2,"2023-01-20","2025-03-28","2025-05-27",5.11,123930,0.0,0,"declined",0.0,8680,6200,1,"L",-1,"Competitor",1,176540,[[0,0.5],[1,0.25],[3,0.25]]],["L-0165",14,1,0,"2021-07-24","2025-04-12","2025-05-27",0.1,61240,0.12,36,"signed",22.9,4290,5510,0,"O",4,"performance",0,0,[[12,1.0]]],["L-0166",10,3,3,"2022-04-14","2025-04-29","2025-05-29",5.23,108530,0.0,0,"declined",0.0,7600,9770,1,"L",-1,"Competitor",1,131440,[[0,0.6],[1,0.4]]],["L-0167",0,1,2,"2023-07-20","2025-05-20","2025-06-19",1.69,56060,0.0,0,"declined",0.0,3920,5050,1,"L",-1,"Competitor",1,72360,[[0,1.0]]],["L-0168",5,1,1,"2024-09-03","2025-05-23","2025-06-22",2.86,58330,0.12,36,"signed",3.6,4080,5250,1,"L",-1,"Undisclosed",0,0,[[0,0.8],[4,0.2]]],["L-0169",10,2,2,"2021-04-08","2025-04-23","2025-06-22",2.99,74530,0.08,24,"signed",23.7,5220,4470,1,"O",8,"sabbatical",0,0,[[10,1.0]]],["L-0170",3,2,2,"2022-01-26","2025-04-24","2025-06-23",3.97,85510,0.0,0,"declined",0.0,5990,7700,1,"O",6,"working hours",0,0,[[5,1.0]]],["L-0171",3,5,0,"2023-12-06","2025-05-24","2025-06-23",12.44,239710,0.08,24,"signed",12.6,16780,14380,1,"F",-1,"Undisclosed",0,0,[[0,0.7],[1,0.3]]],["L-0172",3,1,1,"2023-02-16","2025-04-26","2025-06-25",0.15,53820,0.08,24,"signed",22.2,3770,4840,1,"O",3,"moved",0,0,[[6,0.5],[4,0.3],[11,0.2]]],["L-0173",4,0,0,"2023-08-06","2025-05-28","2025-06-27",0.35,37930,0.0,0,"declined",0.0,2660,1900,1,"L",-1,"Competitor",1,49480,[[0,1.0]]],["L-0174",10,3,3,"2021-08-31","2025-04-29","2025-06-28",5.52,102400,0.0,0,"declined",0.0,7170,5120,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0175",14,1,1,"2023-10-23","2025-05-19","2025-07-03",1.86,53740,0.0,0,"declined",0.0,3760,2690,1,"O",3,"moved",0,0,[[6,0.65],[11,0.35]]],["L-0176",10,1,1,"2023-02-22","2025-05-05","2025-07-04",0.32,51370,0.08,24,"signed",22.3,3600,3080,1,"L",-1,"Competitor",1,83940,[[0,0.6],[4,0.3],[5,0.1]]],["L-0177",7,1,1,"2025-04-10","2025-05-08","2025-07-07",2.87,52070,0.0,0,"probation",0.0,3640,2600,1,"L",-1,"Competitor",1,72350,[[0,0.65],[4,0.35]]],["L-0178",16,1,2,"2022-04-26","2025-05-23","2025-07-07",0.08,56930,0.0,0,"declined",0.0,3990,2850,1,"O",3,"moved",0,0,[[6,0.6],[2,0.4]]],["L-0179",12,5,2,"2022-01-17","2025-06-13","2025-07-13",9.22,232470,0.08,24,"complete",24.4,16270,11620,1,"F",-1,"Relocated",0,0,[[0,0.8],[1,0.2]]],["L-0180",4,1,1,"2024-03-03","2025-05-30","2025-07-14",2.49,60500,0.08,24,"signed",10.3,4240,3630,1,"F",-1,"Remote employer",1,214290,[[0,0.7],[1,0.3]]],["L-0181",14,3,1,"2023-01-23","2025-06-01","2025-07-16",5.63,122530,0.0,0,"declined",0.0,8580,7350,1,"O",3,"moved",0,0,[[6,0.6],[1,0.3],[0,0.1]]],["L-0182",13,1,1,"2023-07-05","2025-05-20","2025-07-19",2.52,54250,0.0,0,"declined",0.0,3800,4880,1,"F",-1,"Remote employer",1,132640,[[0,1.0]]],["L-0183",5,1,3,"2023-03-22","2025-06-06","2025-07-21",1.24,51330,0.12,36,"signed",22.0,3590,2570,1,"F",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0184",11,4,1,"2023-09-19","2025-06-23","2025-07-23",11.82,168990,0.0,0,"declined",0.0,11830,15210,1,"L",-1,"Competitor",1,200150,[[0,0.6],[2,0.4]]],["L-0185",16,3,1,"2022-11-25","2025-05-27","2025-07-26",6.64,114710,0.08,24,"complete",24.8,8030,6880,1,"O",0,"personal reasons",0,0,[[7,1.0]]],["L-0186",4,2,1,"2021-10-01","2025-05-29","2025-07-28",1.74,77980,0.0,0,"declined",0.0,5460,3900,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0187",10,2,0,"2023-06-22","2025-06-01","2025-07-31",4.77,83960,0.08,24,"signed",19.3,5880,4200,1,"L",-1,"Competitor",1,126880,[[0,1.0]]],["L-0188",13,2,2,"2025-04-07","2025-06-30","2025-08-14",5.44,74290,0.0,0,"probation",0.0,5200,6690,1,"L",-1,"Competitor",1,88260,[[0,0.65],[4,0.35]]],["L-0189",1,5,1,"2023-07-06","2025-07-22","2025-08-21",14.59,251590,0.12,36,"signed",19.5,17610,22640,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0190",3,0,0,"2023-03-12","2025-06-23","2025-08-22",0.29,34940,0.0,0,"declined",0.0,2450,1750,1,"O",3,"moved",0,0,[[6,0.65],[0,0.35]]],["L-0191",8,1,2,"2022-02-12","2025-07-26","2025-08-25",0.81,52480,0.0,0,"declined",0.0,3670,3150,1,"L",-1,"Undisclosed",0,0,[[0,0.7],[2,0.3]]],["L-0192",3,2,0,"2021-03-03","2025-07-08","2025-09-06",0.84,75860,0.12,36,"signed",26.2,5310,3790,1,"O",1,"wanted a non-technical role",0,0,[[3,1.0]]],["L-0193",17,2,2,"2019-04-30","2025-07-12","2025-09-10",0.53,82100,0.12,36,"signed",26.3,5750,4100,1,"O",0,"personal reasons",0,0,[[7,0.5],[2,0.5]]],["L-0194",5,0,3,"2023-09-27","2025-07-17","2025-09-15",0.0,33420,0.08,24,"signed",17.6,2340,1670,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0195",3,1,0,"2022-05-02","2025-08-02","2025-09-16",1.24,54290,0.08,24,"complete",26.5,3800,2710,1,"L",-1,"Competitor",1,75050,[[0,0.55],[2,0.45]]],["L-0196",10,2,3,"2022-04-07","2025-08-10","2025-09-24",3.08,65290,0.08,24,"complete",26.8,4570,3920,1,"O",0,"personal reasons",0,0,[[7,1.0]]],["L-0197",1,1,1,"2023-11-25","2025-08-31","2025-09-30",1.16,55610,0.12,36,"signed",16.2,3890,2780,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0198",12,0,1,"2023-02-02","2025-08-31","2025-09-30",0.46,34630,0.12,36,"signed",25.9,2420,3120,1,"F",-1,"Remote employer",1,93600,[[0,1.0]]],["L-0199",10,1,2,"2023-10-23","2025-08-06","2025-10-05",2.56,53970,0.08,24,"signed",17.4,3780,2700,1,"L",-1,"Competitor",1,64550,[[0,1.0]]],["L-0200",13,2,1,"2020-05-02","2025-09-05","2025-10-05",0.74,86070,0.0,0,"declined",0.0,6070,5160,1,"F",-1,"Remote employer",1,245380,[[0,1.0]]],["L-0201",0,1,0,"2022-07-09","2025-08-23","2025-10-07",1.58,56730,0.0,0,"declined",0.0,3970,5110,1,"O",7,"remote role",0,0,[[1,0.6],[0,0.2],[3,0.2]]],["L-0202",8,1,3,"2023-11-21","2025-09-08","2025-10-08",2.95,50060,0.08,24,"signed",16.6,3500,2500,1,"F",-1,"Relocated",0,0,[[0,0.5],[1,0.25],[4,0.25]]],["L-0203",8,0,1,"2023-10-02","2025-08-14","2025-10-13",0.01,35910,0.0,0,"declined",0.0,2510,3230,1,"L",-1,"Competitor",1,50290,[[0,1.0]]],["L-0204",5,2,2,"2025-05-07","2025-08-15","2025-10-14",3.55,75270,0.0,0,"probation",0.0,5270,6770,1,"O",1,"wanted a different stack",0,0,[[3,0.8],[11,0.1],[1,0.1]]],["L-0205",10,0,1,"2023-10-06","2025-09-21","2025-10-21",0.06,35160,0.0,0,"declined",0.0,2460,2110,1,"O",2,"master's degree",0,0,[[8,0.8],[0,0.15],[11,0.05]]],["L-0206",1,4,3,"2022-03-29","2025-08-24","2025-10-23",10.89,163710,0.08,24,"complete",27.8,11460,9820,1,"F",-1,"Remote employer",1,544180,[[0,0.75],[1,0.25]]],["L-0207",4,2,3,"2020-03-28","2025-08-25","2025-10-24",2.07,70590,0.08,24,"complete",27.8,4940,6350,1,"F",-1,"Remote employer",1,200960,[[0,1.0]]],["L-0208",11,0,1,"2023-10-30","2025-09-15","2025-10-30",0.05,34870,0.0,0,"declined",0.0,2440,3140,1,"L",-1,"Competitor",1,38800,[[0,0.5],[2,0.5]]],["L-0209",0,2,2,"2025-09-29","2025-09-17","2025-11-01",3.94,82860,0.0,0,"probation",0.0,5800,7460,1,"O",2,"professional certification",0,0,[[8,0.65],[3,0.35]]],["L-0210",1,0,1,"2023-05-31","2025-09-18","2025-11-02",0.75,40210,0.12,36,"signed",23.1,2810,3620,1,"O",3,"moved",0,0,[[6,0.6],[0,0.4]]],["L-0211",4,4,2,"2022-01-14","2025-09-05","2025-11-04",8.18,162670,0.0,0,"declined",0.0,11390,9760,1,"O",6,"working hours",0,0,[[5,0.6],[11,0.25],[2,0.15]]],["L-0212",8,2,1,"2023-10-24","2025-09-18","2025-11-17",5.61,76240,0.08,24,"signed",18.8,5340,6860,1,"O",2,"master's degree",0,0,[[8,0.7],[2,0.2],[3,0.1]]],["L-0213",3,1,0,"2022-07-27","2025-10-21","2025-11-20",1.29,58090,0.0,0,"declined",0.0,4070,3490,1,"O",6,"working hours",0,0,[[5,0.55],[2,0.45]]],["L-0214",12,2,2,"2019-11-05","2025-09-23","2025-11-22",1.58,70350,0.0,0,"declined",0.0,4920,6330,1,"L",-1,"Undisclosed",0,0,[[0,0.6],[2,0.4]]],["L-0215",15,2,0,"2021-08-02","2025-09-27","2025-11-26",1.42,79030,0.08,24,"complete",28.9,5530,7110,1,"O",8,"sabbatical",0,0,[[10,1.0]]],["L-0216",10,1,2,"2022-12-07","2025-09-28","2025-11-27",0.4,50280,0.0,0,"declined",0.0,3520,4530,1,"F",-1,"Remote employer",1,106400,[[0,1.0]]],["L-0217",5,2,1,"2020-01-03","2025-10-29","2025-11-28",1.94,77410,0.08,24,"complete",28.9,5420,4640,1,"O",2,"master's degree",0,0,[[8,0.6],[0,0.4]]],["L-0218",2,1,2,"2024-08-11","2025-10-30","2025-11-29",1.66,51530,0.0,0,"declined",0.0,3610,3090,1,"O",2,"professional certification",0,0,[[8,1.0]]],["L-0219",6,4,1,"2023-06-09","2025-10-12","2025-12-11",9.15,180060,0.08,24,"complete",24.1,12600,9080,1,"F",-1,"Remote employer",1,541550,[[0,0.65],[1,0.25],[3,0.1]]],["L-0220",12,2,2,"2023-04-15","2025-10-30","2025-12-14",2.91,80900,0.0,0,"declined",0.0,5660,4850,1,"O",6,"working hours",0,0,[[5,1.0]]],["L-0221",1,0,1,"2023-09-30","2025-11-17","2025-12-17",0.31,34530,0.0,0,"declined",0.0,2420,1730,1,"O",8,"sabbatical",0,0,[[10,1.0]]],["L-0222",9,1,2,"2022-08-20","2025-11-20","2025-12-20",0.56,50160,0.0,0,"declined",0.0,3510,2510,1,"F",-1,"Undisclosed",0,0,[[0,0.75],[1,0.1],[3,0.15]]],["L-0223",10,0,2,"2023-09-29","2025-11-21","2025-12-21",0.06,33640,0.0,0,"declined",0.0,2350,3030,1,"L",-1,"Competitor",1,35320,[[0,0.75],[2,0.25]]],["L-0224",16,2,1,"2023-09-24","2025-11-08","2025-12-23",3.53,80810,0.08,24,"signed",21.0,5660,7270,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0225",6,2,2,"2023-02-21","2025-10-25","2025-12-24",3.51,74140,0.08,24,"complete",28.1,5190,3710,1,"L",-1,"Undisclosed",0,0,[[0,0.5],[11,0.5]]],["L-0226",4,1,1,"2023-10-31","2025-11-26","2025-12-26",1.13,49740,0.12,36,"signed",19.8,3480,2980,1,"F",-1,"Remote employer",1,136310,[[0,0.6],[1,0.4]]],["L-0227",7,1,1,"2023-04-23","2025-11-01","2025-12-31",0.34,56470,0.08,24,"complete",26.3,3950,2820,1,"O",6,"working hours",0,0,[[5,0.65],[2,0.2],[3,0.15]]],["L-0228",12,1,1,"2021-08-19","2025-11-04","2026-01-03",0.91,48820,0.08,24,"complete",30.1,3420,2930,1,"O",6,"working hours",0,0,[[5,0.8],[3,0.2]]],["L-0229",0,4,0,"2020-11-23","2025-11-06","2026-01-05",6.55,179850,0.0,0,"declined",0.0,12590,16190,1,"L",-1,"Competitor",1,285290,[[0,0.75],[11,0.1],[5,0.15]]],["L-0230",17,2,2,"2020-07-19","2025-11-08","2026-01-07",0.64,72110,0.0,0,"declined",0.0,5050,3610,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0231",16,1,1,"2022-11-27","2025-12-25","2026-01-24",0.56,54100,0.08,24,"complete",30.8,3790,4870,1,"L",-1,"Undisclosed",0,0,[[0,0.65],[4,0.35]]],["L-0232",4,2,1,"2021-10-10","2025-12-26","2026-01-25",3.75,79090,0.12,36,"signed",30.9,5540,4750,1,"O",1,"wanted a non-technical role",0,0,[[3,1.0]]],["L-0233",13,1,3,"2023-04-10","2025-12-02","2026-01-31",0.89,45950,0.08,24,"complete",27.7,3220,2760,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0234",0,3,2,"2021-01-21","2025-12-27","2026-02-10",3.3,120880,0.08,24,"complete",31.4,8460,7250,1,"O",3,"moved",0,0,[[6,0.5],[3,0.5]]],["L-0235",10,1,3,"2021-05-07","2025-12-28","2026-02-11",0.45,50260,0.12,36,"signed",31.4,3520,3090,1,"L",-1,"Competitor",1,85500,[[0,0.6],[5,0.3],[11,0.1]]],["L-0236",6,1,0,"2022-12-20","2026-01-18","2026-02-17",0.92,53350,0.08,24,"complete",31.6,3730,3200,1,"O",7,"remote role",0,0,[[1,1.0]]],["L-0237",11,2,0,"2020-06-17","2026-01-20","2026-02-19",2.34,75250,0.08,24,"complete",31.7,5270,4520,1,"L",-1,"Competitor",1,116730,[[0,1.0]]],["L-0238",0,1,0,"2024-12-05","2025-12-24","2026-02-22",2.07,57300,0.08,24,"signed",8.6,4090,2860,1,"L",-1,"Undisclosed",0,0,[[0,0.7],[11,0.3]]],["L-0239",10,0,3,"2023-10-18","2025-12-24","2026-02-22",0.12,29690,0.08,24,"signed",22.2,2080,2670,0,"O",4,"performance",0,0,[[12,1.0]]],["L-0240",5,1,0,"2023-04-17","2026-01-05","2026-03-06",1.64,54400,0.0,0,"declined",0.0,3810,3260,1,"F",-1,"Remote employer",1,112370,[[0,0.7],[1,0.3]]],["L-0241",15,2,3,"2020-10-21","2026-01-22","2026-03-08",2.55,74900,0.08,24,"complete",32.2,5240,3740,1,"O",1,"wanted a non-technical role",0,0,[[3,0.55],[11,0.45]]],["L-0242",4,2,3,"2022-07-30","2026-02-08","2026-03-10",2.8,71660,0.08,24,"complete",32.3,5060,4300,1,"L",-1,"Competitor",1,96920,[[0,0.55],[2,0.45]]],["L-0243",12,2,0,"2023-11-19","2026-01-24","2026-03-10",4.69,78820,0.08,24,"signed",21.7,5520,4730,0,"O",4,"conduct",0,0,[[12,1.0]]],["L-0244",15,3,0,"2022-05-19","2026-02-08","2026-03-10",7.27,138100,0.0,0,"declined",0.0,9670,12430,1,"O",3,"moved",0,0,[[6,0.65],[5,0.35]]],["L-0245",11,1,3,"2021-11-28","2026-01-11","2026-03-12",1.16,46200,0.08,24,"complete",32.4,3230,2770,1,"L",-1,"Competitor",1,68150,[[0,0.75],[1,0.25]]],["L-0246",6,1,1,"2021-02-23","2026-01-18","2026-03-19",0.35,53070,0.12,36,"signed",32.6,3710,3180,1,"O",0,"personal reasons",0,0,[[7,1.0]]],["L-0247",13,1,2,"2024-05-20","2026-02-04","2026-03-21",1.54,52970,0.0,0,"declined",0.0,3710,2650,1,"L",-1,"Competitor",1,66120,[[0,0.65],[11,0.35]]],["L-0248",1,0,0,"2023-11-23","2026-02-21","2026-03-23",0.11,36540,0.08,24,"signed",21.9,2560,1830,1,"O",2,"master's degree",0,0,[[8,0.65],[2,0.35]]],["L-0249",2,3,3,"2023-07-11","2026-01-26","2026-03-27",6.15,109110,0.08,24,"complete",26.5,7640,9820,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0250",13,2,1,"2020-02-09","2026-01-30","2026-03-31",0.02,79490,0.12,36,"signed",33.0,5560,3970,1,"L",-1,"Competitor",1,121780,[[0,0.75],[5,0.25]]],["L-0251",3,0,0,"2023-03-24","2026-03-03","2026-04-02",0.18,34030,0.12,36,"signed",30.3,2380,3060,1,"L",-1,"Competitor",1,49420,[[0,0.55],[11,0.45]]],["L-0252",15,2,2,"2025-11-16","2026-02-04","2026-04-05",5.1,83810,0.0,0,"probation",0.0,5870,5030,1,"L",-1,"Undisclosed",0,0,[[0,0.5],[3,0.5]]],["L-0253",5,2,2,"2022-07-01","2026-02-10","2026-04-11",3.09,75970,0.08,24,"complete",33.3,5320,4560,1,"F",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0254",9,2,3,"2020-05-17","2026-02-11","2026-04-12",1.02,80890,0.0,0,"declined",0.0,5660,4040,1,"L",-1,"Competitor",1,101650,[[0,0.6],[4,0.4]]],["L-0255",7,1,3,"2023-06-07","2026-03-18","2026-04-17",1.29,44050,0.08,24,"complete",28.3,3080,2200,1,"L",-1,"Undisclosed",0,0,[[0,0.65],[1,0.35]]],["L-0256",14,1,0,"2021-05-12","2026-03-25","2026-04-24",0.52,51340,0.08,24,"complete",33.8,3590,4620,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0257",4,1,0,"2021-08-21","2026-04-03","2026-05-03",0.75,57030,0.12,36,"signed",34.1,3990,2850,1,"O",2,"master's degree",0,0,[[8,0.7],[3,0.3]]],["L-0258",0,1,1,"2025-05-26","2026-04-12","2026-05-12",1.07,53820,0.08,24,"signed",5.5,3770,2690,1,"L",-1,"Competitor",1,71740,[[0,0.55],[5,0.25],[11,0.2]]],["L-0259",7,2,3,"2023-04-12","2026-04-17","2026-05-17",4.68,67780,0.08,24,"complete",31.1,4740,4070,1,"F",-1,"Remote employer",1,198610,[[0,0.7],[1,0.2],[11,0.1]]],["L-0260",5,1,0,"2023-06-26","2026-03-20","2026-05-19",0.72,64440,0.08,24,"complete",28.7,4510,3220,1,"O",3,"moved",0,0,[[6,1.0]]],["L-0261",4,1,0,"2023-01-27","2026-05-06","2026-06-05",2.54,56620,0.0,0,"declined",0.0,3960,2830,1,"F",-1,"Remote employer",1,142310,[[0,1.0]]],["L-0262",12,1,2,"2021-03-23","2026-05-09","2026-06-08",0.52,52820,0.0,0,"declined",0.0,3700,4750,1,"O",2,"master's degree",0,0,[[8,0.65],[1,0.35]]],["L-0263",3,2,2,"2022-04-19","2026-04-15","2026-06-14",3.09,75430,0.0,0,"declined",0.0,5280,6790,1,"L",-1,"Competitor",1,117220,[[0,0.65],[3,0.2],[4,0.15]]],["L-0264",10,2,2,"2020-08-18","2026-05-06","2026-06-20",1.21,79120,0.0,0,"declined",0.0,5540,3960,1,"L",-1,"Undisclosed",0,0,[[0,0.5],[3,0.25],[11,0.25]]],["L-0265",17,1,3,"2021-12-01","2026-04-22","2026-06-21",1.3,53430,0.12,36,"signed",35.7,3740,2670,1,"L",-1,"Competitor",1,74990,[[0,0.75],[5,0.25]]],["L-0266",13,4,2,"2022-11-09","2026-05-30","2026-06-29",11.23,155750,0.08,24,"complete",35.9,10900,14100,1,"L",-1,"Undisclosed",0,0,[[0,0.55],[4,0.2],[2,0.25]]],["L-0267",4,4,2,"2019-09-20","2026-05-31","2026-06-30",7.1,162370,0.12,36,"signed",36.0,11370,8120,1,"O",0,"personal reasons",0,0,[[7,1.0]]],["L-0268",5,1,2,"2022-06-27","2026-06-01","2026-07-01",0.98,60190,0.12,36,"complete",36.0,4210,3080,1,"L",-1,"Undisclosed",0,0,[[0,0.75],[11,0.25]]],["L-0269",2,1,0,"2023-07-14","2026-05-26","2026-07-10",0.54,57740,0.0,0,"declined",0.0,4040,5200,1,"L",-1,"Competitor",1,72640,[[0,0.8],[4,0.2]]],["L-0270",7,4,1,"2019-04-25","2026-05-26","2026-07-10",8.05,172050,0.0,0,"declined",0.0,12040,10320,1,"O",7,"remote role",0,0,[[1,1.0]]],["L-0271",3,0,3,"2023-03-24","2026-06-14","2026-07-14",0.69,33620,0.12,36,"signed",33.7,2350,2080,1,"O",2,"master's degree",0,0,[[8,1.0]]],["L-0272",16,3,1,"2026-05-01","2026-06-17","2026-07-17",8.58,109930,0.0,0,"probation",0.0,7700,9890,0,"O",4,"conduct",0,0,[[12,1.0]]],["L-0273",8,2,0,"2021-08-07","2026-06-19","2026-07-19",0.61,84200,0.0,0,"declined",0.0,5890,5050,1,"O",2,"professional certification",0,0,[[8,0.65],[1,0.35]]],["L-0274",0,4,2,"2025-10-29","2026-06-22","2026-07-22",9.7,177170,0.0,0,"declined",0.0,12400,8860,0,"O",4,"performance",0,0,[[12,1.0]]],["L-0275",3,0,1,"2025-06-27","2026-06-08","2026-07-23",1.38,36830,0.0,0,"declined",0.0,2580,3310,1,"F",-1,"Remote employer",1,97200,[[0,1.0]]],["L-0276",1,2,1,"2021-01-31","2026-05-26","2026-07-25",0.71,87230,0.08,24,"complete",36.8,6110,4360,1,"L",-1,"Competitor",1,109420,[[0,0.55],[3,0.45]]],["L-0277",5,0,3,"2023-05-12","2026-06-10","2026-07-25",0.13,33950,0.08,24,"complete",32.4,2380,3060,1,"O",6,"working hours",0,0,[[5,0.8],[4,0.2]]],["L-0278",5,2,0,"2025-10-14","2026-06-02","2026-08-01",4.62,81690,0.0,0,"declined",0.0,5720,7350,1,"O",0,"personal reasons",0,0,[[7,1.0]]],["L-0279",9,2,2,"2022-04-14","2026-06-17","2026-08-01",3.84,74450,0.0,0,"declined",0.0,5210,4470,1,"L",-1,"Competitor",1,103040,[[0,0.75],[4,0.1],[11,0.15]]],["L-0280",7,2,3,"2020-10-13","2026-06-11","2026-08-10",2.05,72790,0.0,0,"declined",0.0,5100,4370,1,"L",-1,"Competitor",1,96970,[[0,1.0]]],["L-0281",1,1,1,"2022-09-27","2026-06-29","2026-08-13",1.44,49820,0.0,0,"declined",0.0,3490,2490,1,"O",0,"personal reasons",0,0,[[7,0.8],[0,0.2]]],["L-0282",17,2,1,"2023-11-06","2026-07-20","2026-08-19",5.03,84410,0.08,24,"complete",27.4,5910,4220,1,"O",7,"remote role",0,0,[[1,0.65],[2,0.35]]],["L-0283",1,1,2,"2022-12-07","2026-06-22","2026-08-21",1.71,50470,0.08,24,"complete",37.7,3530,3030,1,"L",-1,"Competitor",1,61470,[[0,1.0]]],["L-0284",0,0,0,"2022-10-25","2026-07-23","2026-08-22",0.26,40510,0.08,24,"complete",37.7,2840,2030,1,"L",-1,"Competitor",1,57510,[[0,0.75],[1,0.25]]],["L-0285",14,1,3,"2025-02-02","2026-06-24","2026-08-23",1.21,53140,0.08,24,"signed",12.6,3720,2660,1,"L",-1,"Competitor",1,69830,[[0,0.8],[5,0.2]]],["L-0286",5,3,2,"2019-10-31","2026-07-28","2026-08-27",2.41,108830,0.08,24,"complete",37.9,7620,9790,1,"L",-1,"Competitor",1,123720,[[0,1.0]]],["L-0287",16,4,2,"2023-01-18","2026-07-15","2026-08-29",8.76,161530,0.08,24,"complete",37.3,11310,9690,1,"O",0,"personal reasons",0,0,[[7,0.6],[3,0.3],[5,0.1]]],["L-0288",3,1,1,"2022-01-22","2026-07-04","2026-09-02",0.85,49500,0.12,36,"complete",38.1,3470,2480,1,"L",-1,"Undisclosed",0,0,[[0,0.65],[3,0.2],[1,0.15]]],["L-0289",13,1,2,"2023-01-05","2026-07-08","2026-09-06",1.96,50340,0.0,0,"declined",0.0,3520,3090,1,"O",2,"professional certification",0,0,[[8,1.0]]],["L-0290",5,1,3,"2023-02-24","2026-08-13","2026-09-12",1.73,47810,0.0,0,"declined",0.0,3350,4300,1,"O",1,"wanted a non-technical role",0,0,[[3,1.0]]],["L-0291",7,0,1,"2023-04-24","2026-08-13","2026-09-12",0.14,34700,0.12,36,"signed",34.6,2430,3120,1,"L",-1,"Undisclosed",0,0,[[0,1.0]]],["L-0292",8,2,3,"2021-07-11","2026-07-31","2026-09-14",0.64,75210,0.08,24,"complete",38.5,5260,6770,1,"L",-1,"Undisclosed",0,0,[[0,0.65],[1,0.2],[3,0.15]]],["L-0293",7,0,3,"2023-06-12","2026-08-21","2026-09-20",0.69,33940,0.12,36,"signed",33.3,2380,2040,1,"O",1,"wanted a different stack",0,0,[[3,0.7],[0,0.3]]],["L-0294",12,2,0,"2025-08-14","2026-07-22","2026-09-20",5.73,88460,0.0,0,"declined",0.0,6190,4420,1,"L",-1,"Competitor",1,137070,[[0,0.55],[2,0.45]]],["L-0295",1,0,2,"2023-08-10","2026-08-23","2026-09-22",0.52,33220,0.0,0,"declined",0.0,2330,2990,1,"L",-1,"Competitor",1,41180,[[0,0.6],[1,0.4]]],["L-0296",17,0,2,"2023-05-27","2026-08-26","2026-09-25",0.16,36060,0.08,24,"complete",34.0,2520,2160,1,"O",1,"wanted a different stack",0,0,[[3,0.65],[11,0.35]]],["L-0297",2,0,2,"2023-05-12","2026-07-30","2026-09-28",0.52,35100,0.12,36,"signed",34.6,2460,2110,1,"O",6,"working hours",0,0,[[5,1.0]]],["L-0298",16,2,2,"2021-02-19","2026-08-30","2026-09-29",1.97,92740,0.08,24,"complete",39.0,6490,4640,1,"L",-1,"Competitor",1,117620,[[0,1.0]]],["L-0299",14,1,3,"2023-10-24","2026-08-06","2026-10-05",1.32,51070,0.08,24,"complete",29.4,3570,3060,1,"O",5,"freelance work",0,0,[[9,0.6],[1,0.25],[3,0.15]]],["L-0300",15,3,2,"2021-12-04","2026-09-01","2026-10-16",3.94,104570,0.12,36,"complete",39.5,7320,9410,1,"L",-1,"Undisclosed",0,0,[[0,0.8],[11,0.2]]],["L-0301",17,1,2,"2023-06-22","2026-08-17","2026-10-16",1.0,55060,0.08,24,"complete",33.8,3850,4960,1,"L",-1,"Competitor",1,73730,[[0,0.75],[2,0.25]]],["L-0302",16,0,0,"2023-07-12","2026-09-02","2026-10-17",0.07,36180,0.08,24,"complete",33.2,2530,1810,1,"L",-1,"Undisclosed",0,0,[[0,0.5],[3,0.5]]],["L-0303",16,0,1,"2023-04-28","2026-09-03","2026-10-18",0.7,35530,0.12,36,"signed",35.7,2490,2130,1,"O",2,"professional certification",0,0,[[8,1.0]]],["L-0304",2,2,2,"2021-11-28","2026-09-20","2026-10-20",1.77,79450,0.0,0,"declined",0.0,5560,3970,1,"L",-1,"Competitor",1,97350,[[0,1.0]]],["L-0305",3,1,2,"2023-08-05","2026-08-24","2026-10-23",0.65,56400,0.0,0,"declined",0.0,3950,3380,1,"L",-1,"Undisclosed",0,0,[[0,0.7],[3,0.3]]],["L-0306",13,1,3,"2023-06-02","2026-08-31","2026-10-30",2.23,48490,0.12,36,"signed",34.9,3390,2910,1,"L",-1,"Competitor",1,59030,[[0,0.7],[3,0.2],[2,0.1]]],["L-0307",9,1,2,"2020-11-04","2026-10-01","2026-10-31",0.32,49200,0.12,36,"complete",40.0,3440,2460,1,"O",0,"personal reasons",0,0,[[7,0.6],[1,0.3],[11,0.1]]]],"pkeys":["lv","id","req","join","exp","pay","grade","ev"],"pairs":[[1,"J-0001","2024-02-03","2024-04-22",1.72,34940,0,[57,17,8,1,2]],[4,"J-0002","2024-02-02","2024-04-29",4.35,81030,2,[69,18,4,1,1]],[5,"J-0003","2023-12-09","2024-03-04",0.11,38980,0,[46,6,6,1,1]],[7,"J-0004","2024-01-23","2024-03-25",2.01,54060,1,[38,25,5,1,1]],[9,"J-0005","2024-01-01","2024-02-12",5.65,105820,3,[41,8,10,1,1]],[11,"J-0006","2024-02-03","2024-07-15",15.12,263600,5,[39,10,9,1,1]],[12,"J-0007","2023-12-23","2024-02-05",3.16,84870,2,[50,14,6,1,1]],[13,"J-0008","2024-02-14","2024-04-15",0.08,37860,0,[47,11,7,1,1]],[14,"J-0009","2024-02-20","2024-06-03",1.32,33450,0,[44,7,5,1,1]],[15,"J-0010","2023-12-09","2024-03-04",0.93,36770,0,[57,7,4,1,1]],[16,"J-0011","2023-12-16","2024-02-05",2.99,51410,1,[34,7,4,1,1]],[17,"J-0012","2024-01-07","2024-04-22",3.2,77050,2,[62,9,5,1,1]],[20,"J-0013","2024-01-20","2024-04-01",1.6,37880,0,[51,21,8,1,2]],[21,"J-0014","2024-01-19","2024-03-11",1.34,56850,1,[62,6,3,1,1]],[22,"J-0015","2023-12-25","2024-03-11",2.11,51710,1,[25,24,5,1,1]],[23,"J-0016","2023-12-25","2024-08-05",12.98,236090,5,[47,7,5,1,1]],[24,"J-0017","2024-03-10","2024-05-13",2.13,54900,1,[59,23,6,1,2]],[26,"J-0018","2024-02-09","2024-04-29",0.22,41360,0,[67,13,10,1,1]],[27,"J-0019","2024-01-28","2024-03-04",0.22,32660,0,[45,14,10,1,1]],[28,"J-0020","2024-03-09","2024-05-27",3.13,54460,1,[22,18,3,1,1]],[30,"J-0021","2024-03-20","2024-10-14",4.45,74590,2,[41,12,6,1,1]],[31,"J-0022","2024-01-25","2024-04-29",5.03,72660,2,[62,14,6,1,2]],[32,"J-0023","2024-02-03","2024-07-29",7.57,123130,3,[20,21,5,1,1]],[33,"J-0024","2024-02-16","2024-04-22",1.86,60430,1,[67,13,8,1,2]],[34,"J-0025","2024-02-04","2024-08-12",5.24,120270,3,[65,23,4,1,1]],[35,"J-0026","2024-01-14","2024-02-26",1.48,34320,0,[25,9,5,1,1]],[36,"J-0027","2024-03-29","2024-05-20",4.53,78410,2,[20,20,4,1,1]],[37,"J-0028","2024-02-27","2024-05-06",1.84,55930,1,[20,16,7,1,1]],[38,"J-0029","2024-02-29","2024-04-29",7.48,113500,3,[53,18,4,1,1]],[40,"J-0030","2024-02-11","2024-04-15",4.19,78620,2,[38,24,7,1,1]],[41,"J-0031","2024-02-23","2024-04-29",2.7,56050,1,[69,23,7,1,2]],[42,"J-0032","2024-04-17","2024-07-22",4.02,82600,2,[42,19,3,1,1]],[45,"J-0033","2024-03-02","2024-05-20",2.52,51250,1,[32,8,3,1,2]],[46,"J-0034","2024-04-04","2024-07-22",1.98,57650,1,[62,7,9,1,1]],[47,"J-0035","2024-03-21","2024-05-27",1.72,49080,1,[42,10,6,1,1]],[48,"J-0036","2024-03-28","2024-07-08",7.84,105710,3,[64,7,4,1,1]],[49,"J-0037","2024-03-23","2024-08-26",6.63,120160,3,[21,9,9,1,1]],[50,"J-0038","2024-06-13","2024-07-15",5.43,86410,2,[60,23,4,1,1]],[51,"J-0039","2024-04-20","2024-07-22",6.85,123460,3,[25,16,9,1,1]],[52,"J-0040","2024-05-13","2024-07-29",2.59,57880,1,[26,18,3,1,1]],[53,"J-0041","2024-05-23","2024-07-08",1.54,46150,1,[66,10,3,1,1]],[54,"J-0042","2024-04-21","2024-07-01",3.23,84950,2,[55,14,3,1,1]],[55,"J-0043","2024-05-01","2024-09-23",10.94,170490,4,[36,8,10,1,1]],[56,"J-0044","2024-05-26","2024-08-19",2.75,62060,1,[46,18,6,1,1]],[57,"J-0045","2024-07-22","2024-09-16",1.3,55490,1,[41,22,6,1,1]],[58,"J-0046","2024-05-25","2024-08-05",2.7,47430,1,[27,16,7,1,1]],[59,"J-0047","2024-05-31","2024-08-19",6.34,113170,3,[51,19,5,1,1]],[60,"J-0048","2024-05-29","2024-07-29",2.89,51620,1,[49,23,5,1,2]],[61,"J-0049","2024-06-03","2024-09-09",2.42,61800,1,[52,18,4,1,1]],[62,"J-0050","2024-06-07","2024-07-15",1.58,50390,1,[31,7,8,1,2]],[63,"J-0051","2024-06-21","2024-08-12",1.66,59390,1,[36,13,8,1,1]],[64,"J-0052","2024-05-20","2024-08-19",10.62,162440,4,[43,16,10,1,1]],[65,"J-0053","2024-05-22","2024-09-23",5.6,80420,2,[58,7,9,1,1]],[66,"J-0054","2024-07-08","2024-08-26",1.02,34180,0,[47,12,4,1,1]],[67,"J-0055","2024-07-17","2024-09-23",4.87,94820,2,[47,14,6,1,1]],[68,"J-0056","2024-06-20","2024-08-12",1.33,50590,1,[50,23,5,1,2]],[69,"J-0057","2024-07-09","2024-09-16",4.08,85840,2,[30,17,10,1,1]],[70,"J-0058","2024-07-21","2024-12-23",4.31,82220,2,[28,10,3,1,1]],[71,"J-0059","2024-07-17","2024-09-30",3.63,77380,2,[58,18,10,1,2]],[73,"J-0060","2024-08-17","2024-09-30",5.76,120330,3,[25,23,4,1,1]],[74,"J-0061","2024-07-02","2024-09-09",2.76,55780,1,[65,23,8,1,1]],[75,"J-0062","2024-07-29","2024-09-02",0.89,37040,0,[26,11,4,1,1]],[76,"J-0063","2024-08-05","2024-10-28",10.43,183380,4,[44,25,10,1,1]],[78,"J-0064","2024-06-21","2024-09-23",3.16,80520,2,[35,23,6,1,2]],[79,"J-0065","2024-07-28","2024-11-25",2.61,49770,1,[49,17,8,1,1]],[80,"J-0066","2024-07-15","2024-09-23",1.85,54120,1,[60,15,7,1,1]],[81,"J-0067","2024-09-03","2024-11-18",5.12,121190,3,[38,23,6,1,2]],[83,"J-0068","2024-09-07","2024-11-11",11.24,235220,5,[65,21,6,1,1]],[84,"J-0069","2024-08-13","2024-10-21",1.92,54200,1,[22,25,7,1,1]],[85,"J-0070","2024-09-11","2025-01-20",8.23,170530,4,[66,12,10,1,2]],[86,"J-0071","2024-10-10","2024-12-23",2.8,53470,1,[62,11,7,1,1]],[88,"J-0072","2024-09-14","2024-10-28",3.13,76840,2,[51,6,6,1,1]],[89,"J-0073","2024-09-07","2024-11-04",3.71,55500,1,[60,15,4,1,2]],[90,"J-0074","2024-09-05","2024-11-11",3.1,91430,2,[40,19,8,1,1]],[91,"J-0075","2024-10-02","2024-12-23",6.32,109560,3,[38,24,4,1,1]],[92,"J-0076","2024-10-15","2025-04-14",5.8,124300,3,[39,15,8,1,1]],[93,"J-0077","2024-10-07","2025-01-20",2.81,54570,1,[44,7,4,1,1]],[94,"J-0078","2024-10-15","2024-12-30",2.48,57080,1,[37,21,7,1,1]],[95,"J-0079","2024-10-27","2025-02-24",6.37,124980,3,[66,24,8,1,1]],[96,"J-0080","2024-10-14","2025-01-13",3.22,93210,2,[59,12,5,1,2]],[97,"J-0081","2024-11-06","2025-01-13",9.35,163490,4,[67,20,5,1,1]],[98,"J-0082","2024-11-02","2024-12-23",0.71,37080,0,[49,15,3,1,1]],[99,"J-0083","2024-10-24","2025-01-27",4.2,86110,2,[29,7,8,1,1]],[100,"J-0084","2024-11-26","2025-03-24",9.12,166930,4,[46,10,9,1,1]],[101,"J-0085","2024-11-08","2025-03-03",5.53,82320,2,[31,6,9,1,1]],[102,"J-0086","2024-12-09","2025-03-24",1.92,55980,1,[55,13,3,1,1]],[103,"J-0087","2024-11-20","2025-03-31",4.76,72940,2,[54,12,3,1,1]],[104,"J-0088","2024-10-15","2024-12-30",3.48,87690,2,[27,20,10,1,1]],[105,"J-0089","2024-12-03","2025-02-03",5.88,115990,3,[39,11,7,1,2]],[106,"J-0090","2025-01-13","2025-03-10",4.18,79390,2,[58,9,10,1,1]],[107,"J-0091","2024-11-01","2025-01-13",1.55,55730,1,[25,17,10,1,1]],[108,"J-0092","2024-12-09","2025-05-05",14.96,214160,5,[29,15,4,1,1]],[109,"J-0093","2024-12-20","2025-03-10",3.01,84360,2,[44,8,9,1,2]],[110,"J-0094","2024-11-18","2025-05-12",7.94,125420,3,[47,19,5,1,1]],[111,"J-0095","2025-01-27","2025-04-07",2.33,56540,1,[48,20,5,1,1]],[112,"J-0096","2024-12-17","2025-01-20",1.68,55840,1,[37,9,9,1,1]],[113,"J-0097","2024-11-20","2025-03-31",10.47,157220,4,[67,9,7,1,1]],[115,"J-0098","2024-12-19","2025-03-17",6.14,111090,3,[43,14,9,1,1]],[116,"J-0099","2024-12-03","2025-01-27",3.6,57910,1,[50,24,8,1,1]],[117,"J-0100","2024-11-25","2025-03-10",2.09,54130,1,[28,17,10,1,2]],[118,"J-0101","2024-11-27","2025-01-20",7.88,125720,3,[25,16,10,1,1]],[119,"J-0102","2025-01-25","2025-04-14",1.52,50870,1,[44,23,8,1,1]],[120,"J-0103","2024-12-28","2025-05-12",4.61,79400,2,[25,23,4,1,1]],[121,"J-0104","2024-12-14","2025-04-21",6.86,111870,3,[33,12,4,1,1]],[122,"J-0105","2025-02-15","2025-04-21",4.14,93620,2,[43,16,6,1,2]],[123,"J-0106","2025-02-28","2025-05-19",2.4,51500,1,[45,19,8,1,1]],[124,"J-0107","2025-02-16","2025-03-17",1.88,54370,1,[34,16,7,1,1]],[125,"J-0108","2025-01-10","2025-03-31",5.42,115740,3,[55,19,7,1,1]],[126,"J-0109","2025-02-26","2025-06-23",10.41,174410,4,[26,22,8,1,1]],[127,"J-0110","2025-01-03","2025-03-03",0.66,38430,0,[68,23,3,1,2]],[128,"J-0111","2025-02-20","2025-04-28",7.69,132260,3,[43,17,8,1,1]],[129,"J-0112","2025-02-02","2025-04-07",4.4,75220,2,[44,24,5,1,1]],[130,"J-0113","2025-03-21","2025-06-30",4.1,88760,2,[38,19,10,1,1]],[131,"J-0114","2025-03-26","2025-07-28",6.02,108070,3,[34,8,9,1,1]],[132,"J-0115","2025-03-28","2025-06-02",1.3,34860,0,[54,7,10,1,1]],[134,"J-0116","2025-02-14","2025-06-02",4.6,82420,2,[27,20,3,1,2]],[135,"J-0117","2025-02-02","2025-04-28",6.89,113070,3,[66,17,9,1,1]],[136,"J-0118","2025-03-25","2025-06-23",8.74,158690,4,[49,25,6,1,1]],[139,"J-0119","2025-02-28","2025-04-28",2.37,55630,1,[23,16,10,1,1]],[140,"J-0120","2025-01-24","2025-06-02",8.44,165790,4,[55,17,3,1,1]],[141,"J-0121","2025-03-04","2025-05-12",4.14,82410,2,[50,7,6,1,2]],[142,"J-0122","2025-04-23","2025-08-18",5.12,130560,3,[66,18,3,1,1]],[143,"J-0123","2025-02-08","2025-04-21",6.39,115200,3,[43,24,3,1,2]],[144,"J-0124","2025-01-30","2025-03-17",0.85,34260,0,[60,11,8,1,1]],[145,"J-0125","2025-02-27","2025-06-09",6.23,106500,3,[48,23,8,1,1]],[147,"J-0126","2025-03-20","2025-06-09",3.93,77450,2,[54,6,4,1,1]],[148,"J-0127","2025-05-01","2025-07-07",4.17,80780,2,[21,20,5,1,1]],[150,"J-0128","2025-02-16","2025-04-21",3.64,84550,2,[49,6,8,1,1]],[151,"J-0129","2025-03-11","2025-06-02",2.87,50270,1,[36,18,9,1,1]],[153,"J-0130","2025-03-02","2025-07-07",2.91,54590,1,[44,14,3,1,1]],[154,"J-0131","2025-04-07","2025-06-16",2.42,57560,1,[42,12,8,1,1]],[155,"J-0132","2025-02-27","2025-05-12",9.43,159380,4,[69,18,5,1,1]],[156,"J-0133","2025-02-26","2025-05-19",1.24,50820,1,[23,23,10,1,2]],[157,"J-0134","2025-04-08","2025-07-07",2.4,48590,1,[56,13,10,1,1]],[158,"J-0135","2025-03-26","2025-07-21",11.37,181880,4,[60,12,10,1,1]],[159,"J-0136","2025-03-20","2025-06-16",1.61,31870,0,[52,25,9,1,1]],[160,"J-0137","2025-03-20","2025-06-02",5.77,77460,2,[26,11,3,1,1]],[161,"J-0138","2025-04-11","2025-07-14",4.98,85750,2,[66,11,4,1,1]],[162,"J-0139","2025-06-05","2025-08-25",2.4,55750,1,[36,14,10,1,1]],[163,"J-0140","2025-04-04","2025-06-23",3.23,55630,1,[28,11,5,1,2]],[164,"J-0141","2025-04-19","2025-06-09",3.6,77200,2,[56,22,3,1,1]],[166,"J-0142","2025-05-31","2025-08-04",3.74,78830,2,[65,10,3,1,1]],[167,"J-0143","2025-06-06","2025-09-01",3.86,77060,2,[40,23,3,1,2]],[168,"J-0144","2025-05-01","2025-07-28",4.96,77750,2,[40,15,3,1,2]],[169,"J-0145","2025-05-10","2025-09-01",4.01,80790,2,[23,12,6,1,1]],[170,"J-0146","2025-06-11","2025-11-17",8.31,181930,4,[49,23,8,1,2]],[171,"J-0147","2025-04-29","2025-08-25",2.67,55870,1,[45,25,5,1,1]],[172,"J-0148","2025-06-14","2025-09-15",2.33,54810,1,[36,11,3,1,1]],[173,"J-0149","2025-05-05","2025-08-18",3.21,81630,2,[62,8,6,1,1]],[174,"J-0150","2025-06-08","2025-08-04",3.62,55120,1,[27,16,5,1,2]],[175,"J-0151","2025-05-13","2025-06-30",2.71,62260,1,[46,10,8,1,1]],[177,"J-0152","2025-05-31","2025-08-04",3.58,79330,2,[27,6,8,1,2]],[178,"J-0153","2025-06-26","2025-11-17",5.47,110530,3,[55,19,3,1,1]],[179,"J-0154","2025-06-19","2025-09-01",6.6,112410,3,[58,23,10,1,2]],[181,"J-0155","2025-06-08","2025-09-22",4.53,76960,2,[54,14,6,1,1]],[183,"J-0156","2025-07-10","2025-10-13",18.21,245230,5,[32,25,5,1,1]],[184,"J-0157","2025-05-28","2025-07-28",5.46,79290,2,[41,24,9,1,1]],[187,"J-0158","2025-08-17","2025-12-15",8.84,181270,4,[28,15,10,1,1]],[189,"J-0159","2025-06-28","2025-09-15",1.24,55430,1,[68,11,6,1,1]],[190,"J-0160","2025-08-02","2025-11-24",1.83,55370,1,[43,9,6,1,1]],[191,"J-0161","2025-07-20","2025-10-13",8.45,173980,4,[51,10,5,1,1]],[192,"J-0162","2025-07-14","2025-09-29",6.23,121890,3,[49,19,4,1,2]],[193,"J-0163","2025-10-11","2025-12-22",2.13,54990,1,[26,9,3,1,1]],[195,"J-0164","2025-08-28","2025-12-22",6.65,113540,3,[61,19,9,1,1]],[196,"J-0165","2025-09-02","2025-11-03",4.93,87660,2,[54,6,10,1,1]],[198,"J-0166","2025-08-15","2025-12-22",4.14,83890,2,[46,17,8,1,1]],[199,"J-0167","2025-09-09","2025-12-22",6.77,115630,3,[42,7,9,1,2]],[200,"J-0168","2025-08-27","2026-01-12",4.54,80500,2,[64,15,3,1,1]],[201,"J-0169","2025-09-15","2026-01-05",5.26,132570,3,[67,12,9,1,1]],[202,"J-0170","2025-10-22","2025-12-15",2.17,59120,1,[47,19,7,1,2]],[203,"J-0171","2025-08-24","2025-12-01",4.12,81090,2,[43,19,6,1,1]],[204,"J-0172","2025-10-22","2026-01-05",1.96,51520,1,[52,12,6,1,2]],[206,"J-0173","2025-08-28","2026-01-12",2.35,53970,1,[70,7,9,1,1]],[207,"J-0174","2025-09-17","2025-11-03",3.93,72080,2,[60,25,7,1,1]],[208,"J-0175","2025-09-24","2025-12-29",1.91,54310,1,[54,16,3,1,1]],[209,"J-0176","2025-10-07","2025-12-15",3.44,77180,2,[43,9,4,1,1]],[210,"J-0177","2025-09-16","2025-12-29",7.13,108960,3,[49,15,9,1,2]],[212,"J-0178","2025-10-30","2026-01-26",7.83,113540,3,[59,20,3,1,2]],[213,"J-0179","2025-09-28","2025-12-22",8.34,100920,3,[52,23,6,1,1]],[214,"J-0180","2025-09-30","2025-11-10",8.22,174270,4,[53,7,9,1,2]],[215,"J-0181","2025-09-30","2025-11-17",2.14,56620,1,[58,21,10,1,1]],[217,"J-0182","2025-11-15","2026-03-09",3.94,87550,2,[55,17,5,1,1]],[218,"J-0183","2026-01-04","2026-06-22",5.11,72710,2,[69,18,6,1,1]],[219,"J-0184","2025-11-07","2026-02-02",2.76,60340,1,[51,9,7,1,1]],[220,"J-0185","2026-01-15","2026-03-16",2.56,51210,1,[40,23,8,1,2]],[225,"J-0186","2026-01-02","2026-03-02",3.4,48350,1,[50,7,8,1,1]],[226,"J-0187","2025-11-09","2025-12-29",3.93,91440,2,[27,17,6,1,1]],[227,"J-0188","2025-11-09","2026-02-09",6.87,114320,3,[55,6,9,1,1]],[229,"J-0189","2025-11-17","2026-02-02",3.93,84840,2,[45,18,6,1,1]],[230,"J-0190","2026-02-02","2026-04-27",4.77,81150,2,[42,14,6,1,1]],[231,"J-0191","2026-01-07","2026-06-01",13.19,263580,5,[37,11,9,1,1]],[232,"J-0192","2025-12-15","2026-02-09",5.47,111260,3,[54,6,5,1,1]],[233,"J-0193","2026-01-09","2026-05-25",4.83,73680,2,[70,16,4,1,1]],[234,"J-0194","2026-01-07","2026-03-23",7.09,122950,3,[50,16,4,1,1]],[235,"J-0195","2026-02-07","2026-04-20",6.8,118270,3,[41,10,10,1,1]],[236,"J-0196","2026-02-21","2026-06-22",3.14,87490,2,[45,18,7,1,2]],[237,"J-0197","2026-03-15","2026-05-25",3.26,84730,2,[60,22,10,1,2]],[238,"J-0198","2026-02-24","2026-05-18",0.77,39380,0,[54,18,3,1,2]],[239,"J-0199","2026-01-10","2026-03-30",6.07,130280,3,[64,19,7,1,1]],[240,"J-0200","2026-02-04","2026-05-11",5.69,83710,2,[43,7,8,1,1]],[241,"J-0201","2026-02-10","2026-05-11",11.26,174160,4,[61,25,8,1,2]],[242,"J-0202","2026-01-31","2026-04-27",7.31,112540,3,[29,6,4,1,1]],[243,"J-0203","2026-02-10","2026-07-27",17.04,275390,5,[47,18,3,1,1]],[244,"J-0204","2026-01-14","2026-03-16",7.39,127030,3,[65,21,7,1,1]],[245,"J-0205","2026-04-12","2026-08-03",8.96,184910,4,[50,7,6,1,1]],[246,"J-0206","2026-03-25","2026-06-01",1.8,49200,1,[59,20,6,1,2]],[247,"J-0207","2026-04-02","2026-06-08",3.18,83070,2,[32,22,5,1,1]],[248,"J-0208","2026-01-26","2026-06-15",4.46,83420,2,[35,13,7,1,1]],[250,"J-0209","2026-03-08","2026-05-18",3.28,77830,2,[37,7,10,1,2]],[251,"J-0210","2026-04-12","2026-08-03",3.81,86180,2,[39,19,7,1,1]],[252,"J-0211","2026-03-02","2026-07-06",6.43,135640,3,[39,18,10,1,1]],[253,"J-0212","2026-02-11","2026-07-06",9.21,196800,4,[22,7,5,1,1]],[254,"J-0213","2026-03-28","2026-06-15",2.73,52650,1,[27,10,7,1,1]],[255,"J-0214","2026-03-27","2026-06-15",5.57,115300,3,[33,11,5,1,1]],[256,"J-0215","2026-04-10","2026-06-22",5.99,122330,3,[25,18,9,1,2]],[258,"J-0216","2026-04-28","2026-07-20",12.66,270210,5,[63,14,10,1,1]],[259,"J-0217","2026-03-29","2026-06-08",5.79,117370,3,[25,9,10,1,1]],[260,"J-0218","2026-05-23","2026-09-28",5.98,114430,3,[40,12,9,1,1]],[261,"J-0219","2026-05-28","2026-08-10",7.73,119900,3,[30,23,7,1,2]],[262,"J-0220","2026-04-18","2026-08-17",5.1,120590,3,[37,13,3,1,2]],[263,"J-0221","2026-05-21","2026-07-27",7.66,112850,3,[45,19,4,1,1]],[264,"J-0222","2026-05-12","2026-07-27",5.83,133420,3,[67,7,3,1,1]],[265,"J-0223","2026-06-12","2026-08-24",15.99,256620,5,[65,13,9,1,2]],[267,"J-0224","2026-07-27","2026-10-19",4.91,78330,2,[61,25,5,1,1]],[268,"J-0225","2026-06-11","2026-09-21",3.58,46750,1,[20,23,9,1,1]],[269,"J-0226","2026-06-13","2026-08-24",5.99,109130,3,[35,13,5,1,1]],[270,"J-0227","2026-06-17","2026-09-07",3.88,83660,2,[41,20,9,1,1]],[271,"J-0228","2026-07-06","2026-10-05",5.14,120760,3,[54,14,8,1,1]],[272,"J-0229","2026-06-28","2026-08-31",5.91,116200,3,[45,12,9,1,2]],[273,"","2026-07-12","",6.77,138320,3,[45,15,8,1,1]],[274,"J-0230","2026-06-15","2026-08-17",2.23,54440,1,[35,23,5,1,1]],[275,"J-0231","2026-05-29","2026-09-14",6.06,115810,3,[23,20,9,1,2]],[276,"J-0232","2026-06-16","2026-08-10",3.43,78090,2,[66,22,10,1,2]],[277,"J-0233","2026-06-11","2026-08-31",1.93,54390,1,[43,19,5,1,2]],[278,"","2026-06-26","",4.91,86070,2,[59,13,10,1,1]],[279,"J-0234","2026-06-13","2026-08-03",5.03,118970,3,[34,12,10,1,1]],[280,"J-0235","2026-07-01","2026-10-19",5.79,121160,3,[28,9,5,1,1]],[281,"","2026-07-26","",5.5,128370,3,[48,19,5,1,1]],[282,"J-0236","2026-07-03","2026-09-28",3.79,82970,2,[24,6,10,1,1]],[283,"","2026-07-27","",6.5,111780,3,[66,16,6,1,1]],[284,"J-0237","2026-06-30","2026-08-31",2.85,54430,1,[46,20,7,1,2]],[285,"","2026-07-28","",9.65,199170,4,[42,21,8,1,1]],[286,"","2026-09-10","",12.73,273450,5,[27,16,10,1,1]],[287,"J-0238","2026-07-08","2026-09-14",8.54,183100,4,[29,24,4,1,1]],[288,"","2026-10-04","",7.57,120380,3,[30,17,3,1,1]],[289,"","2026-09-20","",8.75,126810,3,[57,23,8,1,1]],[290,"","2026-09-01","",2.43,51190,1,[46,23,9,1,1]],[293,"J-0239","2026-07-26","2026-10-26",6.47,115040,3,[43,25,6,1,1]],[294,"","2026-09-01","",1.11,52550,1,[53,22,10,1,1]],[295,"","2026-09-29","",5.44,113190,3,[33,10,9,1,1]],[297,"","2026-09-18","",3.24,71270,2,[29,19,8,1,1]],[298,"J-0240","2026-08-13","2026-10-26",2.09,61810,1,[51,21,10,1,1]],[299,"","2026-09-11","",9.16,171840,4,[20,12,6,1,2]],[300,"","2026-08-27","",6.61,110210,3,[60,10,10,1,1]],[301,"","2026-09-12","",5.92,115900,3,[45,20,8,1,1]],[302,"","2026-09-06","",6.04,128080,3,[30,18,6,1,1]],[305,"","2026-09-03","",5.41,110360,3,[57,14,4,1,1]]],"notice":[["N-01",14,0,2,"2023-12-03","2026-10-17","2026-11-16",0.09,37970,0.0,0,"declined",0.0,2660,1900,1,"L",-1,"Competitor",1,46440,[[0,0.75],[2,0.15],[1,0.1]]],["N-02",14,1,0,"2025-01-13","2026-11-03","2026-12-18",1.55,55730,0.08,24,"signed",17.1,3900,3340,1,"L",-1,"Competitor",1,75150,[[0,0.6],[11,0.4]]],["N-03",4,0,3,"2023-09-06","2026-10-10","2026-11-09",0.2,31180,0.12,36,"signed",32.1,2180,1870,1,"F",-1,"Remote employer",1,84050,[[0,0.75],[1,0.25]]],["N-04",6,1,2,"2023-04-22","2026-10-14","2026-12-13",0.35,57040,0.08,24,"complete",37.7,3990,5130,1,"L",-1,"Competitor",1,78440,[[0,0.8],[5,0.2]]],["N-05",14,1,2,"2026-08-31","2026-10-27","2026-12-26",2.85,54430,0.0,0,"probation",0.0,3810,3270,1,"L",-1,"Competitor",1,83700,[[0,0.65],[3,0.2],[5,0.15]]],["N-06",2,0,0,"2023-08-27","2026-10-25","2026-12-09",0.69,37900,0.0,0,"declined",0.0,2650,2270,1,"L",-1,"Competitor",1,45950,[[0,0.6],[2,0.4]]],["N-07",1,0,2,"2023-06-26","2026-09-17","2026-11-16",0.06,30730,0.08,24,"complete",34.7,2150,1540,1,"L",-1,"Competitor",1,40210,[[0,1.0]]],["N-08",14,1,3,"2026-08-19","2026-10-30","2026-12-14",3.45,51500,0.0,0,"probation",0.0,3610,4640,1,"L",-1,"Competitor",1,73740,[[0,1.0]]],["N-09",14,0,2,"2023-05-19","2026-11-20","2026-12-20",0.43,33190,0.12,36,"complete",37.1,2320,1990,1,"L",-1,"Competitor",1,52080,[[0,1.0]]],["N-10",3,0,2,"2025-03-03","2026-10-08","2026-11-07",0.66,38430,0.08,24,"signed",14.2,2690,2310,1,"L",-1,"Competitor",1,55530,[[0,0.75],[2,0.25]]],["N-11",4,0,0,"2024-03-04","2026-09-28","2026-11-12",0.22,32660,0.08,24,"complete",26.3,2290,1630,1,"F",-1,"Remote employer",1,104920,[[0,0.6],[1,0.4]]],["N-12",4,1,2,"2021-08-01","2026-11-11","2026-12-11",0.28,52170,0.0,0,"declined",0.0,3650,4700,1,"L",-1,"Competitor",1,74940,[[0,1.0]]],["N-13",14,2,2,"2026-08-09","2026-09-17","2026-11-16",3.58,69960,0.0,0,"probation",0.0,4900,4200,1,"F",-1,"Remote employer",1,208540,[[0,0.6],[1,0.25],[2,0.15]]]],"cur":[[0,5,0,268890,17.4],[0,1,2,49070,4.6],[0,3,1,113680,10.5],[0,0,2,32900,3.8],[0,1,2,51970,5.3],[0,4,1,172360,12.7],[0,2,2,73630,6.9],[0,4,1,165910,13.3],[0,0,1,41100,4.0],[0,1,2,50780,4.1],[0,1,2,52420,5.1],[0,5,0,249520,19.1],[0,1,0,55180,5.5],[0,1,1,48900,5.7],[0,2,2,72750,8.0],[0,2,2,82700,8.5],[0,1,3,53860,4.1],[0,0,1,38920,4.0],[0,1,2,53350,4.4],[0,3,1,127590,11.6],[0,3,0,126910,9.5],[0,3,3,102530,10.8],[0,0,2,30220,4.0],[0,0,1,37330,4.0],[0,3,1,117230,9.5],[0,3,1,130070,12.2],[0,3,2,115130,11.0],[0,1,3,52030,4.3],[0,2,0,81980,6.3],[0,3,2,124150,10.6],[0,1,2,51450,6.1],[0,4,1,161450,15.2],[0,5,0,260370,16.3],[0,1,3,47550,4.8],[0,1,1,55930,4.4],[0,1,3,45940,5.6],[0,3,1,122460,10.1],[0,2,0,80750,8.6],[0,5,2,259050,15.4],[0,2,3,74750,7.0],[0,0,1,35750,3.6],[0,4,1,173750,12.4],[0,5,0,278970,20.7],[0,3,1,124470,8.6],[0,1,1,55370,5.3],[0,2,2,84590,5.9],[0,2,1,78120,8.0],[0,4,1,184300,11.1],[0,1,1,55330,4.7],[0,2,2,80830,6.7],[0,2,2,81260,6.9],[0,2,1,80930,5.9],[1,1,1,49750,6.2],[1,2,3,69340,7.7],[1,3,0,126070,10.9],[1,1,2,49850,3.9],[1,3,1,109970,11.2],[1,4,2,176760,15.2],[1,0,2,30730,3.4],[1,1,0,53970,5.4],[1,4,2,151510,15.3],[1,1,2,52380,5.5],[1,3,0,120950,11.8],[1,1,3,52260,6.2],[1,1,1,56080,5.1],[1,2,2,78460,8.2],[1,2,2,76860,8.1],[1,4,2,151700,11.1],[1,2,2,77770,8.0],[1,5,3,208920,17.0],[1,2,1,75720,6.3],[1,2,1,79200,8.8],[1,2,0,80050,6.1],[1,3,2,122480,11.9],[1,2,1,85320,8.6],[1,3,2,127130,9.8],[1,4,2,170030,15.5],[1,3,1,113880,9.6],[1,2,0,81080,8.4],[1,4,2,174630,16.3],[2,1,3,46760,3.9],[2,4,1,186040,15.8],[2,1,1,54140,5.1],[2,3,3,99680,8.8],[2,3,2,115700,8.6],[2,3,2,121380,9.7],[2,5,2,245730,16.2],[2,3,0,125740,8.2],[2,2,1,81720,6.9],[2,4,1,200200,12.4],[2,0,0,37530,4.3],[2,3,1,113140,7.9],[2,3,3,108940,12.2],[2,2,1,71970,6.6],[2,0,2,33220,3.7],[2,5,1,254080,20.0],[2,3,1,121500,8.0],[2,4,2,166240,15.4],[2,2,1,80390,7.7],[2,4,0,194040,13.8],[2,3,2,119420,8.0],[2,1,1,56580,5.3],[2,1,1,49220,4.6],[2,1,1,53750,5.3],[2,1,1,51160,6.2],[2,4,2,168490,13.6],[2,3,2,127380,10.8],[2,1,2,57390,4.0],[2,1,1,57070,5.4],[2,5,2,210320,14.9],[2,0,1,34760,4.1],[2,1,2,53040,4.5],[2,3,2,113310,8.4],[2,2,1,83640,8.2],[2,3,3,106370,8.9],[2,2,0,80720,7.8],[2,2,1,76450,8.4],[2,3,3,108540,9.8],[2,0,3,33600,3.6],[2,1,1,54560,5.0],[2,3,3,109140,10.4],[2,0,0,37900,3.9],[2,3,2,111660,8.1],[2,2,1,79030,8.3],[2,0,1,33180,3.7],[3,1,2,54200,4.9],[3,4,2,154390,14.2],[3,0,2,37070,3.2],[3,0,1,36330,3.8],[3,1,2,48550,5.2],[3,1,1,56260,5.3],[3,2,1,82070,8.7],[3,3,0,127810,8.5],[3,2,0,90100,7.9],[3,2,2,74300,7.4],[3,1,1,48880,5.4],[3,2,3,65290,8.1],[3,3,1,120300,11.3],[3,4,1,161440,11.1],[3,3,0,119630,9.2],[3,3,1,127860,9.5],[3,1,1,55660,4.8],[3,1,1,57570,5.5],[3,2,2,80310,7.7],[3,3,0,136170,8.5],[3,4,1,168330,15.5],[3,3,0,128770,8.0],[3,1,1,57970,6.1],[3,3,2,111870,11.8],[3,0,1,37390,3.6],[3,4,2,167840,11.1],[3,4,2,160920,12.1],[3,3,3,124570,8.7],[3,2,2,74130,8.1],[3,3,1,118660,9.2],[3,3,3,112880,9.9],[3,2,1,79430,7.3],[3,2,0,81430,7.9],[3,2,1,77570,6.6],[3,4,2,146460,16.1],[3,4,2,167860,11.7],[3,5,1,249990,14.5],[3,3,0,117670,10.3],[4,1,2,53080,6.3],[4,5,2,259170,21.3],[4,1,2,50120,6.0],[4,2,2,79460,7.7],[4,1,2,55190,3.9],[4,5,2,222930,14.4],[4,1,1,49700,5.4],[4,3,1,109180,11.9],[4,2,1,83230,7.8],[4,3,2,107930,7.9],[4,1,1,52590,5.0],[4,1,0,57800,6.2],[4,4,0,175780,11.1],[4,2,1,79750,6.8],[4,1,2,52740,5.6],[4,2,2,74510,8.2],[4,2,1,76750,8.0],[4,2,1,82870,6.3],[4,0,1,36330,3.9],[4,3,2,111340,10.2],[4,1,1,56550,6.3],[4,3,2,104650,9.8],[4,1,0,60760,5.5],[4,0,3,31180,3.4],[4,2,1,84330,8.1],[4,5,1,240070,15.5],[4,1,1,49920,6.1],[4,2,2,76880,8.7],[4,2,3,72060,7.1],[4,5,1,261150,15.4],[4,5,2,254720,19.3],[4,4,1,163750,12.3],[4,2,1,77140,6.2],[4,4,1,162690,13.8],[4,1,2,52170,5.5],[4,3,1,107650,8.4],[4,5,0,222930,20.2],[4,0,2,34740,4.0],[4,1,2,50740,4.9],[4,1,2,53890,4.5],[4,1,2,49410,4.8],[4,3,2,117690,11.1],[4,3,2,112670,11.1],[4,2,1,80590,6.2],[4,5,2,249410,17.5],[4,0,0,35440,4.1],[4,0,2,34830,3.8],[4,3,3,119700,8.2],[4,0,0,37230,4.3],[4,5,2,272430,17.7],[4,5,1,248470,14.9],[4,5,2,221920,15.9],[4,3,2,117830,10.8],[4,5,1,273240,15.1],[4,5,1,267370,15.4],[4,3,3,106070,9.7],[5,0,3,33090,3.1],[5,4,1,187850,14.5],[5,1,2,52960,5.0],[5,1,2,56430,5.5],[5,2,2,71340,8.7],[5,1,1,51930,4.5],[5,1,2,48260,5.4],[5,4,1,164270,13.5],[5,5,2,221480,14.8],[5,2,1,71710,6.3],[5,1,1,53260,4.0],[5,2,1,70970,5.9],[5,0,3,32030,4.1],[5,3,2,121500,11.4],[5,5,1,262970,19.7],[5,2,0,76410,7.2],[5,5,0,256400,18.3],[5,4,1,179270,12.3],[5,2,1,80080,6.3],[5,2,1,93670,8.0],[5,1,1,50140,5.2],[5,0,2,39070,3.2],[5,1,3,48490,4.5],[5,0,1,31250,3.6],[5,3,2,118660,10.2],[5,3,1,113370,8.3],[5,1,1,51610,5.5],[5,1,3,50810,6.2],[5,3,2,110880,9.4],[5,5,1,253190,17.7],[5,1,3,47320,6.1],[5,5,2,257820,16.3],[5,2,2,72620,6.1],[5,2,1,89250,6.1],[5,2,3,90220,8.7],[5,1,2,48790,4.5],[5,1,2,54810,5.2],[5,3,1,118050,11.7],[5,2,3,72150,8.2],[6,3,1,124090,9.5],[6,2,0,87040,8.7],[6,1,1,56720,5.4],[6,4,2,176900,15.8],[6,1,2,51080,5.8],[6,3,0,135420,10.9],[6,3,1,112420,8.6],[6,2,2,78290,8.4],[6,1,2,48840,5.2],[6,1,2,57040,3.9],[6,3,1,124350,9.2],[6,1,1,54520,4.2],[6,1,3,48710,4.6],[6,2,3,75030,7.8],[6,3,1,105750,9.0],[6,1,0,50440,4.5],[6,2,1,76590,8.5],[6,2,1,87670,6.3],[6,0,1,33580,3.5],[7,1,1,55340,5.4],[7,1,2,52790,4.5],[7,1,2,48170,5.0],[7,1,3,58320,4.5],[7,2,2,81030,8.7],[7,3,2,112250,9.1],[7,0,3,34230,3.8],[7,4,1,161510,11.4],[7,3,3,108910,11.7],[7,1,1,57320,5.8],[7,4,1,175550,13.8],[7,2,3,74410,6.4],[7,4,2,175180,13.6],[7,1,3,50840,3.9],[7,2,3,76870,7.1],[7,1,2,58680,4.1],[7,0,1,38090,3.5],[7,2,1,78750,6.7],[7,1,1,52180,5.6],[7,0,2,35840,4.3],[7,2,1,78840,7.1],[7,2,0,87740,6.8],[7,3,2,107480,9.8],[7,1,0,60450,5.5],[8,2,2,84800,5.8],[8,3,1,118320,8.0],[8,1,1,54710,6.3],[8,4,2,167320,14.2],[8,2,2,68410,7.5],[8,4,1,162430,14.4],[8,4,3,176440,11.5],[8,1,1,55110,4.0],[8,0,1,37170,3.5],[8,3,2,121400,10.4],[8,1,3,47500,5.2],[8,0,2,35050,4.3],[8,3,2,119070,8.2],[8,3,2,111960,8.3],[8,1,2,51930,5.5],[8,5,2,226280,21.5],[8,0,2,34320,3.6],[8,5,2,222880,20.1],[8,2,2,67380,5.9],[8,3,2,111460,11.5],[8,4,2,167190,13.9],[8,2,1,76280,7.2],[8,1,2,53160,6.0],[8,4,2,167080,15.5],[8,0,1,36940,4.1],[8,2,2,81850,8.6],[8,4,2,168810,12.5],[8,3,2,117940,10.3],[8,0,2,35720,2.9],[9,4,1,183280,11.8],[9,2,2,79750,7.8],[9,1,1,51620,6.0],[9,3,1,131140,10.2],[9,2,1,79360,8.2],[9,1,2,52180,4.3],[9,2,1,77800,7.6],[9,1,1,52200,5.2],[9,0,3,29630,4.1],[9,2,2,76380,8.6],[9,0,1,32970,3.7],[9,5,1,236300,14.5],[9,0,2,35920,4.1],[9,1,2,48840,4.2],[9,2,2,75810,7.3],[9,4,2,147840,13.1],[9,3,1,117060,10.3],[10,0,1,37860,3.9],[10,1,1,55640,4.9],[10,0,0,43460,3.2],[10,2,3,74150,6.0],[10,1,2,56960,4.3],[10,2,0,82750,8.7],[10,2,1,75890,7.8],[10,1,2,53040,6.1],[10,4,3,156410,14.9],[10,2,0,87360,8.6],[10,2,2,76310,7.5],[10,0,2,35130,4.0],[10,4,3,158400,15.7],[10,1,2,49310,4.1],[10,1,0,50070,5.8],[10,0,2,31860,2.9],[10,3,2,118060,10.6],[10,4,1,178330,14.5],[10,0,1,37700,2.9],[10,3,2,114700,10.5],[10,2,1,74040,7.5],[10,2,2,74150,7.3],[10,0,2,32440,3.2],[10,2,2,70470,7.7],[10,4,1,161420,16.1],[10,2,2,81920,8.5],[10,1,1,58850,4.4],[10,3,0,126860,11.2],[10,2,2,77840,8.1],[10,2,3,77060,6.8],[10,2,2,85800,6.6],[10,5,1,240360,13.9],[10,1,2,52660,5.4],[10,2,3,75540,7.4],[10,1,1,57200,5.8],[11,4,1,188990,11.2],[11,1,1,52610,5.5],[11,3,2,122550,8.7],[11,1,0,56580,5.9],[11,1,2,49210,5.4],[11,4,2,172250,14.8],[11,1,0,53420,5.4],[11,2,1,77330,6.9],[11,4,2,157880,11.7],[11,1,2,47880,4.6],[11,4,2,173960,15.2],[11,4,2,182380,15.3],[11,4,0,167160,12.2],[11,3,2,114880,10.9],[11,5,3,230820,20.0],[11,0,1,33160,3.8],[11,2,3,75130,8.4],[11,0,1,34200,3.6],[12,2,1,71200,8.2],[12,4,3,158350,11.8],[12,4,2,155800,16.2],[12,1,1,52530,4.4],[12,2,2,73460,8.0],[12,0,0,39780,3.1],[12,2,1,76950,8.0],[12,1,1,57950,4.5],[12,0,1,35650,3.7],[12,4,2,177350,13.7],[12,3,0,119340,12.1],[12,0,2,37590,4.3],[12,2,3,78560,8.6],[12,2,1,82750,6.0],[12,4,2,162740,15.6],[12,2,1,86210,7.0],[12,5,1,246050,16.2],[12,4,1,173200,11.8],[12,1,0,57320,5.6],[12,1,3,55380,5.0],[12,2,2,73780,7.1],[12,2,2,68190,7.6],[12,2,0,75190,7.1],[12,0,2,31080,3.8],[12,4,1,151240,13.7],[12,2,2,71820,8.4],[12,2,2,74330,8.6],[12,1,1,60840,5.3],[12,5,2,245050,15.3],[12,2,1,86120,6.6],[12,1,1,53650,5.7],[12,4,3,163150,12.0],[12,4,2,173110,13.4],[12,3,1,129110,11.9],[12,1,2,50420,4.2],[12,1,1,56160,4.9],[13,1,2,50590,4.0],[13,2,3,72070,7.9],[13,3,1,127560,8.7],[13,3,1,126180,9.1],[13,3,1,115640,8.5],[13,2,0,84190,7.8],[13,2,1,81610,8.7],[13,2,3,84800,8.5],[13,1,1,58260,5.8],[13,1,1,52250,5.2],[13,2,1,79340,7.0],[13,0,2,36280,3.6],[13,2,2,77990,7.8],[13,1,0,55170,4.9],[13,2,1,93130,7.3],[13,2,0,88380,7.9],[13,4,1,183080,12.2],[13,4,2,160240,14.3],[13,0,1,34940,3.3],[13,0,2,33530,3.6],[13,5,3,233440,14.5],[14,1,0,52990,4.9],[14,3,0,122540,11.7],[14,3,2,101750,9.3],[14,3,0,122930,8.1],[14,2,2,79090,5.9],[14,4,1,174170,13.7],[14,5,1,251100,17.2],[14,2,2,69780,7.1],[14,3,1,113730,11.2],[14,5,1,243630,18.6],[14,4,2,152650,14.4],[14,1,0,53080,5.1],[14,2,0,85270,6.9],[14,3,0,122980,7.9],[14,5,1,225180,15.0],[14,2,0,80100,7.4],[14,2,2,76320,7.1],[14,5,0,247940,18.9],[14,3,1,127440,8.6],[14,3,0,138380,8.6],[14,3,1,114130,9.8],[14,3,0,115450,12.2],[14,1,1,56160,5.0],[14,1,1,57640,5.6],[14,2,3,75120,8.5],[14,2,2,84170,6.6],[14,3,2,121960,11.6],[14,0,1,37310,3.6],[14,4,1,161270,12.8],[14,0,2,37970,3.0],[14,0,2,32690,3.0],[14,1,2,50740,4.5],[14,3,2,103660,12.2],[14,5,1,263230,20.9],[14,1,2,54760,4.2],[14,1,2,48340,3.9],[14,2,1,71070,7.2],[14,5,2,221760,15.7],[14,0,2,32980,2.8],[14,0,2,37360,3.2],[14,1,0,52310,5.6],[14,2,2,78110,6.1],[14,4,0,180550,12.7],[14,4,2,167630,14.8],[14,1,2,53540,5.4],[14,1,3,50640,4.0],[14,2,1,82040,8.4],[14,2,1,84790,8.0],[14,1,2,44440,4.4],[14,5,2,259230,17.5],[14,0,0,39790,3.2],[14,3,2,112510,10.1],[14,3,1,122070,8.7],[14,0,2,33190,3.9],[14,3,2,111140,8.5],[14,1,1,58080,5.1],[14,0,3,31050,2.9],[14,1,1,54200,5.6],[14,0,1,37370,3.4],[14,4,2,145310,14.1],[14,1,1,57380,6.1],[14,0,1,35750,2.9],[14,4,2,161980,13.5],[14,0,0,35080,4.0],[14,4,0,181650,16.0],[14,1,2,54210,5.1],[15,1,2,47460,5.6],[15,4,3,134640,15.9],[15,4,1,172720,14.7],[15,0,0,39470,3.4],[15,3,1,112370,12.3],[15,5,2,254040,17.0],[15,2,2,92930,8.3],[15,3,3,104690,10.3],[15,3,1,115290,10.8],[15,1,1,51800,5.6],[15,0,0,38550,4.0],[15,1,1,51180,4.6],[15,5,1,274490,16.7],[15,1,0,55800,4.2],[15,2,2,73050,7.2],[15,1,3,51080,5.5],[15,3,2,119680,11.6],[15,4,3,153190,15.1],[15,3,1,121480,10.5],[15,1,3,50260,5.3],[15,0,1,34780,3.6],[15,1,1,54320,5.2],[15,3,3,107220,11.4],[15,3,1,115670,11.6],[15,1,0,54990,6.0],[15,4,0,177470,12.9],[15,1,1,50050,6.2],[15,1,2,50190,5.1],[15,2,2,73290,6.9],[15,4,1,161860,15.5],[15,2,0,76710,6.2],[15,1,1,52750,4.4],[15,4,3,170230,11.2],[15,1,2,52980,5.3],[15,2,3,75650,8.3],[15,1,3,48520,4.7],[15,2,3,70500,7.8],[15,0,2,33850,3.4],[15,1,1,53060,5.6],[15,1,2,54800,4.9],[15,4,0,185430,12.8],[15,2,2,84780,5.9],[15,2,0,85520,7.0],[15,3,2,120900,10.6],[15,4,2,169130,12.6],[15,2,2,80210,7.5],[16,1,1,54890,4.1],[16,5,3,234300,17.1],[16,5,2,233380,16.4],[16,2,1,83660,8.1],[16,0,2,34830,4.3],[16,0,0,39450,3.8],[16,1,0,50590,6.2],[16,2,1,74860,7.2],[16,1,3,54450,4.8],[16,3,2,110620,11.3],[16,3,2,111070,9.2],[16,2,1,84640,7.3],[16,1,2,51100,4.7],[16,0,1,38130,4.2],[16,5,2,258530,17.8],[16,3,2,112650,10.0],[16,2,2,74450,7.6],[16,0,1,36900,3.9],[16,2,1,82350,8.0],[16,3,1,102410,10.4],[16,4,1,164240,14.5],[16,3,1,113230,9.2],[16,3,1,137480,11.8],[16,2,1,85180,8.1],[16,1,1,54220,5.8],[16,4,1,190550,12.3],[16,2,2,79180,8.2],[16,3,0,135790,9.4],[16,1,1,61110,4.0],[17,1,3,53460,5.5],[17,3,1,120460,9.8],[17,1,1,52470,4.1],[17,2,2,86270,8.4],[17,1,3,47210,5.4],[17,1,3,50180,6.1],[17,2,2,78030,8.2],[17,4,1,176070,14.7],[17,1,3,52500,6.2],[17,1,2,49730,4.7],[17,0,2,34760,3.2],[17,1,3,46620,4.3],[17,1,1,52690,5.6],[17,2,2,77610,7.0],[17,3,0,137410,9.4],[17,4,1,172880,13.7],[17,2,2,76050,8.2],[17,3,2,110490,11.8],[17,1,0,57130,4.8],[4,2,2,74620,8.5],[10,3,1,119490,11.2],[10,5,1,227380,14.8],[17,0,3,36960,4.0],[8,4,2,152240,12.4],[8,5,2,218340,21.5],[17,3,3,109680,11.5],[14,1,1,54670,3.6],[5,2,1,87640,6.1],[7,3,0,117480,11.3],[3,1,0,52300,4.7],[5,1,2,52840,3.5],[3,2,2,71750,8.1],[14,1,2,56160,5.9],[6,4,2,158930,14.4],[17,4,1,179710,11.6],[12,1,0,51620,4.6],[15,5,1,246730,14.9],[13,1,2,51670,3.5],[3,1,0,50860,5.2],[12,3,1,128500,11.6],[5,3,1,120340,9.7],[7,4,1,152890,14.9],[2,3,0,128110,10.3],[1,3,0,127140,9.4],[0,2,2,86050,5.7],[14,0,1,33610,2.8],[4,0,0,37320,3.0],[0,0,1,32090,2.5],[6,0,2,36800,2.8],[2,5,1,236200,20.9],[4,2,2,79030,7.6],[14,2,0,85970,6.3],[1,1,1,54920,4.6],[5,4,2,152590,12.1],[11,3,1,116760,11.1],[15,2,0,92140,5.9],[16,2,2,78230,7.0],[3,1,2,52750,4.2],[12,2,2,79170,6.8],[15,0,2,34380,2.7],[0,3,0,130690,8.9],[0,1,2,51240,4.3],[17,0,0,41330,2.5],[4,1,2,50920,4.1],[0,0,2,32920,2.3],[7,1,3,55160,3.4],[2,0,1,34190,2.1],[4,2,2,79890,5.8],[4,2,0,77330,5.7],[15,3,2,109630,7.4],[12,1,3,55080,2.6],[1,2,0,86170,5.3],[4,0,1,37710,2.3],[6,1,2,45800,3.3],[15,0,1,33390,1.7],[0,0,1,35450,2.9],[4,4,0,179900,10.6],[5,1,2,51190,2.6],[4,2,1,81290,5.8],[7,2,3,73420,5.3],[2,2,2,77550,5.8],[5,1,2,61100,4.6],[2,2,2,74990,5.8],[11,3,2,108070,6.4],[15,3,2,113100,6.7],[8,1,1,53060,3.3],[4,0,2,33440,2.7],[14,1,0,59730,2.1],[15,0,3,30990,2.3],[4,2,3,76460,4.4],[6,0,1,38610,1.2],[9,4,2,159060,11.3],[5,0,2,34680,1.1],[1,1,0,59040,4.4],[0,1,1,54480,2.4],[1,0,1,39090,2.0],[3,1,3,49360,2.0],[2,0,1,33940,1.7],[4,1,3,51470,4.1],[14,4,0,192060,12.8],[8,1,2,53030,2.2],[0,3,3,105510,7.0],[15,2,2,76320,4.6],[6,3,2,123410,7.6],[16,2,2,73620,4.5],[15,1,0,47560,2.3],[14,3,1,132070,7.3],[1,0,0,38110,1.9],[14,0,2,35590,1.1],[4,3,3,105070,7.7],[2,2,3,71310,6.6],[17,0,1,36950,1.7],[12,0,2,33040,2.1],[4,3,1,115460,6.5],[10,1,2,49200,4.1],[0,1,0,60300,3.3],[5,1,0,54620,3.1],[0,1,2,50760,2.4],[2,2,0,93200,4.6],[5,1,0,62610,3.6],[11,0,1,38460,1.1],[4,1,1,48730,3.9],[15,0,2,31070,1.1],[10,0,2,38080,1.3],[5,1,0,56850,1.6],[4,1,2,52280,2.6],[4,1,3,53400,1.6],[0,5,3,215610,12.2],[15,4,2,163650,12.3],[4,1,1,57770,2.8],[3,0,2,33790,0.9],[8,2,1,78880,5.9],[14,0,1,37360,1.2],[1,4,1,157580,10.2],[3,1,1,49130,2.9],[17,1,0,53210,3.2],[3,4,1,163050,8.5],[0,0,1,37920,1.7],[14,2,2,69960,3.8],[14,1,3,51500,3.6],[17,4,2,146210,13.2],[4,3,1,111090,6.4],[7,0,0,35210,1.0],[9,2,0,85780,5.3],[8,1,3,51830,1.2],[16,0,1,37280,1.6],[3,1,2,50390,3.6],[5,1,0,56580,3.6],[13,0,0,35690,0.5],[17,4,1,181090,9.1],[1,2,2,73690,6.0],[0,1,2,53910,1.3],[14,2,3,73300,4.8],[9,2,1,81570,5.1],[12,0,2,35440,0.7],[14,3,0,131280,5.4],[15,2,2,84080,5.4],[1,0,0,34940,4.2],[15,2,1,81030,6.9],[4,0,2,38980,2.8],[5,1,1,54060,4.6],[7,3,1,105820,8.4],[16,5,1,263600,17.4],[4,2,3,84870,5.9],[11,0,2,37860,2.6],[14,0,1,33450,3.7],[1,0,1,36770,3.6],[1,1,1,51410,5.7],[1,2,2,77050,5.7],[0,0,0,37880,4.2],[3,1,2,56850,4.0],[15,1,1,51710,4.7],[16,5,3,236090,15.2],[1,1,0,54900,4.6],[12,0,1,41360,2.7],[4,0,0,32660,2.9],[17,1,1,54460,5.6],[0,2,1,74590,6.5],[15,2,0,72660,7.5],[3,3,1,123130,9.8],[16,1,3,60430,4.4],[6,3,0,120270,7.5],[5,0,3,34320,4.2],[14,2,1,78410,7.0],[2,1,2,55930,4.3],[3,3,0,113500,10.0],[3,2,3,78620,6.7],[1,1,2,56050,5.2],[12,2,1,82600,6.3],[6,1,2,51250,5.0],[2,1,2,57650,4.3],[1,1,1,49080,4.1],[0,3,0,105710,10.2],[2,3,1,120160,8.8],[6,2,1,86410,7.7],[7,3,1,123460,9.1],[9,1,2,57880,4.8],[13,1,2,46150,3.9],[12,2,3,84950,5.6],[1,4,0,170490,13.0],[1,1,0,62060,4.9],[16,1,1,55490,3.4],[4,1,2,47430,4.9],[0,3,1,113170,8.5],[0,1,1,51620,5.1],[4,1,0,61800,4.6],[1,1,0,50390,3.9],[14,1,1,59390,3.9],[11,4,3,162440,12.8],[8,2,2,80420,7.7],[4,0,3,34180,3.2],[11,2,2,94820,7.0],[2,1,2,50590,3.5],[0,2,3,85840,6.2],[3,2,2,82220,6.2],[11,2,3,77380,5.7],[11,3,3,120330,7.8],[5,1,2,55780,4.9],[1,0,1,37040,3.1],[15,4,3,183380,12.4],[6,2,2,80520,5.3],[5,1,1,49770,4.5],[3,1,2,54120,4.0],[16,3,1,121190,7.1],[12,5,2,235220,13.2],[14,1,1,54200,3.9],[14,4,3,170530,10.0],[3,1,2,53470,4.7],[15,2,1,76840,5.1],[2,1,1,55500,5.7],[1,2,2,91430,5.1],[10,3,1,109560,8.2],[0,3,3,124300,7.3],[0,1,2,54570,4.6],[8,1,3,57080,4.3],[17,3,1,124980,8.1],[0,2,2,93210,5.0],[3,4,2,163490,11.1],[11,0,1,37080,2.6],[14,2,3,86110,6.0],[1,4,2,166930,10.7],[16,2,2,82320,7.2],[15,1,2,55980,3.5],[10,2,3,72940,6.3],[11,2,2,87690,5.3],[15,3,2,115990,7.6],[2,2,1,79390,5.8],[14,1,0,55730,3.3],[11,5,0,214160,16.4],[2,2,2,84360,4.7],[2,3,1,125420,9.4],[15,1,2,56540,3.9],[1,1,2,55840,3.5],[2,4,3,157220,12.1],[3,3,0,111090,7.8],[4,1,1,57910,5.4],[10,1,0,54130,3.7],[11,3,1,125720,9.7],[6,1,3,50870,3.1],[2,2,2,79400,6.1],[3,3,1,111870,8.4],[5,2,1,93620,5.7],[12,1,0,51500,3.9],[8,1,2,54370,3.5],[16,3,2,115740,7.0],[3,4,2,174410,11.8],[3,0,2,38430,2.3],[8,3,3,132260,9.2],[9,2,2,75220,6.0],[16,2,1,88760,5.4],[10,3,1,108070,7.3],[2,0,3,34860,2.7],[15,2,2,82420,6.0],[14,3,1,113070,8.4],[1,4,2,158690,10.1],[11,1,2,55630,3.9],[11,4,1,165790,9.9],[10,2,1,82410,5.6],[3,3,0,130560,6.3],[14,3,2,115200,7.9],[15,0,2,34260,2.5],[4,3,2,106500,7.6],[10,2,1,77450,5.3],[0,2,2,80780,5.5],[6,2,0,84550,5.2],[2,1,2,50270,4.3],[0,1,2,54590,4.2],[15,1,3,57560,3.8],[0,4,1,159380,10.9],[7,1,0,50820,2.7],[0,1,0,48590,3.7],[3,4,1,181880,12.6],[11,0,3,31870,3.0],[17,2,2,77460,7.2],[5,2,2,85750,6.3],[12,1,0,55750,3.6],[3,1,1,55630,4.6],[14,2,2,77200,5.0],[0,2,2,78830,5.0],[5,2,3,77060,5.0],[10,2,2,77750,6.2],[3,2,3,80790,5.2],[3,4,0,181930,9.3],[3,1,2,55870,3.9],[4,1,1,54810,3.5],[10,2,0,81630,4.4],[14,1,2,55120,4.9],[10,1,1,62260,4.0],[16,2,0,79330,4.8],[12,3,1,110530,6.4],[4,3,3,112410,7.8],[13,2,0,76960,5.6],[11,5,2,245230,19.3],[16,2,0,79290,6.7],[13,4,2,181270,9.7],[3,1,2,55430,2.4],[8,1,1,55370,2.8],[3,4,3,173980,9.5],[17,3,0,121890,7.3],[5,1,0,54990,3.0],[10,3,1,113540,7.5],[1,2,0,87660,5.9],[10,2,3,83890,5.0],[13,3,1,115630,7.6],[0,2,1,80500,5.3],[8,3,0,132570,6.1],[8,1,2,59120,3.0],[5,2,2,81090,5.0],[10,1,1,51520,2.8],[4,1,0,53970,3.1],[11,2,0,72080,4.9],[0,1,0,54310,2.7],[1,2,2,77180,4.3],[4,3,3,108960,8.0],[3,3,1,113540,8.6],[12,3,2,100920,9.2],[15,4,0,174270,9.2],[10,1,2,56620,3.1],[2,2,2,87550,4.6],[6,2,2,72710,5.5],[12,1,2,60340,3.5],[1,1,1,51210,3.2],[4,1,0,48350,4.1],[7,2,2,91440,4.8],[12,3,2,114320,7.6],[17,2,1,84840,4.7],[16,2,3,81150,5.3],[4,5,2,263580,13.6],[13,3,1,111260,6.2],[0,2,0,73680,5.3],[10,3,2,122950,7.7],[6,3,2,118270,7.3],[11,2,3,87490,3.5],[0,2,3,84730,3.7],[10,0,1,39380,1.2],[5,3,0,130280,6.7],[15,2,1,83710,6.2],[4,4,2,174160,11.7],[12,3,0,112540,7.8],[15,5,1,275390,17.3],[11,3,0,127030,8.0],[6,4,2,184910,9.2],[13,1,1,49200,2.2],[1,2,1,83070,3.6],[2,2,1,83420,4.8],[3,2,1,77830,3.7],[15,2,2,86180,4.1],[5,3,2,135640,6.8],[9,4,0,196800,9.5],[7,1,3,52650,3.1],[14,3,0,115300,5.9],[4,3,3,122330,6.3],[7,5,1,270210,12.9],[5,3,1,117370,6.2],[4,3,3,114430,6.1],[12,3,2,119900,8.0],[3,3,1,120590,5.3],[10,3,2,112850,7.9],[17,3,1,133420,6.1],[13,5,1,256620,16.2],[5,2,1,78330,4.9],[2,1,2,46750,3.7],[7,3,1,109130,6.2],[3,2,2,83660,4.0],[16,3,1,120760,5.2],[8,3,1,116200,6.1],[3,1,0,54440,2.4],[1,3,3,115810,6.2],[5,2,2,78090,3.7],[5,1,3,54390,2.1],[7,3,1,118970,5.3],[1,3,1,121160,5.8],[1,2,1,82970,3.9],[14,1,2,54430,3.0],[3,4,2,183100,8.7],[12,3,0,115040,6.5],[14,1,3,61810,2.1]],"rates":{"pay":{"recruiter":69900,"lm":133520,"slm":186850,"head":264360,"approver":303240,"offers":62830,"partner":100090,"coach":114530},"min":{"screen":30,"assess":50,"interview":60,"approval":20,"offer":40},"D":22,"h":8,"subs":474800,"onbHours":16,"trainHours":12,"trainShare":0.6,"rampLo":3,"rampHi":6}}</script>
+<script>
+const $ = id => document.getElementById(id);
+const D = JSON.parse($('data').textContent);
+const KEY = 'attrition-cost-demo-v1';
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const NM = D.meta.months, LAST = NM - 1;
+const ml = i => MON[((i % 12) + 12) % 12] + '-' + String(24 + Math.floor(i / 12));
+const mv = i => (2024 + Math.floor(i / 12)) + '-' + String(i % 12 + 1).padStart(2, '0');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dd = s => s ? Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) : NaN;
+const MD = 30.4375 * 864e5, YD = 365.25 * 864e5;
+const mi = s => (+s.slice(0, 4) - 2024) * 12 + (+s.slice(5, 7)) - 1;
+const sum = a => a.reduce((t, v) => t + v, 0);
+const mean = a => a.length ? sum(a) / a.length : NaN;
+const ok = v => typeof v === 'number' && isFinite(v);
+const RANKS = ['R1', 'R2', 'R3', 'R4'];
+const RANK_NAME = ['R1 · top', 'R2', 'R3', 'R4'];
+const TIERS = { E: 'Entry', M: 'Mid', S: 'Senior' };
+const TIER_KEYS = ['E', 'M', 'S'];
+const TIER_RAMP = { E: 1.25, M: 1, S: 0.8 };
+const DEPC = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
+const DIDX = D.depts.map((_, d) => d);
+const CAT = { L: 'Pay · competitor offer', F: 'Pay · remote offer', O: 'Other reasons' };
+const LVL = { lo: 'Replaced by junior', eq: 'Same level', hi: 'Replaced by senior' };
+const DEF_BANDS = [['Entry', 0, 2, 1, 'E'], ['Developing', 2, 4, 2, 'M'], ['Experienced', 4, 7, 3, 'M'], ['Senior', 7, 10, 4, 'S'], ['Very senior', 10, 60, 5, 'S']];
+const DEF_COST = () => ({ pay: Object.assign({}, D.rates.pay), min: Object.assign({}, D.rates.min), D: D.rates.D, h: D.rates.h, subs: D.rates.subs, onb: D.rates.onbHours, trainH: D.rates.trainHours, trainShare: D.rates.trainShare * 100, rampLo: D.rates.rampLo, rampHi: D.rates.rampHi, H: null, T: null, ev: [null, null, null, null, null] });
+const DEF = () => ({ w0: 0, w1: LAST, dept: -1, teams: [], ccy: 'LC', fx: D.meta.fx, tdef: 'sum', fc: false, fh: 2, bands: DEF_BANDS.map(b => b.slice()), slices: 4, rmode: 'primary', beta: 1, basis: 'fixed', inclF: false, tth: 'req', c: DEF_COST(), cmode: 'flat', costing: 'unit', scen: 'mid', roll: 'dept', rsort: 'cost', rdir: -1, rx: 'rule', delta: [4, 3.5, 3, 2.5, 2, 1.5], man: {}, keep: 30 });
+
+const toObj = (keys, a) => { const o = {}; keys.forEach((k, i) => { o[k] = a[i]; }); return o; };
+const prepL = a => { const o = toObj(D.lkeys, a); o.dept = D.teams[o.team][1]; o.lm = mi(o.leave); o.ten = (dd(o.leave) - dd(o.join)) / YD; o.tot = o.prev + o.ten; o.pair = null; return o; };
+const LV = D.leavers.map(prepL);
+const NT = D.notice.map(prepL);
+const PR = D.pairs.map(a => { const p = toObj(D.pkeys, a); p.L = LV[p.lv]; p.L.pair = p; return p; });
+const JREP = D.teams.map(() => new Array(NM).fill(0));
+PR.forEach(p => { if (p.join) { const m = mi(p.join); if (m >= 0 && m < NM) JREP[p.L.team][m]++; } });
+const CUR = D.cur.map(r => ({ team: r[0], grade: r[1], rank: r[2], pay: r[3], exp: r[4], dept: D.teams[r[0]][1] }));
+
+let S = DEF(), THEME = 'auto';
+try {
+  const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+  if (o.theme) THEME = o.theme;
+  if (o.S && typeof o.S === 'object') {
+    const d = DEF();
+    Object.keys(d).forEach(k => { if (o.S[k] !== undefined && typeof o.S[k] === typeof d[k]) S[k] = o.S[k]; });
+    if (o.S.c && typeof o.S.c === 'object') { S.c = Object.assign(DEF_COST(), o.S.c); S.c.pay = Object.assign({}, D.rates.pay, o.S.c.pay || {}); S.c.min = Object.assign({}, D.rates.min, o.S.c.min || {}); if (!Array.isArray(S.c.ev) || S.c.ev.length !== 5) S.c.ev = [null, null, null, null, null]; }
+    if (!Array.isArray(S.bands) || !S.bands.length || S.bands.some(b => !Array.isArray(b) || b.length !== 5 || !TIERS[b[4]])) S.bands = DEF_BANDS.map(b => b.slice());
+    if (!Array.isArray(S.teams)) S.teams = [];
+    S.teams = S.teams.filter(t => Number.isInteger(t) && t >= 0 && t < D.teams.length);
+    if (!(S.w0 >= 0 && S.w1 <= LAST && S.w0 <= S.w1)) { S.w0 = 0; S.w1 = LAST; }
+    if (!Array.isArray(S.delta) || S.delta.length !== 6) S.delta = DEF().delta;
+    if (S.man === null || Array.isArray(S.man)) S.man = {};
+    if (S.ccy !== 'RC') S.ccy = 'LC';
+  }
+} catch (e) { S = DEF(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ theme: THEME, S })); } catch (e) {} };
+
+function applyTheme() {
+  const r = document.documentElement;
+  if (THEME === 'light' || THEME === 'dark') r.setAttribute('data-theme', THEME); else r.removeAttribute('data-theme');
+  document.querySelectorAll('#thm button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === THEME)));
+}
+applyTheme();
+document.querySelectorAll('#thm button').forEach(b => b.addEventListener('click', () => { THEME = b.dataset.th; applyTheme(); save(); }));
+
+const fN = v => ok(v) ? Math.round(v).toLocaleString('en-US') : '–';
+const fP = (v, d) => ok(v) ? (v * 100).toFixed(d == null ? 1 : d) + '%' : '–';
+const fS = v => ok(v) ? (v > 0.0005 ? '+' : v < -0.0005 ? '−' : '') + Math.abs(v * 100).toFixed(1) + '%' : '–';
+const f1 = v => ok(v) ? v.toFixed(1) : '–';
+const cv = v => S.ccy === 'RC' ? v / S.fx : v;
+const cs = () => S.ccy === 'RC' ? 'RC ' : 'LC ';
+function money(v, full) {
+  if (!ok(v)) return '–';
+  const x = cv(v), a = Math.abs(x), sg = x < -0.5 ? '−' : '';
+  if (full) return sg + cs() + Math.round(a).toLocaleString('en-US');
+  let s;
+  if (a >= 1e9) s = (a / 1e9).toFixed(2) + 'B';
+  else if (a >= 1e6) s = (a / 1e6).toFixed(a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2) + 'M';
+  else if (a >= 1e4) s = Math.round(a / 1e3) + 'k';
+  else if (a >= 1e3) s = (a / 1e3).toFixed(1) + 'k';
+  else s = String(Math.round(a));
+  return sg + cs() + s;
+}
+const gcls = v => ok(v) ? (v > 0 ? 'pos' : 'neg') : '';
+
+const inSl = t => (S.dept < 0 || D.teams[t][1] === S.dept) && (!S.teams.length || S.teams.includes(t));
+const slTeams = () => D.teams.map((t, i) => i).filter(inSl);
+function bandIdx(x) { for (let i = 0; i < S.bands.length; i++) { const b = S.bands[i]; if (x >= b[1] && x < b[2]) return i; } return -1; }
+const bandOrder = () => S.bands.map((b, i) => i).sort((a, b) => S.bands[a][3] - S.bands[b][3] || S.bands[a][1] - S.bands[b][1]);
+const bName = i => i < 0 ? 'Outside every band' : S.bands[i][0] || 'Band ' + (i + 1);
+const payBasis = l => S.basis === 'fixed' ? l.pay : l.pay * (1 + l.rate) + l.allow + l.pbon;
+const discOk = l => l.disc && (l.cat === 'L' || (l.cat === 'F' && S.inclF));
+function gap(rows) { const r = rows.filter(l => l.disc && l.offer > 0); const p = mean(r.map(payBasis)), o = mean(r.map(l => l.offer)); return { n: r.length, pay: p, off: o, gap: r.length && p ? (o - p) / p : NaN }; }
+const tthOf = p => p.join ? (dd(p.join) - dd(S.tth === 'req' ? p.req : p.L.leave)) / MD : NaN;
+const lvlOf = p => { const a = bandIdx(p.L.tot), b = bandIdx(p.exp); if (a < 0 || b < 0) return 'x'; const ra = S.bands[a][3], rb = S.bands[b][3]; return rb < ra ? 'lo' : rb > ra ? 'hi' : 'eq'; };
+
+let DR = {}, drN = 0;
+function dr(n, title, rows) { if (!n) return '<span class="m">0</span>'; const k = 'd' + (++drN); DR[k] = { title, rows }; return `<button type="button" class="dr" data-dr="${k}" title="Show the invented rows behind this count">${fN(n)}</button>`; }
+
+function monthly() {
+  const L = new Array(NM).fill(0);
+  LV.forEach(l => { if (inSl(l.team)) L[l.lm]++; });
+  const tl = slTeams(), rows = [];
+  for (let m = 0; m < NM; m++) {
+    let sn = 0, ja = 0, jr = 0;
+    tl.forEach(t => { sn += D.snap[t][m]; ja += D.jadd[t][m]; jr += JREP[t][m]; });
+    const hc = sn - L[m];
+    rows.push({ m, L: L[m], snap: sn, hc, ja, jr, J: ja + jr, tr: hc > 0 ? L[m] / hc : 0 });
+  }
+  return rows;
+}
+function turnover(rows, def) {
+  if (!rows.length) return NaN;
+  const st = sum(rows.map(r => r.tr));
+  if (def === 'sum') return st;
+  if (def === 'run') return st * 12 / rows.length;
+  const avg = mean(rows.map(r => r.snap));
+  return avg ? sum(rows.map(r => r.L)) / avg : NaN;
+}
+const TDEF = { sum: 'Sum of monthly rates', avg: 'Leavers ÷ average headcount', run: 'Run-rate, annualised' };
+
+function ses(x) {
+  let best = null;
+  for (let k = 1; k <= 19; k++) {
+    const a = k / 20; let l = x[0], sse = 0;
+    for (let t = 1; t < x.length; t++) { const e = x[t] - l; sse += e * e; l += a * e; }
+    if (!best || sse < best.sse) best = { a, sse, l };
+  }
+  best.sig = Math.sqrt(best.sse / Math.max(1, x.length - 1));
+  return best;
+}
+function forecast(rows, h) {
+  const fl = ses(rows.map(r => r.L)), fj = ses(rows.map(r => r.J));
+  let hc = rows[LAST].hc; const out = [];
+  for (let k = 1; k <= h; k++) {
+    const z = 1.96 * fl.sig * Math.sqrt(1 + (k - 1) * fl.a * fl.a);
+    const snap = hc + fj.l; const hcn = snap - fl.l;
+    out.push({ m: LAST + k, L: fl.l, hc: hcn, tr: hcn > 0 ? fl.l / hcn : 0, lo: hcn > 0 ? Math.max(0, fl.l - z) / hcn : 0, hi: hcn > 0 ? (fl.l + z) / hcn : 0, J: fj.l });
+    hc = hcn;
+  }
+  return { pts: out, aL: fl.a, aJ: fj.a };
+}
+
+function model(Lw, Pw) {
+  const c = S.c, act = (pay, min) => pay / c.D * (min / (c.h * 60));
+  const procOf = ev => { const e = ev.map((v, i) => c.ev[i] != null ? c.ev[i] : v); return e[0] * act(c.pay.recruiter, c.min.screen) + e[1] * act(c.pay.recruiter, c.min.assess) + e[2] * (act(c.pay.lm, c.min.interview) + act(c.pay.slm, c.min.interview) + act(c.pay.head, c.min.interview)) + e[3] * act(c.pay.approver, c.min.approval) + e[4] * act(c.pay.offers, c.min.offer); };
+  const allW = PR.filter(p => p.L.lm >= S.w0 && p.L.lm <= S.w1);
+  const base = Pw.length >= 3 ? Pw : allW.length >= 3 ? allW : PR;
+  const evData = [0, 1, 2, 3, 4].map(i => mean(base.map(p => p.ev[i])));
+  const procAvg = mean(base.map(p => procOf(p.ev)));
+  const joined = base.filter(p => p.join);
+  const tthData = mean(joined.map(tthOf));
+  const T = Math.max(0.1, c.T != null ? c.T : tthData);
+  let hires = 0; for (let m = S.w0; m <= S.w1; m++) D.teams.forEach((t, i) => { hires += D.jadd[i][m] + JREP[i][m]; });
+  const Hdata = hires / (S.w1 - S.w0 + 1);
+  const H = Math.max(0.1, c.H != null ? c.H : Hdata);
+  const sub = c.subs / H, onb = act(c.pay.partner, c.onb * 60), lnd = act(c.pay.coach, c.trainH * 60) * c.trainShare / 100;
+  const payData = mean(base.map(p => p.pay));
+  const ramp = { lo: c.rampLo, mid: (c.rampLo + c.rampHi) / 2, hi: c.rampHi };
+  const one = (t, r, pay, proc) => {
+    t = Math.max(0.1, t);
+    if (S.cmode === 'flat') { const M = sub + proc / t + onb + pay + lnd; return { M, total: M * (t + r), src: sub + proc / t, ob: onb, td: pay + lnd }; }
+    return { M: NaN, total: sub * t + proc + onb + (pay + lnd) * r, src: sub, ob: onb, td: pay + lnd };
+  };
+  const unit = { lo: one(T, ramp.lo, payData, procAvg), mid: one(T, ramp.mid, payData, procAvg), hi: one(T, ramp.hi, payData, procAvg) };
+  const scale = ok(tthData) && tthData > 0 ? T / tthData : 1;
+  const bt = {}, bp = {};
+  joined.forEach(p => { const b = bandIdx(p.L.tot); (bt[b] = bt[b] || []).push(tthOf(p)); });
+  base.forEach(p => { const b = bandIdx(p.L.tot); (bp[b] = bp[b] || []).push(p.pay); });
+  const perLeaver = l => {
+    const b = bandIdx(l.tot), tier = b >= 0 ? S.bands[b][4] : 'M';
+    const t = (bt[b] && bt[b].length ? mean(bt[b]) : T / scale) * scale;
+    const pay = l.pair ? l.pair.pay : bp[b] && bp[b].length ? mean(bp[b]) : payData;
+    const proc = l.pair ? procOf(l.pair.ev) : procAvg;
+    return one(ok(t) ? t : T, ramp[S.scen] * (TIER_RAMP[tier] || 1), ok(pay) ? pay : 0, ok(proc) ? proc : 0).total;
+  };
+  const costOf = rows => S.costing === 'unit' ? unit[S.scen].total * rows.length : sum(rows.map(perLeaver));
+  return { act, procOf, procAvg, evData, tthData, T, Hdata, H, sub, onb, lnd, payData, ramp, unit, one, perLeaver, costOf, nBase: base.length, baseIsSlice: base === Pw };
+}
+
+function ctx() {
+  DR = {}; drN = 0;
+  const rows = monthly();
+  const win = rows.slice(S.w0, S.w1 + 1);
+  const Lw = LV.filter(l => inSl(l.team) && l.lm >= S.w0 && l.lm <= S.w1);
+  const Pw = PR.filter(p => inSl(p.L.team) && p.L.lm >= S.w0 && p.L.lm <= S.w1);
+  const M = model(Lw, Pw);
+  return { rows, win, Lw, Pw, M, nW: S.w1 - S.w0 + 1 };
+}
+const winLbl = () => ml(S.w0) + ' to ' + ml(S.w1);
+const sliceLbl = () => { if (S.teams.length) return S.teams.length === 1 ? D.teams[S.teams[0]][0] : S.teams.length + ' teams'; return S.dept >= 0 ? D.depts[S.dept] : 'Whole company'; };
+
+function renderHead(X) {
+  const L = X.Lw, n = L.length, onb = L.filter(l => l.rate > 0), tr = turnover(X.win, S.tdef), u = X.M.unit[S.scen].total;
+  const other = !ok(u) ? '–' : S.ccy === 'RC' ? 'LC ' + Math.round(u).toLocaleString('en-US') : 'RC ' + Math.round(u / S.fx).toLocaleString('en-US');
+  const k = (t, v, s, hi) => `<div class="kpi${hi ? ' hi' : ''}"><span>${t}</span><b>${v}</b><i>${s}</i></div>`;
+  $('kpis').innerHTML =
+    k('Leavers in the window', dr(n, 'All leavers · ' + sliceLbl() + ' · ' + winLbl(), L), esc(sliceLbl()) + ' · ' + winLbl()) +
+    k('On the retention bonus', fP(n ? onb.length / n : NaN), dr(onb.length, 'Leavers on the retention bonus', onb) + ' of the leavers had signed up') +
+    k('Average tenure', f1(mean(L.map(l => l.ten))) + ' yrs', 'join date to last working day') +
+    k('Average total experience', f1(mean(L.map(l => l.tot))) + ' yrs', 'experience before joining + tenure') +
+    k('Turnover', fP(tr), TDEF[S.tdef] + (S.tdef === 'sum' || S.tdef === 'avg' ? ', over the window' : '')) +
+    k('Cost to replace one', money(u), 'ramp ' + f1(X.M.ramp[S.scen]) + ' mo · ' + other, true) +
+    k('Attrition cost in the window', money(X.M.costOf(L)), S.costing === 'unit' ? 'one unit cost × leavers' : 'each leaver costed separately', true);
+}
+
+function axisMax(v) { if (!(v > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+function trChart(X) {
+  const el = $('trc'), W = Math.max(300, el.clientWidth || 600), H = 230, L = 46, R = 8, T = 12, B = 26;
+  const fcOn = S.fc && S.w1 === LAST, F = fcOn ? forecast(X.rows, S.fh).pts : [];
+  const pts = X.win.concat(F), n = pts.length, mx = axisMax(Math.max(...pts.map(p => p.hi != null ? p.hi : p.tr), 0.001) * 1.05);
+  const bw = (W - L - R) / n, x = i => L + i * bw, y = v => T + (H - T - B) * (1 - v / mx);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Monthly turnover rate, ${winLbl()}">`;
+  for (let i = 0; i <= 4; i++) { const v = mx * i / 4; s += `<line class="c-grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="c-t" x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end">${(v * 100).toFixed(mx < 0.04 ? 1 : 0)}%</text>`; }
+  const step = n > 30 ? 6 : n > 14 ? 3 : 1;
+  pts.forEach((p, i) => {
+    const cx = x(i) + bw / 2, w = Math.max(2, Math.min(18, bw * 0.62));
+    if (p.hi != null) {
+      s += `<rect x="${cx - w / 2}" y="${y(p.hi)}" width="${w}" height="${Math.max(1, y(p.lo) - y(p.hi))}" fill="var(--s2)" fill-opacity=".16" stroke="var(--s2)" stroke-opacity=".55" stroke-dasharray="3 2"/><circle cx="${cx}" cy="${y(p.tr)}" r="4" fill="var(--s2)" fill-opacity=".55"/>`;
+      s += `<rect class="c-hit" x="${x(i)}" y="${T}" width="${bw}" height="${H - T - B}" data-tip="${esc(ml(p.m) + ' · forecast|Turnover ' + fP(p.tr) + ' (' + fP(p.lo) + ' to ' + fP(p.hi) + ')|Leavers ≈ ' + f1(p.L) + ' · headcount ≈ ' + fN(p.hc))}"/>`;
+    } else {
+      const h = Math.max(0, y(0) - y(p.tr));
+      s += `<rect x="${cx - w / 2}" y="${y(0) - h}" width="${w}" height="${h}" fill="var(--s1)"/>`;
+      s += `<rect class="c-hit" x="${x(i)}" y="${T}" width="${bw}" height="${H - T - B}" data-tip="${esc(ml(p.m) + '|Turnover ' + fP(p.tr, 2) + '|Leavers ' + p.L + ' · headcount ' + fN(p.hc))}"/>`;
+    }
+    if (i % step === 0) s += `<text class="c-t" x="${cx}" y="${H - 8}" text-anchor="middle">${ml(p.m)}</text>`;
+  });
+  s += `<line class="c-base" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>`;
+  if (F.length) { const xd = x(X.win.length); s += `<line x1="${xd}" x2="${xd}" y1="${T}" y2="${H - B}" stroke="var(--ink3)" stroke-dasharray="4 3"/><text class="c-tl" x="${xd + 4}" y="${T + 10}">Forecast</text>`; }
+  el.innerHTML = s + '</svg>';
+  $('trleg').innerHTML = `<span><i style="background:var(--s1)"></i>Actual: leavers ÷ headcount</span>` + (F.length ? `<span><i style="background:var(--s2);opacity:.55"></i>Forecast, with a 95% band</span>` : '');
+  let note = '';
+  if (S.fc && S.w1 !== LAST) note = `<p class="warnb">The forecast starts after Oct-26. Set the window to end at Oct-26 to see it.</p>`;
+  else if (fcOn) {
+    const fc = forecast(X.rows, 12).pts, y26 = X.rows.slice(24, 34), ytd = sum(y26.map(r => r.tr)), f2 = fc.slice(0, 2);
+    const exp = ytd + sum(f2.map(p => p.tr)), lo = ytd + sum(f2.map(p => p.lo)), hi = ytd + sum(f2.map(p => p.hi));
+    note = `<div class="kpis" style="margin-top:8px"><div class="kpi"><span>2026 so far (Jan–Oct)</span><b>${fP(ytd)}</b><i>sum of the monthly rates</i></div><div class="kpi"><span>Expected 2026 · run-rate</span><b>${fP(ytd * 12 / 10)}</b><i>so far ÷ (10 / 12)</i></div><div class="kpi hi"><span>Expected 2026 · forecast</span><b>${fP(exp)}</b><i>band ${fP(lo)} to ${fP(hi)}</i></div></div><p class="note">Simple exponential smoothing fitted on all ${NM} months of leavers and joiners for ${esc(sliceLbl())} (smoothing weight ${X.rows.length ? forecast(X.rows, 1).aL.toFixed(2) : '–'} for leavers). Headcount rolls forward as headcount + joiners − leavers.</p>`;
+  }
+  $('fcn').innerHTML = note;
+}
+function jlChart(X) {
+  const el = $('jlc'), W = Math.max(300, el.clientWidth || 600), H = 230, L = 34, R = 8, T = 12, B = 26, pts = X.win, n = pts.length;
+  const mx = axisMax(Math.max(1, ...pts.map(p => Math.max(p.J, p.L))));
+  const bw = (W - L - R) / n, x = i => L + i * bw, y = v => T + (H - T - B) * (1 - v / mx);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Joiners and leavers per month">`;
+  for (let i = 0; i <= 4; i++) { const v = mx * i / 4; s += `<line class="c-grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="c-t" x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end">${Math.round(v)}</text>`; }
+  const step = n > 30 ? 6 : n > 14 ? 3 : 1;
+  pts.forEach((p, i) => {
+    const w = Math.max(1.5, Math.min(9, bw * 0.34)), c = x(i) + bw / 2;
+    const hj = y(0) - y(p.J), hl = y(0) - y(p.L);
+    s += `<rect x="${c - w - 1}" y="${y(0) - hj}" width="${w}" height="${hj}" fill="var(--s1)"/><rect x="${c + 1}" y="${y(0) - hl}" width="${w}" height="${hl}" fill="var(--s2)"/>`;
+    s += `<rect class="c-hit" x="${x(i)}" y="${T}" width="${bw}" height="${H - T - B}" data-tip="${esc(ml(p.m) + '|Joiners ' + p.J + ' (' + p.jr + ' replacements)|Leavers ' + p.L + '|Net hire ' + (p.J - p.L >= 0 ? '+' : '') + (p.J - p.L))}"/>`;
+    if (i % step === 0) s += `<text class="c-t" x="${c}" y="${H - 8}" text-anchor="middle">${ml(p.m)}</text>`;
+  });
+  s += `<line class="c-base" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>`;
+  el.innerHTML = s + '</svg>';
+}
+function renderTurn(X) {
+  $('trh').textContent = 'Monthly turnover rate · ' + sliceLbl();
+  trChart(X); jlChart(X);
+  const yrs = [2024, 2025, 2026], out = [];
+  yrs.forEach(yv => { const r = X.win.filter(p => 2024 + Math.floor(p.m / 12) === yv); if (r.length) out.push([String(yv) + (r.length < 12 ? ' (' + ml(r[0].m) + '–' + ml(r[r.length - 1].m) + ')' : ''), r]); });
+  out.push(['Window', X.win]);
+  const lw = m0 => X.Lw.filter(l => m0.some(p => p.m === l.lm));
+  $('yt').innerHTML = `<table><thead><tr><th>Period</th><th>Months</th><th>Headcount at end</th><th>Avg snapshot</th><th>Joiners</th><th>of which replacements</th><th>Leavers</th><th>Net hire</th><th>${esc(TDEF.sum)}</th><th>${esc(TDEF.avg)}</th><th>${esc(TDEF.run)}</th></tr></thead><tbody>` +
+    out.map(([lab, r], i) => { const J = sum(r.map(p => p.J)), L = sum(r.map(p => p.L)), cell = d => `<td class="m"${S.tdef === d ? ' style="font-weight:700;color:var(--acc)"' : ''}>${fP(turnover(r, d))}</td>`; return `<tr${i === out.length - 1 ? ' class="tot"' : ''}><td>${esc(lab)}</td><td class="m">${r.length}</td><td class="m">${fN(r[r.length - 1].hc)}</td><td class="m">${fN(mean(r.map(p => p.snap)))}</td><td class="m">${fN(J)}</td><td class="m">${fN(sum(r.map(p => p.jr)))}</td><td>${dr(L, 'Leavers · ' + lab, lw(r))}</td><td class="m">${J - L >= 0 ? '+' : '−'}${Math.abs(J - L)}</td>${cell('sum')}${cell('avg')}${cell('run')}</tr>`; }).join('') + '</tbody></table>' +
+    `<p class="note">The highlighted column is the measure picked above. A part year is not scaled up except in the run-rate column.</p>`;
+}
+
+function bandWarn() {
+  const o = S.bands.map((b, i) => i).sort((a, b) => S.bands[a][1] - S.bands[b][1]), msgs = [];
+  S.bands.forEach(b => { if (!(b[2] > b[1])) msgs.push(`"${b[0]}" has an upper bound that is not above its lower bound.`); });
+  for (let k = 1; k < o.length; k++) { const a = S.bands[o[k - 1]], b = S.bands[o[k]]; if (b[1] > a[2]) msgs.push(`Gap between ${a[2]} and ${b[1]} years.`); if (b[1] < a[2]) msgs.push(`"${a[0]}" and "${b[0]}" overlap; the first one listed wins.`); }
+  if (o.length && S.bands[o[0]][1] > 0) msgs.push(`No band starts at 0 years.`);
+  return msgs;
+}
+function renderWho(X) {
+  const L = X.Lw, n = L.length, by = {}, ord = bandOrder();
+  L.forEach(l => { const b = bandIdx(l.tot); (by[b] = by[b] || []).push(l); });
+  const row = (lab, r, extra) => { const ob = r.filter(l => l.rate > 0); return `<tr${extra || ''}><td>${lab}</td><td>${dr(r.length, 'Leavers · ' + lab.replace(/<[^>]+>/g, ''), r)}</td><td><div class="ib"><span class="m">${fP(n ? r.length / n : NaN, 0)}</span><i style="width:${n ? Math.round(44 * r.length / n) : 0}px"></i></div></td><td>${dr(ob.length, 'On the retention bonus · ' + lab.replace(/<[^>]+>/g, ''), ob)}</td><td class="m">${fP(r.length ? ob.length / r.length : NaN, 0)}</td><td class="m">${f1(mean(r.map(l => l.ten)))}</td><td class="m">${f1(mean(r.map(l => l.tot)))}</td></tr>`; };
+  let h = `<table><thead><tr><th>Band</th><th>Leavers</th><th>Share</th><th>On bonus</th><th>On-bonus share</th><th>Avg tenure</th><th>Avg total exp.</th></tr></thead><tbody>`;
+  ord.forEach(i => { const b = S.bands[i]; h += row(`${esc(bName(i))} <span class="tag">${b[1]}–${b[2]} y</span>`, by[i] || []); });
+  if (by[-1]) h += row('Outside every band', by[-1]);
+  h += row('All leavers', L, ' class="tot"') + '</tbody></table>';
+  $('bt').innerHTML = h;
+  const tiers = TIER_KEYS.map(t => { const r = L.filter(l => { const b = bandIdx(l.tot); return b >= 0 && S.bands[b][4] === t; }); return `<span class="tag t">${TIERS[t]}: ${r.length} · ${fP(n ? r.length / n : NaN, 0)}</span>`; }).join(' ');
+  $('tiers').innerHTML = `<p class="note">Tiers: ${tiers}</p>`;
+  const msgs = bandWarn();
+  $('bwarn').innerHTML = msgs.length ? `<p class="warnb">${msgs.map(esc).join('<br>')}</p>` : '';
+  const ds = DIDX.map(d => L.filter(l => l.dept === d));
+  $('dsplit').innerHTML = `<div style="display:flex;height:14px;overflow:hidden;gap:2px;margin:4px 0 10px">${ds.map((r, d) => r.length ? `<i style="flex:${r.length};background:${DEPC[d]}" title="${esc(D.depts[d])}: ${r.length}"></i>` : '').join('')}</div>` +
+    `<table><thead><tr><th>Department</th><th>Leavers</th><th>Share</th><th>Avg total exp.</th><th>Biggest band</th></tr></thead><tbody>` +
+    ds.map((r, d) => { if (!r.length && !slTeams().some(t => D.teams[t][1] === d)) return ''; const cnt = {}; r.forEach(l => { const b = bandIdx(l.tot); cnt[b] = (cnt[b] || 0) + 1; }); const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]; return `<tr><td><span class="legend" style="margin:0;display:inline-flex"><span><i style="background:${DEPC[d]}"></i>${esc(D.depts[d])}</span></span></td><td>${dr(r.length, 'Leavers · ' + D.depts[d], r)}</td><td class="m">${fP(n ? r.length / n : NaN, 0)}</td><td class="m">${f1(mean(r.map(l => l.tot)))}</td><td>${top != null ? esc(bName(+top)) + ' · ' + dr(cnt[top], 'Leavers · ' + D.depts[d] + ' · ' + bName(+top), r.filter(l => bandIdx(l.tot) === +top)) : '–'}</td></tr>`; }).join('') + '</tbody></table>';
+  renderBonus(X);
+}
+function renderBonus(X) {
+  const Sx = S.slices, L = X.Lw, signed = L.filter(l => l.bstat === 'signed');
+  const bk = l => { const rem = Math.max(0, (l.plan - l.served) / l.plan); return Math.min(Sx - 1, Math.floor(rem * Sx)); };
+  const cols = []; for (let k = 0; k < Sx; k++) cols.push(`${Math.round(k * 100 / Sx)}–${Math.round((k + 1) * 100 / Sx)}% left`);
+  const plans = [...new Set(signed.map(l => l.plan))].sort((a, b) => a - b);
+  const mx = Math.max(1, ...plans.flatMap(p => cols.map((c, k) => signed.filter(l => l.plan === p && bk(l) === k).length)));
+  const cell = r => `<td class="heat" style="background:color-mix(in srgb,var(--acc) ${Math.round(45 * r.length / mx)}%,var(--surf))">${dr(r.length, 'Retention bonus · leavers', r)}</td>`;
+  let h = `<table><thead><tr><th>Plan (lock-in term)</th>${cols.map(c => `<th>${c}</th>`).join('')}<th>Signed leavers</th></tr></thead><tbody>`;
+  plans.forEach(p => { const r = signed.filter(l => l.plan === p); h += `<tr><td>${p}-month plan</td>${cols.map((c, k) => cell(r.filter(l => bk(l) === k))).join('')}<td>${dr(r.length, p + '-month plan leavers', r)}</td></tr>`; });
+  h += `<tr class="tot"><td>All plans</td>${cols.map((c, k) => `<td class="heat">${dr(signed.filter(l => bk(l) === k).length, 'Retention bonus · ' + c, signed.filter(l => bk(l) === k))}</td>`).join('')}<td>${dr(signed.length, 'Signed leavers', signed)}</td></tr></tbody></table>`;
+  $('bon').innerHTML = h;
+  const tag = (st, lab) => { const r = L.filter(l => l.bstat === st); return `<span class="tag">${lab}: ${dr(r.length, 'Leavers · ' + lab, r)}</span>`; };
+  const near = signed.filter(l => bk(l) === 0);
+  $('bonn').innerHTML = `<p class="note">Left with under ${Math.round(100 / Sx)}% of the term to go, forfeiting the deferred bonus: ${dr(near.length, 'Leavers close to vesting', near)} of ${signed.length} signed leavers. Not counted above: ${tag('complete', 'served the full term')} ${tag('declined', 'declined the scheme')} ${tag('probation', 'still on probation')}</p>`;
+}
+
+function renderWhy(X) {
+  const L = X.Lw, n = L.length, pm = L.filter(l => l.cat !== 'O');
+  const crow = (lab, r, extra, noGap) => { const g = gap(r); return `<tr${extra || ''}><td>${lab}</td><td>${dr(r.length, 'Leavers · ' + lab.replace(/<[^>]+>/g, ''), r)}</td><td class="m">${fP(n ? r.length / n : NaN, 0)}</td><td>${noGap ? '–' : dr(g.n, 'Disclosed offers · ' + lab.replace(/<[^>]+>/g, ''), r.filter(l => l.disc && l.offer > 0))}</td><td class="m">${noGap ? '–' : money(g.pay)}</td><td class="m">${noGap ? '–' : money(g.off)}</td><td class="m ${noGap ? '' : gcls(g.gap)}">${noGap ? '–' : fS(g.gap)}</td></tr>`; };
+  const incl = pm.filter(l => l.cat === 'L' || S.inclF);
+  $('cat').innerHTML = `<table><thead><tr><th>Category</th><th>Leavers</th><th>Share</th><th>Disclosed</th><th>Avg pay (${S.basis})</th><th>Avg offer</th><th>Gap</th></tr></thead><tbody>` +
+    crow(CAT.L, L.filter(l => l.cat === 'L')) + crow(CAT.F, L.filter(l => l.cat === 'F')) + crow(CAT.O, L.filter(l => l.cat === 'O'), '', true) +
+    crow(S.inclF ? 'Pay-motivated, both offer types' : 'Pay-motivated, competitor offers only', incl, ' class="tot"') + `</tbody></table><p class="note">Gap = (average offer − average pay) ÷ average pay, over leavers who disclosed an offer.</p>`;
+  const rows = (S.teams.length || S.dept >= 0) ? slTeams().map(t => [D.teams[t][0], l => l.team === t]) : DIDX.map(d => [D.depts[d], l => l.dept === d]);
+  $('dgap').innerHTML = `<table><thead><tr><th>${S.teams.length || S.dept >= 0 ? 'Team' : 'Department'}</th><th>Pay-motivated</th><th>Competitor offers</th><th>Gap · competitor</th><th>Remote offers</th><th>Gap · remote</th><th>Gap · ${S.inclF ? 'both' : 'competitor only'}</th></tr></thead><tbody>` +
+    rows.map(([nm, f]) => { const r = pm.filter(f), a = gap(r.filter(l => l.cat === 'L')), b = gap(r.filter(l => l.cat === 'F')), c = gap(r.filter(l => l.cat === 'L' || S.inclF)); return `<tr><td>${esc(nm)}</td><td>${dr(r.length, 'Pay-motivated · ' + nm, r)}</td><td class="m">${a.n}</td><td class="m ${gcls(a.gap)}">${fS(a.gap)}</td><td class="m">${b.n}</td><td class="m ${gcls(b.gap)}">${fS(b.gap)}</td><td class="m ${gcls(c.gap)}">${fS(c.gap)}</td></tr>`; }).join('') + '</tbody></table><p class="note">Competitor and remote offers sit in separate columns so each can be read on its own.</p>';
+  const DEST = [['Competitor', 'competitor offer'], ['Remote employer', 'remote offer'], ['Relocated', 'remote offer'], ['Undisclosed', 'either']];
+  $('dest').innerHTML = `<table><thead><tr><th>Destination</th><th class="l">Pay category</th><th>Leavers</th><th>Share of pay-motivated</th><th>Gap</th></tr></thead><tbody>` +
+    DEST.map(([d, c]) => { const r = pm.filter(l => l.det === d), g = gap(r); return `<tr><td>${esc(d)}</td><td class="l">${c}</td><td>${dr(r.length, 'Destination · ' + d, r)}</td><td class="m">${fP(pm.length ? r.length / pm.length : NaN, 0)}</td><td class="m ${gcls(g.gap)}">${g.n ? fS(g.gap) : 'not disclosed'}</td></tr>`; }).join('') + '</tbody></table><p class="note">Destinations are categories only. Leavers who did not name where they went are counted as Undisclosed.</p>';
+  if (S.rmode === 'primary') {
+    $('rh').textContent = 'Other reasons · primary reason only';
+    const oth = L.filter(l => l.cat === 'O');
+    $('rsn').innerHTML = `<table><thead><tr><th>Sub-reason</th><th>Leavers</th><th>Share of all</th><th class="l">Details</th></tr></thead><tbody>` +
+      D.subs.map((s, i) => { const r = oth.filter(l => l.sub === i); if (!r.length) return ''; const c = {}; r.forEach(l => { c[l.det] = (c[l.det] || 0) + 1; }); return `<tr><td>${esc(s)}${s === 'Termination' ? ' <span class="tag">involuntary</span>' : ''}</td><td>${dr(r.length, 'Other reasons · ' + s, r)}</td><td class="m">${fP(n ? r.length / n : NaN, 0)}</td><td class="wr">${Object.keys(c).sort((a, b) => c[b] - c[a]).map(k => esc(k) + ' ×' + c[k]).join(' · ')}</td></tr>`; }).join('') +
+      `<tr class="tot"><td>All other reasons</td><td>${dr(oth.length, 'Other reasons', oth)}</td><td class="m">${fP(n ? oth.length / n : NaN, 0)}</td><td></td></tr></tbody></table>`;
+    $('cmb').innerHTML = '';
+  } else {
+    $('rh').textContent = 'All reasons · weighted';
+    const st = D.types.map(() => ({ m: 0, w: 0, r: [] }));
+    L.forEach(l => l.why.forEach(([t, w]) => { st[t].m++; st[t].w += w; st[t].r.push(l); }));
+    st.forEach(s => { s.sc = s.w * Math.pow(s.m, S.beta); });
+    const tot = sum(st.map(s => s.sc)), ord = st.map((s, i) => i).filter(i => st[i].m).sort((a, b) => st[b].sc - st[a].sc), top = ord.length ? st[ord[0]].sc : 1;
+    $('rsn').innerHTML = `<table><thead><tr><th>Reason type</th><th>Nature</th><th>Mentions</th><th>Weight sum</th><th>Score</th><th>Share</th></tr></thead><tbody>` +
+      ord.map(i => `<tr><td>${esc(D.types[i])}</td><td><span class="tag">${D.nature[i]}</span></td><td>${dr(st[i].m, 'Mentions · ' + D.types[i], st[i].r)}</td><td class="m">${f1(st[i].w)}</td><td class="m">${f1(st[i].sc)}</td><td><div class="ib"><span class="m">${fP(tot ? st[i].sc / tot : NaN)}</span><i class="v" style="width:${Math.round(70 * st[i].sc / top)}px"></i></div></td></tr>`).join('') + '</tbody></table>';
+    const cm = {};
+    L.forEach(l => { const k = l.why.map(r => D.types[r[0]]).sort().join(' + '); (cm[k] = cm[k] || []).push(l); });
+    const ck = Object.keys(cm).sort((a, b) => cm[b].length - cm[a].length).slice(0, 8);
+    $('cmb').innerHTML = `<h3 style="margin-top:12px">Most common combinations</h3><table><thead><tr><th>Reasons given together</th><th>Leavers</th><th>Share</th></tr></thead><tbody>` + ck.map(k => `<tr><td class="l" style="white-space:normal">${esc(k)}</td><td>${dr(cm[k].length, 'Combination · ' + k, cm[k])}</td><td class="m">${fP(n ? cm[k].length / n : NaN, 0)}</td></tr>`).join('') + '</tbody></table>';
+  }
+  $('c-beta').hidden = S.rmode !== 'weighted';
+}
+
+function renderTth(X) {
+  const P = X.Pw, J = P.filter(p => p.join), open = P.filter(p => !p.join);
+  const stats = r => { const v = r.map(tthOf).filter(ok); return v.length ? [v.length, mean(v), Math.max(...v), Math.min(...v)] : [0, NaN, NaN, NaN]; };
+  const depts = DIDX.filter(d => slTeams().some(t => D.teams[t][1] === d));
+  let h = `<table><thead><tr><th>Department</th><th class="l">Replacement level</th><th>Replaced</th><th>Avg</th><th>Max</th><th>Min</th><th>Open reqs</th></tr></thead><tbody>`;
+  const line = (a, b, r, cls, op) => { const s = stats(r); return `<tr${cls || ''}><td>${a}</td><td class="l">${b}</td><td>${dr(s[0], 'Replaced leavers · ' + a + ' ' + b, r.map(p => p.L))}</td><td class="m">${f1(s[1])}</td><td class="m">${f1(s[2])}</td><td class="m">${f1(s[3])}</td><td>${op == null ? '' : dr(op.length, 'Open requisitions (not yet replaced)', op.map(p => p.L))}</td></tr>`; };
+  depts.forEach(d => {
+    const r = J.filter(p => p.L.dept === d);
+    ['lo', 'eq', 'hi', 'x'].forEach((k, i) => { const rr = r.filter(p => lvlOf(p) === k); if (k === 'x' && !rr.length) return; h += line(i === 0 ? esc(D.depts[d]) : '', k === 'x' ? 'Outside the bands' : LVL[k], rr, ' class="sub2"'); });
+    h += line(esc(D.depts[d]), 'All levels', r, ' class="tot"', open.filter(p => p.L.dept === d));
+  });
+  h += line('All', 'All levels', J, ' class="tot"', open) + '</tbody></table>';
+  $('tth').innerHTML = h + `<p class="note">Start of the clock: ${S.tth === 'req' ? 'the date the requisition was opened' : "the leaver's last working day; a negative value means the replacement joined before the leaver left"}. Months = days ÷ 30.44.</p>`;
+  const ord = bandOrder(), mx = {}; let top = 1;
+  J.forEach(p => { const k = bandIdx(p.L.tot) + '|' + bandIdx(p.exp); (mx[k] = mx[k] || []).push(p); top = Math.max(top, mx[k].length); });
+  $('mx').innerHTML = `<table><thead><tr><th>Leaver band ↓ · replacement →</th>${ord.map(i => `<th>${esc(bName(i))}</th>`).join('')}</tr></thead><tbody>` +
+    ord.map(a => `<tr><td>${esc(bName(a))}</td>${ord.map(b => { const r = mx[a + '|' + b] || []; const ra = S.bands[a][3], rb = S.bands[b][3]; const col = rb < ra ? 'var(--acc2)' : rb > ra ? 'var(--acc)' : 'var(--ink3)'; return `<td class="heat" style="background:color-mix(in srgb,${col} ${Math.round(40 * r.length / top)}%,var(--surf))">${dr(r.length, 'Leaver ' + bName(a) + ' → replacement ' + bName(b), r.map(p => p.L))}</td>`; }).join('')}</tr>`).join('') +
+    `</tbody></table><p class="note">Teal cells, below the diagonal: the replacement ranks lower than the leaver. Grey cells: on the diagonal the two match; above it the replacement ranks higher.</p>`;
+  const r0 = X.M.ramp;
+  $('pr').innerHTML = `<table><thead><tr><th>Level</th><th>Replaced</th><th>Avg leaver pay</th><th>Avg new-hire pay</th><th>Pay ratio</th></tr></thead><tbody>` +
+    ['lo', 'eq', 'hi'].map(k => { const r = J.filter(p => lvlOf(p) === k), lp = mean(r.map(p => p.L.pay)), np = mean(r.map(p => p.pay)); return `<tr><td>${LVL[k]}</td><td>${dr(r.length, LVL[k], r.map(p => p.L))}</td><td class="m">${money(lp)}</td><td class="m">${money(np)}</td><td class="m">${ok(np / lp) ? (np / lp).toFixed(2) + '×' : '–'}</td></tr>`; }).join('') + '</tbody></table>';
+  const t = mean(J.map(tthOf));
+  $('tfull').innerHTML = `<div class="kpis" style="margin-top:10px"><div class="kpi"><span>Average time to hire</span><b>${f1(t)} mo</b><i>${J.length} replacements joined</i></div><div class="kpi hi"><span>Time to full productivity</span><b>${f1(t + r0.lo)}–${f1(t + r0.hi)} mo</b><i>time to hire + ramp of ${f1(r0.lo)}–${f1(r0.hi)} mo</i></div></div>`;
+  const depR = (S.teams.length || S.dept >= 0) ? slTeams().map(t2 => [D.teams[t2][0], [t2]]) : DIDX.map(d => [D.depts[d], D.teams.map((x, i) => i).filter(i => D.teams[i][1] === d)]);
+  const sm = (arr, ts) => { let s = 0; ts.forEach(t2 => { for (let m = S.w0; m <= S.w1; m++) s += arr[t2][m]; }); return s; };
+  let ta = 0, tr2 = 0;
+  $('mix').innerHTML = `<table><thead><tr><th>${S.teams.length || S.dept >= 0 ? 'Team' : 'Department'}</th><th>Joiners</th><th>New roles</th><th>Replacements</th><th>Replacement share</th></tr></thead><tbody>` +
+    depR.map(([nm, ts]) => { const a = sm(D.jadd, ts), r = sm(JREP, ts); ta += a; tr2 += r; return `<tr><td>${esc(nm)}</td><td class="m">${a + r}</td><td class="m">${a}</td><td class="m">${r}</td><td><div class="ib"><span class="m">${fP(a + r ? r / (a + r) : NaN, 0)}</span><i style="width:${a + r ? Math.round(80 * r / (a + r)) : 0}px"></i></div></td></tr>`; }).join('') +
+    `<tr class="tot"><td>Total</td><td class="m">${ta + tr2}</td><td class="m">${ta}</td><td class="m">${tr2}</td><td class="m">${fP(ta + tr2 ? tr2 / (ta + tr2) : NaN, 0)}</td></tr></tbody></table>`;
+}
+
+function chevron(M) {
+  const el = $('chev'), Wc = Math.max(300, el.clientWidth || 800), u = M.unit[S.scen], r = M.ramp[S.scen], T = M.T, orig = S.cmode === 'flat';
+  const st = [
+    ['Sourcing', orig ? money(u.src) + ' / mo' : money(M.sub) + ' / mo', orig ? 'subscriptions + process cost' :'+ ' + money(M.procAvg) + ' process, once'],
+    ['Onboarding', orig ? money(u.ob) + ' / mo' : money(u.ob) + ' once', 'HR partner time'],
+    ['Learning and ramp-up', money(u.td) + ' / mo', 'new hire pay + coaching time'],
+    ['Fully productive', 'no extra cost', 'seat back at full output']];
+  const totTxt = money(u.total), rng = money(M.unit.lo.total) + ' – ' + money(M.unit.hi.total);
+  let s;
+  if (Wc >= 980) {
+    const W = Wc, tw = Math.min(210, W * 0.2), cw = (W - tw - 20) / 4, H = 168, top = 34, ch = 78, pt = 18;
+    s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Cost to replace one leaver, by stage">`;
+    st.forEach((x, i) => {
+      const x0 = i * cw, x1 = x0 + cw - 4, f = i === 3 ? 'var(--surf2)' : i === 2 ? 'var(--acc2bg)' : 'var(--accbg)', stc = i === 2 ? 'var(--acc2)' : i === 3 ? 'var(--rule)' : 'var(--acc)';
+      const pts = i === 0 ? `${x0},${top} ${x1 - pt},${top} ${x1},${top + ch / 2} ${x1 - pt},${top + ch} ${x0},${top + ch}` : `${x0},${top} ${x1 - pt},${top} ${x1},${top + ch / 2} ${x1 - pt},${top + ch} ${x0},${top + ch} ${x0 + pt},${top + ch / 2}`;
+      const cx = x0 + (cw - 4) / 2 + (i ? pt / 2 : 0) - pt / 2;
+      s += `<polygon points="${pts}" fill="${f}" stroke="${stc}" stroke-width="1.5"/><text class="ch-st" x="${cx}" y="${top + 24}" text-anchor="middle">${x[0]}</text><text class="ch-v" x="${cx}" y="${top + 46}" text-anchor="middle">${x[1]}</text><text class="ch-s" x="${cx}" y="${top + 63}" text-anchor="middle">${x[2]}</text>`;
+    });
+    const b1 = 4, b2 = 2 * cw - 8, b3 = 2 * cw, b4 = 3 * cw - 8, by = top + ch + 14;
+    s += `<path class="ch-br" d="M${b1},${by - 6} V${by} H${b2} V${by - 6}"/><text class="ch-s" x="${(b1 + b2) / 2}" y="${by + 16}" text-anchor="middle">Time to hire · ${f1(T)} months</text>`;
+    s += `<path class="ch-br" d="M${b3},${by - 6} V${by} H${b4} V${by - 6}"/><text class="ch-s" x="${(b3 + b4) / 2}" y="${by + 16}" text-anchor="middle">Ramp-up · ${f1(r)} months</text>`;
+    s += `<text class="ch-s" x="0" y="16">${orig ? 'Method A: every monthly line × (time to hire + ramp)' : 'Method B: each line only over its own stage'}</text>`;
+    const tx = W - tw + 6;
+    s += `<rect x="${tx}" y="${top}" width="${tw - 8}" height="${ch}" rx="10" fill="var(--surf)" stroke="var(--acc)" stroke-width="2"/><text class="ch-s" x="${tx + (tw - 8) / 2}" y="${top + 20}" text-anchor="middle">Per replacement</text><text class="ch-tot" x="${tx + (tw - 8) / 2}" y="${top + 46}" text-anchor="middle">${totTxt}</text><text class="ch-s" x="${tx + (tw - 8) / 2}" y="${top + 64}" text-anchor="middle">${rng}</text>`;
+  } else {
+    const W = Wc, rh = 80, H = 4 * rh + 120;
+    s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Cost to replace one leaver, by stage">`;
+    st.forEach((x, i) => {
+      const y0 = 10 + i * rh, f = i === 3 ? 'var(--surf2)' : i === 2 ? 'var(--acc2bg)' : 'var(--accbg)', stc = i === 2 ? 'var(--acc2)' : i === 3 ? 'var(--rule)' : 'var(--acc)', w = W - 60, y1 = y0 + rh - 14;
+      s += `<polygon points="0,${y0} ${w / 2},${y0 + 8} ${w},${y0} ${w},${y1} ${w / 2},${y1 + 8} 0,${y1}" fill="${f}" stroke="${stc}" stroke-width="1.5"/><text class="ch-st" x="12" y="${y0 + 22}">${x[0]}</text><text class="ch-v" x="12" y="${y0 + 42}">${x[1]}</text><text class="ch-s" x="12" y="${y0 + 59}">${x[2]}</text>`;
+    });
+    const bx = W - 44;
+    s += `<path class="ch-br" d="M${bx},14 H${bx + 8} V${10 + 2 * rh - 18} H${bx}"/><text class="ch-s" x="${bx + 14}" y="${10 + rh}" transform="rotate(90 ${bx + 14} ${10 + rh})" text-anchor="middle">TTH ${f1(T)} mo</text>`;
+    s += `<path class="ch-br" d="M${bx},${10 + 2 * rh} H${bx + 8} V${10 + 3 * rh - 18} H${bx}"/><text class="ch-s" x="${bx + 14}" y="${10 + 2.5 * rh}" transform="rotate(90 ${bx + 14} ${10 + 2.5 * rh})" text-anchor="middle">Ramp ${f1(r)} mo</text>`;
+    const y2 = 10 + 4 * rh + 6;
+    s += `<rect x="0" y="${y2}" width="${W - 2}" height="86" rx="10" fill="var(--surf)" stroke="var(--acc)" stroke-width="2"/><text class="ch-s" x="${W / 2}" y="${y2 + 22}" text-anchor="middle">Per replacement</text><text class="ch-tot" x="${W / 2}" y="${y2 + 48}" text-anchor="middle">${totTxt}</text><text class="ch-s" x="${W / 2}" y="${y2 + 70}" text-anchor="middle">ramp low to high: ${rng}</text>`;
+  }
+  el.innerHTML = s + '</svg>';
+}
+function renderCost(X) {
+  const M = X.M; chevron(M);
+  const u = M.unit[S.scen], r = M.ramp[S.scen], T = M.T, orig = S.cmode === 'flat', mo = T + r;
+  const lines = [
+    ['Subscriptions', 'Sourcing', 'subscriptions ÷ hires per month', M.sub, orig ? mo : T],
+    ['Hiring process', 'Sourcing', orig ? 'avg process cost ÷ time to hire' : 'avg process cost, once', orig ? M.procAvg / T : M.procAvg, orig ? mo : 1],
+    ['Onboarding', 'Onboarding', 'HR partner day rate × onboarding hours', M.onb, orig ? mo : 1],
+    ['Department cost (lost productivity)', 'Learning and ramp-up', "new hire's monthly pay", M.payData, orig ? mo : r],
+    ['Learning and development', 'Learning and ramp-up', 'coach time × share of ramp in learning sessions', M.lnd, orig ? mo : r]];
+  $('cbk').innerHTML = `<table style="margin-top:8px"><thead><tr><th>Component</th><th class="l">Stage</th><th class="l">Formula</th><th>Amount</th><th>× months</th><th>Contribution</th></tr></thead><tbody>` +
+    lines.map(l => `<tr><td>${l[0]}</td><td class="l">${l[1]}</td><td class="l" style="color:var(--ink2)">${l[2]}</td><td class="m">${money(l[3])}</td><td class="m">${l[4] === 1 ? 'once' : f1(l[4])}</td><td class="m">${money(l[3] * l[4])}</td></tr>`).join('') +
+    `<tr class="tot"><td>Cost to replace one</td><td></td><td class="l">${orig ? 'monthly total × (time to hire + ramp)' : 'sum of the stage costs'}</td><td class="m">${orig ? money(u.M) + ' / mo' : ''}</td><td class="m">${orig ? f1(mo) : ''}</td><td class="m">${money(u.total)}</td></tr></tbody></table>` +
+    `<p class="note">Based on ${M.nBase} replacements${M.baseIsSlice ? '' : ' (the slice has fewer than 3, so the whole company in the window is used)'}. Benefits are left out. Same figure in ${S.ccy === 'RC' ? 'local currency: LC ' + fN(u.total) : 'reference currency: RC ' + fN(u.total / S.fx)}.</p>`;
+  document.querySelectorAll('#cin [data-ph]').forEach(inp => { const k = inp.dataset.ph; const v = k === 'H' ? M.Hdata : k === 'T' ? M.tthData : M.evData[+k.slice(2)]; inp.placeholder = 'data ' + f1(v); });
+  const J = X.Pw.filter(p => p.join);
+  $('lvl').innerHTML = `<table><thead><tr><th>Level</th><th>Replaced</th><th>Avg process cost</th><th>Avg new-hire pay</th><th>Avg leaver pay</th><th>(process + new pay) ÷ leaver pay</th><th>Change over leaver pay</th><th>Adding new-hire pay over the ramp</th></tr></thead><tbody>` +
+    ['lo', 'eq', 'hi'].map(k => { const rr = J.filter(p => lvlOf(p) === k), pc = mean(rr.map(p => M.procOf(p.ev))), np = mean(rr.map(p => p.pay)), lp = mean(rr.map(p => p.L.pay)), q = (pc + np) / lp, q2 = (pc + np * r) / lp; return `<tr><td>${LVL[k]}</td><td>${dr(rr.length, LVL[k], rr.map(p => p.L))}</td><td class="m">${money(pc)}</td><td class="m">${money(np)}</td><td class="m">${money(lp)}</td><td class="m">${ok(q) ? q.toFixed(2) + '×' : '–'}</td><td class="m ${gcls(q - 1)}">${fS(q - 1)}</td><td class="m">${ok(q2) ? q2.toFixed(1) + '× leaver pay' : '–'}</td></tr>`; }).join('') + '</tbody></table>';
+}
+
+function renderRoll(X) {
+  const M = X.M, L = X.Lw, unit = M.unit[S.scen].total;
+  const groups = S.roll === 'dept' ? DIDX.map(d => [D.depts[d], slTeams().filter(t => D.teams[t][1] === d)]).filter(g => g[1].length) : slTeams().map(t => [D.teams[t][0] + ' · ' + D.depts[D.teams[t][1]].split(' ')[0], [t]]);
+  const rows = groups.map(([nm, ts]) => {
+    const r = L.filter(l => ts.includes(l.team)); let hc = 0;
+    for (let m = S.w0; m <= S.w1; m++) ts.forEach(t => { hc += D.snap[t][m]; });
+    hc /= X.nW;
+    const cost = M.costOf(r), pay = sum(r.map(l => l.pay));
+    return { nm, r, n: r.length, hc, to: hc ? r.length / hc : NaN, cost, ph: hc ? cost / hc : NaN, pay, ex: pay ? (cost - pay) / pay : NaN };
+  });
+  const k = S.rsort, dir = S.rdir;
+  rows.sort((a, b) => { const va = a[k], vb = b[k]; if (k === 'nm') return dir * String(va).localeCompare(String(vb)); return dir * ((ok(va) ? va : -Infinity) - (ok(vb) ? vb : -Infinity)); });
+  const th = (key, lab, l) => `<th class="sortable${l ? ' l' : ''}" data-sort="${key}" tabindex="0" aria-sort="${S.rsort === key ? (S.rdir > 0 ? 'ascending' : 'descending') : 'none'}">${lab}</th>`;
+  const T = { n: sum(rows.map(r => r.n)), hc: sum(rows.map(r => r.hc)), cost: sum(rows.map(r => r.cost)), pay: sum(rows.map(r => r.pay)) };
+  $('rt').innerHTML = `<table><thead><tr>${th('nm', S.roll === 'dept' ? 'Department' : 'Team', true)}${th('n', 'Leavers')}${th('hc', 'Avg headcount')}${th('to', 'Leavers ÷ avg headcount')}${th('cost', 'Cost · ' + (S.ccy === 'RC' ? 'RC' : 'LC'))}${th('ph', 'Cost per head')}${th('pay', "Leavers' monthly fixed pay")}${th('ex', 'Additional-cost multiple')}</tr></thead><tbody>` +
+    rows.map(r => `<tr><td class="l">${esc(r.nm)}</td><td>${dr(r.n, 'Leavers · ' + r.nm, r.r)}</td><td class="m">${fN(r.hc)}</td><td class="m">${fP(r.to)}</td><td class="m">${money(r.cost)}</td><td class="m">${money(r.ph)}</td><td class="m">${money(r.pay)}</td><td class="m">${ok(r.ex) ? (r.ex * 100).toFixed(0) + '%' : '–'}</td></tr>`).join('') +
+    `<tr class="tot"><td class="l">Total</td><td>${dr(T.n, 'All leavers in the roll-up', L)}</td><td class="m">${fN(T.hc)}</td><td class="m">${fP(T.hc ? T.n / T.hc : NaN)}</td><td class="m">${money(T.cost)}</td><td class="m">${money(T.hc ? T.cost / T.hc : NaN)}</td><td class="m">${money(T.pay)}</td><td class="m">${T.pay ? ((T.cost - T.pay) / T.pay * 100).toFixed(0) + '%' : '–'}</td></tr></tbody></table>` +
+    `<p class="note">Additional-cost multiple = (replacement cost − the leavers' monthly fixed pay) ÷ that pay. Click a column heading to sort.</p>`;
+  const open = PR.filter(p => !p.join && inSl(p.L.team)), openCost = S.costing === 'unit' ? unit * open.length : sum(open.map(p => M.perLeaver(p.L)));
+  let hr = 0; slTeams().forEach(t => { for (let m = S.w0; m <= S.w1; m++) hr += JREP[t][m]; });
+  const Hr = hr / X.nW;
+  $('rk').innerHTML = `<div class="kpi hi"><span>Attrition cost in the window</span><b>${money(T.cost)}</b><i>${T.n} leavers · ${S.costing === 'unit' ? 'unit cost ' + money(unit) : 'each leaver costed'}</i></div>` +
+    `<div class="kpi"><span>Open replacement requisitions</span><b>${money(openCost)}</b><i>${dr(open.length, 'Open requisitions at Oct-26', open.map(p => p.L))} seats still to fill at Oct-26 × cost to replace</i></div>` +
+    `<div class="kpi"><span>Monthly run-rate</span><b>${money(Hr * unit)}</b><i>${f1(Hr)} replacement hires a month × ${money(unit)}</i></div>` +
+    `<div class="kpi"><span>Cost against payroll lost</span><b>${T.pay ? ((T.cost - T.pay) / T.pay * 100).toFixed(0) + '%' : '–'}</b><i>above the leavers' monthly fixed pay</i></div>`;
+}
+
+function raiseOf(cells, g, r) {
+  if (S.rx === 'manual') { const v = parseFloat(S.man[g + '_' + r]); return ok(v) ? v / 100 : 0; }
+  const top = cells.top[g]; if (!ok(top)) return NaN;
+  return Math.max(0, top - S.delta[g] / 100 * r);
+}
+function renderRaise(X, keepGrid) {
+  const L = X.Lw, cur = CUR.filter(e => inSl(e.team));
+  const cells = { c: {}, top: [] };
+  for (let g = 0; g < 6; g++) {
+    const gl = L.filter(l => l.grade === g && discOk(l));
+    cells.top[g] = gap(gl).gap;
+    for (let r = 0; r < 4; r++) {
+      const e = cur.filter(x => x.grade === g && x.rank === r), lv = L.filter(l => l.grade === g && l.rank === r), dl = lv.filter(discOk);
+      const pay = mean(e.map(x => x.pay)), og = gap(dl);
+      cells.c[g + '_' + r] = { e, n: e.length, pay, min: e.length ? Math.min(...e.map(x => x.pay)) : NaN, max: e.length ? Math.max(...e.map(x => x.pay)) : NaN, exp: mean(e.map(x => x.exp)), lv, dl, og };
+    }
+  }
+  if (!keepGrid) {
+    let h = `<div class="rg"><div class="rh">Grade · scale point</div>${RANK_NAME.map(r => `<div class="rh">${r}</div>`).join('')}`;
+    for (let g = 0; g < 6; g++) {
+      h += `<div class="gh"><b>${D.grades[g]}</b><span>scale ${money(D.scale[g])}</span><span>grade gap ${fS(cells.top[g])}</span></div>`;
+      for (let r = 0; r < 4; r++) {
+        const c = cells.c[g + '_' + r], rv = raiseOf(cells, g, r);
+        h += `<div class="cell${c.n ? '' : ' nd'}"><div class="r1"><span>${RANKS[r]} · ${c.n} staff</span><b>${money(c.pay)}</b></div><div>${money(c.min)} – ${money(c.max)} · ${f1(c.exp)} yrs</div><div class="r1"><span>leavers ${dr(c.lv.length, D.grades[g] + ' ' + RANKS[r] + ' leavers', c.lv)} · offers ${c.dl.length}</span><span class="gp ${gcls(c.og.gap)}">${c.og.n ? fS(c.og.gap) : '–'}</span></div><div class="rset"><span>Raise</span>${S.rx === 'manual' ? `<input class="num" type="number" step="0.5" min="0" max="200" data-man="${g}_${r}" value="${esc(S.man[g + '_' + r] != null ? S.man[g + '_' + r] : '')}" placeholder="0" aria-label="Raise % for ${D.grades[g]} ${RANKS[r]}">` : `<b>${ok(rv) ? fP(rv) : 'no data'}</b>`}</div></div>`;
+      }
+    }
+    $('rgrid').innerHTML = h + `</div><p class="note">Offers ${S.inclF ? 'of both types' : 'from competitors only'} (switch under "Why they leave"); pay basis: ${S.basis} pay. Cell gap = (avg offer − avg pay) ÷ avg pay for that cell's leavers; grade gap uses all ranks.</p>`;
+  }
+  let mcost = 0, staff = 0;
+  for (let g = 0; g < 6; g++) for (let r = 0; r < 4; r++) { const c = cells.c[g + '_' + r], rv = raiseOf(cells, g, r); if (ok(rv) && c.n) { mcost += sum(c.e.map(x => x.pay)) * rv; if (rv > 0) staff += c.n; } }
+  const pmRate = L.filter(l => l.cat !== 'O').length * 12 / X.nW, unit = X.M.unit[S.scen].total, avoided = pmRate * S.keep / 100 * unit;
+  $('rout').innerHTML = `<div class="kpi"><span>Raise cost · monthly payroll</span><b>${money(mcost)}</b><i>${staff} current staff get a raise</i></div><div class="kpi"><span>Raise cost · a year</span><b>${money(mcost * 12)}</b><i>monthly × 12</i></div>` +
+    `<div class="kpi"><span>Replacement cost avoided · a year</span><b>${money(avoided)}</b><i>${S.keep}% of ${f1(pmRate)} pay-motivated leavers a year × ${money(unit)}</i></div>` +
+    `<div class="kpi hi"><span>Avoided minus raise cost</span><b>${money(avoided - mcost * 12)}</b><i>a year, on these invented numbers</i></div>`;
+  const nt = NT.filter(l => inSl(l.team));
+  $('ont').innerHTML = `<table><thead><tr><th>Id</th><th class="l">Team</th><th>Grade · rank</th><th>Fixed pay</th><th>Bonus rate</th><th>Offer</th><th>Gap on fixed</th><th>Raise needed</th><th>Proposed raise</th><th>Gap left · without bonus</th><th>Gap left · with bonus</th></tr></thead><tbody>` +
+    (nt.length ? nt.map(l => { const o = l.offer, b = l.rate, need = o - l.pay * (1 + b), rv = raiseOf(cells, l.grade, l.rank), r = ok(rv) ? rv : 0, g1 = o - l.pay * (1 + r), g2 = o - l.pay * (1 + r) * (1 + b); return `<tr><td class="m">${l.id}</td><td class="l">${esc(D.teams[l.team][0])}</td><td>${D.grades[l.grade]} · ${RANKS[l.rank]}</td><td class="m">${money(l.pay)}</td><td class="m">${fP(b, 0)}</td><td class="m">${money(o)} <span class="tag ${l.cat === 'F' ? 'f' : ''}">${l.cat === 'F' ? 'remote' : 'competitor'}</span></td><td class="m ${gcls((o - l.pay) / l.pay)}">${fS((o - l.pay) / l.pay)}</td><td class="m">${money(need)}</td><td class="m">${ok(rv) ? fP(r) + ' · ' + money(l.pay * r) : 'no data'}</td><td class="m ${gcls(g1)}">${money(g1)}</td><td class="m ${gcls(g2)}">${money(g2)}</td></tr>`; }).join('') : '<tr><td colspan="11" class="l">No one serving notice in this slice.</td></tr>') +
+    `</tbody></table><p class="note">Raise needed = offer − fixed pay × (1 + bonus rate). Gaps left are monthly; a positive figure means the offer is still higher.</p>`;
+}
+
+function renderControls() {
+  const seg = (key, opts, lab) => `<div class="grp">${lab ? `<span class="lbl">${lab}</span>` : ''}<div class="seg" role="group" aria-label="${esc(lab || key)}">${opts.map(([v, t]) => `<button type="button" data-set="${key}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
+  const ico = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>';
+  $('flt').innerHTML =
+    `<div class="grp"><span class="lbl">Window</span><div class="seg" role="group" aria-label="Window presets"><button type="button" data-win="0,${LAST}">All</button><button type="button" data-win="0,11">2024</button><button type="button" data-win="12,23">2025</button><button type="button" data-win="24,${LAST}">2026 YTD</button><button type="button" data-win="${LAST - 11},${LAST}">Last 12 mo</button></div><input class="mon" type="month" id="w0" min="${mv(0)}" max="${mv(LAST)}" aria-label="Window start"><span class="lbl">to</span><input class="mon" type="month" id="w1" min="${mv(0)}" max="${mv(LAST)}" aria-label="Window end"></div>` +
+    seg('dept', [[-1, 'Whole company']].concat(D.depts.map((d, i) => [i, d])), 'Slice') +
+    `<div class="pick"><button type="button" id="tpb" aria-expanded="false" aria-controls="tpp">Teams: All ▾</button><div class="pop" id="tpp" hidden><div class="sbox">${ico}<input id="tpq" type="search" placeholder="Find a team" aria-label="Find a team"></div><div id="tpl">${D.depts.map((d, di) => `<div class="tpg" data-d="${di}"><div class="ph">${esc(d)}</div>${D.teams.map((t, i) => t[1] === di ? `<label data-n="${esc(t[0].toLowerCase())}"><input type="checkbox" value="${i}"> ${esc(t[0])}</label>` : '').join('')}</div>`).join('')}</div><div class="pa"><button type="button" class="btn" id="tpc">Clear</button><button type="button" class="btn" id="tpd">Done</button></div></div></div>` +
+    seg('ccy', [['LC', 'LC'], ['RC', 'RC']], 'Currency') +
+    `<label class="fxw">1 RC = <input class="num" type="number" id="fx" min="1" step="1" aria-label="LC per RC"> LC</label>`;
+  $('c-turn').innerHTML = seg('tdef', [['sum', TDEF.sum], ['avg', TDEF.avg], ['run', TDEF.run]], 'Measure') +
+    `<label class="toggle"><input type="checkbox" id="fc"> Forecast</label>` + seg('fh', [[2, 'to Dec-26'], [12, 'a year ahead']], 'Horizon');
+  $('c-bonus').innerHTML = seg('slices', [[2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6']], 'Slices of the term');
+  $('c-why').innerHTML = seg('rmode', [['primary', 'Primary reason'], ['weighted', 'Weighted multi-reason']], 'Reasons') + seg('basis', [['fixed', 'Fixed pay'], ['total', 'Total pay']], 'Pay basis') +
+    `<label class="toggle"><input type="checkbox" id="inclF"> Include remote offers in combined gaps and raises</label>`;
+  $('c-beta').innerHTML = `<label class="rng">Weight on mentions <input type="range" id="beta" min="0" max="1" step="0.1"> <b class="m" id="betav"></b></label><span class="note" style="margin:0">Score = weight sum × mentions<sup>β</sup>. β = 1 counts every mention in full; β = 0 is the weight sum alone.</span>`;
+  $('c-tth').innerHTML = seg('tth', [['req', 'From requisition open'], ['lwd', "From leaver's last day"]], 'Clock starts');
+  $('c-cost').innerHTML = seg('cmode', [['flat', 'A · one monthly cost'], ['stage', 'B · stage-timed']], 'Method') + seg('scen', [['lo', 'Low'], ['mid', 'Mid'], ['hi', 'High']], 'Ramp');
+  $('c-roll').innerHTML = seg('roll', [['dept', 'Department'], ['team', 'Team']], 'Group by') + seg('costing', [['unit', 'One unit cost'], ['leaver', 'Each leaver']], 'Costing') + seg('scen', [['lo', 'Low'], ['mid', 'Mid'], ['hi', 'High']], 'Ramp');
+  $('c-raise').innerHTML = seg('rx', [['rule', 'Matrix rule'], ['manual', 'Pick per cell']], 'Raises') + `<label class="rng">Share of pay-motivated leavers kept <input type="range" id="keep" min="0" max="100" step="5"> <b class="m" id="keepv"></b></label>`;
+}
+function syncControls() {
+  document.querySelectorAll('[data-set]').forEach(b => { const v = S[b.dataset.set]; b.setAttribute('aria-pressed', String(String(v) === b.dataset.v)); });
+  document.querySelectorAll('[data-win]').forEach(b => { const [a, c] = b.dataset.win.split(',').map(Number); b.setAttribute('aria-pressed', String(a === S.w0 && c === S.w1)); });
+  $('w0').value = mv(S.w0); $('w1').value = mv(S.w1);
+  if (document.activeElement !== $('fx')) $('fx').value = S.fx;
+  $('fc').checked = S.fc; $('inclF').checked = S.inclF;
+  $('beta').value = S.beta; $('betav').textContent = S.beta.toFixed(1);
+  $('keep').value = S.keep; $('keepv').textContent = S.keep + '%';
+  document.querySelectorAll('[data-set="fh"]').forEach(b => { b.disabled = !S.fc; });
+  document.querySelectorAll('#tpl input').forEach(c => { c.checked = S.teams.includes(+c.value); });
+  document.querySelectorAll('#tpl .tpg').forEach(g => { g.hidden = S.dept >= 0 && +g.dataset.d !== S.dept; });
+  $('tpb').textContent = 'Teams: ' + (S.teams.length ? S.teams.length + ' selected' : 'All') + ' ▾';
+}
+function renderBandEditor() {
+  $('be').innerHTML = `<table class="ed"><thead><tr><th>Band name</th><th>From (yrs)</th><th>Below (yrs)</th><th>Rank</th><th class="l">Tier</th><th></th></tr></thead><tbody>` +
+    S.bands.map((b, i) => `<tr><td><input class="num nm" type="text" data-band="${i}:0" value="${esc(b[0])}" aria-label="Band name"></td><td><input class="num" type="number" step="0.5" min="0" data-band="${i}:1" value="${b[1]}" aria-label="Lower bound"></td><td><input class="num" type="number" step="0.5" min="0" data-band="${i}:2" value="${b[2]}" aria-label="Upper bound"></td><td><input class="num" type="number" step="1" min="1" data-band="${i}:3" value="${b[3]}" aria-label="Rank"></td><td class="l"><div class="seg" role="group" aria-label="Tier">${TIER_KEYS.map(t => `<button type="button" data-tier="${i}:${t}" aria-pressed="${b[4] === t}">${TIERS[t]}</button>`).join('')}</div></td><td><button type="button" class="xbtn" data-bdel="${i}" aria-label="Remove band" ${S.bands.length < 2 ? 'disabled' : ''}>×</button></td></tr>`).join('') + '</tbody></table>';
+}
+function renderCostInputs() {
+  const c = S.c, f = (path, lab, step, sm, ph) => { const v = path.split('.').reduce((o, k) => o == null ? null : o[k], c); return `<label><span>${lab}${sm ? `<small>${sm}</small>` : ''}</span><input class="num" type="number" min="0" step="${step}" data-c="${path}" value="${v == null ? '' : v}"${ph ? ` data-ph="${ph}"` : ''}></label>`; };
+  $('cin').innerHTML =
+    `<fieldset><legend>Monthly pay of the people involved (LC)</legend>${f('pay.recruiter', 'Recruiter', 10)}${f('pay.lm', 'Line manager', 10, 'interviews')}${f('pay.slm', 'Second-line manager', 10, 'interviews')}${f('pay.head', 'Head of department', 10, 'interviews')}${f('pay.approver', 'Senior approver', 10)}${f('pay.offers', 'HR operations', 10, 'offers')}${f('pay.partner', 'HR business partner', 10, 'onboarding')}${f('pay.coach', 'Learning coach', 10)}</fieldset>` +
+    `<fieldset><legend>Minutes per event</legend>${f('min.screen', 'Screening', 5)}${f('min.assess', 'Assessment', 5)}${f('min.interview', 'Interview', 5, 'each of three interviewers')}${f('min.approval', 'Approval', 5)}${f('min.offer', 'Offer', 5)}<legend style="margin-top:8px">Events per hire</legend>${f('ev.0', 'Screenings', 1, '', 'ev0')}${f('ev.1', 'Assessments', 1, '', 'ev1')}${f('ev.2', 'Interviews', 1, '', 'ev2')}${f('ev.3', 'Approvals', 1, '', 'ev3')}${f('ev.4', 'Offers', 1, '', 'ev4')}</fieldset>` +
+    `<fieldset><legend>Working time and sourcing</legend>${f('D', 'Working days a month', 1)}${f('h', 'Working hours a day', 0.5)}${f('subs', 'Sourcing subscriptions a month (LC)', 100, 'job boards and recruiter seats')}${f('H', 'Hires a month', 0.1, 'all hires, whole company', 'H')}${f('T', 'Time to hire (months)', 0.1, '', 'T')}</fieldset>` +
+    `<fieldset><legend>Onboarding and ramp-up</legend>${f('onb', 'Onboarding hours per joiner', 1)}${f('trainH', 'Learning-session hours a month', 1)}${f('trainShare', 'Share of the ramp in sessions (%)', 5)}${f('rampLo', 'Ramp-up months · low', 0.5)}${f('rampHi', 'Ramp-up months · high', 0.5)}</fieldset>`;
+}
+function renderDelta() {
+  $('dl').innerHTML = S.rx === 'rule' ? `<div class="box"><h3>Step down per rank (δ, percentage points)</h3><div class="ctl" style="margin:0">${D.grades.map((g, i) => `<label class="fxw">${g} <input class="num" style="width:64px" type="number" min="0" step="0.5" data-delta="${i}" value="${S.delta[i]}"></label>`).join('')}</div><p class="note">Raise for rank R1 = the grade's gap; each rank below gets δ less. The default steps narrow for higher grades.</p></div>` : '';
+}
+
+let X = null;
+function render(opts) {
+  opts = opts || {};
+  X = ctx();
+  renderHead(X); renderTurn(X); renderWho(X); renderWhy(X); renderTth(X); renderCost(X); renderRoll(X); renderRaise(X, opts.keepGrid);
+  syncControls();
+}
+function charts() { if (!X) return; trChart(X); jlChart(X); chevron(X.M); }
+
+function about() {
+  $('about').innerHTML = `<p><b>This page re-creates, on invented numbers, an attrition-costing method first built by hand in Excel and PowerPoint in 2023. The method is Athar Karim's own design, built alone.</b> The company, its teams, people, pay, offers and cost rates are all made up by a seeded generator; ids such as L-0412 stand in for people. Nothing on this page is a finding about any real organisation, and the patterns in the invented data are not results.</p>
+<p>The page shows whether people leave faster than the company hires, who leaves, why, how long a seat stays empty, and what each replacement costs, so that a raise can be weighed against the cost it would avoid.</p>
+<dl>
+<dt>Headcount and turnover</dt><dd>Monthly headcount = people on the month's snapshot − that month's leavers. Monthly turnover = leavers ÷ headcount. Method A: annual rate = sum of the monthly rates. Method B: the period's leavers ÷ the average snapshot. Method C: the run-rate scales the months so far up to twelve.</dd>
+<dt>Forecast</dt><dd>Simple exponential smoothing on monthly leavers and joiners: each new month nudges the level by a share α of the surprise; α is picked by the smallest one-step-ahead error. Headcount rolls forward, the monthly rates are rebuilt, and the band widens with the horizon.</dd>
+<dt>Experience bands</dt><dd>Total experience = experience before joining + tenure (join date to last day). A person sits in the first band where from ≤ value &lt; below. The default bands run 0–2, 2–4, 4–7, 7–10 and 10+ years. Each band has a rank and a tier (entry, mid, senior); the tier scales the ramp-up when each leaver is costed separately (entry 1.25×, mid 1×, senior 0.8×).</dd>
+<dt>Retention bonus</dt><dd>A deferred share of pay, forfeited on leaving before the lock-in term ends. Term left = (term − months served) ÷ term, cut into equal slices.</dd>
+<dt>Pay gap</dt><dd>Pay-motivated leavers are split by the kind of offer: a competitor's or a remote employer's. All amounts are held in LC; the reference currency (RC) switch only changes the display, at the rate in the filter bar. Gap = (average offer − average pay) ÷ average pay, over leavers who disclosed an offer. Total pay = fixed pay + bonus + allowances + periodic bonuses, all monthly.</dd>
+<dt>Weighted reasons</dt><dd>Each leaver gives up to three reasons with weights that add to one. Score = weight sum × mentions<sup>β</sup>; share = score ÷ all scores.</dd>
+<dt>Time to hire and level</dt><dd>Months from the requisition's open date (or the leaver's last day) to the replacement's join date. Replacement level compares the two band ranks: lower, equal or higher.</dd>
+<dt>Activity cost</dt><dd><code>monthly pay ÷ working days × minutes ÷ (hours a day × 60)</code>: a person's day rate, scaled by how much of a day the activity takes. Interviews count three interviewers.</dd>
+<dt>Cost to replace one</dt><dd>Method A: subscriptions ÷ hires a month, process cost ÷ time to hire, onboarding, the new hire's pay and coaching time are added into one monthly cost, then multiplied by (time to hire + ramp-up). Method B (stage-timed) charges each line only over its own stage. Benefits are left out.</dd>
+<dt>Roll-up</dt><dd>Group cost = cost to replace one × leavers (or the sum of each leaver's own cost). Additional-cost multiple = (cost − leavers' monthly fixed pay) ÷ that pay. Open requisitions and the hiring pace give the cost still to come and the monthly run-rate.</dd>
+<dt>Raise matrix</dt><dd>Top rank gets the grade's measured gap; each rank below gets δ less. Raise cost = staff pay × raise. Avoided cost = share of pay-motivated leavers kept × leavers a year × cost to replace one.</dd>
+</dl>
+<p class="note">Your theme, filters and inputs are remembered in this browser only. Nothing is sent anywhere.</p>`;
+}
+
+function setVal(k, v) {
+  const d = DEF()[k];
+  if (typeof d === 'number') v = Number(v); else if (typeof d === 'boolean') v = v === 'true' || v === true;
+  S[k] = v;
+  if (k === 'dept' && S.dept >= 0) S.teams = S.teams.filter(t => D.teams[t][1] === S.dept);
+  save();
+  if (k === 'rx') renderDelta();
+  render();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-sort]');
+  if (!t) { if (!e.target.closest('.pick')) closePick(); return; }
+  if (t.dataset.set) { setVal(t.dataset.set, t.dataset.v); return; }
+  if (t.dataset.win) { const [a, b] = t.dataset.win.split(',').map(Number); S.w0 = a; S.w1 = b; save(); render(); return; }
+  if (t.dataset.dr) { openDrill(t.dataset.dr); return; }
+  if (t.dataset.sort) { const k = t.dataset.sort; if (S.rsort === k) S.rdir = -S.rdir; else { S.rsort = k; S.rdir = k === 'nm' ? 1 : -1; } save(); render({ keepGrid: true }); return; }
+  if (t.dataset.tier) { const [i, v] = t.dataset.tier.split(':'); S.bands[+i][4] = v; save(); renderBandEditor(); render(); return; }
+  if (t.dataset.bdel) { if (S.bands.length > 1) { S.bands.splice(+t.dataset.bdel, 1); save(); renderBandEditor(); render(); } return; }
+  if (!t.closest('.pick')) closePick();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeDrill(); closePick(); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.sort) { e.preventDefault(); e.target.click(); }
+});
+$('badd').addEventListener('click', () => { const mx = Math.max(0, ...S.bands.map(b => b[2])), rk = Math.max(0, ...S.bands.map(b => b[3])); S.bands.push(['New band', mx, mx + 5, rk + 1, 'S']); save(); renderBandEditor(); render(); });
+$('breset').addEventListener('click', () => { S.bands = DEF_BANDS.map(b => b.slice()); save(); renderBandEditor(); render(); });
+$('creset').addEventListener('click', () => { S.c = DEF_COST(); save(); renderCostInputs(); render(); });
+document.addEventListener('input', e => {
+  const t = e.target, ds = t.dataset || {};
+  if (ds.band) { const [i, f] = ds.band.split(':').map(Number); if (f === 0) S.bands[i][0] = t.value.slice(0, 40); else { const v = parseFloat(t.value); if (!ok(v) || v < 0) return; S.bands[i][f] = f === 3 ? Math.round(v) : v; } save(); render(); return; }
+  if (ds.c) { const v = t.value.trim() === '' ? null : parseFloat(t.value), path = ds.c.split('.'), nullable = ds.ph != null; if (v === null && !nullable) return; if (v !== null && (!ok(v) || v < 0)) return; if (['D', 'h', 'H', 'T'].includes(path[0]) && v !== null && v <= 0) return; let o = S.c; for (let i = 0; i < path.length - 1; i++) o = o[path[i]]; o[path[path.length - 1]] = v; save(); render({ keepGrid: S.rx === 'manual' }); return; }
+  if (ds.delta) { const v = parseFloat(t.value); if (!ok(v) || v < 0) return; S.delta[+ds.delta] = v; save(); render(); return; }
+  if (ds.man) { const v = t.value.trim(); if (v === '') delete S.man[ds.man]; else if (ok(parseFloat(v))) S.man[ds.man] = parseFloat(v); save(); render({ keepGrid: true }); return; }
+  if (t.id === 'fx') { const v = parseFloat(t.value); if (ok(v) && v > 0) { S.fx = v; save(); render({ keepGrid: S.rx === 'manual' }); } return; }
+  if (t.id === 'beta') { S.beta = parseFloat(t.value); save(); render({ keepGrid: S.rx === 'manual' }); return; }
+  if (t.id === 'keep') { S.keep = parseFloat(t.value); save(); render({ keepGrid: true }); return; }
+  if (t.id === 'tpq') { const q = t.value.trim().toLowerCase(); document.querySelectorAll('#tpl label').forEach(l => { l.hidden = q && !l.dataset.n.includes(q); }); return; }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'w0' || t.id === 'w1') { if (!t.value) { syncControls(); return; } let v = mi(t.value + '-01'); v = Math.max(0, Math.min(LAST, v)); if (t.id === 'w0') S.w0 = v; else S.w1 = v; if (S.w0 > S.w1) { const a = S.w0; S.w0 = S.w1; S.w1 = a; } save(); render(); return; }
+  if (t.id === 'fc') { S.fc = t.checked; save(); render({ keepGrid: S.rx === 'manual' }); return; }
+  if (t.id === 'inclF') { S.inclF = t.checked; save(); render(); return; }
+  if (t.closest && t.closest('#tpl')) { const v = +t.value; S.teams = t.checked ? S.teams.concat(v).filter((x, i, a) => a.indexOf(x) === i) : S.teams.filter(x => x !== v); save(); render(); return; }
+});
+function closePick() { const p = $('tpp'); if (p && !p.hidden) { p.hidden = true; $('tpb').setAttribute('aria-expanded', 'false'); } }
+$('flt').addEventListener('click', e => {
+  if (e.target.id === 'tpb') { const p = $('tpp'); p.hidden = !p.hidden; $('tpb').setAttribute('aria-expanded', String(!p.hidden)); if (!p.hidden) $('tpq').focus(); e.stopPropagation(); }
+  if (e.target.id === 'tpc') { S.teams = []; save(); render(); }
+  if (e.target.id === 'tpd') closePick();
+});
+document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { $('bar').classList.remove('open'); $('ftog').setAttribute('aria-expanded', 'false'); }));
+$('ftog').addEventListener('click', () => { const b = $('bar'), o = !b.classList.contains('open'); b.classList.toggle('open', o); $('ftog').setAttribute('aria-expanded', String(o)); });
+
+function openDrill(k) {
+  const d = DR[k]; if (!d) return;
+  const rows = d.rows.slice().sort((a, b) => a.leave < b.leave ? -1 : 1);
+  $('dtt').textContent = d.title;
+  $('dts').textContent = rows.length + ' invented leaver rows · ' + sliceLbl() + ' · ' + winLbl();
+  $('dbd').innerHTML = `<table><thead><tr><th>Id</th><th class="l">Team</th><th>Grade · rank</th><th class="l">Band</th><th>Total exp.</th><th>Tenure</th><th>Last day</th><th class="l">Category</th><th class="l">Detail</th><th class="l">Bonus</th><th>Offer</th><th class="l">Replaced by</th></tr></thead><tbody>` +
+    rows.slice(0, 400).map(l => `<tr><td class="m">${l.id}</td><td class="l">${esc(D.teams[l.team][0])}</td><td>${D.grades[l.grade]} · ${RANKS[l.rank]}</td><td class="l">${esc(bName(bandIdx(l.tot)))}</td><td class="m">${f1(l.tot)}</td><td class="m">${f1(l.ten)}</td><td class="m">${l.leave}</td><td class="l">${l.cat === 'O' ? esc(D.subs[l.sub]) : CAT[l.cat]}</td><td class="l">${esc(l.det)}</td><td class="l">${l.bstat === 'signed' ? l.plan + '-mo plan, ' + f1(l.served) + ' mo served' : l.bstat === 'complete' ? 'term served' : l.bstat}</td><td class="m">${l.disc && l.offer ? money(l.offer) : '–'}</td><td class="l m">${l.pair ? (l.pair.join ? l.pair.id + ' · ' + l.pair.join : 'open requisition') : 'not replaced'}</td></tr>`).join('') + '</tbody></table>';
+  $('drill').hidden = false; document.body.style.overflow = 'hidden';
+  $('drill').querySelector('aside').focus();
+}
+function closeDrill() { if ($('drill').hidden) return; $('drill').hidden = true; document.body.style.overflow = ''; }
+$('dcl').addEventListener('click', closeDrill);
+$('drill').querySelector('.bk').addEventListener('click', closeDrill);
+
+const tip = $('tip');
+function showTip(t, ev) { const parts = t.split('|'); tip.innerHTML = '<b>' + esc(parts[0]) + '</b>' + parts.slice(1).map(p => '<div>' + esc(p) + '</div>').join(''); tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX + 14, y = ev.clientY - h - 10; if (x + w > window.innerWidth - 8) x = ev.clientX - w - 14; if (y < 8) y = ev.clientY + 16; tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, Math.min(y, window.innerHeight - h - 8)) + 'px'; }
+document.addEventListener('pointermove', e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t) showTip(t.getAttribute('data-tip'), e); else if (!tip.hidden) tip.hidden = true; });
+document.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t && e.pointerType !== 'mouse') showTip(t.getAttribute('data-tip'), e); });
+window.addEventListener('scroll', () => { if (!tip.hidden) tip.hidden = true; }, { passive: true });
+let rz = null, lastW = window.innerWidth;
+window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; charts(); } }, 150); });
+
+renderControls(); renderBandEditor(); renderCostInputs(); renderDelta(); about(); render();
+</script>
+</body></html>

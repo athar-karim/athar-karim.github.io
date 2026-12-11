@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine-box talent grid · demo</title>
+<meta name="description" content="Demo on synthetic data: 200 invented employees placed on a performance by potential grid, with potential scored from weighted factors and a 100-point budget split across the nine boxes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--code:"JetBrains Mono",ui-monospace,Consolas,monospace;--r:18px;--r2:10px;--pill:999px;--hw:800;--ht:-.025em}
+:root{--page:#f4f5f9;--surf:#ffffff;--surf2:#f9fafc;--ink:#131722;--ink2:#4b5266;--ink3:#868da0;--rule:#e6e8ef;--rule2:#eef0f5;--acc:#1e222b;--acchover:#363b47;--accbg:#eceef3;--accbg2:#dde0e8;--acc2:#0e9f8a;--acc2bg:#e0f5f1;--ok:#0e8a6c;--okbg:#e1f4ee;--warn:#b7791f;--warnbg:#fbf0d9;--bad:#d1344b;--badbg:#fbe5e9;--info:#0284c7;--onacc:#ffffff;--s1:#0e9f8a;--s2:#1e222b;--s3:#8c93a6;--s4:#7ad3c6;--s5:#b7791f;--s6:#0284c7;--s7:#c5c9d4;--shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--acc:#eef0f6;--acchover:#ffffff;--accbg:#262a38;--accbg2:#343a4b;--acc2:#4fd6c0;--acc2bg:#12332e;--ok:#4fd6a8;--okbg:#0f3328;--warn:#f0c15a;--warnbg:#3a2e10;--bad:#ff7a8c;--badbg:#4a1622;--info:#5cc0f5;--onacc:#0e1016;--s1:#4fd6c0;--s2:#eef0f6;--s3:#8a91a6;--s4:#2a8f80;--s5:#f0c15a;--s6:#5cc0f5;--s7:#4a5063;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--acc:#eef0f6;--acchover:#ffffff;--accbg:#262a38;--accbg2:#343a4b;--acc2:#4fd6c0;--acc2bg:#12332e;--ok:#4fd6a8;--okbg:#0f3328;--warn:#f0c15a;--warnbg:#3a2e10;--bad:#ff7a8c;--badbg:#4a1622;--info:#5cc0f5;--onacc:#0e1016;--s1:#4fd6c0;--s2:#eef0f6;--s3:#8a91a6;--s4:#2a8f80;--s5:#f0c15a;--s6:#5cc0f5;--s7:#4a5063;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 14.5px/1.5 var(--sans);overflow-x:hidden}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{padding:0 24px}
+table,.m,.kpi b{font-variant-numeric:tabular-nums}
+.hd{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start;justify-content:space-between;padding-top:20px;padding-bottom:10px}
+.hd h1{font-size:30px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.1;margin:0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:0;color:var(--acc);background:var(--accbg);border-radius:var(--pill);padding:2px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.sub{color:var(--ink2);font-size:13.5px;margin:6px 0 0;max-width:900px}
+.hr{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.back{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--rule);background:transparent;border-radius:var(--r2);padding:5px 12px;white-space:nowrap;cursor:pointer}
+.back:hover{border-color:var(--acc)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:var(--r2);overflow:hidden;background:var(--surf);max-width:100%}
+.seg button{border:0;background:none;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--ink2);border-left:1px solid var(--rule);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accbg);color:var(--acc);font-weight:700}
+.lbl{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:40;background:var(--page);border-bottom:1px solid var(--rule);padding-top:8px;padding-bottom:8px}
+.tabs button{border:0;background:none;font-size:13.5px;font-weight:600;color:var(--ink2);padding:6px 13px;border-radius:var(--r2);cursor:pointer;white-space:nowrap}
+.tabs button:hover{background:var(--accbg)}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--onacc)}
+main{padding-top:12px;padding-bottom:24px}
+.pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+h2{font-size:22px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.15;margin:0 0 6px}
+h3{font-size:17px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.2;margin:0 0 8px;color:var(--ink)}
+h4{font-size:13.5px;font-weight:700;margin:12px 0 6px}
+.lead{color:var(--ink2);margin:0 0 10px;max-width:980px;font-size:13.5px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px}
+.box{background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.lay{display:grid;grid-template-columns:310px minmax(0,1fr);gap:12px;align-items:start}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.kpi{background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:11px 15px;min-width:0}
+.kpi span{display:block;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.kpi b{display:block;font-size:26px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.15;margin:2px 0 1px;overflow-wrap:anywhere}
+.kpi i{font-style:normal;font-size:12.5px;color:var(--ink2)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tw.sc{max-height:calc(100vh - 300px);min-height:260px;overflow-y:auto}
+.tw.sc thead th{position:sticky;top:0;background:var(--surf);z-index:2}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-top:1px solid var(--rule);text-align:right;vertical-align:middle;white-space:nowrap}
+th{font-size:11.5px;font-weight:600;color:var(--ink3);border-top:0;border-bottom:1px solid var(--rule)}
+tbody tr:first-child td{border-top:0}
+th:first-child,td:first-child{text-align:left}
+td.l,th.l{text-align:left}
+td.c,th.c{text-align:center}
+td.wr{white-space:normal;min-width:200px;text-align:left}
+tr.tot td{font-weight:700}
+tr.grp td{background:var(--surf2);font-weight:700;text-align:left}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--surf2)}
+tr.row.on td{background:var(--accbg)}
+tr.det>td{background:var(--surf2);white-space:normal;text-align:left;padding:12px 14px}
+tr.det table{background:var(--surf);border-radius:var(--r2)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:var(--pill);padding:1px 9px;color:var(--ink2);background:var(--accbg);white-space:nowrap}
+.tag.t{color:var(--acc2);background:var(--acc2bg)}
+.tag.ok{color:var(--ok);background:var(--okbg)}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.tag.bad{color:var(--bad);background:var(--badbg)}
+.tag.a{color:var(--onacc);background:var(--acc)}
+.note{font-size:13px;color:var(--ink3);margin:8px 0 0}
+.call{font-size:13px;color:var(--ink);background:var(--accbg);border-left:4px solid var(--acc);border-radius:var(--r2);padding:7px 12px;margin:0}
+.warnb{font-size:13px;color:var(--ink);background:var(--warnbg);border-left:4px solid var(--warn);border-radius:var(--r2);padding:7px 12px;margin:8px 0 0}
+.btn{border:1px solid var(--rule);background:transparent;border-radius:var(--r2);padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--acc)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.p:hover{background:var(--acchover);border-color:var(--acchover)}
+.num,.txt{border:1px solid var(--rule);background:var(--surf);border-radius:var(--r2);padding:4px 8px;font-size:13px;min-width:0}
+.num{width:74px;text-align:right}
+.num:focus,.txt:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+.sbox{position:relative;display:flex;align-items:center;flex:1 1 220px;max-width:340px;min-width:0}
+.sbox svg{position:absolute;left:11px;width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.sbox input{width:100%;font-size:13.5px;padding:6px 12px 6px 35px;border:2.5px solid var(--acc);border-radius:var(--r2);background:var(--surf2);color:var(--ink)}
+.sbox input::placeholder{color:var(--ink3);font-style:italic;opacity:1}
+.sbox input:focus{outline:none;box-shadow:0 0 0 3px var(--accbg)}
+.pick{position:relative}
+.pick>button{border:1px solid var(--rule);background:var(--surf);border-radius:var(--r2);padding:5px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.pick>button[aria-expanded="true"]{border-color:var(--acc)}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:60;background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;width:280px;max-width:calc(100vw - 32px)}
+.pop .sbox{max-width:none;margin-bottom:8px}
+.pop .pl{max-height:250px;overflow:auto}
+.pop label{display:flex;gap:8px;align-items:center;padding:3px 2px;font-size:13px;cursor:pointer}
+.pop input[type=checkbox]{accent-color:var(--acc)}
+.pop .pa{display:flex;gap:8px;margin-bottom:8px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:0 8px;align-items:center;padding:3px 0}
+.sl label{font-size:13px;color:var(--ink2);grid-column:1;display:flex;gap:6px;align-items:center;min-width:0}
+.sl label i{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.sl output{font-size:13px;font-weight:700;text-align:right;grid-column:2;grid-row:1 / span 2;font-variant-numeric:tabular-nums}
+.sl input[type=range]{grid-column:1;width:100%;accent-color:var(--acc);margin:0;height:18px}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;color:var(--ink2);padding:3px 0}
+.bar{display:flex;height:10px;min-width:120px;background:var(--rule2);overflow:hidden}
+.bar i{display:block;height:100%}
+.about p{margin:0 0 10px;color:var(--ink2);max-width:1000px}
+.about p b{color:var(--ink)}
+.about dl{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:8px 16px;margin:8px 0 0;font-size:13.5px;max-width:1100px}
+.about dt{font-weight:700}
+.about dd{margin:0;color:var(--ink2)}
+footer{color:var(--ink3);font-size:13px;padding-top:12px;padding-bottom:26px;border-top:1px solid var(--rule)}
+@media (max-width:900px){
+  .lay{grid-template-columns:minmax(0,1fr)}
+  .tw.sc{max-height:none}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .hd h1{font-size:24px}
+  h2{font-size:20px}
+  .kpi b{font-size:22px}
+  .about dl{grid-template-columns:minmax(0,1fr)}
+  .sbox{max-width:none}
+}
+.lay3{display:grid;grid-template-columns:300px minmax(0,1.05fr) minmax(0,1fr);gap:12px;align-items:start}
+.nine{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.nine .ax{font-size:11.5px;font-weight:600;color:var(--ink3);display:flex;align-items:center;justify-content:center;text-align:center}
+.nine .ay{writing-mode:vertical-rl;transform:rotate(180deg);padding:0 2px}
+.cell{border-radius:var(--r2);padding:8px 10px;min-width:0;cursor:pointer;background:var(--surf2);border:2.5px solid transparent;display:flex;flex-direction:column;gap:2px;min-height:118px}
+.cell:hover{border-color:var(--rule)}
+.cell.on{border-color:var(--acc)}
+.cell .cn{font-size:12.5px;font-weight:700;line-height:1.2;display:flex;justify-content:space-between;gap:6px}
+.cell .cn span{font-weight:600;color:var(--ink3);font-size:11.5px;white-space:nowrap}
+.cell .cb{font-size:12.5px;color:var(--ink2)}
+.cell .cb b{font-size:24px;font-weight:var(--hw);letter-spacing:var(--ht);color:var(--ink);line-height:1.1;margin-right:4px}
+.cell .cw{margin-top:auto;font-size:12px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}
+.cell .cw input{width:52px;padding:2px 6px}
+.cell .cw b{color:var(--ink)}
+.cell .cw i{font-style:normal;display:block;width:100%}
+#cuts .sl output,#sliders .sl output{font-size:13px}
+td.ev{white-space:normal;text-align:left;color:var(--ink2);min-width:180px}
+.pd{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pd p{margin:0;font-size:13px;color:var(--ink2)}
+.pd p b{color:var(--ink)}
+.qc{display:flex;flex-wrap:wrap;gap:4px 6px}
+.mini{display:inline-grid;grid-template-columns:repeat(3,22px);gap:2px;vertical-align:middle}
+.mini i{display:flex;align-items:center;justify-content:center;height:18px;font-style:normal;font-size:11px;font-weight:600;color:var(--ink);border-radius:3px}
+@media (max-width:1180px){
+  .lay3{grid-template-columns:300px minmax(0,1fr)}
+  .lay3>.box:last-child{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .lay3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .cell{padding:6px 7px;min-height:132px}
+  .cell .cn{flex-direction:column;gap:0}
+  .cell .cb b{font-size:20px;display:block}
+}
+</style>
+</head><body>
+<header class="wrap hd">
+  <div>
+    <h1>Nine-box talent grid with budget weights <span class="badge">Demo · synthetic data</span></h1>
+    <p class="sub">200 invented employees placed by potential and performance. Potential is scored from weighted, evidence-based factors, not from a manager's impression, and the grid ends in a budget split, not just labels. Click a box to list its people; click a person to see how the score was built.</p>
+  </div>
+  <div class="hr">
+    <div class="seg" role="group" aria-label="Colour theme" id="thm"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
+    <a class="back" href="#about" id="abl">About this demo</a>
+    <a class="back" href="../">Back to the portfolio</a>
+  </div>
+</header>
+<nav class="tabs wrap" aria-label="Views">
+  <button type="button" data-tab="grid">Grid and budget</button>
+  <button type="button" data-tab="depts">Departments</button>
+  <button type="button" data-tab="checks">Borderline and checks</button>
+  <button type="button" data-tab="about">About</button>
+</nav>
+<main class="wrap">
+  <div class="pane" data-pane="grid">
+    <div class="kpis" id="kpis"></div>
+    <div class="lay3">
+      <aside class="box" id="side">
+        <h3>Potential factors</h3>
+        <div class="ctl" id="presets" style="margin-bottom:6px"></div>
+        <div id="sliders"></div>
+        <p class="note" id="wnote"></p>
+        <h3 style="margin-top:14px">Cut-offs</h3>
+        <div id="cuts"></div>
+        <h3 style="margin-top:14px">Budget</h3>
+        <div id="bud"></div>
+        <div class="ctl" style="margin:10px 0 0"><button type="button" class="btn" id="reset">Reset everything</button></div>
+      </aside>
+      <div class="box">
+        <div class="ctl" style="justify-content:space-between"><h3 style="margin:0">Who is where, and what follows them</h3><span id="fteam"></span></div>
+        <div class="nine" id="nine"></div>
+        <div id="splitnote"></div>
+        <p class="call" id="whatif" style="margin-top:10px"></p>
+      </div>
+      <div class="box">
+        <div class="ctl" style="justify-content:space-between;margin-bottom:8px"><h3 id="ptitle" style="margin:0"></h3><button type="button" class="btn" id="pclear">Show everyone</button></div>
+        <p class="lead" id="pact" style="margin-bottom:8px"></p>
+        <div class="ctl" id="pflt"></div>
+        <div class="tw sc" id="ppl"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="depts" hidden>
+    <p class="lead">A department with nobody in the top row, or most of its people in it, is a rating-standard problem before it is a talent finding. Read this before reading any single box.</p>
+    <div class="box"><div class="tw" id="dtab"></div></div>
+  </div>
+
+  <div class="pane" data-pane="checks" hidden>
+    <div class="cols">
+      <div class="box"><h3>Checks before trusting the grid</h3><div class="tw" id="chk"></div></div>
+      <div class="box"><h3>Borderline cases</h3><p class="lead">Someone just under a cut-off is not a different kind of employee from someone just over it. These people sit within two points of a cut-off: review them by hand.</p><div class="tw sc" id="bord" style="max-height:440px"></div></div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="about" hidden>
+    <div class="box about" id="about"></div>
+  </div>
+</main>
+<footer class="wrap">All data on this page is synthetic. <a href="../">Back to the portfolio</a></footer>
+<script type="application/json" id="data">{"meta":{"seed":1409,"cycle":"2026 review cycle"},"depts":[["Platform",3],["Product Engineering",3],["Support",2],["Finance",2],["Sales",2],["People",1]],"teams":[["Cloud Services",0,3],["Reliability",0,2],["Developer Tools",0,2],["Web Apps",1,3],["Mobile Apps",1,2],["Integrations",1,1],["Service Desk",2,2],["Second Line",2,3],["Client Onboarding",2,1],["Accounts",3,2],["Planning",3,3],["New Accounts",4,2],["Renewals",4,1],["Hiring",5,2],["Staff Services",5,1]],"grades":["G1","G2","G3","G4","G5","G6"],"quals":["Secondary school","Diploma","Bachelor's degree","Master's degree or professional qualification"],"cats":[["Clear communication",5],["Craft and judgement",4],["Reliability and follow-through",5],["Working with others",4],["Learning and curiosity",3],["Handling change",3]],"emp":[["E-0001",3,2,8,3,3,3,195,"233112232232341221221322"],["E-0002",14,1,3,2,2,3,134,"453344533354544343443343"],["E-0003",8,1,4,4,3,3,146,"233323534432423333432443"],["E-0004",3,4,12,3,2,2,324,"235454443335433444554244"],["E-0005",11,1,1,2,1,2,118,"343344344434454454545244"],["E-0006",9,0,2,3,2,4,99,"245442543433344434344444"],["E-0007",4,5,17,3,2,4,419,"234434233323323323244334"],["E-0008",6,1,0,3,2,4,139,"442332233233332423433323"],["E-0009",6,5,14,3,2,4,425,"344224332323232333422223"],["E-0010",7,1,2,3,1,3,118,"333344234424434243454344"],["E-0011",12,1,6,2,1,2,118,"343333443335543443444334"],["E-0012",1,1,7,1,2,3,136,"244343433334432324432332"],["E-0013",11,0,0,2,2,4,96,"534343554452333345443334"],["E-0014",6,1,0,4,3,4,152,"334454244453333434433334"],["E-0015",4,0,0,2,3,2,114,"333334434223333434342324"],["E-0016",0,2,7,3,1,3,162,"434345345443334344534433"],["E-0017",1,2,5,4,1,4,163,"534434444443443333345434"],["E-0018",14,5,16,2,3,4,454,"545354444445454555545543"],["E-0019",12,1,3,2,1,1,124,"433333421334334444343332"],["E-0020",6,3,11,3,3,3,258,"213322232233332243122333"],["E-0021",10,4,8,4,3,4,360,"454343454333333424553444"],["E-0022",5,5,15,4,1,4,372,"443442453535444444454353"],["E-0023",13,2,9,3,1,4,167,"222243323243432322322313"],["E-0024",1,0,4,4,1,1,88,"445432334534435433424353"],["E-0025",4,1,4,4,2,2,138,"432222223214332234322233"],["E-0026",8,0,1,2,2,3,99,"354544543333345334444444"],["E-0027",6,5,15,4,1,2,384,"324332333323342342334343"],["E-0028",1,3,8,2,1,2,216,"331323334443433323233334"],["E-0029",6,1,5,3,2,2,139,"112213111223121111121311"],["E-0030",3,2,8,2,2,2,182,"321223222242332222211221"],["E-0031",4,0,0,1,2,3,104,"313222232242334432334223"],["E-0032",1,4,11,3,2,3,308,"233333343233343332233334"],["E-0033",5,1,1,2,3,3,152,"433434232434433333233213"],["E-0034",0,1,4,4,1,3,123,"333534354544344344345343"],["E-0035",3,1,6,4,1,2,125,"334433443442443335443334"],["E-0036",3,0,0,2,1,2,88,"344534424335324442444444"],["E-0037",8,2,8,2,3,5,195,"444453344443435424443434"],["E-0038",1,4,9,3,1,4,293,"323243334334533333233333"],["E-0039",5,0,0,2,2,3,97,"433323233333232243333212"],["E-0040",12,0,2,1,1,3,93,"454543454445334433444443"],["E-0041",4,3,10,2,2,2,240,"213322332332232332432342"],["E-0042",6,2,6,3,3,3,193,"434343543443333333453323"],["E-0043",5,1,5,1,1,2,119,"443443333433233213332443"],["E-0044",1,2,5,2,2,3,183,"344443343433424343434343"],["E-0045",6,2,6,3,3,4,205,"434433424332443343432335"],["E-0046",13,5,11,2,1,3,392,"443433454443444334343453"],["E-0047",9,0,2,1,1,3,90,"322322222312234232222222"],["E-0048",3,3,10,3,1,3,209,"343334422322242234333343"],["E-0049",6,3,7,2,1,4,207,"444454444344544335543454"],["E-0050",4,0,1,3,2,4,98,"323244333334334433243243"],["E-0051",12,1,4,2,1,3,125,"344423353534543244333445"],["E-0052",6,1,2,3,2,1,139,"424332233343533323133433"],["E-0053",5,3,12,3,3,5,263,"544354445554545555445545"],["E-0054",7,3,10,2,1,2,221,"243223322332332133434323"],["E-0055",0,0,3,3,1,3,92,"454344544555435355444445"],["E-0056",3,2,0,3,2,3,185,"354544433442344454424344"],["E-0057",0,4,11,2,2,2,314,"223232234333214223321333"],["E-0058",6,0,3,2,2,3,97,"434542433342544334544444"],["E-0059",4,4,13,2,2,4,312,"424433342344344444344445"],["E-0060",11,1,4,3,2,2,140,"332343434434242233544423"],["E-0061",2,2,4,3,1,2,168,"212311111321212322122121"],["E-0062",14,1,2,3,3,4,151,"443243344234443444434332"],["E-0063",8,2,9,3,2,3,176,"323324343224234333344443"],["E-0064",12,0,2,3,1,2,91,"221332223222413312333322"],["E-0065",2,0,4,1,1,3,90,"252433333344424243532423"],["E-0066",0,2,7,3,1,3,162,"443235443433334354344353"],["E-0067",2,1,5,3,1,1,124,"424142223333333332223321"],["E-0068",0,5,14,3,2,4,438,"342232333332124233332332"],["E-0069",13,1,0,4,2,2,131,"232222233122222322311422"],["E-0070",8,4,12,3,3,5,347,"243454445343435444345443"],["E-0071",4,1,1,2,2,3,130,"233443333232253424433333"],["E-0072",2,1,4,3,2,3,135,"345244344233323434344534"],["E-0073",11,1,0,2,2,1,134,"441232333232422222122312"],["E-0074",9,2,8,2,3,4,194,"454445354444443434444544"],["E-0075",3,2,6,1,2,4,185,"554544444455553525452443"],["E-0076",9,0,0,3,3,3,107,"434343334345323343134333"],["E-0077",7,1,1,3,3,5,154,"544543555455454455555555"],["E-0078",6,1,2,4,3,3,154,"543335334325454433443543"],["E-0079",0,1,4,3,2,2,135,"354454435544444334555544"],["E-0080",0,2,7,3,1,4,162,"445455444554554555555455"],["E-0081",9,4,8,4,2,4,319,"555555555555545555555555"],["E-0082",0,3,11,3,2,3,241,"343333233433343343423343"],["E-0083",6,4,11,3,2,3,314,"512343233243241343432413"],["E-0084",0,0,2,4,3,3,114,"435345333444442453445454"],["E-0085",8,0,1,1,3,3,114,"232231312134223221142232"],["E-0086",4,1,3,2,3,2,154,"445455555545344454354555"],["E-0087",2,3,8,4,2,5,241,"454444444344443554454455"],["E-0088",2,4,9,2,1,3,280,"444454455443355455533453"],["E-0089",3,0,1,1,1,3,93,"455445555545554445435554"],["E-0090",11,5,14,3,3,3,476,"555555555533555345554545"],["E-0091",11,2,4,3,3,4,205,"534445345544444424434454"],["E-0092",5,1,2,1,3,2,150,"424543445534445434434443"],["E-0093",4,5,16,4,2,4,420,"334433434243443443434443"],["E-0094",10,2,3,3,3,2,200,"333233232332323323343333"],["E-0095",9,2,5,1,1,3,164,"333442543334432345523133"],["E-0096",7,2,3,3,2,4,187,"455433344454454534445455"],["E-0097",14,5,13,4,2,3,437,"334423344334444333434354"],["E-0098",1,1,1,3,1,3,121,"333415443243223323334234"],["E-0099",14,1,5,1,3,2,148,"425442345345443333322444"],["E-0100",3,0,2,3,1,4,92,"454443453444333353344344"],["E-0101",11,3,7,2,2,2,238,"332232353333443432543332"],["E-0102",11,3,11,3,1,3,210,"545344555454545554555545"],["E-0103",9,3,9,4,3,4,254,"455455435454352544534434"],["E-0104",10,2,7,1,2,3,181,"244234231335424433422423"],["E-0105",3,4,12,3,3,2,356,"435543324334444433433443"],["E-0106",0,0,0,3,2,2,104,"343334333334424344234343"],["E-0107",7,1,3,3,2,2,135,"344344343343324343344333"],["E-0108",11,2,13,3,2,3,178,"343124432322333333233232"],["E-0109",6,4,9,3,2,3,329,"334434434222423343433443"],["E-0110",6,1,5,3,3,3,153,"112233232243332423233333"],["E-0111",6,2,9,3,2,1,175,"243533332333433443223333"],["E-0112",8,1,5,2,2,4,135,"333333434334433333333352"],["E-0113",13,2,3,2,2,3,173,"434434243223331432432433"],["E-0114",6,2,6,3,3,5,205,"554555455355555444545455"],["E-0115",13,2,6,2,1,4,158,"332333413233221423422333"],["E-0116",2,0,2,1,3,3,112,"543455545454445344554345"],["E-0117",7,2,7,3,2,3,186,"344544534344444354454433"],["E-0118",14,2,7,3,1,3,167,"555454455443244445344444"],["E-0119",3,4,15,3,3,2,345,"455443545345445544434453"],["E-0120",3,1,5,1,1,3,123,"334234444344534434434544"],["E-0121",3,4,13,4,2,2,317,"554234334544444445534554"],["E-0122",10,5,12,2,2,1,418,"314433232123433134323322"],["E-0123",9,1,4,2,3,4,153,"424433434443453232424244"],["E-0124",5,3,7,3,3,4,258,"455544545445455545454445"],["E-0125",12,0,0,3,2,4,98,"434434334443434444334354"],["E-0126",10,1,2,3,2,3,131,"444343445534334435333343"],["E-0127",9,2,9,3,2,4,174,"322223433342332332333233"],["E-0128",6,1,5,2,1,2,119,"223233432333323223432432"],["E-0129",3,2,5,2,2,4,174,"443334454342335442243244"],["E-0130",6,2,10,2,2,3,175,"555555444454544554453355"],["E-0131",8,2,4,4,3,3,195,"452355434354444543443444"],["E-0132",1,4,13,3,1,3,281,"353433433444333333345344"],["E-0133",4,5,13,2,2,3,434,"433333233423433323333334"],["E-0134",12,1,0,2,1,3,118,"123211222221112222111111"],["E-0135",9,0,0,3,3,4,109,"545343544534444553344355"],["E-0136",0,2,7,3,2,2,185,"343533244433325544434443"],["E-0137",14,0,3,4,3,3,114,"434444443433534543543444"],["E-0138",6,2,3,1,2,2,177,"322322121212122221322312"],["E-0139",0,1,4,2,3,3,152,"333433343544423234232434"],["E-0140",3,1,4,3,3,2,147,"221112222222213233323311"],["E-0141",11,0,0,3,2,2,99,"344333342333342533433434"],["E-0142",0,1,3,2,2,2,131,"534545444353554344445545"],["E-0143",7,1,3,3,2,4,139,"332334454355344443524324"],["E-0144",4,1,3,1,2,3,131,"343344444434333433344343"],["E-0145",7,2,8,2,2,3,176,"233322422133323222324324"],["E-0146",6,4,15,2,2,3,318,"232332333232333233233321"],["E-0147",6,1,5,3,2,3,132,"343543444423334434343333"],["E-0148",5,0,0,3,2,5,98,"433444344533444434444342"],["E-0149",9,0,0,3,3,4,114,"344344444253344344442433"],["E-0150",0,0,2,2,2,3,99,"444544434343544342444343"],["E-0151",1,3,3,2,2,3,233,"454244243334333343533344"],["E-0152",10,3,7,4,3,3,270,"332334234334333433232453"],["E-0153",3,1,4,1,1,3,121,"422334323423332332444312"],["E-0154",0,1,3,2,2,3,140,"353333443432434232333332"],["E-0155",9,1,2,2,1,2,122,"333443332232332431423334"],["E-0156",3,5,13,2,2,4,413,"545455545433455354555545"],["E-0157",8,2,8,2,1,3,164,"343344434544323443434433"],["E-0158",4,2,4,3,3,4,199,"423434243554334443434333"],["E-0159",7,2,11,2,2,1,184,"322121321331233222213321"],["E-0160",13,3,6,3,3,5,256,"554543455434545342445355"],["E-0161",1,1,5,4,1,4,124,"434342334344254334343344"],["E-0162",8,5,10,4,1,2,378,"342333353332232333334343"],["E-0163",6,0,0,2,1,3,90,"453555545555455555555545"],["E-0164",4,2,6,1,3,3,191,"243535343343243323433433"],["E-0165",0,0,1,1,3,3,109,"444344344343343453434424"],["E-0166",4,0,0,2,3,4,106,"444444344443453352434433"],["E-0167",7,1,1,3,3,2,151,"344454444445554345544455"],["E-0168",3,0,4,1,3,5,113,"444435333544444343333443"],["E-0169",7,0,0,3,2,3,97,"334333342333544344433443"],["E-0170",7,1,0,1,1,4,122,"445434444444534553443443"],["E-0171",7,2,5,3,2,3,178,"233334353345444434333433"],["E-0172",14,0,3,3,1,5,93,"345453434234445425334334"],["E-0173",3,1,1,4,2,1,131,"322112322222323341222221"],["E-0174",11,3,10,4,1,1,215,"221221312231122131312111"],["E-0175",3,5,21,3,1,2,392,"534334354454444455344455"],["E-0176",11,5,10,2,2,2,424,"122312332134233243122333"],["E-0177",12,1,6,2,2,1,133,"221223131113122222222221"],["E-0178",3,0,0,4,2,4,99,"223423343233433333334242"],["E-0179",2,2,5,4,1,1,159,"343543344424444444444334"],["E-0180",5,1,9,1,2,4,131,"353344333533424444343433"],["E-0181",10,2,9,4,2,4,183,"554444455555545444345545"],["E-0182",6,2,5,4,3,3,199,"332232224332432324144342"],["E-0183",0,0,0,2,2,2,98,"133233343333434224332333"],["E-0184",12,0,0,3,3,3,111,"554543534545555554544555"],["E-0185",2,1,2,2,2,4,131,"333221133333233431323332"],["E-0186",5,0,5,1,2,3,96,"434333333233443332432233"],["E-0187",6,2,5,3,2,3,187,"333523122222222233323432"],["E-0188",13,2,9,1,2,4,174,"444444554545453454445355"],["E-0189",3,2,6,2,1,2,166,"312222323322343231223222"],["E-0190",2,3,8,3,2,1,245,"544444454444445435454543"],["E-0191",4,0,7,2,2,3,104,"443434443354454445443443"],["E-0192",1,1,5,3,2,3,136,"454534543534443445445534"],["E-0193",11,0,0,3,2,3,101,"344444335343533453435334"],["E-0194",7,5,16,4,2,3,442,"434444444335454233343353"],["E-0195",0,0,2,2,1,3,91,"334435423343444332414433"],["E-0196",1,4,11,4,3,3,351,"121132221221112421122123"],["E-0197",6,3,9,4,2,3,242,"333424342324343334243334"],["E-0198",0,4,12,3,3,4,364,"442344334424454453343354"],["E-0199",3,3,9,4,2,5,246,"443233434233235343334344"],["E-0200",5,2,6,3,2,4,174,"323343333333324432422233"]]}</script>
+<script>
+const KEY = 'nine-box-grid-demo-v1';
+const $ = id => document.getElementById(id);
+const D = JSON.parse($('data').textContent);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ok = v => typeof v === 'number' && isFinite(v);
+const sum = a => a.reduce((t, v) => t + v, 0);
+const mean = a => a.length ? sum(a) / a.length : NaN;
+const fN = v => ok(v) ? Math.round(v).toLocaleString('en-US') : '–';
+const fP = (v, d) => ok(v) ? (v * 100).toFixed(d == null ? 0 : d) + '%' : '–';
+const f1 = v => ok(v) ? v.toFixed(1) : '–';
+const f2 = v => ok(v) ? v.toFixed(2) : '–';
+const f3 = v => ok(v) ? v.toFixed(3) : '–';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const MAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
+const sbox = (attr, ph, val) => `<div class="sbox">${MAG}<input type="search" ${attr} placeholder="${esc(ph)}" aria-label="${esc(ph)}" value="${esc(val || '')}" autocomplete="off"></div>`;
+const segHtml = (key, opts, cur) => `<div class="seg" role="group">${opts.map(o => `<button type="button" data-set="${key}" data-v="${esc(o[0])}" aria-pressed="${String(o[0]) === String(cur)}">${esc(o[1])}</button>`).join('')}</div>`;
+
+let THEME = 'auto', SAVED = {};
+try {
+  const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+  if (o && typeof o === 'object') SAVED = o;
+  if (SAVED.theme === 'light' || SAVED.theme === 'dark') THEME = SAVED.theme;
+} catch (e) { SAVED = {}; }
+function persist(extra) { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({ theme: THEME }, extra))); } catch (e) {} }
+function applyTheme() {
+  const r = document.documentElement;
+  if (THEME === 'light' || THEME === 'dark') r.setAttribute('data-theme', THEME); else r.removeAttribute('data-theme');
+  document.querySelectorAll('#thm button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === THEME)));
+}
+applyTheme();
+document.querySelectorAll('#thm button').forEach(b => b.addEventListener('click', () => { THEME = b.dataset.th; applyTheme(); save(); }));
+
+function initTabs(cur, onChange) {
+  const bs = [...document.querySelectorAll('.tabs button[data-tab]')];
+  const show = t => {
+    if (!bs.some(b => b.dataset.tab === t)) t = bs[0].dataset.tab;
+    bs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+    document.querySelectorAll('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== t; });
+    return t;
+  };
+  bs.forEach(b => b.addEventListener('click', () => onChange(show(b.dataset.tab))));
+  const al = $('abl');
+  if (al) al.addEventListener('click', e => { e.preventDefault(); onChange(show('about')); window.scrollTo(0, 0); });
+  return show(cur);
+}
+
+const PICKS = [];
+function picker(host, noun, items, getSel, setSel) {
+  host.classList.add('pick');
+  const sorted = items.slice().sort((a, b) => a[1].localeCompare(b[1]));
+  host.innerHTML = `<button type="button" aria-expanded="false"></button><div class="pop" hidden>${sbox('', 'Search ' + noun)}<div class="pa"><button type="button" class="btn" data-a="all">Select all</button><button type="button" class="btn" data-a="none">Clear</button></div><div class="pl">${sorted.map(o => `<label data-n="${esc(o[1].toLowerCase())}"><input type="checkbox" value="${esc(o[0])}"><span>${esc(o[1])}</span></label>`).join('')}</div></div>`;
+  const btn = host.querySelector('button'), pop = host.querySelector('.pop'), q = host.querySelector('input[type=search]');
+  const boxes = [...host.querySelectorAll('input[type=checkbox]')];
+  const sync = () => {
+    const sel = getSel().map(String);
+    boxes.forEach(b => { b.checked = sel.includes(b.value); });
+    btn.textContent = noun.charAt(0).toUpperCase() + noun.slice(1) + ': ' + (sel.length ? sel.length + ' of ' + items.length : 'all') + ' ▾';
+  };
+  const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', () => { const o = pop.hidden; PICKS.forEach(p => p.close()); if (o) { pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); q.focus(); } });
+  q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); host.querySelectorAll('.pl label').forEach(l => { l.hidden = !!v && !l.dataset.n.includes(v); }); });
+  host.querySelector('.pl').addEventListener('change', () => { setSel(boxes.filter(b => b.checked).map(b => b.value)); sync(); });
+  host.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { setSel(b.dataset.a === 'all' ? boxes.filter(x => !x.closest('label').hidden).map(x => x.value) : []); sync(); }));
+  const api = { sync, close, host };
+  PICKS.push(api);
+  sync();
+  return api;
+}
+document.addEventListener('click', e => { PICKS.forEach(p => { if (!p.host.contains(e.target)) p.close(); }); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') PICKS.forEach(p => p.close()); });
+const FK = ['exp', 'qual', 'pay', 'team', 'dept', 'lead', 'comm', 'adapt', 'learn'];
+const FN = { exp: 'Relevant total experience', qual: 'Relevant qualification', pay: 'Pay position', team: 'Team', dept: 'Department', lead: 'Leadership skills', comm: 'Communication skills', adapt: 'Adaptability', learn: 'Willingness to learn' };
+const MAXP = { exp: 4, qual: 4, pay: 3, team: 3, dept: 3, lead: 5, comm: 5, adapt: 5, learn: 5 };
+const BMAP = { lead: [3], comm: [0], adapt: [5, 1], learn: [4, 2] };
+const L3 = ['Low', 'Medium', 'High'];
+const BOXN = ['Bad hires', 'Up-or-out grinders', 'Workhorses', 'Up-or-out dilemmas', 'Core players', 'High performers', 'Dysfunctional geniuses', 'High potentials', 'Stars'];
+const A_TOP = 'Succession lists, stretch roles and retention attention. They carry the largest share for a reason.';
+const A_BASE = 'The stable base. Fund them properly: this is where the centre-box rule matters.';
+const A_PLAN = 'A dated plan with the manager, then a move up the grid or a decision.';
+const BOXA = ['A hiring-quality signal as much as a people one. Feed the pattern back to recruitment.', A_PLAN, 'Reliable experts. Reward in the current role and protect from wrong promotions.', A_PLAN, A_BASE, A_BASE, 'High potential with low performance: a fit, manager or motivation problem. ' + A_PLAN, A_TOP, A_TOP];
+const DSPLIT = [2, 6, 10, 6, 14, 14, 10, 14, 24];
+const PRE = { demo: [17, 13, 8, 11, 11, 10, 10, 10, 10], measured: [28, 22, 14, 18, 18, 0, 0, 0, 0], behave: [10, 6, 4, 5, 5, 18, 18, 17, 17] };
+const PRE_NAME = [['demo', 'Demo default'], ['measured', 'Measurable factors only'], ['behave', 'Behaviour-led']];
+const DEF = () => ({ tab: 'grid', w: PRE.demo.slice(), lo: 62, hi: 78, split: DSPLIT.slice(), budget: 1000000, rule: 'equal', empty: 'unspent', box: -1, open: '', q: '', teams: [] });
+let S = DEF();
+(() => {
+  const o = SAVED.S, d = DEF();
+  if (!o || typeof o !== 'object') return;
+  Object.keys(d).forEach(k => { if (typeof o[k] === typeof d[k] && !Array.isArray(d[k])) S[k] = o[k]; });
+  if (Array.isArray(o.w) && o.w.length === 9 && o.w.every(v => ok(v) && v >= 0 && v <= 40)) S.w = o.w.slice();
+  if (Array.isArray(o.split) && o.split.length === 9 && o.split.every(v => ok(v) && v >= 0 && v <= 100)) S.split = o.split.slice();
+  if (Array.isArray(o.teams)) S.teams = o.teams.map(Number).filter(v => Number.isInteger(v) && v >= 0 && v < D.teams.length);
+  S.lo = ok(S.lo) ? clamp(Math.round(S.lo), 30, 94) : d.lo; S.hi = ok(S.hi) ? clamp(Math.round(S.hi), S.lo + 1, 95) : d.hi;
+  S.budget = ok(S.budget) ? clamp(Math.round(S.budget), 0, 1e9) : d.budget;
+  if (!(Number.isInteger(S.box) && S.box >= -1 && S.box < 9)) S.box = -1;
+})();
+function save() { persist({ S }); }
+
+const OFF = D.cats.map((c, i) => sum(D.cats.slice(0, i).map(x => x[1])));
+const expBand = y => y <= 2 ? 1 : y <= 5 ? 2 : y <= 8 ? 3 : 4;
+const EXPL = ['', '0–2 years', '3–5 years', '6–8 years', '9 years or more'];
+const E = D.emp.map(a => {
+  const p = { id: a[0], team: a[1], dept: D.teams[a[1]][1], grade: a[2], exp: a[3], qual: a[4], pay: a[5], rating: a[6], amt: a[7], ans: a[8].split('').map(Number) };
+  p.cat = D.cats.map((c, i) => mean(p.ans.slice(OFF[i], OFF[i] + c[1])));
+  p.pts = { exp: expBand(p.exp), qual: p.qual, pay: p.pay, team: D.teams[p.team][2], dept: D.depts[p.dept][1] };
+  p.nq = {};
+  Object.keys(BMAP).forEach(k => { const q = BMAP[k].flatMap(i => p.ans.slice(OFF[i], OFF[i] + D.cats[i][1])); p.pts[k] = mean(q); p.nq[k] = q.length; });
+  p.sh = {};
+  FK.forEach(k => { p.sh[k] = p.pts[k] / MAXP[k]; });
+  p.perf = p.rating <= 2 ? 1 : p.rating === 3 ? 2 : 3;
+  return p;
+});
+function potOf(p, w, lo, hi) {
+  const tw = sum(w);
+  const sc = tw > 0 ? 100 * sum(FK.map((k, i) => w[i] * p.sh[k])) / tw : 0;
+  return { sc, pot: sc < lo ? 1 : sc >= hi ? 3 : 2 };
+}
+const boxIx = (pot, perf) => (pot - 1) * 3 + (perf - 1);
+const boxScore = b => Math.floor(b / 3) + 1 + (b % 3) + 1;
+
+let SCOPE = [], CELLS = [], UNSPENT = 0;
+function compute() {
+  const d0 = DEF(), np = S.w.slice(); np[2] = 0;
+  E.forEach(p => {
+    const c = potOf(p, S.w, S.lo, S.hi);
+    p.sc = c.sc; p.pot = c.pot; p.box = boxIx(c.pot, p.perf);
+    p.box0 = boxIx(potOf(p, d0.w, d0.lo, d0.hi).pot, p.perf);
+    p.boxNP = boxIx(potOf(p, np, S.lo, S.hi).pot, p.perf);
+    p.edge = Math.abs(p.sc - S.lo) <= 2 ? S.lo : Math.abs(p.sc - S.hi) <= 2 ? S.hi : 0;
+  });
+  SCOPE = E.filter(p => !S.teams.length || S.teams.includes(p.team));
+  const tw = sum(S.split);
+  CELLS = BOXN.map((n, b) => { const ppl = SCOPE.filter(p => p.box === b); return { b, ppl, n: ppl.length, w: S.split[b], pay: sum(ppl.map(p => p.amt)) }; });
+  const fw = sum(CELLS.filter(c => c.n).map(c => c.w));
+  UNSPENT = 0;
+  CELLS.forEach(c => {
+    c.share = S.empty === 'spread' ? (c.n && fw > 0 ? c.w / fw : 0) : (tw > 0 ? c.w / tw : 0);
+    c.amt = S.budget * c.share;
+    if (!c.n) { UNSPENT += c.amt; c.per = NaN; }
+    else c.per = c.amt / c.n;
+    c.ppl.forEach(p => { p.alloc = S.rule === 'pay' && c.pay > 0 ? c.amt * p.amt / c.pay : c.per; });
+  });
+}
+
+function renderSide() {
+  $('presets').innerHTML = PRE_NAME.map(p => `<button type="button" class="btn" data-pre="${p[0]}">${p[1]}</button>`).join('');
+  $('sliders').innerHTML = FK.map((k, i) => `${i === 5 ? '<h4>Behavioural, from the questionnaire</h4>' : i === 0 ? '<h4 style="margin-top:4px">Measurable</h4>' : ''}<div class="sl"><label for="w${i}">${FN[k]}</label><output id="wo${i}"></output><input type="range" id="w${i}" data-w="${i}" min="0" max="40" step="1" value="${S.w[i]}"></div>`).join('');
+  $('cuts').innerHTML = `<div class="sl"><label for="lo">Medium potential starts at</label><output id="loo"></output><input type="range" id="lo" min="30" max="94" step="1"></div><div class="sl"><label for="hi">High potential starts at</label><output id="hio"></output><input type="range" id="hi" min="31" max="95" step="1"></div><p class="note">Cut-offs on the 0–100 potential score. Demo settings: the method leaves them to each company.</p>`;
+  $('bud').innerHTML = `<label class="fld"><span>Budget to split, in units</span><input class="num" id="budget" type="number" min="0" step="10000" style="width:110px"></label><div class="fld"><span>Inside a box</span><span id="frule"></span></div><div class="fld"><span>Empty box</span><span id="fempty"></span></div><p class="note">The 100 points stand for a development budget here. Change the points in each box on the grid.</p>`;
+}
+function syncSide() {
+  const tw = sum(S.w);
+  FK.forEach((k, i) => { $('w' + i).value = S.w[i]; $('wo' + i).textContent = tw > 0 ? fP(S.w[i] / tw) : '–'; });
+  $('lo').value = S.lo; $('hi').value = S.hi; $('loo').textContent = S.lo; $('hio').textContent = S.hi;
+  if (document.activeElement !== $('budget')) $('budget').value = S.budget;
+  $('frule').innerHTML = segHtml('rule', [['equal', 'Equal a head'], ['pay', 'By pay']], S.rule);
+  $('fempty').innerHTML = segHtml('empty', [['unspent', 'Unspent'], ['spread', 'Spread']], S.empty);
+  const beh = tw > 0 ? sum(S.w.slice(5)) / tw : NaN;
+  $('wnote').innerHTML = tw > 0 ? `Weights are scaled to total 100%. Measurable factors carry <b>${fP(1 - beh)}</b>, behavioural factors <b>${fP(beh)}</b>.` : '<span class="tag bad">All weights are zero</span> Every potential score is 0: raise at least one weight.';
+}
+function renderGridOnce() {
+  let h = `<div></div><div class="ax">Low performance</div><div class="ax">Medium performance</div><div class="ax">High performance</div>`;
+  [3, 2, 1].forEach(pot => {
+    h += `<div class="ax ay">${L3[pot - 1]} potential</div>`;
+    [1, 2, 3].forEach(perf => { const b = boxIx(pot, perf); h += `<div class="cell" id="c${b}" data-box="${b}" role="button" tabindex="0" aria-label="${BOXN[b]}"><div class="cn">${BOXN[b]}<span>score ${boxScore(b)}</span></div><div class="cb"><b id="cnn${b}"></b><span id="cp${b}"></span></div><div class="cw"><label for="sw${b}">Points</label><input class="num" type="number" min="0" max="100" id="sw${b}" data-split="${b}" aria-label="Budget points for ${BOXN[b]}"><i id="ca${b}"></i></div></div>`; });
+  });
+  $('nine').innerHTML = h;
+}
+function syncGrid() {
+  const mx = Math.max(1, ...CELLS.map(c => c.n)), n = SCOPE.length;
+  CELLS.forEach(c => {
+    const el = $('c' + c.b);
+    el.classList.toggle('on', S.box === c.b);
+    el.setAttribute('aria-pressed', String(S.box === c.b));
+    el.style.background = `color-mix(in srgb,var(--acc2) ${Math.round(30 * c.n / mx)}%,var(--surf2))`;
+    $('cnn' + c.b).textContent = c.n;
+    $('cp' + c.b).textContent = (c.n === 1 ? 'person' : 'people') + ' · ' + fP(n ? c.n / n : NaN);
+    if (document.activeElement !== $('sw' + c.b)) $('sw' + c.b).value = c.w;
+    $('ca' + c.b).innerHTML = c.n ? `<b>${fN(c.amt)}</b> · ${fN(c.per)} a head` : (S.empty === 'spread' ? 'empty: share spread' : `<b>${fN(c.amt)}</b> unspent`);
+  });
+  const tw = sum(S.split), mono = monoBreaks();
+  $('splitnote').innerHTML = `<div class="ctl" style="margin:10px 0 0"><span class="tag ${tw === 100 ? 'ok' : 'warn'}">Points total ${tw}</span>${tw !== 100 ? '<span class="note" style="margin:0">Not 100: shares are scaled so the budget is still fully split.</span>' : ''}${mono.length ? `<span class="tag warn">${mono.length} box${mono.length > 1 ? 'es earn' : ' earns'} less than the box below or to its left</span>` : ''}<button type="button" class="btn" data-act="splitreset">Reset the split</button></div>`;
+}
+function monoBreaks() {
+  const out = [];
+  for (let i = 0; i < 9; i += 1) { const pot = Math.floor(i / 3), perf = i % 3; if ((perf > 0 && S.split[i] < S.split[i - 1]) || (pot > 0 && S.split[i] < S.split[i - 3])) out.push(i); }
+  return out;
+}
+function perHeadBreaks() {
+  const out = [], f = CELLS.filter(c => c.n);
+  f.forEach(a => f.forEach(b => { if (boxScore(a.b) < boxScore(b.b) && a.per > b.per + 0.5) out.push([a, b]); }));
+  return out;
+}
+function renderKpis() {
+  const n = SCOPE.length, mid = SCOPE.filter(p => { const s = boxScore(p.box); return s === 4 || s === 5; }).length, ph = perHeadBreaks(), ch = SCOPE.filter(p => p.box !== p.box0).length;
+  const k = (t, v, s) => `<div class="kpi"><span>${t}</span><b>${v}</b><i>${s}</i></div>`;
+  $('kpis').innerHTML =
+    k('People in scope', n, 'of ' + E.length + ' · ' + (S.teams.length ? S.teams.length + ' teams picked' : 'whole company')) +
+    k('Middle band, score 4 and 5', fP(n ? mid / n : NaN), 'most people belong here') +
+    k('Stars', CELLS[8].n, fP(n ? CELLS[8].n / n : NaN) + ' of people · ' + fP(CELLS[8].share) + ' of the budget') +
+    k('Bad hires', CELLS[0].n, fP(n ? CELLS[0].n / n : NaN) + ' of people · ' + fP(CELLS[0].share) + ' of the budget') +
+    k('Per-head budget rises with score', ph.length ? ph.length + ' exceptions' : 'Yes', ph.length ? 'see Borderline and checks' : 'no box out-earns a higher score') +
+    k('Changed box by your settings', ch, 'people, against the demo default');
+}
+function renderWhatIf() {
+  const ch = SCOPE.filter(p => p.box !== p.box0), up = ch.filter(p => p.box > p.box0).length;
+  $('whatif').innerHTML = ch.length ? `<b>What your settings changed:</b> ${ch.length} of ${SCOPE.length} people sit in a different box than under the demo default: ${up} moved up in potential, ${ch.length - up} moved down. Performance levels do not depend on these settings.` : 'Factor weights and cut-offs are at the demo default. Move a weight or a cut-off and people change box; change the points and the money follows.';
+}
+let PK = null;
+function renderPeopleOnce() {
+  $('pflt').innerHTML = sbox('id="q"', 'Search id, team, department or grade', S.q);
+  PK = picker($('fteam'), 'teams', D.teams.map((t, i) => [String(i), D.depts[t[1]][0] + ' · ' + t[0]]), () => S.teams, v => { S.teams = v.map(Number); save(); render(); });
+}
+function detail(p) {
+  const tw = sum(S.w), c = CELLS[p.box];
+  const ev = {
+    exp: `${p.exp} years, band ${EXPL[p.pts.exp]}`, qual: esc(D.quals[p.qual - 1]), pay: `${L3[p.pay - 1]} within grade ${D.grades[p.grade]}`,
+    team: `${esc(D.teams[p.team][0])} is rated ${p.pts.team} of 3`, dept: `${esc(D.depts[p.dept][0])} is rated ${p.pts.dept} of 3`
+  };
+  Object.keys(BMAP).forEach(k => { ev[k] = `Average answer on ${p.nq[k]} questions: ${esc(BMAP[k].map(i => D.cats[i][0]).join(' + '))}`; });
+  const near = p.edge ? ` <span class="tag warn">within 2 points of the ${p.edge} cut-off</span>` : '';
+  return `<div class="pd"><table><thead><tr><th>Factor</th><th class="l">Evidence</th><th>Points</th><th>Share of maximum</th><th>Weight</th><th>Adds</th></tr></thead><tbody>` +
+    FK.map((k, i) => `<tr><td>${FN[k]}</td><td class="ev">${ev[k]}</td><td>${MAXP[k] === 5 ? f1(p.pts[k]) : p.pts[k]} of ${MAXP[k]}</td><td>${fP(p.sh[k])}</td><td>${tw > 0 ? fP(S.w[i] / tw) : '–'}</td><td><b>${tw > 0 ? f1(100 * S.w[i] * p.sh[k] / tw) : '–'}</b></td></tr>`).join('') +
+    `<tr class="tot"><td>Potential score</td><td class="ev">Each factor as a share of its maximum × its weight, summed.</td><td></td><td></td><td>${tw > 0 ? '100%' : '–'}</td><td>${f1(p.sc)}</td></tr></tbody></table>` +
+    `<p><b>Potential: ${L3[p.pot - 1]}.</b> Score ${f1(p.sc)} against cut-offs of ${S.lo} and ${S.hi}.${near}</p>` +
+    `<p><b>Performance: ${L3[p.perf - 1]}.</b> Review rating ${p.rating} of 5. Demo mapping: 1–2 low, 3 medium, 4–5 high.</p>` +
+    `<p><b>Box: ${BOXN[p.box]}.</b> Total score ${p.pot} + ${p.perf} = ${boxScore(p.box)}. Budget: ${fN(p.alloc)} units, from a box share of ${fN(c.amt)} across ${c.n} ${c.n === 1 ? 'person' : 'people'}${S.rule === 'pay' ? ', in proportion to pay' : ', split equally'}.</p>` +
+    `<p><b>Without the pay-position factor</b> this person ${p.boxNP === p.box ? 'stays in the same box' : 'moves to ' + BOXN[p.boxNP]}.${p.box !== p.box0 ? ' Under the demo default settings: ' + BOXN[p.box0] + '.' : ''}</p>` +
+    `<div class="qc">${D.cats.map((q, i) => `<span class="tag">${esc(q[0])} ${f1(p.cat[i])}</span>`).join('')}</div></div>`;
+}
+function renderPeople() {
+  const q = S.q.trim().toLowerCase();
+  const list = SCOPE.filter(p => (S.box < 0 || p.box === S.box) && (!q || (p.id + ' ' + D.teams[p.team][0] + ' ' + D.depts[p.dept][0] + ' ' + D.grades[p.grade] + ' ' + BOXN[p.box]).toLowerCase().includes(q)))
+    .sort((a, b) => boxScore(b.box) - boxScore(a.box) || b.box - a.box || b.sc - a.sc);
+  if (S.open && !list.some(p => p.id === S.open)) S.open = '';
+  $('ptitle').textContent = (S.box < 0 ? 'Everyone in scope' : BOXN[S.box]) + ' · ' + list.length + (list.length === 1 ? ' person' : ' people');
+  $('pact').textContent = S.box < 0 ? 'Click a box on the grid to list its people. Click a person to see the score built factor by factor.' : BOXA[S.box];
+  $('pclear').hidden = S.box < 0;
+  const all = S.box < 0;
+  let h = `<table><thead><tr><th>Id</th><th class="l">Team</th><th class="c">Grade</th><th>Potential score</th><th>Rating</th>${all ? '<th class="l">Box</th>' : ''}<th>Budget</th></tr></thead><tbody>`;
+  list.forEach(p => {
+    h += `<tr class="row${S.open === p.id ? ' on' : ''}" data-open="${p.id}" tabindex="0" aria-expanded="${S.open === p.id}"><td><b>${p.id}</b></td><td class="l">${esc(D.teams[p.team][0])}</td><td class="c">${D.grades[p.grade]}</td><td>${f1(p.sc)}${p.edge ? ' <span class="tag warn" title="Within 2 points of a cut-off">edge</span>' : ''}</td><td>${p.rating}</td>${all ? `<td class="l">${BOXN[p.box]}</td>` : ''}<td>${fN(p.alloc)}</td></tr>`;
+    if (S.open === p.id) h += `<tr class="det"><td colspan="${all ? 7 : 6}">${detail(p)}</td></tr>`;
+  });
+  if (!list.length) h += `<tr><td colspan="7" class="l">${S.box >= 0 && !q ? 'This box is empty.' : 'Nobody matches.'}</td></tr>`;
+  $('ppl').innerHTML = h + '</tbody></table>';
+}
+function mini(ppl) {
+  const cnt = new Array(9).fill(0); ppl.forEach(p => { cnt[p.box]++; });
+  const mx = Math.max(1, ...cnt);
+  return `<span class="mini" role="img" aria-label="Nine-box counts">${[6, 7, 8, 3, 4, 5, 0, 1, 2].map(b => `<i style="background:color-mix(in srgb,var(--acc2) ${Math.round(45 * cnt[b] / mx)}%,var(--surf2))" title="${BOXN[b]}: ${cnt[b]}">${cnt[b] || ''}</i>`).join('')}</span>`;
+}
+function renderDepts() {
+  const line = (name, ppl, cls, rated) => {
+    const n = ppl.length; if (!n) return '';
+    const top = ppl.filter(p => p.pot === 3).length / n, hp = ppl.filter(p => p.perf === 3).length / n;
+    const flag = n < 8 ? '<span class="tag">small group: read with care</span>' : top === 0 ? '<span class="tag warn">nobody in the top row</span>' : top >= 0.5 ? '<span class="tag warn">most people in the top row</span>' : '';
+    return `<tr${cls ? ' class="' + cls + '"' : ''}><td${cls ? '' : ' style="padding-left:20px"'}>${esc(name)}</td><td${cls ? ' style="text-align:right"' : ''}>${n}</td><td class="c">${mini(ppl)}</td><td${cls ? ' style="text-align:right"' : ''}>${rated} of 3</td><td${cls ? ' style="text-align:right"' : ''}>${f1(mean(ppl.map(p => p.sc)))}</td><td${cls ? ' style="text-align:right"' : ''}>${fP(top)}</td><td${cls ? ' style="text-align:right"' : ''}>${fP(hp)}</td><td${cls ? ' style="text-align:right"' : ''}>${fN(mean(ppl.map(p => p.alloc)))}</td><td class="l">${flag}</td></tr>`;
+  };
+  let h = `<table><thead><tr><th>Department and team</th><th>People</th><th class="c">Grid (potential up, performance right)</th><th>Rating used</th><th>Average potential score</th><th>High potential</th><th>High performance</th><th>Budget a head</th><th class="l">Flag</th></tr></thead><tbody>`;
+  D.depts.forEach((d, di) => {
+    h += line(d[0], SCOPE.filter(p => p.dept === di), 'grp', d[1]);
+    D.teams.forEach((t, ti) => { if (t[1] === di) h += line(t[0], SCOPE.filter(p => p.team === ti), '', t[2]); });
+  });
+  $('dtab').innerHTML = h + `</tbody></table><p class="note">Team and department ratings (1 to 3) are demo values. They feed the potential score, so a low-rated department can show nobody in the top row for that reason alone: check the rating before reading it as a talent finding.</p>`;
+}
+function renderChecks() {
+  const n = SCOPE.length, tw = sum(S.w), ts = sum(S.split), mono = monoBreaks(), ph = perHeadBreaks();
+  const mid = SCOPE.filter(p => { const s = boxScore(p.box); return s === 4 || s === 5; }).length, moved = SCOPE.filter(p => p.box !== p.boxNP);
+  const empty = CELLS.filter(c => !c.n), edge = SCOPE.filter(p => p.edge);
+  const row = (name, pass, what) => `<tr><td class="wr"><b>${name}</b></td><td class="c"><span class="tag ${pass === null ? '' : pass ? 'ok' : 'warn'}">${pass === null ? 'Info' : pass ? 'Pass' : 'Review'}</span></td><td class="wr" style="color:var(--ink2)">${what}</td></tr>`;
+  $('chk').innerHTML = `<table><thead><tr><th>Check</th><th class="c">Result</th><th class="l">What was found</th></tr></thead><tbody>` +
+    row('Count in = count out', sum(CELLS.map(c => c.n)) === n, `${n} people in scope, ${sum(CELLS.map(c => c.n))} placed, each with one potential level and one performance level.`) +
+    row('Factor weights total 100%', tw === 100, tw > 0 ? `Slider values total ${tw}${tw === 100 ? '' : ': they are scaled to 100% for scoring, but set them to total 100 before publishing'}.` : 'All weights are zero.') +
+    row('Box points total 100', ts === 100, `The nine boxes total ${ts}.`) +
+    row('Same scale before weighting', null, 'Each factor is turned into a share of its maximum (4-point, 3-point and 5-point scales) before its weight is applied.') +
+    row('Box points rise or stay level to the right and up', !mono.length, mono.length ? 'Earns less than the box below or to its left: ' + mono.map(b => BOXN[b]).join(', ') + '.' : 'No box earns less than the one below it or to its left.') +
+    row('Per-head budget rises with total score', !ph.length, ph.length ? ph.slice(0, 6).map(x => `${BOXN[x[0].b]} (score ${boxScore(x[0].b)}, ${fN(x[0].per)} a head) gets more than ${BOXN[x[1].b]} (score ${boxScore(x[1].b)}, ${fN(x[1].per)})`).join('; ') + (ph.length > 6 ? '; and ' + (ph.length - 6) + ' more' : '') + '. A crowded box with a modest share can end up below a box with a lower score: decide before publishing.' : 'No box pays more a head than a box with a higher total score.') +
+    row('The spread looks healthy', n > 0 && mid / n >= 0.5 && CELLS[8].n / n <= 0.15, `${fP(n ? mid / n : NaN)} of people score 4 or 5; ${fP(n ? CELLS[8].n / n : NaN)} are Stars. If most people land top right, the scoring is too generous.`) +
+    row('Pay position is not driving potential', n > 0 && moved.length / n <= 0.1, S.w[2] > 0 ? `Re-scored without the pay-position factor, ${moved.length} of ${n} people (${fP(n ? moved.length / n : NaN)}) change box.` : 'Pay position carries no weight.') +
+    row('Empty boxes have a rule', null, empty.length ? `Empty: ${empty.map(c => BOXN[c.b]).join(', ')}. Rule in force: ${S.empty === 'spread' ? 'the share is spread over the filled boxes' : 'the share stays unspent (' + fN(UNSPENT) + ' units)'}.` : 'No box is empty.') +
+    row('Borderline cases listed', null, `${edge.length} people sit within two points of a cut-off.`) + '</tbody></table>';
+  $('bord').innerHTML = `<table><thead><tr><th>Id</th><th class="l">Team</th><th>Potential score</th><th>Cut-off</th><th class="l">Box now</th><th class="l">Box on the other side</th></tr></thead><tbody>` +
+    (edge.length ? edge.slice().sort((a, b) => Math.abs(a.sc - a.edge) - Math.abs(b.sc - b.edge)).map(p => { const other = p.sc >= p.edge ? p.pot - 1 : p.pot + 1; return `<tr class="row" data-jump="${p.id}" tabindex="0"><td><b>${p.id}</b></td><td class="l">${esc(D.teams[p.team][0])}</td><td>${f1(p.sc)}</td><td>${p.edge}</td><td class="l">${BOXN[p.box]}</td><td class="l">${BOXN[boxIx(clamp(other, 1, 3), p.perf)]}</td></tr>`; }).join('') : '<tr><td colspan="6" class="l">Nobody is within two points of a cut-off.</td></tr>') + '</tbody></table>';
+}
+function about() {
+  $('about').innerHTML = `<h2>About this demo</h2>
+<p><b>This is my extension of the nine-box: potential scored from weighted evidence, and a budget split across the boxes. I designed and built it alone (Athar Karim).</b> The nine-box grid itself is a familiar tool and is not mine; what I added is that potential comes from weighted, evidence-based factors instead of a manager's impression, and that the grid ends in a budget split, not just labels. It answers two questions in one view: who is where, and how much of the money should follow each group. This page runs the design on synthetic data: the ${E.length} employees (ids such as E-0001), their teams, ratings, answers and pay are invented by a seeded generator and describe no real organisation.</p>
+<p><b>What to look at.</b> First the spread across the boxes: a healthy organisation has most people in the middle band (total score 4 and 5), a small group of Stars and a small bottom-left group. Then the two lopsided corners: high potential with low performance is a fit, manager or motivation problem; low potential with high performance is a reliable expert who should be rewarded in role. Then the budget a head in each box, which is where the weights turn into something a person feels. Then the Departments tab.</p>
+<p><b>How to use it.</b> Click a box to list its people and a person to see the score built factor by factor. Move the factor weights or the cut-offs and people change box. Change the points on the grid and the budget follows; the Borderline and checks tab shows whether per-head budget still rises with the total score and who sits close to a cut-off.</p>
+<dl>
+<dt>Two axes, three levels</dt><dd>Potential and performance are each 1 (low), 2 (medium) or 3 (high). Total score = potential + performance, from 2 to 6.</dd>
+<dt>Potential score</dt><dd>Each factor is turned into a share of its maximum, multiplied by its weight, and summed to a score out of 100. Experience: 0–2 years = 1, 3–5 = 2, 6–8 = 3, 9+ = 4. Qualification: four levels. Pay position: low, medium, high, compared within grade.</dd>
+<dt>Design weights</dt><dd>Experience 28%, qualification 22%, pay position 14%, team 18%, department 18%. The "Measurable factors only" preset applies exactly these.</dd>
+<dt>Behavioural factors</dt><dd>Leadership, communication, adaptability and willingness to learn come from an evaluation questionnaire answered on a 5-point scale. The questionnaire shown here, 24 questions in six categories, is written for the demo. The design leaves the behavioural weights to each company; the demo default gives the four of them 40% together and keeps the measurable factors in their design proportions.</dd>
+<dt>Budget weights</dt><dd>100 points split across the nine boxes: 2, 6, 10 on the bottom row; 6, 14, 14 in the middle; 10, 14, 24 on top. The weight rises with the total score. Among the three boxes that score 4, the centre box gets 14 and the two corners 10: a balanced core player is funded like the boxes one step above. The grid is symmetric, and the bottom-left box gets a token 2, not zero.</dd>
+<dt>Demo settings</dt><dd>The cut-offs (62 and 78), the team and department ratings, the rating-to-level mapping (1–2 low, 3 medium, 4–5 high), the roll-up of question categories into the four behavioural factors, the budget figure, the within-box rule and the empty-box rule are choices made for this demo. The design marks every one of them as set per company.</dd>
+<dt>Box names</dt><dd>The names state the management problem and are working labels for the review room. They are not shared with employees.</dd>
+<dt>What it is not for</dt><dd>Deciding one person's exit or promotion on its own. The box starts the conversation; it does not end it.</dd>
+</dl>
+<p class="note">Your theme and settings are remembered in this browser only. Nothing is sent anywhere.</p>`;
+}
+
+function render() { compute(); syncSide(); syncGrid(); renderKpis(); renderWhatIf(); renderPeople(); renderDepts(); renderChecks(); }
+let showTab = () => {};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) {
+    if (b.dataset.set) { S[b.dataset.set] = b.dataset.v; save(); render(); return; }
+    if (b.dataset.pre) { S.w = PRE[b.dataset.pre].slice(); save(); render(); return; }
+    if (b.dataset.act === 'splitreset') { S.split = DSPLIT.slice(); save(); render(); return; }
+    if (b.id === 'pclear') { S.box = -1; save(); render(); return; }
+    return;
+  }
+  if (e.target.closest('input,label')) return;
+  const c = e.target.closest('.cell');
+  if (c) { const v = +c.dataset.box; S.box = S.box === v ? -1 : v; S.open = ''; save(); render(); return; }
+  const r = e.target.closest('tr.row');
+  if (r && r.dataset.open) { S.open = S.open === r.dataset.open ? '' : r.dataset.open; save(); renderPeople(); return; }
+  if (r && r.dataset.jump) { const p = E.find(x => x.id === r.dataset.jump); S.box = p.box; S.q = ''; $('q').value = ''; S.open = p.id; showTab('grid'); save(); render(); const el = document.querySelector('#ppl tr.row.on'); if (el) el.scrollIntoView({ block: 'center' }); }
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr.row,.cell')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.w) { S.w[+t.dataset.w] = +t.value; save(); render(); return; }
+  if (t.id === 'lo') { S.lo = +t.value; if (S.hi <= S.lo) S.hi = S.lo + 1; save(); render(); return; }
+  if (t.id === 'hi') { S.hi = +t.value; if (S.lo >= S.hi) S.lo = S.hi - 1; save(); render(); return; }
+  if (t.dataset.split) { const v = parseFloat(t.value); if (!ok(v)) return; S.split[+t.dataset.split] = clamp(Math.round(v), 0, 100); save(); render(); return; }
+  if (t.id === 'budget') { const v = parseFloat(t.value); if (!ok(v)) return; S.budget = clamp(Math.round(v), 0, 1e9); save(); render(); return; }
+  if (t.id === 'q') { S.q = t.value; save(); renderPeople(); }
+});
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.split) t.value = S.split[+t.dataset.split]; if (t.id === 'budget') t.value = S.budget; });
+$('reset').addEventListener('click', () => { const tab = S.tab; S = DEF(); S.tab = tab; save(); $('q').value = ''; PK.sync(); render(); });
+S.tab = initTabs(S.tab, t => { S.tab = t; save(); });
+showTab = t => { const b = document.querySelector('.tabs button[data-tab="' + t + '"]'); if (b) b.click(); };
+renderSide(); renderGridOnce(); renderPeopleOnce(); about(); render();
+</script>
+</body></html>

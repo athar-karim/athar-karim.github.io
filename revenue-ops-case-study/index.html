@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revenue Ops Manager · case study</title>
+<meta name="description" content="Case study: a secure, offline-first desktop app for monthly billing and revenue operations, built to run on locked-down Windows PCs. All data shown is synthetic.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --page:#f4f5f9; --surf:#ffffff; --surf2:#f9fafc; --ink:#131722; --ink2:#4b5266; --ink3:#868da0; --rule:#e6e8ef;
+  --acc:#1e222b; --acchover:#363b47; --accbg:#eceef3; --acc2:#0e9f8a; --acc2bg:#e0f5f1; --onacc:#ffffff;
+  --ok:#0e8a6c; --okbg:#e1f4ee; --warn:#b7791f; --warnbg:#fbf0d9; --bad:#d1344b; --badbg:#fbe5e9; --info:#0284c7; --infobg:color-mix(in srgb,var(--info) 14%,var(--surf));
+  --shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; --code:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0e1016; --surf:#171a23; --surf2:#1c202b; --ink:#eef0f6; --ink2:#a9afc2; --ink3:#737a90; --rule:#262a38;
+  --acc:#eef0f6; --acchover:#ffffff; --accbg:#262a38; --acc2:#4fd6c0; --acc2bg:#12332e; --onacc:#0e1016;
+  --ok:#4fd6a8; --okbg:#0f3328; --warn:#f0c15a; --warnbg:#3a2e10; --bad:#ff7a8c; --badbg:#4a1622; --info:#5cc0f5; --infobg:color-mix(in srgb,var(--info) 14%,var(--surf));
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --page:#0e1016; --surf:#171a23; --surf2:#1c202b; --ink:#eef0f6; --ink2:#a9afc2; --ink3:#737a90; --rule:#262a38;
+  --acc:#eef0f6; --acchover:#ffffff; --accbg:#262a38; --acc2:#4fd6c0; --acc2bg:#12332e; --onacc:#0e1016;
+  --ok:#4fd6a8; --okbg:#0f3328; --warn:#f0c15a; --warnbg:#3a2e10; --bad:#ff7a8c; --badbg:#4a1622; --info:#5cc0f5; --infobg:color-mix(in srgb,var(--info) 14%,var(--surf));
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--acc)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.wide{max-width:1080px}
+header.top{padding:20px 0 0}
+header.top a{font-size:14px;text-decoration:none;color:var(--ink2)}
+header.top a:hover{color:var(--acc)}
+.hero{padding:40px 0 24px}
+.badge{display:inline-block;font:700 11.5px var(--sans);color:var(--acc);background:var(--accbg);border-radius:999px;padding:3px 10px;margin:0 0 14px}
+h1{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:0 0 14px}
+.lead{font-size:19px;color:var(--ink2);margin:0 0 22px;max-width:760px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin:0 0 8px}
+.facts div{background:var(--surf);padding:12px 14px}
+.facts b{display:block;font:600 11.5px var(--sans);color:var(--ink3);margin-bottom:2px}
+.facts span{font-size:14.5px;color:var(--ink)}
+section{padding:36px 0 8px}
+h2{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.025em;margin:0 0 6px}
+.kicker{font:600 12px var(--sans);color:var(--acc2);margin:0 0 6px}
+h3{font-size:17px;line-height:1.2;font-weight:800;letter-spacing:-.025em;margin:0 0 4px}
+p{margin:0 0 14px}
+.muted{color:var(--ink2)}
+ul.plain{margin:0 0 14px;padding-left:20px}
+ul.plain li{margin:0 0 6px}
+.tldr{background:var(--accbg);border-left:4px solid var(--acc);border-radius:10px;padding:14px 18px;margin:18px 0 0}
+.tldr p:last-child{margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 0}
+.card{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px}
+.card p{margin:0;color:var(--ink2);font-size:15px}
+.card .tag{font:600 11.5px var(--sans);color:var(--acc2)}
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 0}
+.pain .card h3{font-size:16px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.stack li{font-size:12px;font-weight:600;background:var(--surf);box-shadow:var(--shadow);border-radius:999px;padding:4px 12px;color:var(--ink2)}
+
+/* diagram */
+figure{margin:18px 0 0}
+.diagram{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram svg.dg-narrow{display:none}
+@media (max-width:700px){.diagram svg.dg-wide{display:none}.diagram svg.dg-narrow{display:block}}
+figcaption{font-size:13.5px;color:var(--ink3);margin-top:8px}
+svg .zone{fill:var(--surf2);stroke:var(--rule);stroke-width:1.5}
+svg .zone2{fill:var(--accbg);stroke:var(--acc);stroke-width:1.2;stroke-dasharray:5 4}
+svg .box{fill:var(--surf);stroke:var(--ink3);stroke-width:1.2}
+svg .box.key{stroke:var(--acc);stroke-width:2}
+svg .box.ext{fill:var(--surf2);stroke-dasharray:4 3}
+svg .zl{font:600 13px var(--sans);fill:var(--ink2)}
+svg .t{font:600 14.5px var(--sans);fill:var(--ink)}
+svg .s{font:400 12.5px var(--sans);fill:var(--ink2)}
+svg .lbl{font:500 12px var(--sans);fill:var(--acc)}
+svg .lbl2{font:400 12px var(--sans);fill:var(--ink2)}
+svg .ln{stroke:var(--ink3);stroke-width:1.6;fill:none}
+svg .ln.acc{stroke:var(--acc);stroke-width:2}
+svg .ah{fill:var(--ink3)}
+svg .ah.acc{fill:var(--acc)}
+svg .lock{fill:none;stroke:var(--acc);stroke-width:1.6}
+
+/* mock screens */
+.screens{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin:18px 0 0}
+.shot{margin:0}
+.shot .cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 8px}
+.shot .cap h3{margin:0}
+.synth{font:600 11px var(--sans);color:var(--ink3);border:1px dashed var(--ink3);border-radius:999px;padding:1px 8px}
+.win{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--rule);background:var(--surf2);font-size:12.5px;color:var(--ink3)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--rule);display:inline-block}
+.bar span{margin-left:8px}
+.pane{padding:14px 16px 16px;font-size:14px;overflow-x:auto}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;border-radius:999px;padding:2px 9px;border:1px solid var(--rule);color:var(--ink2);background:var(--surf);white-space:nowrap}
+.pill.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
+.st{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.st.ok{color:var(--ok);background:var(--okbg)}
+.st.warn{color:var(--warn);background:var(--warnbg)}
+.st.bad{color:var(--bad);background:var(--badbg)}
+.st.info{color:var(--info);background:var(--infobg)}
+.st.dec{color:var(--acc2);background:var(--acc2bg)}
+.mono{font-family:var(--code);font-size:12.5px}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:10px;overflow:hidden;font-size:13px}
+.stepper b{padding:3px 12px;font-weight:600}
+.stepper i{font-style:normal;padding:3px 9px;color:var(--ink3);background:var(--surf2)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.tile{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--surf2)}
+.tile.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.tile small{display:block;font-size:11.5px;color:var(--ink2);line-height:1.3;min-height:30px}
+.tile b{font-size:20px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.tile em{font-style:normal;font-size:11.5px;color:var(--ink3);margin-left:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-size:11.5px;font-weight:600;color:var(--ink3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+.tbl td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .why{display:block;font-size:12px;color:var(--ink3)}
+.up{color:var(--ok)} .down{color:var(--bad)}
+.chk{width:15px;height:15px;border:1.5px solid var(--ink3);border-radius:4px;display:inline-block;vertical-align:-2px}
+
+.prog{height:8px;border-radius:99px;background:var(--surf2);border:1px solid var(--rule);overflow:hidden;display:flex;margin:8px 0 4px}
+.prog .d{background:var(--acc)} .prog .s{background:var(--warn)}
+.steps{list-style:none;margin:12px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:24px 1fr auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--rule)}
+.steps .ic{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+.steps .ic.done{background:var(--acc);color:var(--onacc)}
+.steps .ic.skip{background:var(--warnbg);color:var(--warn);border:1.5px solid var(--warn)}
+.steps .ic.todo{border:1.5px solid var(--ink3)}
+.steps .ic.now{border:2px solid var(--acc);background:var(--accbg)}
+.steps .tx b{font-weight:600}
+.steps .tx small{display:block;color:var(--ink3);font-size:12.5px}
+.steps li > .st,.steps li > .btn{align-self:start;justify-self:end}
+.note{grid-column:2 / 4;font-size:12.5px;border-radius:10px;padding:6px 9px;margin-top:4px;display:flex;gap:8px;align-items:flex-start}
+.note.dev{background:var(--warnbg)} .note.dec{background:var(--acc2bg)} .note.chg{background:var(--infobg)} .note.skp{background:var(--warnbg)}
+.note .st{flex:none}
+.btn{font:600 12.5px var(--sans);border-radius:10px;padding:4px 10px;border:1px solid var(--rule);color:var(--ink);background:transparent}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700}
+
+.syncwrap{display:flex;justify-content:flex-end;padding:14px 16px 18px;background:linear-gradient(var(--surf2),var(--surf))}
+.syncbtn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;background:var(--surf)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--warn)}
+.dot.g{background:var(--ok)}
+.pop{width:100%;max-width:440px;border-radius:18px;box-shadow:var(--shadow);background:var(--surf);padding:14px;margin-top:8px}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 6px}
+.track:before{content:"";position:absolute;left:12.5%;right:12.5%;top:11px;height:2px;background:var(--rule)}
+.track .fill{position:absolute;left:12.5%;width:25%;top:11px;height:2px;background:var(--acc)}
+.stop{position:relative;text-align:center;font-size:11.5px;color:var(--ink2);line-height:1.3}
+.stop .c{width:24px;height:24px;border-radius:50%;margin:0 auto 6px;border:2px solid var(--rule);background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.stop.done .c{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.stop.now .c{border-color:var(--warn)}
+.stop.now .c:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.stop b{display:block;font-size:13px;color:var(--ink)}
+.chg{list-style:none;margin:10px 0 0;padding:0;font-size:13px}
+.chg li{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.chg li span:first-child{flex:1;min-width:0}
+
+.cp-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin-bottom:12px}
+.cp-head h4{margin:0;font-size:20px;font-weight:800;letter-spacing:-.025em}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.kv div{border:1px solid var(--rule);border-radius:10px;padding:7px 10px;background:var(--surf2)}
+.kv small{display:block;font-size:11.5px;color:var(--ink3)}
+.kv b{font-size:15px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.cp-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:12px}
+.sub{border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.sub h5{margin:0 0 6px;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.spark{width:84px;height:22px;display:block}
+.spark polyline{fill:none;stroke:var(--acc2);stroke-width:1.6}
+.hist{list-style:none;margin:0;padding:0;font-size:13px}
+.hist li{padding:6px 0;border-top:1px solid var(--rule)}
+.hist li:first-child{border-top:0}
+.hist small{display:block;color:var(--ink3);font-size:12px}
+
+/* decisions + results */
+.dec-list{counter-reset:d;list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.dec-list li{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px 14px 56px;position:relative}
+.dec-list li:before{counter-increment:d;content:counter(d);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:10px;background:var(--accbg);color:var(--acc);font:800 14px var(--sans);display:flex;align-items:center;justify-content:center}
+.dec-list h3{margin:0 0 4px}
+.dec-list p{margin:0 0 6px;color:var(--ink2);font-size:15px}
+.dec-list p.trade{margin:0;font-size:14px;color:var(--ink3)}
+.dec-list p.trade b{color:var(--ink2);font-weight:600}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 0;list-style:none;padding:0}
+.results li{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;font-size:15px;color:var(--ink2)}
+.results li b{display:block;color:var(--ink);font-size:16px;font-weight:800;letter-spacing:-.025em;margin-bottom:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:16px 0 0}
+footer{border-top:1px solid var(--rule);margin-top:44px;padding:22px 0 44px;color:var(--ink3);font-size:13.5px}
+footer a{color:var(--ink2)}
+
+@media (max-width:820px){
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .cp-grid{grid-template-columns:1fr}
+  .pain{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  h1{font-size:31px}
+  .lead{font-size:17px}
+  h2{font-size:22px}
+  .hero{padding-top:26px}
+  .facts{grid-template-columns:1fr 1fr}
+  .cards,.results,.two{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .kv{grid-template-columns:1fr 1fr}
+  .hide-s{display:none}
+  .pane{padding:12px}
+  .tbl{font-size:13px}
+  .tbl th,.tbl td{padding:6px 5px}
+  .steps li{grid-template-columns:22px 1fr}
+  .steps li > .btn,.steps li > .st{grid-column:2;justify-self:start}
+  .note{grid-column:1 / 3}
+  .dec-list li{padding-left:16px;padding-top:48px}
+}
+</style>
+</head>
+<body>
+<div class="wrap wide"><header class="top"><a href="../">&larr; Back to the portfolio</a></header></div>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">Case study</span>
+    <h1>Revenue Ops Manager</h1>
+    <p class="lead">I'm an FP&amp;A Manager. I built a secure, offline-first desktop app that runs a revenue operations team's monthly work, on locked-down company laptops where nothing can be installed.</p>
+    <div class="facts">
+      <div><b>My role</b><span>Designer and sole builder</span></div>
+      <div><b>Built with</b><span>PowerShell, C#, SQLite, plain HTML/CSS/JS</span></div>
+      <div><b>Constraints</b><span>No admin rights, no installers, no graphics card</span></div>
+      <div><b>Status</b><span>In use for month-end work</span></div>
+    </div>
+    <div class="tldr">
+      <p><strong>In 30 seconds:</strong> month-end billing work lived in dozens of workbooks, mailboxes and trackers. I pulled it into one app: a client and price-item master with history, reconciliation checks that need a reason before they clear, playbooks and report runs where every step is ticked and every deviation is written down, and an encrypted database that syncs through a shared cloud folder. It starts from a shortcut, needs no server and installs nothing.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="problem">
+  <p class="kicker">The problem</p>
+  <h2>Every month, the same work, rebuilt by hand</h2>
+  <p class="muted">Revenue operations is detail work: every client, every price item, every month. The checks were real and careful, but they lived in people's heads and in a long trail of files.</p>
+  <div class="pain">
+    <div class="card"><h3>Scattered sources</h3><p>Client details, price items, monthly billing, order forms and project references sat in separate workbooks and trackers. Nothing tied them together, so the same fact could disagree in three places.</p></div>
+    <div class="card"><h3>Reports rebuilt by hand</h3><p>Each recurring report meant pulling up the source, copying the right tab, checking totals by eye, saving it under the right name and writing the e-mail again from last month's.</p></div>
+    <div class="card"><h3>Little audit trail</h3><p>When a number moved, the reason was in someone's inbox. When a step was skipped, nobody wrote down why. Handing work over meant a long call.</p></div>
+  </div>
+</section>
+
+<section id="built">
+  <p class="kicker">What I built</p>
+  <h2>One place for the month's work</h2>
+  <p class="muted">A desktop app with a browser front end. Each feature replaced a file, a habit or a manual check.</p>
+  <div class="cards">
+    <div class="card"><span class="tag">Master data</span><h3>Clients and price items, with history</h3><p>One record per client and per price item, the link between them, and every month billed. Edits are kept with who changed what and when, so a question about last spring has an answer.</p></div>
+    <div class="card"><span class="tag">Checks</span><h3>Reconciliation checks with reasons</h3><p>Month-over-month jumps, codes that stopped, rate changes, billing that started or stopped, and records that disagree with each other. A flag clears only with a reason; "needs fixing" stays visible until it is fixed.</p></div>
+    <div class="card"><span class="tag">Work</span><h3>Task board and playbooks</h3><p>Every recurring task has a playbook: the steps, the sources, the gotchas. Each month becomes a checklist with step ticks, so progress and hand-over are visible without asking.</p></div>
+    <div class="card"><span class="tag">Reports</span><h3>Report runs</h3><p>A report is a run of steps: build, check, save, e-mail draft. Each step is ticked, and the run records what changed, where it deviates, what made it hard, and where a decision was needed.</p></div>
+    <div class="card"><span class="tag">Planning</span><h3>Forecast view</h3><p>A forecast for each client from a built-in forecast engine, next to actual billing and plan, with an explorer to drill from the total down to a single code.</p></div>
+    <div class="card"><span class="tag">Intake</span><h3>Mail, order forms and project references</h3><p>Incoming mail is sorted inside the app by simple rules first, then by an optional on-device language model. A signed order form is read, checked against the price-item master, turned into an invoice and filed, with the reply drafted. Project references are issued with a duplicate check.</p></div>
+  </div>
+  <p class="muted" style="margin-top:14px">It also carries its own short pitch deck, so a new colleague or a manager can see what it does in two minutes without a demo call.</p>
+</section>
+
+<section id="architecture">
+  <p class="kicker">Architecture</p>
+  <h2>Zero install, encrypted twice, synced through a folder</h2>
+  <p class="muted">The laptops allow no installers and no admin rights. Built to need no server. So the app is built only from what Windows already ships.</p>
+  <ul class="plain">
+    <li><b>Start-up.</b> A shortcut runs PowerShell, which compiles a small C# helper at start and serves the app on localhost only. The page opens in an Edge app window and talks to the helper with a key that is new on every start; host and origin are checked on every call.</li>
+    <li><b>Storage.</b> Windows' built-in SQLite. The whole database file is encrypted with AES-256-CTR through a custom SQLite VFS, so no SQL tool can browse it. The file key is protected by Windows DPAPI for that user on that PC.</li>
+    <li><b>Records.</b> Each record is also encrypted with AES-256-GCM, with the record's identity bound in as associated data, so a record cannot be swapped into another's place unnoticed.</li>
+    <li><b>Sign-in.</b> One random data key, wrapped separately for each user with a key derived from their password (PBKDF2-SHA256, a few hundred thousand rounds), plus a sealed recovery key kept outside the team.</li>
+    <li><b>Sync.</b> Offline-first. Every save becomes an encrypted change request in the user's own outbox in a shared cloud-synced folder; each person writes only their own files, so the sync client never sees two writers on one file. The helper detects when a request has really been uploaded; when two changes start from the same version, the earliest upload wins and the other is flagged for attention.</li>
+    <li><b>Imports.</b> Spreadsheet sources are read, never written. Every row carries a fingerprint, so a re-run import shows zero changes and a real change shows which side moved: the source, the app, or both.</li>
+  </ul>
+
+  <figure>
+    <div class="diagram">
+      <svg class="dg-wide" viewBox="0 0 1000 560" role="img" aria-labelledby="dgw-t">
+        <title id="dgw-t">Architecture: each PC runs an app window, a local helper and an encrypted local database; changes travel as encrypted requests through a shared cloud folder to the other PCs.</title>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah acc" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <rect class="zone" x="16" y="34" width="604" height="510" rx="16"/>
+        <text class="zl" x="40" y="62">EACH USER'S PC · no admin rights, nothing installed</text>
+
+        <rect class="box" x="44" y="84" width="260" height="84" rx="10"/>
+        <text class="t" x="62" y="112">App window</text>
+        <text class="s" x="62" y="134">Browser in app mode, localhost only</text>
+        <text class="s" x="62" y="153">Plain HTML, CSS and JavaScript</text>
+
+        <rect class="box key" x="44" y="228" width="260" height="110" rx="10"/>
+        <text class="t" x="62" y="256">Local helper</text>
+        <text class="s" x="62" y="278">Started by PowerShell</text>
+        <text class="s" x="62" y="297">C# compiled at every start</text>
+        <text class="s" x="62" y="316">Sync, imports, checks, drafts</text>
+
+        <rect class="box key" x="44" y="408" width="260" height="110" rx="10"/>
+        <text class="t" x="62" y="436">Local database</text>
+        <text class="s" x="62" y="458">Built-in SQLite</text>
+        <text class="s" x="62" y="477">Whole file: AES-256-CTR (custom VFS)</text>
+        <text class="s" x="62" y="496">File key protected by DPAPI</text>
+        <g transform="translate(270 422)"><rect class="lock" x="0" y="7" width="18" height="13" rx="2"/><path class="lock" d="M4 7V4a5 5 0 0 1 10 0v3"/></g>
+
+        <path class="ln" d="M174 172V224" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <text class="lbl2" x="186" y="196">API calls + per-start key</text>
+        <path class="ln" d="M174 342V404" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <text class="lbl2" x="186" y="370">records sealed with AES-256-GCM</text>
+
+        <rect class="box ext" x="352" y="390" width="244" height="40" rx="8"/>
+        <text class="t" x="368" y="415" style="font-size:13.5px">Spreadsheet sources</text>
+        <text class="s" x="512" y="415">read only</text>
+        <rect class="box ext" x="352" y="440" width="244" height="40" rx="8"/>
+        <text class="t" x="368" y="465" style="font-size:13.5px">Mail client</text>
+        <text class="s" x="460" y="465">drafts; a person sends</text>
+        <rect class="box ext" x="352" y="490" width="244" height="40" rx="8"/>
+        <text class="t" x="368" y="515" style="font-size:13.5px">Document folders</text>
+        <text class="s" x="496" y="515">linked, not stored</text>
+        <path class="ln" d="M304 320H328V510H348M328 410H348M328 460H348"/>
+        <path class="ah" d="M348 405l8 5-8 5z"/><path class="ah" d="M348 455l8 5-8 5z"/><path class="ah" d="M348 505l8 5-8 5z"/>
+
+        <path class="ln acc" d="M308 258H652" marker-end="url(#aha)"/>
+        <text class="lbl" x="330" y="248">own outbox: encrypted change requests</text>
+        <path class="ln acc" d="M652 296H308" marker-end="url(#aha)"/>
+        <text class="lbl" x="330" y="318">everyone's changes · earliest upload wins</text>
+
+        <rect class="zone2" x="656" y="34" width="328" height="372" rx="16"/>
+        <text class="zl" x="676" y="62">SHARED CLOUD FOLDER · no server</text>
+        <rect class="box" x="676" y="80" width="288" height="66" rx="10"/>
+        <text class="t" x="692" y="106">Outbox per user</text>
+        <text class="s" x="692" y="128">One writer per file, all ciphertext</text>
+        <rect class="box" x="676" y="156" width="288" height="66" rx="10"/>
+        <text class="t" x="692" y="182">Wrapped user keys</text>
+        <text class="s" x="692" y="204">PBKDF2-SHA256 per user + recovery key</text>
+        <rect class="box" x="676" y="232" width="288" height="66" rx="10"/>
+        <text class="t" x="692" y="258">Check-ins and receipts</text>
+        <text class="s" x="692" y="280">Who has which change, upload times</text>
+        <rect class="box" x="676" y="308" width="288" height="80" rx="10"/>
+        <text class="t" x="692" y="334">Backups</text>
+        <text class="s" x="692" y="356">Shared copy, program and local file,</text>
+        <text class="s" x="692" y="374">copied on every sync and at close</text>
+
+        <rect class="box" x="676" y="452" width="288" height="78" rx="10"/>
+        <text class="t" x="692" y="480">Other users' PCs</text>
+        <text class="s" x="692" y="502">Same app, own encrypted local copy,</text>
+        <text class="s" x="692" y="520">works offline and catches up later</text>
+        <path class="ln acc" d="M820 410V448" marker-start="url(#aha)" marker-end="url(#aha)"/>
+      </svg>
+
+      <svg class="dg-narrow" viewBox="0 0 360 900" role="img" aria-labelledby="dgn-t">
+        <title id="dgn-t">Architecture, stacked: app window, local helper and encrypted database on each PC; encrypted change requests sync through a shared cloud folder to the other PCs.</title>
+        <defs>
+          <marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="ahna" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah acc" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <rect class="zone" x="4" y="4" width="352" height="520" rx="14"/>
+        <text class="zl" x="20" y="30">EACH USER'S PC</text>
+        <text class="s" x="20" y="48">no admin rights, nothing installed</text>
+
+        <rect class="box" x="20" y="62" width="320" height="64" rx="10"/>
+        <text class="t" x="34" y="88">App window</text>
+        <text class="s" x="34" y="110">Browser in app mode, localhost only</text>
+        <path class="ln" d="M180 128V158" marker-start="url(#ahn)" marker-end="url(#ahn)"/>
+        <text class="lbl2" x="190" y="148">per-start key</text>
+
+        <rect class="box key" x="20" y="162" width="320" height="84" rx="10"/>
+        <text class="t" x="34" y="188">Local helper</text>
+        <text class="s" x="34" y="210">PowerShell starts it; C# compiled at start</text>
+        <text class="s" x="34" y="230">Sync, imports, checks, drafts</text>
+        <path class="ln" d="M180 248V278" marker-start="url(#ahn)" marker-end="url(#ahn)"/>
+        <text class="lbl2" x="190" y="268">AES-256-GCM records</text>
+
+        <rect class="box key" x="20" y="282" width="320" height="84" rx="10"/>
+        <text class="t" x="34" y="308">Local database</text>
+        <text class="s" x="34" y="330">Built-in SQLite, whole file AES-256-CTR</text>
+        <text class="s" x="34" y="350">File key protected by DPAPI</text>
+
+        <rect class="box ext" x="20" y="384" width="320" height="36" rx="8"/>
+        <text class="t" x="34" y="407" style="font-size:13.5px">Spreadsheet sources</text><text class="s" x="200" y="407">read only</text>
+        <rect class="box ext" x="20" y="428" width="320" height="36" rx="8"/>
+        <text class="t" x="34" y="451" style="font-size:13.5px">Mail client</text><text class="s" x="200" y="451">drafts only</text>
+        <rect class="box ext" x="20" y="472" width="320" height="36" rx="8"/>
+        <text class="t" x="34" y="495" style="font-size:13.5px">Document folders</text><text class="s" x="200" y="495">linked</text>
+
+        <path class="ln acc" d="M130 530V588" marker-end="url(#ahna)"/>
+        <path class="ln acc" d="M230 588V530" marker-end="url(#ahna)"/>
+        <text class="lbl" x="20" y="562">outbox</text>
+        <text class="lbl" x="240" y="562">changes in</text>
+
+        <rect class="zone2" x="4" y="594" width="352" height="210" rx="14"/>
+        <text class="zl" x="20" y="620">SHARED CLOUD FOLDER · no server</text>
+        <text class="s" x="20" y="646">Outbox per user, one writer per file</text>
+        <text class="s" x="20" y="668">Wrapped user keys + recovery key</text>
+        <text class="s" x="20" y="690">Check-ins and upload receipts</text>
+        <text class="s" x="20" y="712">Backups of data and program</text>
+        <text class="lbl" x="20" y="744">Clash rule: earliest upload wins;</text>
+        <text class="lbl" x="20" y="764">the other change is flagged.</text>
+
+        <path class="ln acc" d="M180 808V836" marker-start="url(#ahna)" marker-end="url(#ahna)"/>
+        <rect class="box" x="20" y="840" width="320" height="56" rx="10"/>
+        <text class="t" x="34" y="864">Other users' PCs</text>
+        <text class="s" x="34" y="884">Same app, own encrypted copy, offline</text>
+      </svg>
+    </div>
+    <figcaption>Only encrypted change requests leave a PC. The shared folder never holds a readable database.</figcaption>
+  </figure>
+  <ul class="stack"><li>PowerShell</li><li>C# (compiled at start)</li><li>SQLite (built into Windows)</li><li>Custom SQLite VFS</li><li>AES-256-GCM / CTR</li><li>PBKDF2-SHA256</li><li>Windows DPAPI</li><li>Vanilla JavaScript</li><li>Inline SVG charts</li></ul>
+</section>
+</div>
+
+<div class="wrap wide">
+<section id="screens">
+  <div class="wrap" style="padding:0">
+    <p class="kicker">Screens</p>
+    <h2>What it looks like</h2>
+    <p class="muted">These are recreated in HTML for this page and filled with invented clients, codes and amounts. They follow the real layouts; none of the data is real.</p>
+  </div>
+  <div class="screens">
+    <figure class="shot">
+      <div class="cap"><h3>Reconciliation checks</h3><span class="synth">Recreated with synthetic data</span></div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>Checks</span></div>
+        <div class="pane">
+          <div class="row">
+            <div class="stepper"><i>&lsaquo;</i><b>Sep 2026</b><i>&rsaquo;</i></div>
+            <span class="spacer"></span>
+            <span class="pill on">Not cleared</span><span class="pill">No reason yet</span><span class="pill">Needs fixing</span><span class="pill hide-s">Cleared</span><span class="pill hide-s">All</span>
+          </div>
+          <div class="tiles">
+            <div class="tile sel"><small>Month-over-month jumps</small><b>6</b><em>of 9</em></div>
+            <div class="tile"><small>Codes that stopped</small><b>2</b><em>of 3</em></div>
+            <div class="tile"><small>Rate changes</small><b>3</b><em>of 4</em></div>
+            <div class="tile"><small>Started or stopped billing</small><b>1</b><em>of 5</em></div>
+            <div class="tile"><small>Records that disagree</small><b>2</b><em>of 2</em></div>
+          </div>
+          <div class="row" style="margin:0 0 6px"><span class="muted" style="font-size:13px">Jumps of at least $2,500 and 10%</span><span class="spacer"></span><button class="btn" type="button" tabindex="-1">Give one reason to all</button></div>
+          <table class="tbl">
+            <thead><tr><th class="hide-s" style="width:24px"></th><th>Client · code</th><th class="num hide-s">Aug</th><th class="num">Sep</th><th class="num">Change</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="hide-s"><span class="chk"></span></td><td>Copper Wren Ledger<span class="why mono">SVC-1203 · Usage fees</span></td><td class="num hide-s">$18,420</td><td class="num">$24,960</td><td class="num up">+35.5%</td><td><span class="st warn">No reason yet</span></td></tr>
+              <tr><td class="hide-s"><span class="chk"></span></td><td>Saffron Dune Partners<span class="why mono">FEE-2040 · Monthly minimum</span></td><td class="num hide-s">$9,000</td><td class="num">$4,500</td><td class="num down">&minus;50.0%</td><td><span class="st info">Reason given</span><span class="why">Half month: contract started mid-period</span></td></tr>
+              <tr><td class="hide-s"><span class="chk"></span></td><td>Indigo Kestrel Works<span class="why mono">SVC-1188 · Service fee</span></td><td class="num hide-s">$31,075</td><td class="num">$26,310</td><td class="num down">&minus;15.3%</td><td><span class="st bad">Needs fixing</span><span class="why">Tier price not applied</span></td></tr>
+              <tr><td class="hide-s"><span class="chk"></span></td><td>Pewter Finch Holdings<span class="why mono">FEE-2112 · Support hours</span></td><td class="num hide-s">$2,400</td><td class="num">$6,150</td><td class="num up">+156.3%</td><td><span class="st warn">No reason yet</span></td></tr>
+              <tr><td class="hide-s"><span class="chk"></span></td><td>Moss Ridge Lending<span class="why mono">SVC-1305 · Platform fee</span></td><td class="num hide-s">$12,880</td><td class="num">$15,640</td><td class="num up">+21.4%</td><td><span class="st ok">Cleared</span><span class="why">Volume ramp after launch</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </figure>
+    <figure class="shot">
+      <div class="cap"><h3>A report run</h3><span class="synth">Recreated with synthetic data</span></div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>Reports › Month-end revenue pack</span></div>
+        <div class="pane">
+          <div class="row"><b style="font-size:16px">Month-end revenue pack · Sep 2026 run</b><span class="spacer"></span><span class="st dec">1 decision needed</span></div>
+          <div class="prog"><span class="d" style="width:63.6%"></span><span class="s" style="width:9.1%"></span></div>
+          <div class="muted" style="font-size:13px">7 of 11 steps done · 1 skipped · 3 left</div>
+          <ul class="steps">
+            <li><span class="ic done">&#10003;</span><span class="tx"><b>Source workbook is ready</b><small>Checked automatically · 09:12</small></span><span class="st ok">Done</span></li>
+            <li><span class="ic done">&#10003;</span><span class="tx"><b>Build the report file</b><small>A button does the work; the spreadsheet recalculates it</small></span><span class="st ok">Done</span>
+              <div class="note chg"><span class="st info">Changed</span><span>Two new codes billed this month: SVC-1311, FEE-2205.</span></div></li>
+            <li><span class="ic done">&#10003;</span><span class="tx"><b>Totals tie to the billing detail</b><small>Accepted with a reason · by you</small></span><span class="st ok">Accepted</span>
+              <div class="note dev"><span class="st warn">Deviation</span><span>2 clients differ by $40.15 in total: credit note posted after the cut-off. Reason recorded; asks again if the difference changes.</span></div></li>
+            <li><span class="ic skip">&ndash;</span><span class="tx"><b>Save a copy to the archive folder</b><small>Skipped: archive folder moved this month</small></span><span class="st warn">Skipped</span></li>
+            <li><span class="ic now"></span><span class="tx"><b>Compare with last month as sent</b><small>Or as restated?</small></span><button class="btn fill" type="button" tabindex="-1">Decide</button>
+              <div class="note dec"><span class="st dec">Your decision</span><span>Last month was restated by $1,280.40 after it was sent. Compare with the sent figures (default) or the restated ones?</span></div></li>
+            <li><span class="ic todo"></span><span class="tx"><b>Write the e-mail from the built numbers</b><small>Then open it as a draft; a person presses Send</small></span><span class="st info">Next</span></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+
+    <div class="two">
+    <figure class="shot">
+      <div class="cap"><h3>Sync drop-down</h3><span class="synth">Recreated with synthetic data</span></div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>Header</span></div>
+        <div class="syncwrap"><div style="width:100%;display:flex;flex-direction:column;align-items:flex-end">
+          <span class="syncbtn"><span class="dot"></span>3 changes waiting</span>
+          <div class="pop">
+            <div class="row"><b>Where your changes are</b><span class="spacer"></span><span class="muted" style="font-size:12px">updates every few seconds</span></div>
+            <div class="track"><span class="fill"></span>
+              <div class="stop done"><div class="c">&#10003;</div><b>0</b>Saved on this PC</div>
+              <div class="stop now"><div class="c"></div><b>2</b>Uploading</div>
+              <div class="stop now"><div class="c"></div><b>1</b>In the shared copy</div>
+              <div class="stop"><div class="c"></div><b>0</b>On every PC</div>
+            </div>
+            <ul class="chg">
+              <li><span>Reason on Copper Wren Ledger · SVC-1203</span><span class="st warn">Uploading</span></li>
+              <li><span>Step ticked: Build the report file</span><span class="st warn">Uploading</span></li>
+              <li><span>New code FEE-2205 on Saffron Dune Partners</span><span class="st info">Shared copy</span></li>
+              <li><span>Backup of the local file</span><span class="st ok">4 min ago</span></li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+    </figure>
+    <figure class="shot">
+      <div class="cap"><h3>Client page</h3><span class="synth">Recreated with synthetic data</span></div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>Clients › Copper Wren Ledger</span></div>
+        <div class="pane">
+          <div class="cp-head"><h4>Copper Wren Ledger</h4><span class="st ok">Live</span><span class="muted" style="font-size:13px">Client since Mar 2024</span></div>
+          <div class="kv">
+            <div><small>Sep billing</small><b>$41,530</b></div>
+            <div><small>Last 12 months</small><b>$452,860</b></div>
+            <div><small>Codes billed</small><b>5</b></div>
+            <div><small>Open checks</small><b>1</b></div>
+          </div>
+          <div class="cp-grid">
+            <div class="sub"><h5>Price items</h5>
+              <table class="tbl">
+                <tbody>
+                  <tr><td class="mono">SVC-1203</td><td><svg class="spark" viewBox="0 0 84 22" aria-hidden="true"><polyline points="0,17 8,16 16,16 24,15 32,14 40,15 48,13 56,12 64,13 72,12 84,4"/></svg></td><td class="num">$24,960</td></tr>
+                  <tr><td class="mono">FEE-2040</td><td><svg class="spark" viewBox="0 0 84 22" aria-hidden="true"><polyline points="0,11 8,11 16,11 24,11 32,11 40,11 48,11 56,11 64,11 72,11 84,11"/></svg></td><td class="num">$7,500</td></tr>
+                  <tr><td class="mono">SVC-1305</td><td><svg class="spark" viewBox="0 0 84 22" aria-hidden="true"><polyline points="0,18 8,18 16,17 24,15 32,14 40,12 48,12 56,10 64,9 72,9 84,8"/></svg></td><td class="num">$6,215</td></tr>
+                  <tr><td class="mono">FEE-2112</td><td><svg class="spark" viewBox="0 0 84 22" aria-hidden="true"><polyline points="0,14 8,6 16,16 24,12 32,18 40,9 48,15 56,11 64,17 72,10 84,13"/></svg></td><td class="num">$1,950</td></tr>
+                  <tr><td class="mono">MNT-3005</td><td><svg class="spark" viewBox="0 0 84 22" aria-hidden="true"><polyline points="0,20 8,20 16,20 24,20 32,20 40,20 48,20 56,20 64,20 72,20 84,9"/></svg></td><td class="num">$905</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="sub"><h5>History</h5>
+              <ul class="hist">
+                <li>Monthly minimum raised<small>Contract amendment · Jul 2026</small></li>
+                <li>Code MNT-3005 started<small>Found by the started-billing check · Sep 2026</small></li>
+                <li>Billing address updated<small>Edited by hand · Jun 2026</small></li>
+                <li>Imported from the client list<small>No changes on the last two re-runs</small></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<div class="wrap">
+<section id="decisions">
+  <p class="kicker">Design decisions</p>
+  <h2>The trade-offs I chose</h2>
+  <ol class="dec-list">
+    <li><h3>No installer, ever</h3><p>The laptops block installers and admin rights, and anything unusual can be flagged by security tools. So the app uses only what Windows ships: PowerShell, the C# compiler behind it, the built-in SQLite and the browser.</p><p class="trade"><b>Cost:</b> the helper compiles on every start (a few seconds) and is limited to an older C# dialect. When a security tool objected to a technique, I changed the technique rather than looking for a way around it.</p></li>
+    <li><h3>Encrypt the whole file, not just the records</h3><p>Records were already sealed with AES-GCM, but the table names and structure were still readable by any SQL tool. A custom VFS encrypts every page of the file, so a copied database is just noise.</p><p class="trade"><b>Cost:</b> more low-level code to keep right, memory-mapped I/O turned off, and a careful one-time conversion for existing files that keeps the old copy aside until checked.</p></li>
+    <li><h3>A shared folder instead of a server</h3><p>A server meant a project, a budget and someone to run it. The team already had a cloud-synced folder. Sharing one database file through it would corrupt it, so each person writes only their own change files and every PC rebuilds the shared state from them.</p><p class="trade"><b>Cost:</b> changes take minutes, not seconds, to reach other PCs, and the app needs its own clash rule (earliest upload wins) and a visible "where are my changes" view.</p></li>
+    <li><h3>Reports are runs of ticked steps, not one big button</h3><p>My first version built a report in one click. It hid exactly the parts that need judgement. Now each step is ticked, and the run records what changed, the deviation, the challenge and the decision taken. A decision is tied to what it was about, so if the deviation changes, it asks again.</p><p class="trade"><b>Cost:</b> a few more clicks per report, in exchange for a run anyone can pick up and audit.</p></li>
+    <li><h3>Sources are read, never written</h3><p>Imports only read the spreadsheets and trackers. When the app holds a newer value than the source, it produces a change list for a person to apply, and it shows which side moved for every record.</p><p class="trade"><b>Cost:</b> two places can be out of step for a while, so the sync screen has to make that obvious.</p></li>
+    <li><h3>Nothing animates at rest</h3><p>The laptops have no graphics card, so everything is drawn by the CPU. Motion is short, only on a change, and can be switched off. I tried a 3D walk-through for the built-in pitch deck; it lagged, so I removed it the same day and kept the flat deck.</p><p class="trade"><b>Rule I keep:</b> when something lags, restore the last version that worked first, then improve within it.</p></li>
+    <li><h3>A person always decides</h3><p>The app prepares e-mails as drafts and documents as files in their folders, but a person presses Send. Attachments stay in their folders; the database keeps only a link.</p><p class="trade"><b>Cost:</b> it is never fully hands-off, which is the point for anything that reaches a client.</p></li>
+  </ol>
+</section>
+
+<section id="results">
+  <p class="kicker">Results</p>
+  <h2>What changed</h2>
+  <ul class="results">
+    <li><b>Ties to the cent</b>The headline totals of the month-end revenue deck, rebuilt from the app's own data, matched the hand-built deck to the cent. That is how I know the formulas are right.</li>
+    <li><b>Imports are repeatable</b>A re-run import shows zero changes. A real change shows up as exactly that row, with which side moved.</li>
+    <li><b>Checks with an audit trail</b>Every flag cleared has a reason, a name and a time. "Needs fixing" stays on the list until it is fixed.</li>
+    <li><b>Hand-over without a meeting</b>Playbooks and ticked runs show where a task is and why a step was skipped.</li>
+    <li><b>Runs on standard laptops</b>No installs, no admin rights, no server, nothing new to buy.</li>
+    <li><b>Encrypted everywhere</b>The local file, the shared folder and the backups are all encrypted; none of them opens in an ordinary database tool.</li>
+  </ul>
+</section>
+
+<section id="next">
+  <p class="kicker">Next and lessons</p>
+  <h2>What I'd do next, and what I learned</h2>
+  <div class="two">
+    <div class="card"><h3>Next</h3>
+      <ul class="plain" style="margin:6px 0 0;color:var(--ink2);font-size:15px">
+        <li>A full parallel month-end close before the old spreadsheets retire.</li>
+        <li>Builders for the remaining reports, designed with previews first.</li>
+        <li>A tie-out against the accounting system and a revenue-leakage screen.</li>
+        <li>Scheduled restore tests of the backups, not just backups.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Lessons</h3>
+      <ul class="plain" style="margin:6px 0 0;color:var(--ink2);font-size:15px">
+        <li>Design for the machine people actually have, not the one in the demo.</li>
+        <li>Build one slice end to end (master data first), then let real use pick the next one.</li>
+        <li>Show counts both ways: "source rows" and "stored lines" read very differently to a finance user.</li>
+        <li>Make every automated step leave a note a person can read later.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  All data on this page is synthetic. Not affiliated with any employer. · <a href="../">Back to the portfolio</a>
+</footer>
+</div>
+</main>
+</body>
+</html>

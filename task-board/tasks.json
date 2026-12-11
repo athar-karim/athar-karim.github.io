@@ -1,0 +1,2837 @@
+{
+ "note": "All data in this file is synthetic.",
+ "collections": {
+  "tasks": [
+   {
+    "id": "t-001",
+    "title": "Send the open accruals list",
+    "detail": "Juniper needs the open accruals list for the close checklist.",
+    "from": "Juniper Vale",
+    "stakeholder": "Juniper Vale",
+    "received": "@-5",
+    "priority": "high",
+    "status": "open",
+    "source": "teams",
+    "workstream": "Month-end Close",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-5T09:30",
+    "why": "Needed for month-end close",
+    "log": [
+     {
+      "at": "@-5T09:05",
+      "who": "Sync",
+      "what": "Added from Teams"
+     }
+    ],
+    "due": "@-6",
+    "plan": [
+     {
+      "text": "Export open POs from the ledger",
+      "done": false
+     },
+     {
+      "text": "Match against received goods",
+      "done": false
+     },
+     {
+      "text": "Send the list to Juniper",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-5T09:40",
+    "cx": {
+     "pct": 40,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-5T10:00",
+     "tt": "Send the open accruals list"
+    }
+   },
+   {
+    "id": "t-002",
+    "title": "Quarterly forecast refresh",
+    "detail": "Roll the forecast forward one quarter with the latest actuals and agreed assumptions.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-3",
+    "priority": "low",
+    "status": "in-progress",
+    "source": "email",
+    "workstream": "Forecast & Budget",
+    "size": "L",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-3T09:30",
+    "why": "Needed for forecast & budget",
+    "log": [
+     {
+      "at": "@-3T09:05",
+      "who": "Sync",
+      "what": "Added from Email"
+     }
+    ],
+    "due": "@4",
+    "plan": [
+     {
+      "text": "Load last month's actuals",
+      "done": true,
+      "at": "@-2T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Update the headcount and price assumptions",
+      "done": true,
+      "at": "@-1T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Rebuild the summary tab",
+      "done": true,
+      "at": "@0T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Walk Odessa through the changes",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-3T09:40",
+    "cx": {
+     "pct": 80,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-3T10:00",
+     "tt": "Quarterly forecast refresh"
+    }
+   },
+   {
+    "id": "t-003",
+    "title": "Add a cash-runway line to the board pack",
+    "detail": "Bram wants a simple months-of-runway line under the cash section.",
+    "from": "Bram Kettleworth",
+    "stakeholder": "Bram Kettleworth",
+    "received": "@-5",
+    "priority": "high",
+    "status": "in-progress",
+    "source": "teams",
+    "workstream": "Treasury & Cash",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-5T09:30",
+    "why": "Needed for treasury & cash",
+    "log": [
+     {
+      "at": "@-5T09:05",
+      "who": "Sync",
+      "what": "Added from Teams"
+     }
+    ],
+    "due": "@11",
+    "plan": [
+     {
+      "text": "Agree the burn definition with Bram",
+      "done": true,
+      "at": "@-4T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Add the line and a footnote",
+      "done": false
+     },
+     {
+      "text": "Check it against the bank balances",
+      "done": false
+     }
+    ],
+    "planBy": "me",
+    "planAt": "@-5T09:40",
+    "cx": {
+     "pct": 60,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-5T10:00",
+     "tt": "Add a cash-runway line to the board pack"
+    }
+   },
+   {
+    "id": "t-004",
+    "title": "Vendor statement reconciliation",
+    "detail": "Two invoices from the cleaning-services vendor look unmatched.",
+    "from": "Wren Halloway",
+    "stakeholder": "Wren Halloway",
+    "received": "@-17",
+    "priority": "high",
+    "status": "in-progress",
+    "source": "email",
+    "workstream": "Accounts Payable",
+    "size": "M",
+    "link": "",
+    "kind": "routine",
+    "kindBy": "claude",
+    "updatedAt": "@-17T09:30",
+    "why": "Needed for accounts payable",
+    "log": [
+     {
+      "at": "@-17T09:05",
+      "who": "Sync",
+      "what": "Added from Email"
+     }
+    ],
+    "due": "@-1",
+    "plan": [
+     {
+      "text": "Pull the vendor ledger",
+      "done": true,
+      "at": "@-16T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Tick off the statement",
+      "done": false
+     },
+     {
+      "text": "List the differences for Wren",
+      "done": false
+     }
+    ],
+    "planBy": "me",
+    "planAt": "@-17T09:40",
+    "cx": {
+     "pct": 60,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-17T10:00",
+     "tt": "Vendor statement reconciliation"
+    },
+    "claude": {
+     "state": "running",
+     "via": "chat",
+     "slot": 1,
+     "at": "@0T09:40",
+     "handedAt": "@0T09:15",
+     "summary": "Started — matching the statement to the ledger, then listing the differences."
+    }
+   },
+   {
+    "id": "t-005",
+    "title": "Price list review for renewals",
+    "detail": "Compare the current price list with renewal quotes going out next quarter.",
+    "from": "Bram Kettleworth",
+    "stakeholder": "Bram Kettleworth",
+    "received": "@-2",
+    "priority": "high",
+    "status": "open",
+    "source": "claude",
+    "workstream": "Pricing & Contracts",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-2T09:30",
+    "why": "Needed for pricing & contracts",
+    "log": [
+     {
+      "at": "@-2T09:05",
+      "who": "Sync",
+      "what": "Added from a Claude chat"
+     }
+    ],
+    "due": "@3",
+    "plan": [
+     {
+      "text": "Collect next quarter's renewal quotes",
+      "done": false
+     },
+     {
+      "text": "Compare with the current price list",
+      "done": false
+     },
+     {
+      "text": "Flag quotes below the floor",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-2T09:40",
+    "cx": {
+     "pct": 40,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-2T10:00",
+     "tt": "Price list review for renewals"
+    }
+   },
+   {
+    "id": "t-006",
+    "title": "KPI scorecard: add days-sales-outstanding",
+    "detail": "Add DSO to the monthly scorecard with a three-month trend.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-19",
+    "priority": "high",
+    "status": "open",
+    "source": "teams",
+    "workstream": "KPI Scorecard",
+    "size": "S",
+    "link": "",
+    "kind": "routine",
+    "kindBy": "claude",
+    "updatedAt": "@-19T09:30",
+    "why": "Needed for kpi scorecard",
+    "log": [
+     {
+      "at": "@-19T09:05",
+      "who": "Sync",
+      "what": "Added from Teams"
+     }
+    ],
+    "due": "@0",
+    "plan": [
+     {
+      "text": "Define the DSO formula",
+      "done": false
+     },
+     {
+      "text": "Add the trend chart",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-19T09:40",
+    "cx": {
+     "pct": 10,
+     "who": "me",
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-19T10:00",
+     "tt": "KPI scorecard: add days-sales-outstanding"
+    }
+   },
+   {
+    "id": "t-007",
+    "title": "Audit request: fixed asset additions",
+    "detail": "The auditors asked for support for this year's fixed asset additions over the threshold.",
+    "from": "Casimir Pell",
+    "stakeholder": "Casimir Pell",
+    "received": "@-4",
+    "priority": "medium",
+    "status": "in-progress",
+    "source": "email",
+    "workstream": "Audit & Controls",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-4T09:30",
+    "why": "Needed for audit & controls",
+    "log": [
+     {
+      "at": "@-4T09:05",
+      "who": "Sync",
+      "what": "Added from Email"
+     }
+    ],
+    "due": "@21",
+    "plan": [
+     {
+      "text": "List additions over the threshold",
+      "done": true,
+      "at": "@-3T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Attach invoices",
+      "done": true,
+      "at": "@-2T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Send the pack to Casimir",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-4T09:40",
+    "cx": {
+     "pct": 10,
+     "who": "me",
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-4T10:00",
+     "tt": "Audit request: fixed asset additions"
+    }
+   },
+   {
+    "id": "t-008",
+    "title": "Payroll variance check",
+    "detail": "Explain the payroll variance against budget for last month.",
+    "from": "Ingrid Mossberg",
+    "stakeholder": "Ingrid Mossberg",
+    "received": "@-20",
+    "priority": "low",
+    "status": "open",
+    "source": "teams",
+    "workstream": "Payroll",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-20T09:30",
+    "why": "Needed for payroll",
+    "log": [
+     {
+      "at": "@-20T09:05",
+      "who": "Sync",
+      "what": "Added from Teams"
+     }
+    ],
+    "due": "@1",
+    "cx": {
+     "pct": 40,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-20T10:00",
+     "tt": "Payroll variance check"
+    }
+   },
+   {
+    "id": "t-009",
+    "title": "Sales tax return workings",
+    "detail": "Prepare the quarterly sales tax workings for review.",
+    "from": "Lucinda Ashgrove",
+    "stakeholder": "Lucinda Ashgrove",
+    "received": "@-20",
+    "priority": "low",
+    "status": "open",
+    "source": "email",
+    "workstream": "Tax & Compliance",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-20T09:30",
+    "why": "Needed for tax & compliance",
+    "log": [
+     {
+      "at": "@-20T09:05",
+      "who": "Sync",
+      "what": "Added from Email"
+     }
+    ],
+    "due": "@3",
+    "plan": [
+     {
+      "text": "Pull taxable sales by region",
+      "done": false
+     },
+     {
+      "text": "Reconcile to the ledger",
+      "done": false
+     },
+     {
+      "text": "Send workings for review",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-20T09:40",
+    "cx": {
+     "pct": 60,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-20T10:00",
+     "tt": "Sales tax return workings"
+    }
+   },
+   {
+    "id": "t-010",
+    "title": "Automate the bank-feed import",
+    "detail": "Replace the manual copy-paste of bank statements with a small import script.",
+    "from": "you",
+    "stakeholder": "",
+    "received": "@-14",
+    "priority": "high",
+    "status": "open",
+    "source": "manual",
+    "workstream": "Automation & AI",
+    "size": "L",
+    "link": "",
+    "kind": "improve",
+    "kindBy": "claude",
+    "updatedAt": "@-14T09:30",
+    "why": "Needed for automation & ai",
+    "log": [
+     {
+      "at": "@-14T09:05",
+      "who": "Sync",
+      "what": "Added from Quick add"
+     }
+    ],
+    "due": "@-3",
+    "pay": {
+     "save": 1,
+     "ppl": 1,
+     "eff": 4,
+     "by": "claude"
+    },
+    "plan": [
+     {
+      "text": "Map the bank file columns",
+      "done": false
+     },
+     {
+      "text": "Write the import step",
+      "done": false
+     },
+     {
+      "text": "Test on two months of statements",
+      "done": false
+     }
+    ],
+    "planBy": "me",
+    "planAt": "@-14T09:40",
+    "cx": {
+     "pct": 60,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-14T10:00",
+     "tt": "Automate the bank-feed import"
+    }
+   },
+   {
+    "id": "t-011",
+    "title": "Cost centre report for operations",
+    "detail": "Rufus wants spend by cost centre for the last two quarters.",
+    "from": "Rufus Tamberlane",
+    "stakeholder": "Rufus Tamberlane",
+    "received": "@-16",
+    "priority": "medium",
+    "status": "waiting",
+    "source": "email",
+    "workstream": "Cost Reporting",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-16T09:30",
+    "why": "Needed for cost reporting",
+    "log": [
+     {
+      "at": "@-16T09:05",
+      "who": "Sync",
+      "what": "Added from Email"
+     }
+    ],
+    "due": "@15",
+    "plan": [
+     {
+      "text": "Pull spend by cost centre",
+      "done": false
+     },
+     {
+      "text": "Add a quarter-on-quarter view",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-16T09:40",
+    "cx": {
+     "pct": 70,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-16T10:00",
+     "tt": "Cost centre report for operations"
+    },
+    "claude": {
+     "state": "done",
+     "via": "chat",
+     "slot": 1,
+     "at": "@-1T17:10",
+     "handedAt": "@-1T11:00",
+     "summary": "✓ Done — spend by cost centre for two quarters, with a quarter-on-quarter tab.\nSaved as a new copy beside last quarter's file.\nCheck: totals tie to the ledger."
+    }
+   },
+   {
+    "id": "t-012",
+    "title": "Customer ageing follow-ups",
+    "detail": "Chase invoices over 60 days with the account owners.",
+    "from": "Rosalind Finch",
+    "stakeholder": "Rosalind Finch",
+    "received": "@-20",
+    "priority": "low",
+    "status": "open",
+    "source": "teams",
+    "workstream": "Accounts Receivable",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-20T09:30",
+    "why": "Needed for accounts receivable",
+    "log": [
+     {
+      "at": "@-20T09:05",
+      "who": "Sync",
+      "what": "Added from Teams"
+     }
+    ],
+    "plan": [
+     {
+      "text": "Filter invoices over 60 days",
+      "done": false
+     },
+     {
+      "text": "Draft the chase notes",
+      "done": false
+     }
+    ],
+    "planBy": "me",
+    "planAt": "@-20T09:40",
+    "cx": {
+     "pct": 40,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-20T10:00",
+     "tt": "Customer ageing follow-ups"
+    }
+   },
+   {
+    "id": "t-013",
+    "title": "Market sizing one-pager",
+    "detail": "One page on the size of the mid-market segment, using public sources only.",
+    "from": "Bram Kettleworth",
+    "stakeholder": "Bram Kettleworth",
+    "received": "@-17",
+    "priority": "high",
+    "status": "open",
+    "source": "email",
+    "workstream": "Market Research",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-17T09:30",
+    "why": "Needed for market research",
+    "log": [
+     {
+      "at": "@-17T09:05",
+      "who": "Sync",
+      "what": "Added from Email"
+     }
+    ],
+    "due": "@0",
+    "cx": {
+     "pct": 30,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-17T10:00",
+     "tt": "Market sizing one-pager"
+    },
+    "ask": [
+     {
+      "k": "finish",
+      "text": "What does finished look like?",
+      "why": "The request doesn't say how long or for whom the page is.",
+      "opts": [
+       "One page for Bram",
+       "A short deck for the leadership meeting",
+       "A table only"
+      ],
+      "guess": "One page for Bram",
+      "by": "refresh",
+      "at": "@0T07:05"
+     }
+    ]
+   },
+   {
+    "id": "t-014",
+    "title": "Clean up the chart of accounts mapping",
+    "detail": "Old account codes still map to retired reporting lines.",
+    "from": "you",
+    "stakeholder": "",
+    "received": "@-6",
+    "priority": "low",
+    "status": "in-progress",
+    "source": "manual",
+    "workstream": "Systems & Data",
+    "size": "L",
+    "link": "",
+    "kind": "improve",
+    "kindBy": "claude",
+    "updatedAt": "@-6T09:30",
+    "why": "Needed for systems & data",
+    "log": [
+     {
+      "at": "@-6T09:05",
+      "who": "Sync",
+      "what": "Added from Quick add"
+     }
+    ],
+    "due": "@8",
+    "pay": {
+     "save": 2,
+     "ppl": 1,
+     "eff": 8,
+     "by": "claude"
+    },
+    "plan": [
+     {
+      "text": "List unmapped and retired codes",
+      "done": true,
+      "at": "@-5T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Propose the new mapping",
+      "done": true,
+      "at": "@-4T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Agree it with Tobias",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-6T09:40",
+    "cx": {
+     "pct": 30,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-6T10:00",
+     "tt": "Clean up the chart of accounts mapping"
+    },
+    "ask": [
+     {
+      "k": "why",
+      "text": "Why are you doing it — what happens with the result?",
+      "why": "There is no reason on the task, so it can't be weighed against your other work.",
+      "opts": [
+       "Month-end or regular reporting",
+       "Makes my own work faster",
+       "For a decision Bram or Odessa makes"
+      ],
+      "guess": "Month-end or regular reporting",
+      "by": "refresh",
+      "at": "@0T07:05"
+     }
+    ]
+   },
+   {
+    "id": "t-015",
+    "title": "Budget template for department heads",
+    "detail": "A simpler budget template so department heads can fill it in without help.",
+    "from": "you",
+    "stakeholder": "the team",
+    "received": "@-19",
+    "priority": "high",
+    "status": "open",
+    "source": "manual",
+    "workstream": "Forecast & Budget",
+    "size": "L",
+    "link": "",
+    "kind": "impact",
+    "kindBy": "claude",
+    "updatedAt": "@-19T09:30",
+    "why": "Needed for forecast & budget",
+    "log": [
+     {
+      "at": "@-19T09:05",
+      "who": "Sync",
+      "what": "Added from Quick add"
+     }
+    ],
+    "due": "@-3",
+    "pay": {
+     "save": 1,
+     "ppl": 8,
+     "eff": 4,
+     "by": "claude"
+    },
+    "plan": [
+     {
+      "text": "Draft the template",
+      "done": false
+     },
+     {
+      "text": "Add input checks",
+      "done": false
+     },
+     {
+      "text": "Write a one-page guide",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-19T09:40",
+    "cx": {
+     "pct": 30,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-19T10:00",
+     "tt": "Budget template for department heads"
+    },
+    "finish": "A reviewed file shared with the team"
+   },
+   {
+    "id": "t-016",
+    "title": "Expense policy questions from sales",
+    "detail": "Sales asked which travel costs need pre-approval.",
+    "from": "Lucinda Ashgrove",
+    "stakeholder": "Lucinda Ashgrove",
+    "received": "@-11",
+    "priority": "high",
+    "status": "in-progress",
+    "source": "manual",
+    "workstream": "Audit & Controls",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-11T09:30",
+    "why": "Needed for audit & controls",
+    "log": [
+     {
+      "at": "@-11T09:05",
+      "who": "Sync",
+      "what": "Added from Quick add"
+     },
+     {
+      "at": "@-9T11:00",
+      "who": "You",
+      "what": "Due moved"
+     },
+     {
+      "at": "@-7T11:00",
+      "who": "You",
+      "what": "Due moved"
+     },
+     {
+      "at": "@-5T11:00",
+      "who": "You",
+      "what": "Due moved"
+     }
+    ],
+    "due": "@-1",
+    "cx": {
+     "pct": 70,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-11T10:00",
+     "tt": "Expense policy questions from sales"
+    }
+   },
+   {
+    "id": "t-017",
+    "title": "Intercompany balance mismatch",
+    "detail": "The two entities disagree on the intercompany balance by a small amount.",
+    "from": "Tobias Fenwick",
+    "stakeholder": "Tobias Fenwick",
+    "received": "@-14",
+    "priority": "medium",
+    "status": "in-progress",
+    "source": "email",
+    "workstream": "Month-end Close",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-14T09:30",
+    "why": "Needed for month-end close",
+    "log": [
+     {
+      "at": "@-14T09:05",
+      "who": "Sync",
+      "what": "Added from Email"
+     }
+    ],
+    "due": "@3",
+    "plan": [
+     {
+      "text": "Compare both ledgers line by line",
+      "done": true,
+      "at": "@-13T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Find the timing difference",
+      "done": false
+     },
+     {
+      "text": "Post or explain the correction",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-14T09:40",
+    "cx": {
+     "pct": 80,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-14T10:00",
+     "tt": "Intercompany balance mismatch"
+    }
+   },
+   {
+    "id": "t-018",
+    "title": "Prepare questions for the planning offsite",
+    "detail": "Odessa wants three questions per department for the planning offsite.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-20",
+    "priority": "low",
+    "status": "open",
+    "source": "email",
+    "workstream": "Forecast & Budget",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-20T09:30",
+    "why": "Needed for forecast & budget",
+    "log": [
+     {
+      "at": "@-20T09:05",
+      "who": "Sync",
+      "what": "Added from Email"
+     }
+    ],
+    "due": "@6",
+    "cx": {
+     "pct": 60,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-20T10:00",
+     "tt": "Prepare questions for the planning offsite"
+    },
+    "parent": "t-002"
+   },
+   {
+    "id": "t-019",
+    "title": "Supplier payment run check",
+    "detail": "Check this week's payment run before release.",
+    "from": "Wren Halloway",
+    "stakeholder": "Wren Halloway",
+    "received": "@-2",
+    "priority": "medium",
+    "status": "open",
+    "source": "email",
+    "workstream": "Accounts Payable",
+    "size": "S",
+    "link": "",
+    "kind": "routine",
+    "kindBy": "claude",
+    "updatedAt": "@-2T09:30",
+    "why": "Needed for accounts payable",
+    "log": [
+     {
+      "at": "@-2T09:05",
+      "who": "Sync",
+      "what": "Added from Email"
+     }
+    ],
+    "due": "@21",
+    "plan": [
+     {
+      "text": "Check totals against approvals",
+      "done": false
+     },
+     {
+      "text": "Confirm bank details changes",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-2T09:40",
+    "cx": {
+     "pct": 60,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-2T10:00",
+     "tt": "Supplier payment run check"
+    }
+   },
+   {
+    "id": "t-020",
+    "title": "Dashboard for team workload",
+    "detail": "A small dashboard showing open requests per person so the team can balance work.",
+    "from": "you",
+    "stakeholder": "",
+    "received": "@-2",
+    "priority": "high",
+    "status": "open",
+    "source": "manual",
+    "workstream": "Automation & AI",
+    "size": "M",
+    "link": "",
+    "kind": "impact",
+    "kindBy": "claude",
+    "updatedAt": "@-2T09:30",
+    "why": "Needed for automation & ai",
+    "log": [
+     {
+      "at": "@-2T09:05",
+      "who": "Sync",
+      "what": "Added from Quick add"
+     }
+    ],
+    "due": "@-1",
+    "pay": {
+     "save": 3,
+     "ppl": 5,
+     "eff": 8,
+     "by": "claude"
+    },
+    "plan": [
+     {
+      "text": "Pick the data source",
+      "done": false
+     },
+     {
+      "text": "Build the first view",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-2T09:40",
+    "cx": {
+     "pct": 40,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-2T10:00",
+     "tt": "Dashboard for team workload"
+    }
+   },
+   {
+    "id": "t-021",
+    "title": "Revenue packet commentary",
+    "detail": "Write the commentary for the monthly revenue packet.",
+    "from": "Bram Kettleworth",
+    "stakeholder": "Bram Kettleworth",
+    "received": "@-18",
+    "priority": "high",
+    "status": "open",
+    "source": "claude",
+    "workstream": "KPI Scorecard",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-18T09:30",
+    "why": "Needed for kpi scorecard",
+    "log": [
+     {
+      "at": "@-18T09:05",
+      "who": "Sync",
+      "what": "Added from a Claude chat"
+     }
+    ],
+    "due": "@-6",
+    "plan": [
+     {
+      "text": "Read the variance table",
+      "done": false
+     },
+     {
+      "text": "Draft three paragraphs",
+      "done": false
+     },
+     {
+      "text": "Send to Bram",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-18T09:40",
+    "cx": {
+     "pct": 30,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-18T10:00",
+     "tt": "Revenue packet commentary"
+    },
+    "after": [
+     "t-006"
+    ]
+   },
+   {
+    "id": "t-022",
+    "title": "Contract renewal margin check",
+    "detail": "Check the margin on the renewal Casimir is about to send.",
+    "from": "Casimir Pell",
+    "stakeholder": "Casimir Pell",
+    "received": "@-11",
+    "priority": "high",
+    "status": "waiting",
+    "source": "claude",
+    "workstream": "Pricing & Contracts",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-11T09:30",
+    "why": "",
+    "log": [
+     {
+      "at": "@-11T09:05",
+      "who": "Sync",
+      "what": "Added from a Claude chat"
+     },
+     {
+      "at": "@-9T16:00",
+      "who": "You",
+      "what": "Status: Waiting on others"
+     }
+    ],
+    "due": "@-3",
+    "cx": {
+     "pct": 70,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-11T10:00",
+     "tt": "Contract renewal margin check"
+    }
+   },
+   {
+    "id": "t-023",
+    "title": "Meeting: quarterly forecast review",
+    "detail": "Calendar invite from Odessa.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-19",
+    "priority": "high",
+    "status": "open",
+    "source": "calendar",
+    "workstream": "Forecast & Budget",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-19T09:30",
+    "why": "Needed for forecast & budget",
+    "log": [
+     {
+      "at": "@-19T09:05",
+      "who": "Sync",
+      "what": "Added from Calendar"
+     }
+    ],
+    "due": "@2",
+    "cx": {
+     "pct": 70,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-19T10:00",
+     "tt": "Meeting: quarterly forecast review"
+    }
+   },
+   {
+    "id": "t-024",
+    "title": "Meeting: close retrospective",
+    "detail": "What went well and what slowed the close.",
+    "from": "Juniper Vale",
+    "stakeholder": "Juniper Vale",
+    "received": "@-10",
+    "priority": "high",
+    "status": "open",
+    "source": "calendar",
+    "workstream": "Month-end Close",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-10T09:30",
+    "why": "Needed for month-end close",
+    "log": [
+     {
+      "at": "@-10T09:05",
+      "who": "Sync",
+      "what": "Added from Calendar"
+     }
+    ],
+    "due": "@-2",
+    "cx": {
+     "pct": 70,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-10T10:00",
+     "tt": "Meeting: close retrospective"
+    }
+   },
+   {
+    "id": "t-025",
+    "title": "Update the cash forecast",
+    "detail": "Weekly 13-week cash forecast update.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-1",
+    "priority": "high",
+    "status": "open",
+    "source": "email",
+    "workstream": "Treasury & Cash",
+    "size": "M",
+    "link": "",
+    "kind": "routine",
+    "kindBy": "claude",
+    "updatedAt": "@-1T09:30",
+    "why": "Needed for treasury & cash",
+    "log": [
+     {
+      "at": "@-1T09:05",
+      "who": "Sync",
+      "what": "Added from Email"
+     }
+    ],
+    "due": "@-1",
+    "plan": [
+     {
+      "text": "Load bank balances",
+      "done": false
+     },
+     {
+      "text": "Update receipts and payments",
+      "done": false
+     },
+     {
+      "text": "Send the summary",
+      "done": false
+     }
+    ],
+    "planBy": "me",
+    "planAt": "@-1T09:40",
+    "cx": {
+     "pct": 40,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-1T10:00",
+     "tt": "Update the cash forecast"
+    }
+   },
+   {
+    "id": "t-026",
+    "title": "Fix the broken lookup in the cost model",
+    "detail": "A lookup returns blanks for two new cost centres.",
+    "from": "Tobias Fenwick",
+    "stakeholder": "Tobias Fenwick",
+    "received": "@-3",
+    "priority": "low",
+    "status": "in-progress",
+    "source": "manual",
+    "workstream": "Cost Reporting",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-3T09:30",
+    "why": "Needed for cost reporting",
+    "log": [
+     {
+      "at": "@-3T09:05",
+      "who": "Sync",
+      "what": "Added from Quick add"
+     }
+    ],
+    "due": "@6",
+    "cx": {
+     "pct": 30,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-3T10:00",
+     "tt": "Fix the broken lookup in the cost model"
+    }
+   },
+   {
+    "id": "t-027",
+    "title": "Training: reading the scorecard",
+    "detail": "A short session for managers on how to read the monthly scorecard.",
+    "from": "you",
+    "stakeholder": "the team",
+    "received": "@-17",
+    "priority": "medium",
+    "status": "in-progress",
+    "source": "manual",
+    "workstream": "KPI Scorecard",
+    "size": "M",
+    "link": "",
+    "kind": "routine",
+    "kindBy": "claude",
+    "updatedAt": "@-17T09:30",
+    "why": "Needed for kpi scorecard",
+    "log": [
+     {
+      "at": "@-17T09:05",
+      "who": "Sync",
+      "what": "Added from Quick add"
+     }
+    ],
+    "due": "@1",
+    "plan": [
+     {
+      "text": "Outline the session",
+      "done": false
+     },
+     {
+      "text": "Make five slides",
+      "done": false
+     },
+     {
+      "text": "Book a slot",
+      "done": false
+     }
+    ],
+    "planBy": "claude",
+    "planAt": "@-17T09:40",
+    "cx": {
+     "pct": 70,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-17T10:00",
+     "tt": "Training: reading the scorecard"
+    }
+   },
+   {
+    "id": "t-028",
+    "title": "Headcount plan check",
+    "detail": "Check the hiring plan against the budgeted headcount.",
+    "from": "Ingrid Mossberg",
+    "stakeholder": "Ingrid Mossberg",
+    "received": "@-16",
+    "priority": "high",
+    "status": "in-progress",
+    "source": "teams",
+    "workstream": "Payroll",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-16T09:30",
+    "why": "Needed for payroll",
+    "log": [
+     {
+      "at": "@-16T09:05",
+      "who": "Sync",
+      "what": "Added from Teams"
+     }
+    ],
+    "due": "@-6",
+    "cx": {
+     "pct": 70,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-16T10:00",
+     "tt": "Headcount plan check"
+    },
+    "parent": "t-002"
+   },
+   {
+    "id": "t-029",
+    "title": "Bank signatory list update",
+    "detail": "Update the bank signatory list after the role changes.",
+    "from": "Bram Kettleworth",
+    "stakeholder": "Bram Kettleworth",
+    "received": "@-4",
+    "priority": "low",
+    "status": "open",
+    "source": "teams",
+    "workstream": "Treasury & Cash",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-4T09:30",
+    "why": "Needed for treasury & cash",
+    "log": [
+     {
+      "at": "@-4T09:05",
+      "who": "Sync",
+      "what": "Added from Teams"
+     }
+    ],
+    "due": "@3",
+    "cx": {
+     "pct": 80,
+     "who": 1,
+     "why": "Mostly file work Claude can draft",
+     "by": "claude",
+     "at": "@-4T10:00",
+     "tt": "Bank signatory list update"
+    }
+   },
+   {
+    "id": "t-030",
+    "title": "Draft the year-end timetable",
+    "detail": "Year-end close timetable with owners and dates.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-7",
+    "priority": "high",
+    "status": "in-progress",
+    "source": "claude",
+    "workstream": "Month-end Close",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "updatedAt": "@-7T09:30",
+    "why": "Needed for month-end close",
+    "log": [
+     {
+      "at": "@-7T09:05",
+      "who": "Sync",
+      "what": "Added from a Claude chat"
+     }
+    ],
+    "due": "@3",
+    "plan": [
+     {
+      "text": "List year-end tasks",
+      "done": true,
+      "at": "@-6T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Assign owners",
+      "done": true,
+      "at": "@-5T15:00",
+      "by": "You",
+      "why": "Done"
+     },
+     {
+      "text": "Share with the team",
+      "done": false
+     }
+    ],
+    "planBy": "me",
+    "planAt": "@-7T09:40",
+    "cx": {
+     "pct": 40,
+     "who": 1,
+     "why": "Needs your judgement and sign-off",
+     "by": "claude",
+     "at": "@-7T10:00",
+     "tt": "Draft the year-end timetable"
+    }
+   },
+   {
+    "id": "t-031",
+    "title": "Bank reconciliations signed off",
+    "detail": "Bank reconciliations signed off.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-11",
+    "due": "@1",
+    "priority": "medium",
+    "status": "done",
+    "source": "email",
+    "workstream": "Month-end Close",
+    "size": "S",
+    "link": "",
+    "kind": "routine",
+    "kindBy": "claude",
+    "doneAt": "@-2Z",
+    "updatedAt": "@-2T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you sent the file by email",
+    "doneDateCheckedAt": "@-2T18:00",
+    "hrsEst": 1.5,
+    "log": [
+     {
+      "at": "@-11T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-2T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-032",
+    "title": "Vendor master data cleanup",
+    "detail": "Vendor master data cleanup.",
+    "from": "Wren Halloway",
+    "stakeholder": "Wren Halloway",
+    "received": "@-10",
+    "due": "@-6",
+    "priority": "high",
+    "status": "done",
+    "source": "teams",
+    "workstream": "Accounts Payable",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-4Z",
+    "updatedAt": "@-4T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "your reply in the thread",
+    "doneDateCheckedAt": "@-4T18:00",
+    "hrsEst": 3.0,
+    "log": [
+     {
+      "at": "@-10T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-4T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-033",
+    "title": "Board pack draft sent",
+    "detail": "Board pack draft sent.",
+    "from": "Bram Kettleworth",
+    "stakeholder": "Bram Kettleworth",
+    "received": "@-18",
+    "due": "@-4",
+    "priority": "high",
+    "status": "done",
+    "source": "email",
+    "workstream": "KPI Scorecard",
+    "size": "L",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-7Z",
+    "updatedAt": "@-7T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you sent the file by email",
+    "doneDateCheckedAt": "@-7T18:00",
+    "hrsEst": 10.0,
+    "log": [
+     {
+      "at": "@-18T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-7T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-034",
+    "title": "Accrual reversals checked",
+    "detail": "Accrual reversals checked.",
+    "from": "Juniper Vale",
+    "stakeholder": "Juniper Vale",
+    "received": "@-20",
+    "due": "@-11",
+    "priority": "low",
+    "status": "done",
+    "source": "email",
+    "workstream": "Month-end Close",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-12Z",
+    "updatedAt": "@-12T17:00",
+    "doneDateBy": "me",
+    "doneDateWhy": "set by you",
+    "doneDateCheckedAt": "@-12T18:00",
+    "hrsEst": 1.0,
+    "log": [
+     {
+      "at": "@-20T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-12T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-035",
+    "title": "Price increase impact estimate",
+    "detail": "Price increase impact estimate.",
+    "from": "Bram Kettleworth",
+    "stakeholder": "Bram Kettleworth",
+    "received": "@-18",
+    "due": "@-12",
+    "priority": "medium",
+    "status": "done",
+    "source": "email",
+    "workstream": "Pricing & Contracts",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-15Z",
+    "updatedAt": "@-15T17:00",
+    "doneDateBy": "unconfirmed",
+    "doneDateWhy": "no clear sign of when it was finished",
+    "doneDateCheckedAt": "@-15T18:00",
+    "hrsEst": 3.75,
+    "log": [
+     {
+      "at": "@-18T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-15T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-036",
+    "title": "Payroll journal posted",
+    "detail": "Payroll journal posted.",
+    "from": "Ingrid Mossberg",
+    "stakeholder": "Ingrid Mossberg",
+    "received": "@-21",
+    "due": "@-16",
+    "priority": "high",
+    "status": "done",
+    "source": "email",
+    "workstream": "Payroll",
+    "size": "S",
+    "link": "",
+    "kind": "routine",
+    "kindBy": "claude",
+    "doneAt": "@-16Z",
+    "updatedAt": "@-16T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "your reply in the thread",
+    "doneDateCheckedAt": "@-16T18:00",
+    "hrsEst": 1.5,
+    "log": [
+     {
+      "at": "@-21T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-16T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-037",
+    "title": "Audit sample support sent",
+    "detail": "Audit sample support sent.",
+    "from": "Casimir Pell",
+    "stakeholder": "Casimir Pell",
+    "received": "@-21",
+    "due": "@-18",
+    "priority": "medium",
+    "status": "done",
+    "source": "teams",
+    "workstream": "Audit & Controls",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-19Z",
+    "updatedAt": "@-19T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you posted the summary in the team chat",
+    "doneDateCheckedAt": "@-19T18:00",
+    "hrsEst": 4.5,
+    "log": [
+     {
+      "at": "@-21T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-19T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-038",
+    "title": "Cash forecast updated",
+    "detail": "Cash forecast updated.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-27",
+    "due": "@-22",
+    "priority": "low",
+    "status": "done",
+    "source": "email",
+    "workstream": "Treasury & Cash",
+    "size": "M",
+    "link": "",
+    "kind": "routine",
+    "kindBy": "claude",
+    "doneAt": "@-22Z",
+    "updatedAt": "@-22T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you sent the file by email",
+    "doneDateCheckedAt": "@-22T18:00",
+    "hrsEst": 3.75,
+    "log": [
+     {
+      "at": "@-27T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-22T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-039",
+    "title": "Cost centre mapping fixed",
+    "detail": "Cost centre mapping fixed.",
+    "from": "Tobias Fenwick",
+    "stakeholder": "Tobias Fenwick",
+    "received": "@-36",
+    "due": "@-29",
+    "priority": "medium",
+    "status": "done",
+    "source": "teams",
+    "workstream": "Systems & Data",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-27Z",
+    "updatedAt": "@-27T17:00",
+    "doneDateBy": "me",
+    "doneDateWhy": "set by you",
+    "doneDateCheckedAt": "@-27T18:00",
+    "hrsEst": 1.25,
+    "log": [
+     {
+      "at": "@-36T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-27T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-040",
+    "title": "Monthly KPI scorecard published",
+    "detail": "Monthly KPI scorecard published.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-33",
+    "due": "@-27",
+    "priority": "medium",
+    "status": "done",
+    "source": "email",
+    "workstream": "KPI Scorecard",
+    "size": "M",
+    "link": "",
+    "kind": "routine",
+    "kindBy": "claude",
+    "doneAt": "@-28Z",
+    "updatedAt": "@-28T17:00",
+    "doneDateBy": "unconfirmed",
+    "doneDateWhy": "no clear sign of when it was finished",
+    "doneDateCheckedAt": "@-28T18:00",
+    "hrsEst": 3.75,
+    "log": [
+     {
+      "at": "@-33T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-28T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-041",
+    "title": "Customer credit limit review",
+    "detail": "Customer credit limit review.",
+    "from": "Rosalind Finch",
+    "stakeholder": "Rosalind Finch",
+    "received": "@-42",
+    "due": "@-30",
+    "priority": "high",
+    "status": "done",
+    "source": "email",
+    "workstream": "Accounts Receivable",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-33Z",
+    "updatedAt": "@-33T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "your reply in the thread",
+    "doneDateCheckedAt": "@-33T18:00",
+    "hrsEst": 1.5,
+    "log": [
+     {
+      "at": "@-42T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-33T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-042",
+    "title": "Competitor results summary",
+    "detail": "Competitor results summary.",
+    "from": "Bram Kettleworth",
+    "stakeholder": "Bram Kettleworth",
+    "received": "@-44",
+    "due": "@-33",
+    "priority": "high",
+    "status": "done",
+    "source": "email",
+    "workstream": "Market Research",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-34Z",
+    "updatedAt": "@-34T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you sent the file by email",
+    "doneDateCheckedAt": "@-34T18:00",
+    "hrsEst": 3.0,
+    "log": [
+     {
+      "at": "@-44T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-34T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-043",
+    "title": "Expense report template refreshed",
+    "detail": "Expense report template refreshed.",
+    "from": "you",
+    "stakeholder": "the team",
+    "received": "@-51",
+    "due": "@-39",
+    "priority": "medium",
+    "status": "done",
+    "source": "manual",
+    "workstream": "Automation & AI",
+    "size": "S",
+    "link": "",
+    "kind": "impact",
+    "kindBy": "claude",
+    "doneAt": "@-39Z",
+    "updatedAt": "@-39T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "your reply in the thread",
+    "doneDateCheckedAt": "@-39T18:00",
+    "hrsEst": 1.5,
+    "log": [
+     {
+      "at": "@-51T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-39T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-044",
+    "title": "Sales tax filing submitted",
+    "detail": "Sales tax filing submitted.",
+    "from": "Lucinda Ashgrove",
+    "stakeholder": "Lucinda Ashgrove",
+    "received": "@-43",
+    "due": "@-40",
+    "priority": "medium",
+    "status": "done",
+    "source": "email",
+    "workstream": "Tax & Compliance",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-40Z",
+    "updatedAt": "@-40T17:00",
+    "doneDateBy": "me",
+    "doneDateWhy": "set by you",
+    "doneDateCheckedAt": "@-40T18:00",
+    "hrsEst": 3.75,
+    "log": [
+     {
+      "at": "@-43T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-40T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-045",
+    "title": "Fixed asset register rolled forward",
+    "detail": "Fixed asset register rolled forward.",
+    "from": "Tobias Fenwick",
+    "stakeholder": "Tobias Fenwick",
+    "received": "@-53",
+    "due": "@-43",
+    "priority": "medium",
+    "status": "done",
+    "source": "email",
+    "workstream": "Month-end Close",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-44Z",
+    "updatedAt": "@-44T17:00",
+    "doneDateBy": "unconfirmed",
+    "doneDateWhy": "no clear sign of when it was finished",
+    "doneDateCheckedAt": "@-44T18:00",
+    "hrsEst": 4.5,
+    "log": [
+     {
+      "at": "@-53T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-44T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-046",
+    "title": "Budget owner reminders sent",
+    "detail": "Budget owner reminders sent.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-53",
+    "due": "@-47",
+    "priority": "high",
+    "status": "done",
+    "source": "teams",
+    "workstream": "Forecast & Budget",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-47Z",
+    "updatedAt": "@-47T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "the last plan step was ticked that day",
+    "doneDateCheckedAt": "@-47T18:00",
+    "hrsEst": 1.5,
+    "log": [
+     {
+      "at": "@-53T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-47T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-047",
+    "title": "Supplier payment run approved",
+    "detail": "Supplier payment run approved.",
+    "from": "Wren Halloway",
+    "stakeholder": "Wren Halloway",
+    "received": "@-57",
+    "due": "@-46",
+    "priority": "high",
+    "status": "done",
+    "source": "teams",
+    "workstream": "Accounts Payable",
+    "size": "S",
+    "link": "",
+    "kind": "routine",
+    "kindBy": "claude",
+    "doneAt": "@-49Z",
+    "updatedAt": "@-49T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you posted the summary in the team chat",
+    "doneDateCheckedAt": "@-49T18:00",
+    "hrsEst": 1.5,
+    "log": [
+     {
+      "at": "@-57T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-49T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-048",
+    "title": "Variance commentary written",
+    "detail": "Variance commentary written.",
+    "from": "Bram Kettleworth",
+    "stakeholder": "Bram Kettleworth",
+    "received": "@-59",
+    "due": "@-50",
+    "priority": "high",
+    "status": "done",
+    "source": "email",
+    "workstream": "KPI Scorecard",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-53Z",
+    "updatedAt": "@-53T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you sent the file by email",
+    "doneDateCheckedAt": "@-53T18:00",
+    "hrsEst": 1.0,
+    "log": [
+     {
+      "at": "@-59T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-53T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-049",
+    "title": "Quarter-end cut-off memo",
+    "detail": "Quarter-end cut-off memo.",
+    "from": "Juniper Vale",
+    "stakeholder": "Juniper Vale",
+    "received": "@-61",
+    "due": "@-58",
+    "priority": "medium",
+    "status": "done",
+    "source": "email",
+    "workstream": "Month-end Close",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-56Z",
+    "updatedAt": "@-56T17:00",
+    "doneDateBy": "me",
+    "doneDateWhy": "set by you",
+    "doneDateCheckedAt": "@-56T18:00",
+    "hrsEst": 1.5,
+    "log": [
+     {
+      "at": "@-61T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-56T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-050",
+    "title": "Macro to split the ledger export",
+    "detail": "Macro to split the ledger export.",
+    "from": "you",
+    "stakeholder": "the team",
+    "received": "@-64",
+    "due": "@-59",
+    "priority": "high",
+    "status": "done",
+    "source": "manual",
+    "workstream": "Automation & AI",
+    "size": "M",
+    "link": "",
+    "kind": "improve",
+    "kindBy": "claude",
+    "doneAt": "@-60Z",
+    "updatedAt": "@-60T17:00",
+    "doneDateBy": "unconfirmed",
+    "doneDateWhy": "no clear sign of when it was finished",
+    "doneDateCheckedAt": "@-60T18:00",
+    "hrsEst": 3.75,
+    "log": [
+     {
+      "at": "@-64T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-60T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-051",
+    "title": "Headcount report sent",
+    "detail": "Headcount report sent.",
+    "from": "Ingrid Mossberg",
+    "stakeholder": "Ingrid Mossberg",
+    "received": "@-71",
+    "due": "@-65",
+    "priority": "high",
+    "status": "done",
+    "source": "teams",
+    "workstream": "Payroll",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-63Z",
+    "updatedAt": "@-63T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you posted the summary in the team chat",
+    "doneDateCheckedAt": "@-63T18:00",
+    "hrsEst": 1.0,
+    "log": [
+     {
+      "at": "@-71T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-63T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-052",
+    "title": "Renewal quote margin check",
+    "detail": "Renewal quote margin check.",
+    "from": "Casimir Pell",
+    "stakeholder": "Casimir Pell",
+    "received": "@-68",
+    "due": "@-64",
+    "priority": "medium",
+    "status": "done",
+    "source": "teams",
+    "workstream": "Pricing & Contracts",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-65Z",
+    "updatedAt": "@-65T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "your reply in the thread",
+    "doneDateCheckedAt": "@-65T18:00",
+    "hrsEst": 1.5,
+    "log": [
+     {
+      "at": "@-68T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-65T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-053",
+    "title": "Overdue invoice chase list",
+    "detail": "Overdue invoice chase list.",
+    "from": "Rosalind Finch",
+    "stakeholder": "Rosalind Finch",
+    "received": "@-73",
+    "due": "@-68",
+    "priority": "medium",
+    "status": "done",
+    "source": "teams",
+    "workstream": "Accounts Receivable",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-68Z",
+    "updatedAt": "@-68T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you sent the file by email",
+    "doneDateCheckedAt": "@-68T18:00",
+    "hrsEst": 1.5,
+    "log": [
+     {
+      "at": "@-73T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-68T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-054",
+    "title": "Data request: revenue by region",
+    "detail": "Data request: revenue by region.",
+    "from": "Rufus Tamberlane",
+    "stakeholder": "Rufus Tamberlane",
+    "received": "@-74",
+    "due": "@-69",
+    "priority": "high",
+    "status": "done",
+    "source": "teams",
+    "workstream": "Market Research",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-70Z",
+    "updatedAt": "@-70T17:00",
+    "doneDateBy": "me",
+    "doneDateWhy": "set by you",
+    "doneDateCheckedAt": "@-70T18:00",
+    "hrsEst": 3.0,
+    "log": [
+     {
+      "at": "@-74T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-70T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-055",
+    "title": "Intercompany invoices raised",
+    "detail": "Intercompany invoices raised.",
+    "from": "Tobias Fenwick",
+    "stakeholder": "Tobias Fenwick",
+    "received": "@-84",
+    "due": "@-75",
+    "priority": "medium",
+    "status": "done",
+    "source": "email",
+    "workstream": "Accounts Receivable",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-75Z",
+    "updatedAt": "@-75T17:00",
+    "doneDateBy": "unconfirmed",
+    "doneDateWhy": "no clear sign of when it was finished",
+    "doneDateCheckedAt": "@-75T18:00",
+    "hrsEst": 1.5,
+    "log": [
+     {
+      "at": "@-84T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-75T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-056",
+    "title": "Start-of-year balances checked",
+    "detail": "Start-of-year balances checked.",
+    "from": "Tobias Fenwick",
+    "stakeholder": "Tobias Fenwick",
+    "received": "@-89",
+    "due": "@-76",
+    "priority": "medium",
+    "status": "done",
+    "source": "email",
+    "workstream": "Systems & Data",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-77Z",
+    "updatedAt": "@-77T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you sent the file by email",
+    "doneDateCheckedAt": "@-77T18:00",
+    "hrsEst": 3.0,
+    "log": [
+     {
+      "at": "@-89T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-77T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-057",
+    "title": "Forecast assumptions agreed",
+    "detail": "Forecast assumptions agreed.",
+    "from": "Odessa Quill",
+    "stakeholder": "Odessa Quill",
+    "received": "@-87",
+    "due": "@-81",
+    "priority": "medium",
+    "status": "done",
+    "source": "email",
+    "workstream": "Forecast & Budget",
+    "size": "M",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-81Z",
+    "updatedAt": "@-81T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "the last plan step was ticked that day",
+    "doneDateCheckedAt": "@-81T18:00",
+    "hrsEst": 4.5,
+    "log": [
+     {
+      "at": "@-87T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-81T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   },
+   {
+    "id": "t-058",
+    "title": "Board pack charts refreshed",
+    "detail": "Board pack charts refreshed.",
+    "from": "Bram Kettleworth",
+    "stakeholder": "Bram Kettleworth",
+    "received": "@-89",
+    "due": "@-86",
+    "priority": "medium",
+    "status": "done",
+    "source": "email",
+    "workstream": "KPI Scorecard",
+    "size": "S",
+    "link": "",
+    "kind": "asked",
+    "kindBy": "claude",
+    "doneAt": "@-84Z",
+    "updatedAt": "@-84T17:00",
+    "doneDateBy": "claude",
+    "doneDateWhy": "you posted the summary in the team chat",
+    "doneDateCheckedAt": "@-84T18:00",
+    "hrsEst": 1.0,
+    "log": [
+     {
+      "at": "@-89T09:00",
+      "who": "Sync",
+      "what": "Added"
+     },
+     {
+      "at": "@-84T17:00",
+      "who": "You",
+      "what": "Marked done"
+     }
+    ]
+   }
+  ],
+  "recurring": [
+   {
+    "id": "close-pack",
+    "name": "Month-end close pack",
+    "cadence": "monthly",
+    "dueOffset": 1,
+    "dueDay": 6,
+    "workstream": "Month-end Close",
+    "for": "Odessa Quill",
+    "how": "Roll the close checklist forward, collect sign-offs, then send the pack.",
+    "history": [
+     {
+      "period": "@m-3",
+      "doneOn": "@-62",
+      "note": "Sent on time"
+     },
+     {
+      "period": "@m-2",
+      "doneOn": "@-33",
+      "note": "Two late journals"
+     }
+    ]
+   },
+   {
+    "id": "kpi-scorecard",
+    "name": "Monthly KPI scorecard",
+    "cadence": "monthly",
+    "dueOffset": 1,
+    "dueDay": 10,
+    "workstream": "KPI Scorecard",
+    "for": "Bram Kettleworth",
+    "how": "Refresh the data tab, check the trends, write three lines of commentary.",
+    "history": [
+     {
+      "period": "@m-2",
+      "doneOn": "@-28",
+      "note": "Published"
+     }
+    ]
+   },
+   {
+    "id": "ar-ageing",
+    "name": "Receivables ageing review",
+    "cadence": "monthly",
+    "dueOffset": 1,
+    "dueDay": 12,
+    "workstream": "Accounts Receivable",
+    "for": "Rosalind Finch",
+    "how": "Run the ageing, flag anything over 60 days, send the chase list.",
+    "history": [
+     {
+      "period": "@m-2",
+      "doneOn": "@-25",
+      "note": "12 items chased"
+     }
+    ]
+   },
+   {
+    "id": "bank-rec",
+    "name": "Bank reconciliations",
+    "cadence": "monthly",
+    "dueOffset": 1,
+    "dueDay": 4,
+    "workstream": "Treasury & Cash",
+    "for": "Odessa Quill",
+    "how": "Reconcile every account, investigate items older than 30 days.",
+    "history": [
+     {
+      "period": "@m-2",
+      "doneOn": "@-34",
+      "note": "All accounts reconciled"
+     }
+    ]
+   },
+   {
+    "id": "board-pack",
+    "name": "Quarterly board pack",
+    "cadence": "quarterly",
+    "dueOffset": 1,
+    "dueDay": 20,
+    "workstream": "KPI Scorecard",
+    "for": "Bram Kettleworth",
+    "how": "Update the financial section and the KPI page; Bram reviews before it goes out.",
+    "history": [
+     {
+      "period": "@q-2",
+      "doneOn": "@-110",
+      "note": "Sent"
+     },
+     {
+      "period": "@q-1",
+      "doneOn": "@-20",
+      "note": "Sent"
+     }
+    ]
+   },
+   {
+    "id": "vat-return",
+    "name": "Quarterly sales tax return",
+    "cadence": "quarterly",
+    "dueOffset": 1,
+    "dueDay": 25,
+    "workstream": "Tax & Compliance",
+    "for": "Lucinda Ashgrove",
+    "how": "Prepare the workings, get review, file before the deadline.",
+    "history": [
+     {
+      "period": "@q-1",
+      "doneOn": "@-15",
+      "note": "Filed"
+     }
+    ]
+   },
+   {
+    "id": "annual-budget",
+    "name": "Annual budget",
+    "cadence": "annual",
+    "dueOffset": 0,
+    "dueMonth": 12,
+    "dueDay": 15,
+    "workstream": "Forecast & Budget",
+    "for": "Odessa Quill",
+    "how": "Collect department inputs, consolidate, review with Odessa and Bram.",
+    "history": [
+     {
+      "period": "@y-1",
+      "doneOn": "@-355",
+      "note": "Approved"
+     }
+    ]
+   },
+   {
+    "id": "vendor-review",
+    "name": "Vendor review",
+    "cadence": "quarterly",
+    "dueOffset": 1,
+    "dueDay": 15,
+    "workstream": "Accounts Payable",
+    "for": "Wren Halloway",
+    "how": "Review the top vendors by spend and any price changes.",
+    "confirm": true,
+    "history": []
+   }
+  ],
+  "achievements": [
+   {
+    "id": "a1",
+    "title": "Rolling forecast model",
+    "what": "A driver-based forecast that rolls forward each quarter.",
+    "area": "Finance",
+    "cat": "Model",
+    "role": "built",
+    "start": "@m-20",
+    "end": "@m-18",
+    "big": true,
+    "status": "live",
+    "evidence": "File properties: created by you"
+   },
+   {
+    "id": "a2",
+    "title": "Monthly KPI scorecard",
+    "what": "One page of the ten numbers leadership reads every month.",
+    "area": "Finance",
+    "cat": "Dashboard",
+    "role": "owner",
+    "start": "@m-16",
+    "end": "@m-15",
+    "big": true,
+    "status": "live",
+    "evidence": "Your workstream"
+   },
+   {
+    "id": "a3",
+    "title": "Close checklist tracker",
+    "what": "Shared checklist with owners and dates that cut two days from the close.",
+    "area": "Finance",
+    "cat": "Process",
+    "role": "built",
+    "start": "@m-12",
+    "end": "@m-12",
+    "status": "live",
+    "evidence": "File properties: created by you"
+   },
+   {
+    "id": "a4",
+    "title": "Onboarding guide for new analysts",
+    "what": "A short guide to the team's files and routines.",
+    "area": "People",
+    "cat": "Training",
+    "role": "built-tpl",
+    "start": "@m-26",
+    "end": "@m-25",
+    "status": "live",
+    "evidence": "Created from a team template"
+   },
+   {
+    "id": "a5",
+    "title": "Bank import script",
+    "what": "Turns bank statements into ledger-ready rows.",
+    "area": "Ideas",
+    "cat": "Automation",
+    "role": "built",
+    "start": "@m-2",
+    "end": "@m-1",
+    "status": "in progress",
+    "evidence": "Your project folder"
+   },
+   {
+    "id": "a6",
+    "title": "Pricing floor calculator",
+    "what": "Checks renewal quotes against the agreed margin floor.",
+    "area": "Finance",
+    "cat": "Analysis",
+    "role": "updated",
+    "start": "@m-8",
+    "end": "@m-7",
+    "status": "live",
+    "evidence": "You were the last to edit it"
+   },
+   {
+    "id": "a7",
+    "title": "Headcount report",
+    "what": "Monthly headcount by team against plan.",
+    "area": "People",
+    "cat": "Report",
+    "role": "built",
+    "start": "@m-30",
+    "end": "@m-28",
+    "status": "live",
+    "evidence": "File properties: created by you"
+   }
+  ],
+  "meta": [
+   {
+    "id": "holidays",
+    "items": [
+     {
+      "id": "h1",
+      "name": "New Year's Day",
+      "centre": "Head office",
+      "date": "@y0-01-01",
+      "src": "hr"
+     },
+     {
+      "id": "h2",
+      "name": "Spring holiday",
+      "centre": "Head office",
+      "date": "@y0-04-14",
+      "end": "@y0-04-15",
+      "src": "hr"
+     },
+     {
+      "id": "h3",
+      "name": "Summer bank holiday",
+      "centre": "Branch",
+      "date": "@y0-08-25",
+      "src": "cal"
+     },
+     {
+      "id": "h4",
+      "name": "Year-end closure",
+      "centre": "Head office",
+      "date": "@y0-12-25",
+      "end": "@y0-12-26",
+      "src": "hr"
+     },
+     {
+      "id": "h5",
+      "name": "Year-end closure",
+      "centre": "Branch",
+      "date": "@y0-12-25",
+      "src": "hr"
+     },
+     {
+      "id": "h6",
+      "name": "New Year's Day",
+      "centre": "Head office",
+      "date": "@y1-01-01",
+      "src": "hr"
+     }
+    ]
+   },
+   {
+    "id": "tidy",
+    "items": [
+     {
+      "k": "after",
+      "id": "t-021",
+      "after": "t-002",
+      "why": "The commentary uses the refreshed forecast"
+     },
+     {
+      "k": "close",
+      "id": "t-024",
+      "as": "past",
+      "why": "The meeting is over"
+     }
+    ],
+    "dismissed": [],
+    "at": "@0T07:00"
+   },
+   {
+    "id": "journey",
+    "by": "Claude",
+    "at": "@-3T08:00",
+    "stages": [
+     {
+      "title": "Reporting analyst",
+      "period": "early years",
+      "line": "Built the monthly reports and the headcount view.",
+      "skills": [
+       "Reporting",
+       "Training others"
+      ],
+      "proof": [
+       "a7",
+       "a4"
+      ]
+     },
+     {
+      "title": "Forecast owner",
+      "period": "middle years",
+      "line": "Moved to driver-based forecasting and took over the KPI scorecard.",
+      "skills": [
+       "Modelling",
+       "Dashboards"
+      ],
+      "proof": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "title": "Finance operations lead",
+      "period": "recent",
+      "line": "Shortened the close and started automating the routine steps.",
+      "skills": [
+       "Process design",
+       "Automation"
+      ],
+      "proof": [
+       "a3",
+       "a5"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sync",
+    "lastSync": "@0T07:02"
+   },
+   {
+    "id": "handoff",
+    "text": "Ask me before changing any shared file."
+   }
+  ],
+  "synclog": [
+   {
+    "id": "s1",
+    "at": "@0T07:02",
+    "by": "Morning refresh",
+    "scanned": 41,
+    "added": 2,
+    "titles": [
+     "Send the open accruals list",
+     "Add a cash-runway line to the board pack"
+    ]
+   },
+   {
+    "id": "s2",
+    "at": "@-1T07:01",
+    "by": "Morning refresh",
+    "scanned": 37,
+    "added": 1,
+    "titles": [
+     "Vendor statement reconciliation"
+    ]
+   },
+   {
+    "id": "s3",
+    "at": "@-2T14:20",
+    "by": "Sync now",
+    "scanned": 12,
+    "proposed": 1,
+    "added": 0
+   }
+  ],
+  "notes": [
+   {
+    "id": "n1",
+    "workstream": "Month-end Close",
+    "title": "Close notes",
+    "text": "Journals over the threshold need a second reviewer. Keep last month's file as the base."
+   }
+  ]
+ }
+}

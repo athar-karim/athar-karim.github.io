@@ -1,0 +1,91 @@
+.demo-badge { display: inline-flex; align-items: center; margin-left: 12px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .02em; background: var(--demo-accbg); color: var(--demo-ink); border: 1px solid var(--demo-rule); white-space: nowrap; vertical-align: middle; }
+.rm-titlerow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; }
+.rm-foot.demo-foot { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; font-size: 12.5px; color: var(--demo-ink2); padding: 18px 0 4px; }
+.rm-foot.demo-foot a { color: inherit; }
+#demoNote { position: fixed; left: 16px; bottom: 16px; z-index: 9999; max-width: min(460px, calc(100vw - 32px)); padding: 10px 14px; border-radius: 12px; background: var(--demo-ink); color: var(--demo-page); font: 13px/1.45 var(--font-app-sans); box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transform: translateY(8px); transition: opacity .15s, transform .15s; pointer-events: none; }
+#demoNote.on { opacity: 1; transform: none; }
+h1, h2 { font-weight: 800; letter-spacing: -.025em; }
+h3 { font-weight: 700; letter-spacing: -.01em; }
+.rm-card, .rm-kpi, .rm-node, .rm-fxcard, .rm-pc, .rmai, .rm-rfpanel, .rm-tidy { border: 0; border-radius: var(--demo-r); box-shadow: var(--demo-shadow); background: var(--color-bg); }
+.rm-kpi b, .rm-kpi .rm-kv, .rm-node b { font-weight: 800; letter-spacing: -.025em; }
+.rm-tabs { border-bottom: 0; gap: 2px; }
+.rm-tabs button { border-bottom: 0; border-radius: var(--cds-radius); padding: 7px 14px; font-weight: 600; }
+.rm-tabs button[aria-selected="true"] { background: var(--demo-acc); color: var(--demo-onacc); border-bottom: 0; }
+.rm-search, .rm-findin { border: 2.5px solid var(--demo-acc); border-radius: var(--cds-radius); }
+.demo-badge { border: 0; color: var(--demo-acc); font-weight: 700; letter-spacing: 0; }
+.rm-nl,
+.rm-sgh,
+.rm-pt,
+.rm-qrow > span,
+.rm-qrow > span, .rm-nl, .rm-pt, .rm-sgh, .rm-tabs .rm-tl,
+.rm-bl,
+.rm-ddgh,
+.rm-bh,
+.rm-fxkl,
+.rm-fxsec h5,
+.rm-evk,
+.rm-wtl,
+.rm-wc h4,
+.rm-wwhyl,
+.rm-wdrv small,
+.rm-hctx,
+.rm-qmg > span,
+.rm-hdmid span,
+.rm-hfl,
+.rm-cvtag small { text-transform: none !important; letter-spacing: 0 !important; }
+.rm-nl::first-letter,
+.rm-sgh::first-letter,
+.rm-pt::first-letter,
+.rm-qrow > span::first-letter,
+.rm-qrow > span::first-letter,
+.rm-nl::first-letter,
+.rm-pt::first-letter,
+.rm-sgh::first-letter,
+.rm-tabs .rm-tl::first-letter,
+.rm-bl::first-letter,
+.rm-ddgh::first-letter,
+.rm-bh::first-letter,
+.rm-fxkl::first-letter,
+.rm-fxsec h5::first-letter,
+.rm-evk::first-letter,
+.rm-wtl::first-letter,
+.rm-wc h4::first-letter,
+.rm-wwhyl::first-letter,
+.rm-wdrv small::first-letter,
+.rm-hctx::first-letter,
+.rm-qmg > span::first-letter,
+.rm-hdmid span::first-letter,
+.rm-hfl::first-letter,
+.rm-cvtag small::first-letter { text-transform: uppercase; }
+@media (prefers-reduced-motion: no-preference) { .rm-lkpb i,
+.rm button, .rm select, .rm input,
+.rm-card, .rm-kpi, .rm-bar,
+.rm-node, .rm-item[data-dl], .rm-item.rm-go, .rm-sr, .rm-qs button, .rm-trkb,
+.rm-kpi.rm-q,
+.rm-kpi.rm-q::after,
+.rm-item.rm-q,
+.rm-rfrbar > i { transition-duration: .15s !important; } }
+.rm .rm-seg button[aria-pressed="true"],
+.rm .rm-seg button[aria-pressed="true"]:hover,
+.rm .rm-chips button[aria-pressed="true"]:not(#rm-find *),
+.rm .rm-fp[aria-pressed="true"],
+.rm .rm-thm button[aria-pressed="true"],
+.rm .rm-evdim[aria-pressed="true"],
+.rm .rm-trkb-on,
+.rm .rm-node[aria-current="page"],
+.rm .rm-askc,
+.rm .rm-qs .rm-askq,
+.rm .rm-home,
+.rm .rmai-go,
+.rmai-go,
+.rmai-user,
+.rm .rm-ofchip,
+.rm .rm-deckbtn,
+.rm .rm-qs button:hover,
+.rm .rm-pick-btn:hover,
+.rm .rm-xp button:hover,
+.rm .rm-ddall:hover,
+.rm .rm-refreshb:hover:not(:disabled) { background: var(--demo-acc) !important; border-color: var(--demo-acc) !important; color: var(--demo-onacc) !important; box-shadow: none; }
+.rm .rm-node[aria-current="page"] * { color: var(--demo-onacc) !important; }
+.rm-dotp { display: none; }
+.demo-back { margin-left: 14px; font-size: 12.5px; font-weight: 600; color: var(--demo-ink2); white-space: nowrap; }

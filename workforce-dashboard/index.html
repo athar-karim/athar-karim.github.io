@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workforce and Engagement Dashboard · demo</title>
+<meta name="description" content="Demo on synthetic data: headcount, joiners and leavers, turnover and engagement survey results for an invented company, with filters and drill-downs.">
+<script>try{var t=JSON.parse(localStorage.getItem('workforce-dashboard-demo-v1')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--code:"JetBrains Mono",ui-monospace,Consolas,monospace;--r:18px;--r2:10px;--pill:999px;--hw:800;--ht:-.025em}
+:root{--page:#f4f5f9;--surf:#ffffff;--surf2:#f9fafc;--ink:#131722;--ink2:#4b5266;--ink3:#868da0;--rule:#e6e8ef;--rule2:#eef0f5;--acc:#1e222b;--accbg:#eceef3;--accbg2:#dde0e8;--acc2:#0e9f8a;--acc2bg:#e0f5f1;--ok:#0e8a6c;--okbg:#e1f4ee;--warn:#b7791f;--warnbg:#fbf0d9;--bad:#d1344b;--badbg:#fbe5e9;--info:#0284c7;--onacc:#ffffff;--shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);--s1:#0e9f8a;--s2:#1e222b;--s3:#8c93a6;--s4:#7ad3c6;--s5:#b7791f;--s6:#0284c7;--s7:#c5c9d4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--acc:#eef0f6;--accbg:#262a38;--accbg2:#343a4b;--acc2:#4fd6c0;--acc2bg:#12332e;--ok:#4fd6a8;--okbg:#0f3328;--warn:#f0c15a;--warnbg:#3a2e10;--bad:#ff7a8c;--badbg:#4a1622;--info:#5cc0f5;--onacc:#171a23;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--s1:#4fd6c0;--s2:#eef0f6;--s3:#8a91a6;--s4:#2a8f80;--s5:#f0c15a;--s6:#5cc0f5;--s7:#4a5063;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--acc:#eef0f6;--accbg:#262a38;--accbg2:#343a4b;--acc2:#4fd6c0;--acc2bg:#12332e;--ok:#4fd6a8;--okbg:#0f3328;--warn:#f0c15a;--warnbg:#3a2e10;--bad:#ff7a8c;--badbg:#4a1622;--info:#5cc0f5;--onacc:#171a23;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--s1:#4fd6c0;--s2:#eef0f6;--s3:#8a91a6;--s4:#2a8f80;--s5:#f0c15a;--s6:#5cc0f5;--s7:#4a5063;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.5;font-weight:400;margin:0;overflow-x:hidden;font-variant-numeric:tabular-nums}
+a{color:var(--acc)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{padding:22px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;max-width:100%}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start}
+.top>.tools{margin-left:auto}
+h1{font-size:30px;line-height:1.1;font-weight:var(--hw);letter-spacing:var(--ht);margin:0}
+h2{font-size:11.5px;font-weight:600;margin:0 0 8px;color:var(--ink3)}
+h3{font-size:17px;line-height:1.2;font-weight:var(--hw);letter-spacing:var(--ht);margin:0 0 6px}
+.sub{color:var(--ink2);font-size:13.5px;margin:6px 0 0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.5;letter-spacing:0;color:var(--acc);background:var(--accbg);border-radius:var(--pill);padding:2px 10px;margin-left:10px;vertical-align:middle;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mono{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink3)}
+.up{color:var(--ok)} .dn{color:var(--bad)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:var(--r2);overflow:hidden;background:var(--surf);flex-wrap:wrap}
+.seg button{border:0;background:none;padding:6px 11px;font-size:13px;cursor:pointer;color:var(--ink2);border-left:1px solid var(--rule)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accbg);color:var(--acc);font-weight:700}
+.btn{border:1px solid var(--rule);background:transparent;border-radius:var(--r2);padding:6px 11px;font-size:13px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;gap:6px;align-items:center;transition:border-color .12s,color .12s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.sm{padding:3px 9px;font-size:12px}
+.btn[aria-expanded="true"]{background:var(--accbg);border-color:var(--accbg);color:var(--acc);font-weight:700}
+.lbl{font-size:11.5px;color:var(--ink3);font-weight:600}
+.about{background:var(--surf);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.about p{margin:0 0 8px;color:var(--ink2);max-width:900px}
+.about dl{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:4px 14px;margin:8px 0 0;font-size:13.5px}
+.about dt{font-weight:700}
+.about dd{margin:0;color:var(--ink2)}
+.fbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--surf);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px}
+.fgrp{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fbar select{border:1px solid var(--rule);background:var(--surf);border-radius:var(--r2);padding:5px 8px;font-size:13px}
+.fsum{font-size:13.5px;color:var(--ink2);width:100%;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-top:1px solid var(--rule);padding-top:8px}
+.pick{position:relative}
+.pick>button{border:1px solid var(--rule);background:var(--surf);border-radius:var(--r2);padding:6px 11px;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;max-width:240px}
+.pick>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick>button.on{border-color:var(--accbg);background:var(--accbg);color:var(--acc);font-weight:700}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;background:var(--surf);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:12px;width:270px;max-width:calc(100vw - 32px);max-height:360px;overflow:auto}
+.pop label{display:flex;gap:8px;align-items:center;padding:4px 2px;font-size:13.5px;cursor:pointer}
+.pop input[type=checkbox]{accent-color:var(--acc)}
+.pop .pa{display:flex;gap:6px;margin-bottom:6px}
+.sbox{position:relative;display:flex;align-items:center;margin-bottom:8px}
+.sbox svg{position:absolute;left:11px;width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.sbox input{width:100%;font-size:13.5px;padding:7px 10px 7px 35px;border:2.5px solid var(--acc);border-radius:var(--r2);background:var(--surf);color:var(--ink)}
+.sbox input::placeholder{color:var(--ink3);font-style:italic;opacity:1}
+.sbox input:focus{outline:none;border-color:var(--acc)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{border:0;background:none;border-radius:var(--r2);padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink2);transition:background-color .12s,color .12s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--onacc);font-weight:700}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:var(--surf);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;min-width:0}
+.kpi span{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.kpi b{font-size:30px;line-height:1.15;font-weight:var(--hw);letter-spacing:var(--ht);margin:4px 0 2px}
+.kpi i{font-style:normal;font-size:13.5px;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.box{background:var(--surf);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:16px;min-width:0}
+.box>.hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:8px}
+.box>.hd>.tools{margin-left:auto}
+.box>.hd h3{margin:0}
+.note{font-size:13px;color:var(--ink3);margin:8px 0 0}
+.callout{font-size:13.5px;background:var(--accbg);border-left:4px solid var(--acc);border-radius:var(--r2);padding:9px 12px;color:var(--ink)}
+.chart{width:100%;min-width:0}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2);margin:6px 0 4px}
+.lg span{display:inline-flex;gap:6px;align-items:center}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.lg i.ln{height:0;border-top:2px solid var(--s3);width:16px;border-radius:0}
+.tw{overflow-x:auto;max-width:100%}
+table.tb{border-collapse:collapse;font-size:13.5px;width:100%}
+.tb th,.tb td{padding:7px 9px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.tb th{font-size:11.5px;font-weight:600;color:var(--ink3);background:none}
+.tb th:first-child,.tb td:first-child{text-align:left}
+.tb th[colspan]{text-align:center}
+table.tb.nar{width:auto;min-width:min(100%,300px)}
+.tb td{font-variant-numeric:tabular-nums}
+.tb tr.tot td{font-weight:700;background:var(--surf2)}
+.tb tr.met td{color:var(--ink2);background:var(--surf2)}
+.tb tr.clk{cursor:pointer}
+.tb tr.clk:hover td{background:var(--surf2)}
+.tb tr.sel td{background:var(--accbg);font-weight:700}
+.tb th.gs,.tb td.gs{padding-left:20px}
+.tb .neg{color:var(--bad)}
+.tb .na{color:var(--ink3);font-style:italic;font-size:12px}
+.tb td.cell{cursor:pointer}
+.tb td.cell:hover{outline:2px solid var(--acc);outline-offset:-2px}
+.tb .act{color:var(--acc2);font-weight:800}
+.hm td.v{text-align:center;min-width:46px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:var(--pill);border:0;background:var(--surf2);color:var(--ink2);white-space:nowrap}
+.chip.up{background:var(--okbg);color:var(--ok)}
+.chip.dn{background:var(--badbg);color:var(--bad)}
+.big{font-size:30px;line-height:1.15;font-weight:var(--hw);letter-spacing:var(--ht)}
+.qblk{border-top:1px solid var(--rule);padding-top:14px;margin-top:4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:10px 16px}
+.qblk:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.qblk .full{grid-column:1/-1}
+.qside{display:flex;flex-direction:column;gap:8px}
+.qt{font-size:14.5px;font-weight:700}
+.qt small{font-weight:500;color:var(--ink3);margin-left:6px;font-size:13px}
+.sess{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;color:var(--ink2);font-size:13.5px}
+.sess b{font-size:20px;font-weight:var(--hw);letter-spacing:var(--ht);color:var(--ink)}
+.expl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
+.expl div{border:0;background:var(--surf2);border-radius:var(--r2);padding:6px;text-align:center}
+.expl b{display:block;font-size:17px;font-weight:var(--hw);letter-spacing:var(--ht)}
+.expl .p{background:var(--accbg)} .expl .d{background:var(--acc2bg)}
+.expl button{border:1px solid var(--rule);background:var(--surf);border-radius:8px;width:26px;height:24px;cursor:pointer;margin:2px}
+.expo{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px}
+.expo b{font-size:15px;font-weight:var(--hw)}
+.link{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.thp{display:flex;flex-direction:column;gap:6px}
+details.sx summary{cursor:pointer;color:var(--acc);font-size:13px;font-weight:600}
+details.sx ul{margin:4px 0 0;padding-left:18px;color:var(--ink2);font-size:13px;white-space:normal;text-align:left}
+#tip{position:fixed;z-index:120;pointer-events:none;background:var(--surf);border:0;border-radius:var(--r2);box-shadow:var(--shadow);padding:9px 12px;font-size:13px;max-width:300px;color:var(--ink2)}
+#tip b{color:var(--ink);display:block;margin-bottom:2px;font-weight:700}
+footer{padding:4px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px));color:var(--ink3);font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
+.c-g{stroke:var(--rule);stroke-width:1}
+.c-z{stroke:var(--ink3);stroke-width:1}
+.c-t{font:500 11px var(--sans);fill:var(--ink3)}
+.c-l{font:500 12px var(--sans);fill:var(--ink2)}
+.c-v{font:700 11px var(--sans);fill:var(--ink)}
+.c-hit{fill:transparent}
+.c-hit.ck{cursor:pointer}
+.c-hit.ck:hover{fill:color-mix(in srgb,var(--acc) 8%,transparent)}
+.c-band{fill:color-mix(in srgb,var(--ink3) 14%,transparent)}
+@media (min-width:900px){.wrap{padding-left:24px;padding-right:24px}footer{padding-left:24px;padding-right:24px}}
+@media (max-width:640px){h1{font-size:25px}.kpi b{font-size:24px}.big{font-size:24px}.qblk{grid-template-columns:minmax(0,1fr)}.about dl{grid-template-columns:minmax(0,1fr)}.about dd{margin-bottom:6px}.tabs button{padding:7px 10px;font-size:13px}}
+</style>
+</head><body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Workforce and engagement dashboard <span class="badge">Demo · synthetic data</span></h1>
+      <p class="sub" id="asof">Loading the invented workforce&hellip;</p>
+    </div>
+    <div class="tools">
+      <span class="lbl">Theme</span>
+      <div class="seg" id="themeSw" role="group" aria-label="Colour theme"><button data-th="system">System</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div>
+      <button class="btn" id="aboutBtn" aria-expanded="false" aria-controls="about">About this demo</button>
+      <a class="btn" href="../">Back to the portfolio</a>
+    </div>
+  </header>
+  <section class="about" id="about" hidden>
+    <p><strong>These reports were first built by hand in Excel and PowerPoint between 2022 and 2024. This page re-creates their method on invented numbers. The method is Athar Karim's own design, built alone.</strong></p>
+    <p>The company, its teams, people counts, answers and every chart here are made up by a script with a fixed seed. Nothing on this page describes a real employer or real results. People appear only as counts; no individual is listed.</p>
+    <dl id="defs"></dl>
+  </section>
+  <section class="fbar" id="fbar" aria-label="Filters"></section>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Views"></nav>
+  <main class="panel" id="view"></main>
+</div>
+<footer><span>All data on this page is synthetic.</span><a href="../">Back to the portfolio</a></footer>
+<div id="tip" hidden></div>
+<script>
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LS = 'workforce-dashboard-demo-v1', MINN = 5, BASE = Date.UTC(2000, 0, 1), DAY = 864e5;
+const yr = m => 2000 + Math.floor(m / 12);
+const lab = m => MON[((m % 12) + 12) % 12] + '-' + String(Math.floor(m / 12) % 100).padStart(2, '0');
+const dayOf = (y, mo, d) => Math.round((Date.UTC(y, mo, d) - BASE) / DAY);
+const monOf = d => { const t = new Date(BASE + d * DAY); return (t.getUTCFullYear() - 2000) * 12 + t.getUTCMonth(); };
+const som = m => dayOf(yr(m), m % 12, 1), eom = m => dayOf(yr(m), m % 12 + 1, 0);
+const BANDS = ['Entry', 'Junior', 'Mid', 'Senior', 'Principal'];
+const BAND_TXT = ['under 2 years', '2 to 5 years', '5 to 8 years', '8 to 12 years', '12 years or more'];
+const bandX = x => x < 2 ? 0 : x < 5 ? 1 : x < 8 ? 2 : x < 12 ? 3 : 4;
+const bandAt = (e, d) => bandX(e.pr + Math.max(0, d - e.j) / 365.25);
+const fin = v => v != null && isFinite(v);
+const nf = v => fin(v) ? Math.round(v).toLocaleString('en-US') : '–';
+const sn = v => fin(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v)).toLocaleString('en-US') : '–';
+const pc = (v, dp = 1) => fin(v) ? (v * 100).toFixed(dp) + '%' : '–';
+const spc = (v, dp = 0) => { if (!fin(v)) return '–'; const a = Math.abs(v * 100).toFixed(dp); return (+a === 0 ? '' : v > 0 ? '+' : '−') + a + '%'; };
+const spt = (v, dp = 1) => { if (!fin(v)) return '–'; const a = Math.abs(v * 100).toFixed(dp); return (+a === 0 ? '±' : v > 0 ? '+' : '−') + a + ' pts'; };
+const div = (a, b) => b ? a / b : null;
+const has = (a, v) => !a.length || a.includes(v);
+const sumA = a => a.reduce((s, x) => s + x, 0);
+const mix = (c, p) => `color-mix(in srgb,var(${c}) ${p}%,var(--surf))`;
+const SEQ = [mix('--s1', 22), mix('--s1', 42), mix('--s1', 62), mix('--s1', 82), 'var(--s1)'];
+const C = { a: 'var(--s1)', b: 'var(--s2)', g: 'var(--s7)', g2: 'var(--s7)', k: 'var(--s3)' };
+const TABS = [['ov', 'Overview'], ['demo', 'Demographics'], ['teams', 'Teams'], ['hire', 'Hiring snapshot'], ['fb', 'New-joiner feedback'], ['sv', 'Annual survey']];
+
+const S = { tab: 'ov', theme: 'system', tm: 'sum', y: 0, m0: 0, m1: 11, seg: -1, dept: [], team: [], loc: [], grade: [], gender: [], band: [], dd: -1, dt: -1, fbS: 0, fav: 'fav', svA: 0, svB: 0, coh: 0, hm: null, open: null, q: {} };
+try { const o = JSON.parse(localStorage.getItem(LS) || '{}'); ['tab', 'theme', 'tm'].forEach(k => { if (typeof o[k] === 'string') S[k] = o[k]; }); } catch (e) {}
+if (!TABS.some(t => t[0] === S.tab)) S.tab = 'ov';
+if (!['system', 'light', 'dark'].includes(S.theme)) S.theme = 'system';
+if (!['sum', 'avg'].includes(S.tm)) S.tm = 'sum';
+const keep = () => { try { localStorage.setItem(LS, JSON.stringify({ tab: S.tab, theme: S.theme, tm: S.tm })); } catch (e) {} };
+function applyTheme() {
+  const r = document.documentElement;
+  if (S.theme === 'light' || S.theme === 'dark') r.setAttribute('data-theme', S.theme); else r.removeAttribute('data-theme');
+  document.querySelectorAll('#themeSw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === S.theme)));
+}
+applyTheme();
+
+let D, E = [], DEPTS, TEAMS, FQ = [], SESS = [[], [], []], OF = [], SV = [], SVY = [], EOMA = [];
+let EX = [0, 1, 1, 2, 4, 2];
+
+function prep(d) {
+  D = d; DEPTS = d.depts; TEAMS = d.teams;
+  E = d.E.map((r, i) => {
+    const t = r[0], dd = TEAMS[t].d, x = r[8] < 0 ? Infinity : r[8];
+    return { i, t, d: dd, s: DEPTS[dd].s, loc: r[1], reg: r[2], gr: r[3], g: r[4], agb: r[5], pr: r[6] / 12, j: r[7], x, st: r[9], res: r[10], ret: r[11], rs: r[12], et: r[13], ht: r[14], risk: r[15], jm: monOf(r[7]), xm: x === Infinity ? Infinity : monOf(x), ex: TEAMS[t].ex };
+  });
+  d.fb.q.forEach(q => { q.si = [30, 60, 90].indexOf(q.s); q.pos = 3 + SESS[q.si].length; SESS[q.si].push(q); FQ.push(q); });
+  OF = d.offers.rows.map(r => ({ od: r[0], m: monOf(r[0]), t: r[2], d: TEAMS[r[2]].d, b: r[3], ht: r[4], st: r[5], rs: r[6] }));
+  SV = d.sv.rows.map(r => ({ y: r[0], d: r[1], loc: r[2], a: r[3], ben: r[4], keep: r[5], fr: r[6], imp: r[7], ab: r[8] }));
+  SVY = [...new Set(SV.map(r => r.y))].sort();
+  for (let m = d.hist; m <= d.last; m++) EOMA.push(eom(m));
+  S.y = yr(d.last); S.m0 = 0; S.m1 = d.last % 12; S.coh = d.last - 13;
+  syncSurveyYears();
+}
+const svYearFor = y => { const c = SVY.filter(v => v <= y); return c.length ? c[c.length - 1] : null; };
+function syncSurveyYears() { S.svA = svYearFor(S.y) || SVY[0]; S.svB = SVY.includes(S.svA - 1) ? S.svA - 1 : 0; }
+
+const sOK = e => (S.seg < 0 || e.s === S.seg) && has(S.dept, e.d) && has(S.team, e.t) && has(S.loc, e.loc) && has(S.grade, e.gr) && has(S.gender, e.g);
+const bOK = (e, day) => !S.band.length || S.band.includes(bandAt(e, day));
+const oOK = o => (S.seg < 0 || DEPTS[o.d].s === S.seg) && has(S.dept, o.d) && has(S.team, o.t) && has(S.band, o.b);
+function deptSet() {
+  let ds = DEPTS.map((x, i) => i).filter(i => (S.seg < 0 || DEPTS[i].s === S.seg) && has(S.dept, i));
+  if (S.team.length) { const td = new Set(S.team.map(t => TEAMS[t].d)); ds = ds.filter(i => td.has(i)); }
+  return ds;
+}
+function PM() { const a = []; for (let k = S.m0; k <= S.m1; k++) { const m = (S.y - 2000) * 12 + k; if (m <= D.last && m >= D.first) a.push(m); } return a; }
+const fkey = () => JSON.stringify([S.seg, S.dept, S.team, S.loc, S.grade, S.gender, S.band]);
+let MC = null, MK = '';
+function M() {
+  const k = fkey(); if (MC && MK === k) return MC;
+  const n = D.last - D.hist + 1, z = () => new Array(n).fill(0);
+  const r = { hc: z(), j: z(), l: z(), seg: [{ hc: z(), j: z(), l: z() }, { hc: z(), j: z(), l: z() }], reg: [z(), z(), z()] };
+  const bf = S.band.length > 0;
+  for (const e of E) {
+    if (!sOK(e)) continue;
+    const sg = r.seg[e.s], a = Math.max(e.jm, D.hist), b = Math.min(e.xm - 1, D.last);
+    for (let m = a; m <= b; m++) { const i = m - D.hist; if (bf && !S.band.includes(bandAt(e, EOMA[i]))) continue; r.hc[i]++; sg.hc[i]++; r.reg[e.reg][i]++; }
+    if (e.jm >= D.hist && e.jm <= D.last && (!bf || S.band.includes(bandAt(e, e.j)))) { const i = e.jm - D.hist; r.j[i]++; sg.j[i]++; }
+    if (e.st === 2 && e.xm >= D.hist && e.xm <= D.last && (!bf || S.band.includes(bandAt(e, e.x)))) { const i = e.xm - D.hist; r.l[i]++; sg.l[i]++; }
+  }
+  MC = r; MK = k; return r;
+}
+const at = (a, m) => m >= D.hist && m <= D.last ? a[m - D.hist] : null;
+function turn(o, ms) {
+  let s = 0, L = 0, H = 0, k = 0;
+  for (const m of ms) { const h = at(o.hc, m), l = at(o.l, m); if (h == null) continue; if (h > 0) s += l / h; L += l; H += h; k++; }
+  if (!k) return { v: null, ann: null, k: 0 };
+  const avg = H / k, v = S.tm === 'sum' ? s : (avg ? L / avg : null);
+  return { v, ann: fin(v) ? v * 12 / k : null, k, L, avg };
+}
+const mt = (o, m) => { const h = at(o.hc, m), l = at(o.l, m); return h ? l / h : null; };
+
+function fbRows(ms) { const set = new Set(ms); return D.fb.rows.filter(r => set.has(r[2]) && sOK(E[r[0]]) && bOK(E[r[0]], E[r[0]].j)); }
+function qStats(q, rows) {
+  const n = q.t === 'score' ? 6 : q.o ? q.o.length : 2, c = new Array(n).fill(0);
+  let N = 0, ment = 0;
+  for (const r of rows) { if (r[1] !== q.si) continue; const v = r[q.pos]; if (v == null) continue; N++; if (q.t === 'multi') { for (const x of v) { c[x]++; ment++; } } else c[v]++; }
+  const o = { N, c, ment };
+  if (q.t === 'score') { o.pa = c[5]; o.da = c[1] + c[2] + c[3]; o.p = div(o.pa, N); o.d = div(o.da, N); o.net = N ? o.p - o.d : null; o.val = o.net; }
+  if (q.t === 'yn') { o.fa = q.bad === 'no' ? c[1] : c[0]; o.fav = div(o.fa, N); o.val = S.fav === 'fav' ? o.fav : (N ? 1 - o.fav : null); }
+  if (q.t === 'three') { o.fa = c[0]; o.fav = div(c[0], N); o.val = o.fav; }
+  return o;
+}
+function fbNet(ms) {
+  let p = 0, d = 0, N = 0;
+  const rows = fbRows(ms);
+  FQ.filter(q => q.t === 'score').forEach(q => { const s = qStats(q, rows); p += s.pa; d += s.da; N += s.N; });
+  return { N, net: N >= MINN ? (p - d) / N : null };
+}
+function invited(si, ms) {
+  const set = new Set(ms), s = [30, 60, 90][si]; let n = 0;
+  for (const e of E) { if (e.ex || !sOK(e) || !bOK(e, e.j)) continue; const d = e.j + s; if (d > D.asof || !set.has(monOf(d)) || e.x < d) continue; n++; }
+  return n;
+}
+function svFilter(y) { const ds = new Set(deptSet()); return SV.filter(r => r.y === y && ds.has(r.d) && has(S.loc, r.loc)); }
+function svScore(rows) {
+  const res = { th: [], q: [], N: rows.length }; let qi = 0;
+  D.sv.themes.forEach((t, ti) => {
+    const nets = [];
+    t.q.forEach((ql, k) => {
+      let N = 0, s = 0, ns = 0;
+      for (const r of rows) { const v = r.a.charCodeAt(qi) - 48; if (v < 1) continue; N++; if (v >= 4) s++; else if (v <= 2) ns++; }
+      const net = N >= MINN ? (s - ns) / N : null;
+      res.q.push({ ti, k, label: ql, N, s, ns, ne: N - s - ns, net }); nets.push(net); qi++;
+    });
+    res.th.push(nets.every(fin) ? sumA(nets) / nets.length : null);
+  });
+  res.overall = res.th.every(fin) ? sumA(res.th) / res.th.length : null;
+  return res;
+}
+function svElig(y) {
+  const sd = dayOf(y, D.sv.day[0] - 1, D.sv.day[1]), ds = new Set(deptSet()); let n = 0;
+  for (const e of E) if (e.j <= sd - 90 && e.x > sd && ds.has(e.d) && has(S.loc, e.loc)) n++;
+  return n;
+}
+function offStats(ms) {
+  const set = new Set(ms); let ext = 0, acc = 0, dec = 0, pen = 0;
+  for (const o of OF) { if (!set.has(o.m) || !oOK(o)) continue; ext++; if (o.st === 0) acc++; else if (o.st === 3) pen++; else dec++; }
+  return { ext, acc, dec, pen, ratio: div(acc, ext) };
+}
+
+function ticks(lo, hi, n = 4) {
+  if (!(hi > lo)) hi = lo + 1;
+  const span = hi - lo, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const st = [1, 2, 2.5, 5, 10].map(x => x * mag).find(x => span / x <= n) || 10 * mag;
+  const a = Math.floor(lo / st + 1e-9) * st, b = Math.ceil(hi / st - 1e-9) * st, t = [];
+  for (let v = a; v <= b + st / 2; v += st) t.push(+v.toFixed(10));
+  return t;
+}
+const f1 = v => +v.toFixed(1);
+const svg = (w, h, g, lbl) => `<svg viewBox="0 0 ${f1(w)} ${f1(h)}" width="${f1(w)}" height="${f1(h)}" role="img" aria-label="${esc(lbl || 'Chart')}">${g}</svg>`;
+const trunc = (s, px) => { const m = Math.max(4, Math.floor(px / 6.3)); return s.length > m ? s.slice(0, m - 1) + '…' : s; };
+const legend = items => `<div class="lg">${items.map(x => `<span><i ${x.line ? 'class="ln"' : `style="background:${x.c}"`}></i>${esc(x.n)}</span>`).join('')}</div>`;
+const cw = id => { const el = $(id); return el ? Math.max(260, el.clientWidth) : 600; };
+
+function wrapLabel(s, cx, y, maxc) {
+  const w = s.split(' '); if (s.length <= maxc || w.length < 2) return `<text class="c-t" x="${f1(cx)}" y="${y}" text-anchor="middle">${esc(s)}</text>`;
+  let best = 1, bd = 1e9;
+  for (let k = 1; k < w.length; k++) { const a = w.slice(0, k).join(' ').length, b = w.slice(k).join(' ').length, dd = Math.max(a, b); if (dd < bd) { bd = dd; best = k; } }
+  return `<text class="c-t" x="${f1(cx)}" y="${y}" text-anchor="middle"><tspan x="${f1(cx)}">${esc(trunc(w.slice(0, best).join(' '), maxc * 6.3))}</tspan><tspan x="${f1(cx)}" dy="11">${esc(trunc(w.slice(best).join(' '), maxc * 6.3))}</tspan></text>`;
+}
+
+function vbars(o) {
+  const w = o.w, h = o.h || 230, L = 46, R = 10, T = o.top ? 20 : 10, B = o.wrap ? 36 : 24;
+  const n = o.xs.length, pw = w - L - R, ph = h - T - B, gw = pw / Math.max(1, n);
+  let lo = 0, hi = 0;
+  for (let i = 0; i < n; i++) {
+    if (o.stack) { let p = 0, q = 0; o.series.forEach(s => { const v = s.v[i] || 0; if (v >= 0) p += v; else q += v; }); hi = Math.max(hi, p); lo = Math.min(lo, q); }
+    else o.series.forEach(s => { const v = s.v[i]; if (fin(v)) { hi = Math.max(hi, v); lo = Math.min(lo, v); } });
+    if (o.line) { const v = o.line.v[i]; if (fin(v)) { hi = Math.max(hi, v); lo = Math.min(lo, v); } }
+  }
+  if (o.max != null) hi = Math.max(hi, o.max);
+  if (o.min != null) lo = Math.min(lo, o.min);
+  const tk = ticks(lo, hi, 4), y0 = tk[0], y1 = tk[tk.length - 1], Y = v => T + ph - (v - y0) / (y1 - y0) * ph;
+  let g = '';
+  tk.forEach(t => { g += `<line class="${t === 0 ? 'c-z' : 'c-g'}" x1="${L}" x2="${f1(w - R)}" y1="${f1(Y(t))}" y2="${f1(Y(t))}"/><text class="c-t" x="${L - 6}" y="${f1(Y(t) + 3)}" text-anchor="end">${esc((o.yf || nf)(t))}</text>`; });
+  const every = Math.max(1, Math.ceil(n * (o.lw || 42) / pw));
+  const ns = o.series.length, bw = o.stack ? Math.min(44, gw * .62) : Math.min(26, gw * .82 / ns);
+  for (let i = 0; i < n; i++) {
+    const cx = L + gw * i + gw / 2; let topY = Y(0);
+    if (o.stack) {
+      let p = 0, q = 0;
+      o.series.forEach(s => { const v = s.v[i] || 0; if (!v) return; let ya, yb; if (v >= 0) { ya = Y(p + v); yb = Y(p); p += v; } else { ya = Y(q); yb = Y(q + v); q += v; } g += `<rect x="${f1(cx - bw / 2)}" y="${f1(ya)}" width="${f1(bw)}" height="${f1(Math.max(0, yb - ya))}" fill="${s.c}" stroke="var(--surf)" stroke-width="1.5"/>`; });
+      topY = Y(p);
+    } else o.series.forEach((s, k) => {
+      const v = s.v[i]; if (!fin(v)) return;
+      const x = cx - bw * ns / 2 + bw * k, ya = Y(Math.max(0, v)), yb = Y(Math.min(0, v));
+      g += `<rect x="${f1(x + 1)}" y="${f1(ya)}" width="${f1(Math.max(1, bw - 2))}" height="${f1(Math.max(v ? 1 : 0, yb - ya))}" fill="${s.c}"/>`;
+      topY = Math.min(topY, ya);
+    });
+    if (o.top) { const t = o.top(i); if (t) g += `<text class="c-v" x="${f1(cx)}" y="${f1(topY - 5)}" text-anchor="middle">${esc(t)}</text>`; }
+    if (i % every === 0) g += o.wrap ? wrapLabel(o.xs[i], cx, h - B + 14, Math.floor(gw / 6.3)) : `<text class="c-t" x="${f1(cx)}" y="${h - B + 15}" text-anchor="middle">${esc(o.xs[i])}</text>`;
+  }
+  if (o.line) {
+    let pts = [];
+    o.line.v.forEach((v, i) => { if (fin(v)) pts.push(`${f1(L + gw * i + gw / 2)},${f1(Y(v))}`); });
+    g += `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round"/>`;
+    o.line.v.forEach((v, i) => { if (fin(v)) g += `<circle cx="${f1(L + gw * i + gw / 2)}" cy="${f1(Y(v))}" r="3" fill="var(--s3)" stroke="var(--surf)" stroke-width="1.5"/>`; });
+  }
+  for (let i = 0; i < n; i++) {
+    const ck = o.ck ? o.ck(i) : '';
+    g += `<rect class="c-hit${ck ? ' ck' : ''}" x="${f1(L + gw * i)}" y="${T}" width="${f1(gw)}" height="${f1(ph)}" data-tip="${esc(o.tip ? o.tip(i) : '')}" ${ck}/>`;
+  }
+  return svg(w, h, g, o.label);
+}
+
+function lines(o) {
+  const w = o.w, h = o.h || 200, L = 46, R = 12, T = 14, B = 24, n = o.xs.length, pw = w - L - R, ph = h - T - B;
+  let lo = Infinity, hi = -Infinity;
+  o.series.forEach(s => s.v.forEach(v => { if (fin(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
+  if (o.band) { lo = Math.min(lo, o.band[0]); hi = Math.max(hi, o.band[1]); }
+  if (!isFinite(lo)) { lo = 0; hi = 1; }
+  if (o.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+  const tk = ticks(lo, hi, 4), y0 = tk[0], y1 = tk[tk.length - 1], Y = v => T + ph - (v - y0) / (y1 - y0) * ph, X = i => L + (n > 1 ? pw * i / (n - 1) : pw / 2);
+  let g = '';
+  if (o.band) g += `<rect class="c-band" x="${L}" y="${f1(Y(o.band[1]))}" width="${f1(pw)}" height="${f1(Y(o.band[0]) - Y(o.band[1]))}"/>`;
+  tk.forEach(t => { g += `<line class="${t === 0 ? 'c-z' : 'c-g'}" x1="${L}" x2="${f1(w - R)}" y1="${f1(Y(t))}" y2="${f1(Y(t))}"/><text class="c-t" x="${L - 6}" y="${f1(Y(t) + 3)}" text-anchor="end">${esc((o.yf || nf)(t))}</text>`; });
+  const every = Math.max(1, Math.ceil(n * 42 / pw));
+  o.xs.forEach((c, i) => { if (i % every === 0) g += `<text class="c-t" x="${f1(X(i))}" y="${h - B + 15}" text-anchor="middle">${esc(c)}</text>`; });
+  (o.marks || []).forEach(mk => { g += `<line x1="${f1(X(mk.i))}" x2="${f1(X(mk.i))}" y1="${T}" y2="${f1(T + ph)}" stroke="var(--s2)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${f1(X(mk.i) + 4)}" y="${T + 8}" class="c-t" style="fill:var(--s2)">${esc(mk.t)}</text>`; });
+  o.series.forEach(s => {
+    let seg = [];
+    const flush = () => { if (seg.length > 1) g += `<polyline points="${seg.join(' ')}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>`; seg = []; };
+    s.v.forEach((v, i) => { if (fin(v)) seg.push(`${f1(X(i))},${f1(Y(v))}`); else flush(); });
+    flush();
+    if (n <= 24) s.v.forEach((v, i) => { if (fin(v)) g += `<circle cx="${f1(X(i))}" cy="${f1(Y(v))}" r="3" fill="${s.c}" stroke="var(--surf)" stroke-width="1.5"/>`; });
+  });
+  for (let i = 0; i < n; i++) { const x0 = n > 1 ? X(i) - pw / (n - 1) / 2 : L; g += `<rect class="c-hit" x="${f1(Math.max(L, x0))}" y="${T}" width="${f1(n > 1 ? pw / (n - 1) : pw)}" height="${f1(ph)}" data-tip="${esc(o.tip ? o.tip(i) : '')}"/>`; }
+  return svg(w, h, g, o.label);
+}
+
+function hbars(o) {
+  const w = o.w, lw = Math.min(o.lw || 170, w * (o.lwr || .4)), vw = o.vw || 56, rh = o.rh || 24, T = 2, n = o.rows.length, h = T + n * rh + 4;
+  let lo = 0, hi = 0;
+  o.rows.forEach(r => { let p = 0, q = 0; r.parts.forEach(x => { if (x.v >= 0) p += x.v; else q += x.v; }); hi = Math.max(hi, p); lo = Math.min(lo, q); });
+  if (o.max != null) hi = Math.max(hi, o.max);
+  if (o.min != null) lo = Math.min(lo, o.min);
+  if (!(hi > lo)) hi = lo + 1;
+  const x0 = lw + 8, pw = w - x0 - vw, X = v => x0 + (v - lo) / (hi - lo) * pw;
+  let g = '';
+  if (lo < 0) g += `<line class="c-z" x1="${f1(X(0))}" x2="${f1(X(0))}" y1="0" y2="${T + n * rh}"/>`;
+  o.rows.forEach((r, i) => {
+    const y = T + i * rh, bh = Math.min(14, rh - 8), by = y + (rh - bh) / 2;
+    g += `<text class="c-l" x="${f1(lw)}" y="${f1(y + rh / 2 + 4)}" text-anchor="end">${esc(trunc(r.l, lw))}</text>`;
+    let p = 0, q = 0;
+    r.parts.forEach(x => { if (!x.v) return; let a, b; if (x.v >= 0) { a = X(p); b = X(p + x.v); p += x.v; } else { b = X(q); a = X(q + x.v); q += x.v; } g += `<rect x="${f1(a)}" y="${f1(by)}" width="${f1(Math.max(1, b - a))}" height="${bh}" fill="${x.c}" stroke="var(--surf)" stroke-width="1"/>`; });
+    g += `<text class="c-v" x="${f1(w - vw + 6)}" y="${f1(y + rh / 2 + 4)}">${esc(r.val == null ? '' : r.val)}</text>`;
+    g += `<rect class="c-hit${r.ck ? ' ck' : ''}" x="0" y="${f1(y)}" width="${f1(w)}" height="${rh}" data-tip="${esc(r.tip || '')}" ${r.ck || ''}/>`;
+  });
+  return svg(w, h, g, o.label);
+}
+
+function donut(parts, size, label) {
+  const tot = sumA(parts.map(p => p.v)), r = size / 2 - 3, ri = r * .58, cx = size / 2, cy = size / 2;
+  let g = '', a = -Math.PI / 2;
+  if (!tot) return svg(size, size, `<circle cx="${cx}" cy="${cy}" r="${f1((r + ri) / 2)}" fill="none" stroke="var(--rule)" stroke-width="${f1(r - ri)}"/>`, label);
+  parts.forEach(p => {
+    if (!p.v) return;
+    const tip = `${p.n}\n${nf(p.v)} (${pc(p.v / tot)})`;
+    if (p.v >= tot) { g += `<circle cx="${cx}" cy="${cy}" r="${f1((r + ri) / 2)}" fill="none" stroke="${p.c}" stroke-width="${f1(r - ri)}" data-tip="${esc(tip)}"/>`; return; }
+    const da = p.v / tot * Math.PI * 2, b = a + da, lg = da > Math.PI ? 1 : 0;
+    const P = (rad, ang) => `${f1(cx + rad * Math.cos(ang))},${f1(cy + rad * Math.sin(ang))}`;
+    g += `<path d="M${P(r, a)}A${f1(r)},${f1(r)},0,${lg},1,${P(r, b)}L${P(ri, b)}A${f1(ri)},${f1(ri)},0,${lg},0,${P(ri, a)}Z" fill="${p.c}" stroke="var(--surf)" stroke-width="2" data-tip="${esc(tip)}"/>`;
+    a = b;
+  });
+  g += `<text x="${cx}" y="${cy + 2}" text-anchor="middle" class="c-v" style="font-size:15px">${nf(tot)}</text><text x="${cx}" y="${cy + 16}" text-anchor="middle" class="c-t">total</text>`;
+  return svg(size, size, g, label);
+}
+
+const td = c => { if (c == null) return '<td class="na">–</td>'; if (typeof c !== 'object') return `<td>${c}</td>`; return `<td${c.c ? ` class="${c.c}"` : ''}${c.cs ? ` colspan="${c.cs}"` : ''} ${c.a || ''}>${c.v}</td>`; };
+const th = c => typeof c === 'object' ? `<th${c.c ? ` class="${c.c}"` : ''}${c.cs ? ` colspan="${c.cs}"` : ''}${c.tip ? ` data-tip="${esc(c.tip)}"` : ''}>${c.v}</th>` : `<th>${c}</th>`;
+function table(id, heads, rows, cls) {
+  const hh = (Array.isArray(heads[0]) ? heads : [heads]).map(r => `<tr>${r.map(th).join('')}</tr>`).join('');
+  const bb = rows.map(r => `<tr${r.cls ? ` class="${r.cls}"` : ''}${r.a ? ' ' + r.a : ''}>${(r.cells || r).map(td).join('')}</tr>`).join('');
+  return `<div class="tw"><table class="tb ${cls || ''}" id="${id}"><thead>${hh}</thead><tbody>${bb}</tbody></table></div>`;
+}
+const csvBtn = id => `<button class="btn sm" data-act="csv" data-id="${id}" aria-label="Download this table as CSV">CSV</button>`;
+const negc = v => v < 0 ? 'neg' : '';
+function exportCsv(id) {
+  const t = $(id); if (!t) return;
+  const out = [];
+  t.querySelectorAll('tr').forEach(tr => {
+    const row = [];
+    tr.querySelectorAll('th,td').forEach(c => { const v = c.textContent.replace(/\s+/g, ' ').trim(); row.push(/[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v); const cs = +c.getAttribute('colspan') || 1; for (let k = 1; k < cs; k++) row.push(''); });
+    out.push(row.join(','));
+  });
+  const blob = new Blob(['﻿' + out.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'workforce-demo-' + id + '.csv';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const box = (title, body, right, id) => `<section class="box"${id ? ` id="${id}"` : ''}><div class="hd"><h3>${title}</h3>${right ? `<div class="tools">${right}</div>` : ''}</div>${body}</section>`;
+const chip = (v, good, fmt) => { if (!fin(v)) return '<span class="chip">–</span>'; const c = Math.abs(v) < 1e-9 || !good ? '' : (v > 0) === (good > 0) ? 'up' : 'dn'; return `<span class="chip ${c}">${v > 0 ? '▲' : v < 0 ? '▼' : '●'} ${fmt(v)}</span>`; };
+const pRange = ms => ms.length ? (ms.length === 1 ? lab(ms[0]) : lab(ms[0]) + ' to ' + lab(ms[ms.length - 1])) : 'no months';
+
+const PK = {
+  dept: { n: 'Department', az: 1, search: 1, items: () => DEPTS.map((d, i) => ({ v: i, n: d.n })).filter(x => S.seg < 0 || DEPTS[x.v].s === S.seg) },
+  team: { n: 'Team', az: 1, search: 1, items: () => TEAMS.map((t, i) => ({ v: i, n: t.n })).filter(x => (S.seg < 0 || DEPTS[TEAMS[x.v].d].s === S.seg) && has(S.dept, TEAMS[x.v].d)) },
+  loc: { n: 'Location', items: () => D.locs.map((n, i) => ({ v: i, n })) },
+  grade: { n: 'Grade', items: () => D.grades.map((n, i) => ({ v: i, n })) },
+  gender: { n: 'Gender', items: () => D.genders.map((n, i) => ({ v: i, n })) },
+  band: { n: 'Experience', items: () => BANDS.map((n, i) => ({ v: i, n })) },
+};
+const MAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20,20l-4-4"/></svg>';
+function pickHTML(k) {
+  const p = PK[k], sel = S[k]; let it = p.items();
+  if (p.az) it = it.slice().sort((a, b) => a.n.localeCompare(b.n));
+  const names = sel.map(v => it.find(x => x.v === v)).filter(Boolean).map(x => x.n);
+  const label = !sel.length ? 'All' : sel.length === it.length ? 'All (' + it.length + ')' : names.length === 1 ? names[0] : sel.length + ' selected';
+  const q = (S.q[k] || '').toLowerCase();
+  return `<div class="pick" data-pk="${k}"><button type="button" class="${sel.length && sel.length < it.length ? 'on' : ''}" data-act="popen" data-k="${k}" aria-expanded="${S.open === k}"><span>${p.n}: ${esc(label)}</span><span aria-hidden="true">▾</span></button>` +
+    `<div class="pop" ${S.open === k ? '' : 'hidden'}>${p.search ? `<div class="sbox">${MAG}<input type="search" data-pq="${k}" value="${esc(S.q[k] || '')}" placeholder="Search ${p.n.toLowerCase()}s" aria-label="Search ${p.n.toLowerCase()}s"></div>` : ''}` +
+    `<div class="pa"><button class="btn sm" data-act="pall" data-k="${k}">Select all</button><button class="btn sm" data-act="pnone" data-k="${k}">Clear</button></div>` +
+    it.map(x => `<label data-n="${esc(x.n.toLowerCase())}" ${q && !x.n.toLowerCase().includes(q) ? 'hidden' : ''}><input type="checkbox" data-pk="${k}" value="${x.v}" ${sel.includes(x.v) ? 'checked' : ''}>${esc(x.n)}</label>`).join('') + '</div></div>';
+}
+function renderBar() {
+  const pop = $('fbar').querySelector('.pop:not([hidden])'), st = pop ? pop.scrollTop : 0;
+  const ys = []; for (let y = yr(D.first); y <= yr(D.last); y++) ys.push(y);
+  const mx = S.y === yr(D.last) ? D.last % 12 : 11;
+  const opts = (v) => MON.slice(0, mx + 1).map((n, i) => `<option value="${i}" ${i === v ? 'selected' : ''}>${n}</option>`).join('');
+  const segs = [['-1', 'All'], ['0', D.segs[0]], ['1', D.segs[1]]];
+  let h = `<div class="fgrp"><span class="lbl">Year</span><div class="seg">${ys.map(y => `<button data-act="y" data-v="${y}" aria-pressed="${S.y === y}">${y}</button>`).join('')}</div></div>` +
+    `<div class="fgrp"><span class="lbl">Months</span><select id="m0" aria-label="First month">${opts(S.m0)}</select><span class="muted">to</span><select id="m1" aria-label="Last month">${opts(S.m1)}</select></div>` +
+    `<div class="fgrp"><span class="lbl">Segment</span><div class="seg">${segs.map(s => `<button data-act="seg" data-v="${s[0]}" aria-pressed="${String(S.seg) === s[0]}">${s[1]}</button>`).join('')}</div></div>` +
+    `<div class="fgrp">${['dept', 'team', 'loc', 'grade', 'gender', 'band'].map(pickHTML).join('')}<button class="btn" data-act="reset">Reset filters</button></div>`;
+  const ms = PM(), m = M(), last = ms[ms.length - 1];
+  const act = [];
+  if (S.seg >= 0) act.push(D.segs[S.seg]);
+  ['dept', 'team', 'loc', 'grade', 'gender', 'band'].forEach(k => { if (S[k].length) act.push(PK[k].n + ': ' + S[k].length); });
+  h += `<div class="fsum"><span>Period <b>${pRange(ms)}</b></span><span><b class="mono">${nf(at(m.hc, last))}</b> people at ${lab(last)} in this selection</span><span class="muted">${act.length ? 'Filters: ' + esc(act.join(' · ')) : 'No filters: whole company'}</span></div>`;
+  $('fbar').innerHTML = h;
+  const np = $('fbar').querySelector('.pop:not([hidden])'); if (np) np.scrollTop = st;
+}
+function renderTabs() { $('tabs').innerHTML = TABS.map(t => `<button role="tab" data-tab="${t[0]}" aria-selected="${S.tab === t[0]}">${t[1]}</button>`).join(''); }
+
+function rOv() {
+  const m = M(), ms = PM(), pm = ms.map(x => x - 12), last = ms[ms.length - 1];
+  const hc = at(m.hc, last), hcP = at(m.hc, last - 12);
+  const sm = (a, list) => sumA(list.map(x => at(a, x) || 0));
+  const J = sm(m.j, ms), JP = sm(m.j, pm), L = sm(m.l, ms), LP = sm(m.l, pm);
+  const t = turn(m, ms), tp = turn(m, pm);
+  const oa = offStats(ms), op = pm[0] >= D.first ? offStats(pm) : null;
+  const fa = fbNet(ms), fp = pm[0] >= D.first ? fbNet(pm) : null;
+  const sy = svYearFor(S.y), sa = sy ? svScore(svFilter(sy)) : null, sp = sy && SVY.includes(sy - 1) ? svScore(svFilter(sy - 1)) : null;
+  const tl = S.tm === 'sum' ? 'sum of monthly rates' : 'leavers ÷ average headcount';
+  const K = [
+    ['Headcount', nf(hc), `at ${lab(last)}`, hcP != null ? chip(hc - hcP, 0, sn) + ` vs ${lab(last - 12)}` : ''],
+    ['Joiners', nf(J), pRange(ms), chip(J - JP, 0, sn) + ' vs same months last year'],
+    ['Leavers', nf(L), 'left in the period', chip(L - LP, -1, sn) + ' vs same months last year'],
+    ['Net hire', sn(J - L), 'joiners − leavers', chip((J - L) - (JP - LP), 1, sn) + ' vs last year'],
+    ['Turnover, annualised', pc(t.ann), tl, chip(fin(t.ann) && fin(tp.ann) ? t.ann - tp.ann : null, -1, spt) + ' vs last year'],
+    ['Offer acceptance', pc(oa.ratio, 0), `${nf(oa.acc)} of ${nf(oa.ext)} offers`, op ? chip(fin(oa.ratio) && fin(op.ratio) ? oa.ratio - op.ratio : null, 1, spt) + ' vs last year' : '<span class="muted">no prior year in the demo</span>'],
+    ['New-joiner net score', spc(fa.net), `${nf(fa.N)} rated answers`, fp ? chip(fin(fa.net) && fin(fp.net) ? fa.net - fp.net : null, 1, spt) + ' vs last year' : '<span class="muted">no prior year in the demo</span>'],
+    ['Survey net satisfaction', sa ? spc(sa.overall) : '–', sy ? `${sy} survey, ${nf(sa.N)} replies` : 'no survey yet', sp ? chip(fin(sa.overall) && fin(sp.overall) ? sa.overall - sp.overall : null, 1, spt) + ` vs ${sy - 1}` : '<span class="muted">first survey in the demo</span>'],
+  ];
+  let h = `<section class="kpis" aria-label="Headline">${K.map(k => `<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b><i>${k[2]}</i><i>${k[3]}</i></div>`).join('')}</section>`;
+  h += `<div class="grid2">` + box('Year-end headcount by region', `<div class="chart" id="cYears"></div><div id="yoy"></div><p class="note">Bars show December of each year; ${yr(D.last)} shows ${lab(D.last)}. Click a year from ${yr(D.first)} on to open its months.</p>`) +
+    box('Joiners and leavers by month', `<div class="chart" id="cJL"></div>${legend([{ n: 'Joiners', c: C.a }, { n: 'Leavers', c: C.b }, { n: 'Net hire', line: 1 }])}`) + '</div>';
+  h += box('Month-over-month', `<div id="monthly"></div><p class="note">${S.tm === 'sum' ? 'Turnover here is the sum of monthly rates: each month\'s leavers ÷ month-end headcount, added up over the period (not leavers ÷ average headcount).' : 'Turnover here is leavers ÷ the average month-end headcount of the period. It differs slightly from the sum of monthly rates, which is the default.'} Annualised = the period figure scaled up to a full year (times twelve, divided by the months in the period).</p>`,
+    `<span class="lbl">Turnover method</span><div class="seg"><button data-act="tm" data-v="sum" aria-pressed="${S.tm === 'sum'}">Sum of monthly rates</button><button data-act="tm" data-v="avg" aria-pressed="${S.tm === 'avg'}">Leavers ÷ avg headcount</button></div>` + csvBtn('tMom'));
+  h += box('Monthly turnover by segment', `<div class="chart" id="cTO"></div>${legend([{ n: 'All', c: C.k }, { n: D.segs[0], c: C.a }, { n: D.segs[1], c: C.b }, { n: 'Target band (invented)', c: 'color-mix(in srgb,var(--ink3) 30%,transparent)' }])}<p class="note">Monthly rate = leavers in the month ÷ month-end headcount. The shaded band is an invented target of 0.8% to 1.2% a month.</p>`);
+  $('view').innerHTML = h;
+  const years = []; for (let y = yr(D.hist); y <= yr(D.last); y++) years.push(y);
+  const ye = y => Math.min((y - 2000) * 12 + 11, D.last);
+  const regs = D.regions.map((n, r) => ({ n, c: [C.a, C.b, C.g][r], v: years.map(y => at(m.reg[r], ye(y))) }));
+  $('cYears').innerHTML = vbars({ w: cw('cYears'), h: 250, xs: years.map(y => y === yr(D.last) ? lab(D.last) : String(y)), series: regs, top: i => nf(at(m.hc, ye(years[i]))), label: 'Year-end headcount by region',
+    tip: i => `${years[i]}${years[i] === yr(D.last) ? ' (to ' + lab(D.last) + ')' : ''}\nTotal ${nf(at(m.hc, ye(years[i])))}\n` + regs.map((s, r) => { const pv = i ? s.v[i - 1] : null; return `${s.n}: ${nf(s.v[i])}${pv ? ' (' + spc(div(s.v[i] - pv, pv), 1) + ' YoY)' : ''}`; }).join('\n') + (years[i] >= yr(D.first) ? '\nClick to open this year' : ''),
+    ck: i => years[i] >= yr(D.first) ? `data-act="year" data-v="${years[i]}"` : '' }) + legend(regs.map(s => ({ n: s.n, c: s.c })));
+  const yi = years.indexOf(S.y);
+  $('yoy').innerHTML = `<div class="lg"><span class="muted">${S.y} vs ${S.y - 1}:</span>` + regs.map(s => `<span>${esc(s.n)} ${chip(div(s.v[yi] - s.v[yi - 1], s.v[yi - 1]), 0, v => spc(v, 1))}</span>`).join('') + '</div>';
+  $('cJL').innerHTML = vbars({ w: cw('cJL'), h: 250, xs: ms.map(lab), series: [{ n: 'Joiners', c: C.a, v: ms.map(x => at(m.j, x)) }, { n: 'Leavers', c: C.b, v: ms.map(x => at(m.l, x)) }], line: { v: ms.map(x => at(m.j, x) - at(m.l, x)) }, label: 'Joiners and leavers by month',
+    tip: i => `${lab(ms[i])}\nJoiners: ${nf(at(m.j, ms[i]))}\nLeavers: ${nf(at(m.l, ms[i]))}\nNet hire: ${sn(at(m.j, ms[i]) - at(m.l, ms[i]))}` });
+  const grp = [['All', m], [D.segs[0], m.seg[0]], [D.segs[1], m.seg[1]]];
+  const head1 = [{ v: '' }].concat(grp.map((g, k) => ({ v: esc(g[0]), cs: 5, c: k ? 'gs' : '' })));
+  const head2 = ['Month'].concat(...grp.map((g, k) => [{ v: 'Headcount', c: k ? 'gs' : '' }, 'Joiners', 'Leavers', 'Net hire', { v: 'Turnover', tip: 'Leavers in the month ÷ month-end headcount' }]));
+  const rows = ms.map(x => [lab(x)].concat(...grp.map((g, k) => { const o = g[1], n = at(o.j, x) - at(o.l, x); return [{ v: nf(at(o.hc, x)), c: k ? 'gs' : '' }, nf(at(o.j, x)), nf(at(o.l, x)), { v: sn(n), c: negc(n) }, pc(mt(o, x), 2)]; })));
+  const full = ms.length === 12;
+  rows.push({ cls: 'tot', cells: ['Period total'].concat(...grp.map((g, k) => { const o = g[1], j = sm(o.j, ms), l = sm(o.l, ms); return [{ v: nf(at(o.hc, last)), c: k ? 'gs' : '' }, nf(j), nf(l), { v: sn(j - l), c: negc(j - l) }, pc(turn(o, ms).v, 1)]; })) });
+  rows.push({ cls: 'met', cells: [full ? 'Annual turnover' : 'YTD annualised'].concat(...grp.map((g, k) => [{ v: '', c: k ? 'gs' : '' }, '', '', '', pc(turn(g[1], ms).ann, 1)])) });
+  $('monthly').innerHTML = table('tMom', [head1, head2], rows);
+  const tos = [{ n: 'All', c: C.k, v: ms.map(x => mt(m, x)) }, { n: D.segs[0], c: C.a, v: ms.map(x => mt(m.seg[0], x)) }, { n: D.segs[1], c: C.b, v: ms.map(x => mt(m.seg[1], x)) }];
+  $('cTO').innerHTML = lines({ w: cw('cTO'), h: 210, xs: ms.map(lab), series: tos, band: [.008, .012], zero: 1, yf: v => (v * 100).toFixed(1) + '%', label: 'Monthly turnover by segment',
+    tip: i => `${lab(ms[i])}\n` + tos.map(s => `${s.n}: ${pc(s.v[i], 2)}`).join('\n') });
+}
+
+const TEN = ['Under 2 yrs', '2–4 yrs', '4–6 yrs', '6–8 yrs', '8+ yrs'];
+const tenBand = t => Math.min(4, Math.floor(t / 2));
+function rDemo() {
+  const ms = PM(), last = ms[ms.length - 1], ad = eom(last), AGE = D.ageBands.map(x => x.replace('-', '–'));
+  const pop = E.filter(e => sOK(e) && e.j <= ad && e.x > ad && bOK(e, ad));
+  const tenY = e => (ad - e.j) / 365.25;
+  const grpG = [...D.locs.map((n, i) => ({ n, p: pop.filter(e => e.loc === i) })), { n: 'All', p: pop }];
+  const allF = pop.filter(e => e.g === 0).length, sF = div(allF, pop.length);
+  const one = fin(sF) && sF > 0 ? Math.round(1 / sF) : null;
+  const call = pop.length < MINN ? 'Too few people in this selection to show shares (n too small).' : one ? `About one in ${one} people in this selection is female (${pc(sF, 0)}, ${nf(allF)} of ${nf(pop.length)}) at ${lab(last)}.` : `No female employees in this selection at ${lab(last)}.`;
+  let h = `<p class="note" style="margin:0">Everything on this tab is as of <b>${lab(last)}</b> (the end of the selected period), for the people on the books that day.</p>`;
+  h += '<div class="grid2">' + box('Gender split by location', `<p class="callout">${esc(call)}</p><div class="chart" id="cG"></div>${legend(D.genders.map((n, i) => ({ n, c: [C.b, C.a, C.g][i] })))}`) +
+    box('Average tenure by location', `<div class="chart" id="cT"></div><p class="note">Tenure = years from joining to ${lab(last)}, averaged over the people on the books.</p>`) + '</div>';
+  h += '<div class="grid2">' + box('Age × tenure', `<div class="chart" id="cAT"></div>${legend(TEN.map((n, i) => ({ n, c: SEQ[i] })))}<p class="note">Each column is one age band, split 100% by tenure band. Age bands are held only as of the data cut-off (${lab(D.last)}), so earlier periods use those bands too.</p>`) +
+    box('Experience mix by department', `<div class="chart" id="cX"></div>${legend(BANDS.map((n, i) => ({ n: n + ' (' + BAND_TXT[i] + ')', c: SEQ[i] })))}<p class="note">Experience = years before joining plus tenure.</p>`) + '</div>';
+  $('view').innerHTML = h;
+  $('cG').innerHTML = hbars({ w: cw('cG'), lw: 110, vw: 64, rows: grpG.map(g => { const n = g.p.length, c = [0, 1, 2].map(k => g.p.filter(e => e.g === k).length), sm = n < MINN;
+    return { l: g.n, parts: sm ? [] : c.map((v, k) => ({ v: v / n, c: [C.b, C.a, C.g][k] })), val: sm ? 'n<5' : pc(c[0] / n, 0) + ' F', tip: sm ? `${g.n}\nn too small (fewer than ${MINN} people)` : `${g.n} (${nf(n)} people)\n` + D.genders.map((x, k) => `${x}: ${nf(c[k])} (${pc(c[k] / n, 0)})`).join('\n') }; }), max: 1, label: 'Gender split by location' });
+  $('cT').innerHTML = hbars({ w: cw('cT'), lw: 110, vw: 64, rows: grpG.map(g => { const n = g.p.length, a = n >= MINN ? sumA(g.p.map(tenY)) / n : null;
+    return { l: g.n, parts: fin(a) ? [{ v: a, c: g.n === 'All' ? C.k : C.a }] : [], val: fin(a) ? a.toFixed(1) + ' yrs' : 'n<5', tip: fin(a) ? `${g.n}\nAverage tenure ${a.toFixed(2)} years\n${nf(n)} people` : `${g.n}\nn too small` }; }), label: 'Average tenure by location' });
+  const at2 = AGE.map((n, ai) => { const p = pop.filter(e => e.agb === ai); return { n, p, c: [0, 1, 2, 3, 4].map(k => p.filter(e => tenBand(tenY(e)) === k).length) }; });
+  $('cAT').innerHTML = vbars({ w: cw('cAT'), h: 240, xs: AGE, stack: 1, series: TEN.map((n, k) => ({ n, c: SEQ[k], v: at2.map(a => a.p.length >= MINN ? a.c[k] / a.p.length * 100 : 0) })), max: 100, yf: v => v + '%', top: i => at2[i].p.length >= MINN ? 'n=' + at2[i].p.length : 'n<5', label: 'Age by tenure',
+    tip: i => `Age ${AGE[i]} (${nf(at2[i].p.length)} people)\n` + (at2[i].p.length >= MINN ? TEN.map((n, k) => `${n}: ${nf(at2[i].c[k])} (${pc(at2[i].c[k] / at2[i].p.length, 0)})`).join('\n') : 'n too small') });
+  const dl = DEPTS.map((d, i) => i).filter(i => pop.some(e => e.d === i));
+  $('cX').innerHTML = dl.length ? hbars({ w: cw('cX'), lw: 130, vw: 50, rows: dl.map(di => { const p = pop.filter(e => e.d === di), c = [0, 1, 2, 3, 4].map(k => p.filter(e => bandAt(e, ad) === k).length);
+    return { l: DEPTS[di].n, parts: c.map((v, k) => ({ v, c: SEQ[k] })), val: nf(p.length), tip: `${DEPTS[di].n} (${nf(p.length)})\n` + BANDS.map((b, k) => `${b}: ${nf(c[k])}`).join('\n') }; }), label: 'Experience mix by department' }) : '<p class="muted">No people in this selection.</p>';
+}
+
+function grpStats(pop, ms, keyFn) {
+  const a = som(ms[0]), b = eom(ms[ms.length - 1]), out = new Map(), tot = { hc: 0, j: 0, l: 0, on: 0, ret: 0, jl: 0, risk: 0, vol: 0 };
+  const g = k => { if (!out.has(k)) out.set(k, { hc: 0, j: 0, l: 0, on: 0, ret: 0, jl: 0, risk: 0, vol: 0 }); return out.get(k); };
+  const add = (k, f) => { g(k)[f]++; tot[f]++; };
+  const latest = ms[ms.length - 1] === D.last;
+  for (const e of pop) {
+    if (e.j <= b && e.x > b && bOK(e, b)) { const k = keyFn(e, b); add(k, 'hc'); if (latest && e.risk) add(k, 'risk'); if (e.res >= 0 && e.res <= b && !(e.ret >= 0 && e.ret <= b)) add(k, 'on'); }
+    if (e.j >= a && e.j <= b && bOK(e, e.j)) add(keyFn(e, e.j), 'j');
+    if (e.st === 2 && e.x >= a && e.x <= b && bOK(e, e.x)) { const k = keyFn(e, e.x); add(k, 'l'); if (e.j >= a) add(k, 'jl'); if (e.et === 0) add(k, 'vol'); }
+    if (e.ret >= a && e.ret <= b && bOK(e, e.ret)) add(keyFn(e, e.ret), 'ret');
+  }
+  return { out, tot, latest };
+}
+const sumHead = ['Headcount', 'Joiners', 'Leavers', 'Net hire', { v: 'Serving notice', tip: 'Resigned and still working at the period end' }, { v: 'Retained', tip: 'Resignations withdrawn in the period' }, { v: 'Joined & left', tip: 'Leavers in the period who also joined in it' }];
+const sumCells = s => [nf(s.hc), nf(s.j), nf(s.l), { v: sn(s.j - s.l), c: negc(s.j - s.l) }, nf(s.on), nf(s.ret), nf(s.jl)];
+function rTeams() {
+  const ms = PM(), pop = E.filter(sOK), ds = DEPTS.map((d, i) => i).filter(i => pop.some(e => e.d === i));
+  const G = grpStats(pop, ms, e => e.d);
+  if (!ds.includes(S.dd)) { S.dd = ds.slice().sort((x, y) => (G.out.get(y) || { hc: 0 }).hc - (G.out.get(x) || { hc: 0 }).hc)[0]; if (S.dd == null) S.dd = -1; S.dt = -1; }
+  if (S.dt >= 0 && TEAMS[S.dt].d !== S.dd) S.dt = -1;
+  let h = box('Departments', table('tDept', ['Department'].concat(sumHead), ds.map(d => ({ cls: 'clk' + (d === S.dd ? ' sel' : ''), a: `data-act="dd" data-v="${d}" tabindex="0"`, cells: [esc(DEPTS[d].n)].concat(sumCells(G.out.get(d) || { hc: 0, j: 0, l: 0, on: 0, ret: 0, jl: 0 })) })).concat([{ cls: 'tot', cells: ['Total'].concat(sumCells(G.tot)) }])) + `<p class="note">${pRange(ms)}. Headcount and serving notice are at the period end. Click a department to drill into its teams.</p>`, csvBtn('tDept'));
+  if (S.dd < 0) { $('view').innerHTML = h + '<p class="muted">No people match these filters.</p>'; return; }
+  const dpop = pop.filter(e => e.d === S.dd), T = grpStats(dpop, ms, e => e.t);
+  const tl = TEAMS.map((t, i) => i).filter(i => TEAMS[i].d === S.dd && dpop.some(e => e.t === i)).sort((x, y) => (T.out.get(y) || { hc: 0 }).hc - (T.out.get(x) || { hc: 0 }).hc);
+  const dn0 = esc(DEPTS[S.dd].n), scope = S.dt >= 0 ? dn0 + ' › ' + esc(TEAMS[S.dt].n) : dn0;
+  h += '<div class="grid2">' + box(`Teams in ${dn0}`, table('tTeam', ['Team'].concat(sumHead), tl.map(t => ({ cls: 'clk' + (t === S.dt ? ' sel' : ''), a: `data-act="dt" data-v="${t}" tabindex="0"`, cells: [esc(TEAMS[t].n)].concat(sumCells(T.out.get(t) || { hc: 0, j: 0, l: 0, on: 0, ret: 0, jl: 0 })) })).concat([{ cls: 'tot', cells: ['Total'].concat(sumCells(T.tot)) }])) + `<p class="note">Sorted by headcount. Click a team for its experience-band detail${S.dt >= 0 ? '; click it again to go back to the whole department' : ''}.</p>`, csvBtn('tTeam'));
+  const spop = S.dt >= 0 ? dpop.filter(e => e.t === S.dt) : dpop, B = grpStats(spop, ms, (e, d) => bandAt(e, d));
+  h += box(`By experience band · ${scope}`, table('tBand', ['Band'].concat(sumHead), BANDS.map((b, k) => [b].concat(sumCells(B.out.get(k) || { hc: 0, j: 0, l: 0, on: 0, ret: 0, jl: 0 }))).concat([{ cls: 'tot', cells: ['Total'].concat(sumCells(B.tot)) }])) + '<p class="note">Joiners use their band at hire, leavers their band on the exit date, headcount the band at the period end.</p>', csvBtn('tBand')) + '</div>';
+  const mx = { j: BANDS.map(() => ms.map(() => 0)), l: BANDS.map(() => ms.map(() => 0)) }, mi = new Map(ms.map((x, i) => [x, i]));
+  for (const e of spop) {
+    if (mi.has(e.jm) && bOK(e, e.j)) mx.j[bandAt(e, e.j)][mi.get(e.jm)]++;
+    if (e.st === 2 && mi.has(e.xm) && bOK(e, e.x)) mx.l[bandAt(e, e.x)][mi.get(e.xm)]++;
+  }
+  mx.n = BANDS.map((b, k) => ms.map((x, i) => mx.j[k][i] - mx.l[k][i]));
+  const mtab = (id, arr, net) => { const rows = BANDS.map((b, k) => [b].concat(arr[k].map(v => net ? { v: sn(v), c: negc(v) } : nf(v)), [{ v: net ? sn(sumA(arr[k])) : nf(sumA(arr[k])), c: net ? negc(sumA(arr[k])) : '' }])); const col = ms.map((x, i) => sumA(arr.map(r => r[i]))); rows.push({ cls: 'tot', cells: ['Total'].concat(col.map(v => net ? { v: sn(v), c: negc(v) } : nf(v)), [{ v: net ? sn(sumA(col)) : nf(sumA(col)), c: net ? negc(sumA(col)) : '' }]) }); return table(id, ['Band'].concat(ms.map(x => MON[x % 12]), ['Total']), rows); };
+  h += `<div class="grid3">${box('Joiners · ' + scope, mtab('tMJ', mx.j), csvBtn('tMJ'))}${box('Leavers · ' + scope, mtab('tML', mx.l), csvBtn('tML'))}${box('Net hire · ' + scope, mtab('tMN', mx.n, 1), csvBtn('tMN'))}</div>`;
+  const lv = spop.filter(e => e.st === 2 && mi.has(e.xm) && bOK(e, e.x));
+  const rc = D.reasons.map((n, k) => ({ n, v: lv.filter(e => e.rs === k && e.et === 0).length, i: lv.filter(e => e.rs === k && e.et === 1).length })).filter(r => r.v + r.i > 0).sort((x, y) => (y.v + y.i) - (x.v + x.i));
+  h += '<div class="grid2">' + box(`Leaver reasons · ${scope}`, rc.length ? `<div class="chart" id="cR"></div>${legend([{ n: 'Voluntary', c: C.a }, { n: 'Involuntary', c: C.b }])}<p class="note">${nf(lv.length)} leavers in ${pRange(ms)}; ${pc(div(lv.filter(e => e.et === 0).length, lv.length), 0)} voluntary.</p>` : '<p class="muted">No leavers in this period and selection.</p>');
+  const rw = tl.map(t => { const s = T.out.get(t) || { on: 0, ret: 0, risk: 0 }; return [esc(TEAMS[t].n), nf(s.on), nf(s.ret), T.latest ? nf(s.risk) : { v: 'latest month only', c: 'na' }]; });
+  rw.push({ cls: 'tot', cells: ['Total', nf(T.tot.on), nf(T.tot.ret), T.latest ? nf(T.tot.risk) : { v: '–', c: 'na' }] });
+  h += box(`Retention watch · ${dn0}`, table('tRet', ['Team', { v: 'Serving notice', tip: 'Resigned, still working at the period end' }, { v: 'Retained', tip: 'Resignations withdrawn in the period' }, { v: 'At risk', tip: 'Flagged by managers at the latest month' }], rw) + '<p class="note">Counts only; no individual is ever listed. "At risk" is a manager flag held for the latest month.</p>', csvBtn('tRet')) + '</div>';
+  $('view').innerHTML = h;
+  if (rc.length) $('cR').innerHTML = hbars({ w: cw('cR'), lw: 150, vw: 70, rows: rc.map(r => ({ l: r.n, parts: [{ v: r.v, c: C.a }, { v: r.i, c: C.b }], val: `${nf(r.v + r.i)} · ${pc((r.v + r.i) / lv.length, 0)}`, tip: `${r.n}\nVoluntary: ${nf(r.v)}\nInvoluntary: ${nf(r.i)}\nShare of leavers: ${pc((r.v + r.i) / lv.length, 1)}` })), label: 'Leaver reasons' });
+}
+
+function rHire() {
+  const ms = PM(), set = new Set(ms), ds = new Set(deptSet());
+  const fr = D.funnel.rows.filter(r => r[0] === S.y && ds.has(r[1])), st = D.funnel.stages.map((n, k) => sumA(fr.map(r => r[2 + k])));
+  const jn = E.filter(e => set.has(e.jm) && sOK(e) && bOK(e, e.j)), hm = D.hireTypes.map((n, k) => jn.filter(e => e.ht === k).length);
+  const os = OF.filter(o => set.has(o.m) && oOK(o)), dec = os.filter(o => o.st === 1 || o.st === 2);
+  let h = `<section class="box link"><div style="flex:1 1 280px"><h3>Recruiting in depth lives in its own demo</h3><p class="note" style="margin:0">This tab is a light snapshot: offers, acceptance and a short funnel. Pipelines, roles and candidates are covered by the Recruitment Dashboard.</p></div><a class="btn" href="../recruitment-dashboard/">Open the Recruitment Dashboard</a></section>`;
+  h += '<div class="grid2">' + box(`Hiring funnel · ${S.y}`, `<div class="chart" id="cF"></div><p class="note">Each stage as % of screening; hover for stage-to-stage conversion. Funnel counts are kept per department and year, so the month, team, location, grade, gender and experience filters do not apply here.</p>`) +
+    box(`Hire mix · ${pRange(ms)}`, `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="cHM" style="width:160px"></div>${legend(D.hireTypes.map((n, k) => ({ n: `${n}: ${nf(hm[k])} (${pc(div(hm[k], jn.length), 0)})`, c: [C.a, C.b, C.g][k] })))}</div><p class="note">Share of joiners in the period by hire type.</p>`) + '</div>';
+  const yrs = []; for (let y = yr(D.first); y <= yr(D.last); y++) yrs.push(y);
+  const ar = yrs.map(y => { const o = OF.filter(x => yr(x.m) === y && oOK(x)), a = o.filter(x => x.st === 0).length, d = o.filter(x => x.st === 1 || x.st === 2).length, p = o.filter(x => x.st === 3).length; return [String(y) + (y === yr(D.last) ? ' (to ' + MON[D.last % 12] + ')' : ''), nf(o.length), nf(a), nf(d), nf(p), pc(div(a, o.length), 0)]; });
+  h += '<div class="grid2">' + box('Offer acceptance by year', table('tAcc', ['Year', 'Extended', 'Accepted', 'Declined', 'Pending', { v: 'Acceptance', tip: 'Accepted and joined ÷ offers extended' }], ar) + '<p class="note">Declined includes offers accepted and later turned down. Uses the department, team and experience filters.</p>', csvBtn('tAcc'));
+  const qs = [0, 1, 2, 3].filter(q => ms.some(x => Math.floor((x % 12) / 3) === q));
+  const dr = DEPTS.map((d, i) => i).filter(i => os.some(o => o.d === i)).map(i => { const o = os.filter(x => x.d === i); return [esc(DEPTS[i].n), nf(o.length), pc(div(o.length, os.length), 0)].concat(qs.map(q => nf(o.filter(x => Math.floor((x.m % 12) / 3) === q).length)), [(o.length / ms.length).toFixed(1)]); });
+  dr.push({ cls: 'tot', cells: ['Total', nf(os.length), os.length ? '100%' : '–'].concat(qs.map(q => nf(os.filter(x => Math.floor((x.m % 12) / 3) === q).length)), [(os.length / Math.max(1, ms.length)).toFixed(1)]) });
+  h += box(`Offers by department · ${pRange(ms)}`, table('tOD', ['Department', 'Offers', 'Share'].concat(qs.map(q => 'Q' + (q + 1)), ['Monthly avg']), dr), csvBtn('tOD')) + '</div>';
+  h += box(`Why offers were declined · ${pRange(ms)}`, dec.length ? `<div class="chart" id="cD"></div><p class="note">${nf(dec.length)} declined offers, ranked. Share = % of declined offers.</p>` : '<p class="muted">No declined offers in this period and selection.</p>');
+  $('view').innerHTML = h;
+  $('cF').innerHTML = st[0] ? hbars({ w: cw('cF'), lw: 130, vw: 92, rows: D.funnel.stages.map((n, k) => ({ l: n, parts: [{ v: st[k], c: k === D.funnel.stages.length - 1 ? C.b : C.a }], val: `${nf(st[k])} · ${pc(st[k] / st[0], k > 3 ? 1 : 0)}`, tip: `${n}: ${nf(st[k])}\n${pc(st[k] / st[0], 1)} of screening` + (k ? `\n${pc(div(st[k], st[k - 1]), 1)} of ${D.funnel.stages[k - 1]}` : '') })), label: 'Hiring funnel' }) : '<p class="muted">No funnel data for this selection.</p>';
+  $('cHM').innerHTML = donut(D.hireTypes.map((n, k) => ({ n, v: hm[k], c: [C.a, C.b, C.g][k] })), 160, 'Hire mix');
+  if (dec.length) { const rc = D.offers.reasons.map((n, k) => ({ n, v: dec.filter(o => o.rs === k).length })).filter(r => r.v).sort((a, b) => b.v - a.v);
+    $('cD').innerHTML = hbars({ w: cw('cD'), lw: 210, vw: 76, rows: rc.map(r => ({ l: r.n, parts: [{ v: r.v, c: C.b }], val: `${nf(r.v)} · ${pc(r.v / dec.length, 0)}`, tip: `${r.n}\n${nf(r.v)} of ${nf(dec.length)} declined offers (${pc(r.v / dec.length, 1)})` })), label: 'Decline reasons' }); }
+}
+
+const SESSN = ['30-day check-in', '60-day check-in', '90-day check-in'];
+const qMetricName = q => q.t === 'score' ? 'Net score' : q.t === 'yn' ? (S.fav === 'fav' ? 'Favourable %' : 'Unfavourable %') : 'Helpful %';
+const fmtMetric = (q, v) => q.t === 'score' ? spc(v) : pc(v, 0);
+function heatColor(v, ref, q) {
+  if (!fin(v) || !fin(ref)) return 'transparent';
+  const d = (v - ref) * (q.t === 'yn' && S.fav !== 'fav' ? -1 : 1), a = Math.min(70, Math.round(Math.abs(d) / .25 * 70));
+  return d >= 0 ? mix('--s1', a) : mix('--s2', a);
+}
+function answerNames(q) { if (q.t === 'score') return ['', '1', '2', '3', '4', '5']; if (q.t === 'yn') return ['No', 'Yes']; return q.o; }
+function rFb() {
+  const ms = PM(), rows = fbRows(ms), rated = FQ.filter(q => ['score', 'yn', 'three'].includes(q.t));
+  const byM = new Map(ms.map(x => [x, rows.filter(r => r[2] === x)]));
+  let h = `<div class="tools"><span class="lbl">Yes/no rows show</span><div class="seg"><button data-act="fav" data-v="fav" aria-pressed="${S.fav === 'fav'}">Favourable %</button><button data-act="fav" data-v="unfav" aria-pressed="${S.fav !== 'fav'}">Unfavourable %</button></div><span class="muted" style="font-size:12px">Favourable = the good answer for that question (Yes for most; No for "faced challenges").</span></div>`;
+  const hrow = rated.map(q => {
+    const tot = qStats(q, rows);
+    return { cls: '', cells: [`<span class="muted">${q.s}d</span> ${esc(q.l)}`].concat(ms.map(x => { const s = qStats(q, byM.get(x)); if (!s.N) return { v: '–', c: 'na' }; if (s.N < MINN) return { v: 'n<5', c: 'na cell', a: `data-act="hm" data-q="${q.k}" data-m="${x}" data-tip="${esc(q.l + ' · ' + lab(x) + '\nn too small (' + s.N + ' answers)')}"` };
+      const sel = S.hm && S.hm.k === q.k && S.hm.m === x;
+      return { v: fmtMetric(q, s.val), c: 'v cell', a: `style="background:${heatColor(s.val, tot.val, q)}${sel ? ';outline:2px solid var(--ink);outline-offset:-2px' : ''}" data-act="hm" data-q="${q.k}" data-m="${x}" data-tip="${esc(`${q.l} · ${lab(x)}\n${qMetricName(q)}: ${fmtMetric(q, s.val)} (n=${s.N})\nPeriod: ${fmtMetric(q, tot.val)}\nClick for the answer split`)}"` }; }), [{ v: tot.N >= MINN ? fmtMetric(q, tot.val) : 'n<5', c: tot.N >= MINN ? 'v' : 'na' }]) };
+  });
+  h += box('Summary heatmap: every rated question by month', table('tHeat', ['Question'].concat(ms.map(lab), ['Period']), hrow, 'hm') + `<p class="note">Cells show the net score (1–5 questions), ${S.fav === 'fav' ? 'favourable' : 'unfavourable'} % (yes/no) or helpful % (team help). Colour compares each month with the question's own period figure: teal = better, grey = worse. Cells with fewer than ${MINN} answers are hidden.</p><div id="hmd"></div>`, csvBtn('tHeat'));
+  const cm = []; for (let x = D.first - 3; x <= D.last - 3; x++) cm.push(x);
+  if (!cm.includes(S.coh)) S.coh = cm[cm.length - 1];
+  h += '<div class="grid2">' + box('Follow a joining cohort', `<div class="tools"><label class="lbl" for="coh">Joined in</label><select id="coh">${cm.map(x => `<option value="${x}" ${x === S.coh ? 'selected' : ''}>${lab(x)}</option>`).join('')}</select></div><div id="cohv"></div>`) +
+    box('How the promoter rule works', `<p class="note" style="margin-top:0">Ten made-up answers to one 1–5 question. Promoters score 5, passives 4, detractors 1 to 3. Net score = promoter % − detractor %.</p><div class="expl" id="expl"></div><div class="tools"><button class="btn sm" data-act="ex" data-v="45">Move one answer 4 → 5</button><button class="btn sm" data-act="ex" data-v="34">Move one answer 3 → 4</button><button class="btn sm" data-act="ex" data-v="r">Reset</button></div><div class="expo" id="expo" style="margin-top:8px"></div>`) + '</div>';
+  h += `<div class="tools"><span class="lbl">Session</span><div class="seg">${SESSN.map((n, i) => `<button data-act="fbs" data-v="${i}" aria-pressed="${S.fbS === i}">${n}</button>`).join('')}</div></div>`;
+  const si = S.fbS, inv = invited(si, ms), resp = rows.filter(r => r[1] === si).length;
+  let sec = `<div class="sess"><span>Sessions held <b style="font-size:13px;font-family:var(--sans)">${pRange(ms)}</b></span><span>Invited <b>${nf(inv)}</b></span><span>Responses <b>${nf(resp)}</b></span><span>Response rate <b>${pc(div(resp, inv), 0)}</b></span></div><p class="note">Invited = joiners whose ${[30, 60, 90][si]}-day date fell in the period, minus people who left before it and teams outside the programme. Responses / invited = response rate.</p>`;
+  SESS[si].forEach(q => { sec += qBlock(q, rows, ms, byM); });
+  h += box(SESSN[si], sec);
+  $('view').innerHTML = h;
+  renderHmDetail(); renderCohort(); renderExpl();
+  SESS[si].forEach(q => { const el = $('sp-' + q.k); if (!el) return; const v = ms.map(x => { const s = qStats(q, byM.get(x)); return s.N >= MINN ? s.val : null; });
+    const marks = D.fb.actions.filter(a => a.q === q.k && ms.includes(a.m)).map(a => ({ i: ms.indexOf(a.m), t: '▲ action' }));
+    el.innerHTML = lines({ w: cw('sp-' + q.k), h: 130, xs: ms.map(x => MON[x % 12]), series: [{ n: qMetricName(q), c: C.a, v }], zero: q.t === 'score' ? 1 : 0, min: q.t === 'score' ? undefined : 0, marks, yf: v => q.t === 'score' ? spc(v) : pc(v, 0), label: q.l + ' by month', tip: i => `${lab(ms[i])}\n${qMetricName(q)}: ${fin(v[i]) ? fmtMetric(q, v[i]) : 'hidden (n<5) or no sessions'}` }); });
+  SESS[si].filter(q => q.t === 'single' || q.t === 'multi' || q.t === 'text').forEach(q => { const el = $('qc-' + q.k); if (!el) return; const s = qStats(q, rows), den = q.t === 'multi' ? s.ment : sumA(s.c);
+    if (q.k === 'freq') { el.innerHTML = `<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="width:150px">${donut(q.o.map((n, k) => ({ n, v: s.c[k], c: SEQ[4 - k] })), 150, q.l)}</div>${legend(q.o.map((n, k) => ({ n: `${n} ${pc(div(s.c[k], den), 0)}`, c: SEQ[4 - k] })))}</div>`; return; }
+    const ord = q.o.map((n, k) => ({ n, v: s.c[k] })).sort((a, b) => b.v - a.v);
+    el.innerHTML = den >= MINN ? hbars({ w: cw('qc-' + q.k), lw: 140, vw: 52, rows: ord.map(r => ({ l: r.n, parts: [{ v: r.v, c: C.a }], val: pc(r.v / den, 0), tip: `${r.n}\n${nf(r.v)} of ${nf(den)} ${q.t === 'multi' ? 'mentions' : q.t === 'text' ? 'coded comments' : 'answers'}` })), label: q.l }) : '<p class="muted">n too small</p>'; });
+}
+function qBlock(q, rows, ms, byM) {
+  const s = qStats(q, rows), names = answerNames(q), idx = q.t === 'score' ? [5, 4, 3, 2, 1] : q.t === 'yn' ? [1, 0] : q.o.map((x, k) => k);
+  const den = q.t === 'multi' ? s.ment : q.t === 'text' ? sumA(s.c) : s.N, ok = s.N >= MINN;
+  const tr = idx.map(k => [esc(names[k]), ok ? nf(s.c[k]) : { v: '·', c: 'na' }, ok ? pc(div(s.c[k], den), 0) : { v: '·', c: 'na' }]);
+  tr.push({ cls: 'tot', cells: [q.t === 'multi' ? 'Mentions' : q.t === 'text' ? 'Comments' : 'Total', nf(den), ok ? '100%' : { v: 'n<5', c: 'na' }] });
+  if (q.t === 'score' && ok) { tr.push({ cls: 'met', cells: ['Promoters (5)', nf(s.pa), pc(s.p, 0)] }, { cls: 'met', cells: ['Detractors (1–3)', nf(s.da), pc(s.d, 0)] }, { cls: 'met', cells: ['Net score: ' + esc(q.th), '', { v: spc(s.net), c: negc(s.net) }] }); }
+  if (q.t === 'yn' && ok) tr.push({ cls: 'met', cells: [qMetricName(q), '', pc(s.val, 0)] });
+  if (q.t === 'three' && ok) tr.push({ cls: 'met', cells: ['Helpful %', '', pc(s.fav, 0)] });
+  const acts = D.fb.actions.filter(a => a.q === q.k);
+  const mhead = ['Answer'].concat(ms.map(x => { const a = acts.find(a => a.m === x); return a ? { v: `${lab(x)} <span class="act">▲</span>`, tip: 'Action taken: ' + a.t } : lab(x); }), ['Total']);
+  const mstats = ms.map(x => qStats(q, byM.get(x)));
+  const hide = st => st.N > 0 && st.N < MINN;
+  const mr = idx.map(k => [esc(names[k])].concat(mstats.map((st, i) => !st.N ? { v: '–', c: 'na' } : hide(st) ? { v: '·', c: 'na' } : { v: nf(st.c[k]), c: 'cell', a: `data-act="hm" data-q="${q.k}" data-m="${ms[i]}"` }), [ok ? nf(s.c[k]) : { v: '·', c: 'na' }]));
+  mr.push({ cls: 'tot', cells: [q.t === 'multi' ? 'Mentions' : 'Total'].concat(mstats.map(st => !st.N ? { v: '–', c: 'na' } : hide(st) ? { v: 'n<5', c: 'na' } : nf(q.t === 'multi' ? st.ment : q.t === 'text' ? sumA(st.c) : st.N)), [nf(den)]) });
+  const metRow = (lbl, fn, cls) => ({ cls: 'met', cells: [lbl].concat(mstats.map(st => !st.N ? { v: '–', c: 'na' } : hide(st) ? { v: 'n<5', c: 'na' } : (() => { const v = fn(st); return { v: cls ? spc(v) : pc(v, 0), c: cls ? negc(v) : '' }; })()), [ok ? (() => { const v = fn(s); return { v: cls ? spc(v) : pc(v, 0), c: cls ? negc(v) : '' }; })() : { v: 'n<5', c: 'na' }]) });
+  if (q.t === 'score') mr.push(metRow('Promoters %', st => st.p), metRow('Detractors %', st => st.d), metRow('Net score: ' + esc(q.th), st => st.net, 1));
+  if (q.t === 'yn') mr.push(metRow(qMetricName(q), st => st.val));
+  if (q.t === 'three') mr.push(metRow('Helpful %', st => st.fav));
+  let call = '';
+  if (!ok) call = `Too few answers in this selection for ${q.th} (n too small).`;
+  else if (q.t === 'score') call = `${pc(s.p, 0)} (${s.pa}/${s.N}) promoters and ${pc(s.d, 0)} (${s.da}/${s.N}) detractors for ${q.th}.`;
+  else if (q.t === 'yn') { const a = S.fav === 'fav' ? s.fa : s.N - s.fa; call = `${pc(a / s.N, 0)} (${a}/${s.N}) answered ${S.fav === 'fav' ? 'favourably' : 'unfavourably'} on ${q.th}.`; }
+  else if (q.t === 'three') call = `${pc(s.fav, 0)} (${s.fa}/${s.N}) found ${q.th} helpful.`;
+  else if (q.t === 'single') { const k = s.c.indexOf(Math.max(...s.c)); call = `Most common answer for ${q.th}: ${q.o[k]}, ${pc(s.c[k] / s.N, 0)} (${s.c[k]}/${s.N}).`; }
+  else if (q.t === 'multi') { const k = s.c.indexOf(Math.max(...s.c)); call = `${q.o[k]} leads with ${pc(s.c[k] / s.ment, 0)} of ${s.ment} mentions. Shares use mentions, not people, as the base.`; }
+  else { const srt = s.c.slice().sort((a, b) => b - a), t3 = sumA(srt.slice(0, 3)), tot = sumA(s.c); call = `The top 3 themes account for ${pc(t3 / tot, 0)} of ${tot} coded comments on ${q.th}.`; }
+  let act = '';
+  acts.forEach(a => {
+    const all = []; for (let x = D.first; x <= D.last; x++) all.push(x);
+    const pre = fbRows(all.filter(x => x < a.m && x >= a.m - 6)), post = fbRows(all.filter(x => x >= a.m && x < a.m + 6));
+    const b = qStats(q, pre), c = qStats(q, post);
+    act += `<p class="note"><span class="act">▲</span> Invented action taken in ${lab(a.m)}: ${esc(a.t)}. ${qMetricName(q)} in the six months before: ${b.N >= MINN ? fmtMetric(q, b.val) : 'n<5'}; six months from it: ${c.N >= MINN ? fmtMetric(q, c.val) : 'n<5'}.</p>`;
+  });
+  const tag = { score: '1–5 score', yn: 'yes / no', three: 'three levels', single: 'single choice', multi: 'pick one or two', text: 'comments coded into themes' }[q.t];
+  const side = ['score', 'yn', 'three'].includes(q.t) ? `<div class="chart" id="sp-${q.k}"></div>` : `<div class="chart" id="qc-${q.k}"></div>`;
+  const left = q.t === 'text' ? table('tq-' + q.k, ['Theme', 'Count', '%'], tr, 'nar') : `${table('tq-' + q.k, ['Answer', 'Count', '%'], tr, 'nar')}<div style="height:8px"></div>${table('tm-' + q.k, mhead, mr)}`;
+  return `<div class="qblk"><div class="full qt">${esc(q.l)}<small>${tag}</small></div><div style="min-width:0">${left}<div class="tools" style="margin-top:6px">${csvBtn('tq-' + q.k)}${q.t !== 'text' ? csvBtn('tm-' + q.k).replace('>CSV<', '>Month table CSV<') : ''}</div></div><div class="qside"><p class="callout">${esc(call)}</p>${side}${act}</div></div>`;
+}
+function renderHmDetail() {
+  const el = $('hmd'); if (!el) return;
+  if (!S.hm) { el.innerHTML = ''; return; }
+  const q = FQ.find(x => x.k === S.hm.k); if (!q) { el.innerHTML = ''; return; }
+  const s = qStats(q, fbRows([S.hm.m])), names = answerNames(q), idx = q.t === 'score' ? [5, 4, 3, 2, 1] : q.t === 'yn' ? [1, 0] : q.o.map((x, k) => k);
+  if (s.N < MINN) { el.innerHTML = `<p class="callout">${esc(q.l)} · ${lab(S.hm.m)}: n too small (fewer than ${MINN} answers), so the split is hidden.</p>`; return; }
+  const den = q.t === 'multi' ? s.ment : s.N;
+  el.innerHTML = `<div class="callout"><b>${esc(q.l)} · ${lab(S.hm.m)}</b> (${s.N} answers) — ` + idx.map(k => `${esc(names[k])}: ${s.c[k]} (${pc(s.c[k] / den, 0)})`).join(' · ') + (fin(s.val) ? ` · ${qMetricName(q)} ${fmtMetric(q, s.val)}` : '') + ' <button class="btn sm" data-act="hmx">Close</button></div>';
+}
+function renderCohort() {
+  const el = $('cohv'); if (!el) return;
+  const c = S.coh, pop = E.filter(e => e.jm === c && sOK(e) && bOK(e, e.j));
+  const rows = D.fb.rows.filter(r => E[r[0]].jm === c && sOK(E[r[0]]) && bOK(E[r[0]], E[r[0]].j));
+  const out = [0, 1, 2].map(si => { let p = 0, d = 0, N = 0; SESS[si].filter(q => q.t === 'score').forEach(q => { const s = qStats(q, rows); p += s.pa; d += s.da; N += s.N; }); return { resp: rows.filter(r => r[1] === si).length, net: N >= MINN ? (p - d) / N : null, N }; });
+  const stay = days => { const due = pop.filter(e => e.j + days <= D.asof); if (!due.length || due.length < pop.length) return null; return due.filter(e => e.x > e.j + days).length; };
+  const s6 = stay(182), s12 = stay(365);
+  const small = pop.length < MINN;
+  el.innerHTML = `<p class="note" style="margin-top:6px">${nf(pop.length)} people joined in ${lab(c)} in this selection${pop.filter(e => e.ex).length ? ` (${pop.filter(e => e.ex).length} in a team outside the feedback programme)` : ''}.</p>` +
+    table('tCoh', ['Step', 'Answers', 'Result'], [
+      ...out.map((o, i) => [SESSN[i], nf(o.resp), o.net == null ? { v: o.N ? 'n<5' : '–', c: 'na' } : { v: 'Net ' + spc(o.net), c: negc(o.net) }]),
+      ['Still employed after 6 months', nf(pop.length), small ? { v: 'n<5', c: 'na' } : s6 == null ? { v: 'not yet', c: 'na' } : pc(s6 / pop.length, 0) + ` (${s6})`],
+      ['Still employed after a year', nf(pop.length), small ? { v: 'n<5', c: 'na' } : s12 == null ? { v: 'not yet', c: 'na' } : pc(s12 / pop.length, 0) + ` (${s12})`],
+    ]) + '<p class="note">Net = promoter % − detractor % across that session\'s 1–5 questions. This links early feedback to early leaving.</p>';
+}
+function renderExpl() {
+  const el = $('expl'); if (!el) return;
+  const N = sumA(EX.slice(1)), p = EX[5] / N, d = (EX[1] + EX[2] + EX[3]) / N;
+  el.innerHTML = [1, 2, 3, 4, 5].map(k => `<div class="${k === 5 ? 'p' : k <= 3 ? 'd' : ''}"><span class="muted">Score ${k}</span><b>${EX[k]}</b><button data-act="exd" data-v="${k}" aria-label="One fewer ${k}">−</button><button data-act="exu" data-v="${k}" aria-label="One more ${k}">+</button></div>`).join('');
+  $('expo').innerHTML = N ? `<span>Answers <b>${N}</b></span><span>Promoters <b>${pc(p, 0)}</b></span><span>Passives <b>${pc(EX[4] / N, 0)}</b></span><span>Detractors <b>${pc(d, 0)}</b></span><span>Net score <b class="${p - d < 0 ? 'dn' : ''}">${spc(p - d)}</b></span>` : '<span class="muted">Add an answer to see the scores.</span>';
+}
+
+function rSv() {
+  const A = S.svA, B = S.svB, ra = svFilter(A), rb = B ? svFilter(B) : [], sa = svScore(ra), sb = B ? svScore(rb) : null;
+  const ds = deptSet();
+  const opt = (v, list, none) => (none ? `<option value="0" ${!v ? 'selected' : ''}>No comparison</option>` : '') + list.map(y => `<option value="${y}" ${y === v ? 'selected' : ''}>${y}</option>`).join('');
+  let h = `<div class="tools"><label class="lbl" for="svA">Survey year</label><select id="svA">${opt(A, SVY)}</select><label class="lbl" for="svB">Compare with</label><select id="svB">${opt(B, SVY.filter(y => y !== A), 1)}</select>${svYearFor(S.y) !== S.y && A === svYearFor(S.y) ? `<span class="muted" style="font-size:12px">No survey in ${S.y} yet; showing ${A}.</span>` : ''}</div>`;
+  h += `<p class="note" style="margin:0">Survey answers carry only department and location, so the team, grade, gender and experience filters do not apply here (a team filter narrows to its department). ${ds.length < DEPTS.length ? 'Departments in scope: ' + esc(ds.map(i => DEPTS[i].n).join(', ')) + '.' : ''}</p>`;
+  if (sa.N < MINN) { $('view').innerHTML = h + box('Annual survey', `<p class="callout">n too small: fewer than ${MINN} replies in ${A} for this selection.</p>`); return; }
+  const dOv = sb && fin(sb.overall) ? sa.overall - sb.overall : null;
+  h += '<div class="grid2">' + box(`Net satisfaction by theme · ${A}`, `<div class="tools" style="margin-bottom:6px"><span class="lbl">Overall</span><span class="big">${spc(sa.overall)}</span>${B ? chip(dOv, 1, spt) + `<span class="muted">vs ${B}</span>` : ''}<span class="muted">${nf(sa.N)} replies</span></div><div class="chart" id="cTh"></div>${legend([{ n: String(A), c: C.a }].concat(B ? [{ n: String(B), c: C.g2 }] : []))}<div class="lg">${D.sv.themes.map((t, i) => `<span>${esc(t.n)} ${B ? chip(sb && fin(sb.th[i]) && fin(sa.th[i]) ? sa.th[i] - sb.th[i] : null, 1, spt) : ''}</span>`).join('')}</div>`) +
+    box('Participation', `<div class="chart" id="cPa"></div>${legend([{ n: 'Eligible headcount', c: C.g2 }, { n: 'Participants', c: C.a }])}<p class="note">Eligible = on the books on survey day with at least 90 days of service. Rate = participants ÷ eligible.</p>`) + '</div>';
+  h += `<div class="grid3">${D.sv.themes.map((t, i) => box(esc(t.n), `<div class="chart" id="cQ${i}"></div>`, `<span class="chip">${spc(sa.th[i])}</span>${B ? chip(sb && fin(sb.th[i]) && fin(sa.th[i]) ? sa.th[i] - sb.th[i] : null, 1, spt) : ''}`)).join('')}</div>`;
+  h += `<p class="note" style="margin:0">Satisfied = strongly agree or agree; not satisfied = disagree or strongly disagree. Question net satisfaction = satisfied % − not satisfied %. Theme score = plain average of its questions; overall = plain average of the themes. Bars run lowest first.</p>`;
+  const rk = (rowsX, key, list) => { const c = list.map(() => 0); let n = 0; rowsX.forEach(r => { const v = r[key]; if (Array.isArray(v)) { v.forEach(x => c[x]++); n++; } else if (v >= 0) { c[v]++; n++; } }); return { c, n }; };
+  const sub = (key, list) => { const c = list.map(t => ({ n: t.n, v: 0, sub: t.sub.map(() => 0) })); let n = 0; ra.forEach(r => { const v = r[key]; if (v >= 0) { const t = Math.floor(v / 2); c[t].v++; c[t].sub[v % 2]++; n++; } }); return { c: c.sort((a, b) => b.v - a.v), n, list }; };
+  const im = sub('imp', D.sv.improve), ab = sub('ab', D.sv.addben);
+  const stab = (id, o, title) => { const tot = o.n, t3 = sumA(o.c.slice(0, 3).map(x => x.v));
+    return box(title, `<p class="callout">The top 3 themes account for ${pc(div(t3, tot), 0)} of ${nf(tot)} coded suggestions.</p><div class="chart" id="c${id}"></div>` + table(id, ['Theme', 'Count', '%', 'Detail'], o.c.map(x => [esc(x.n), nf(x.v), pc(div(x.v, tot), 0), { v: `<details class="sx"><summary>${x.sub.length} sub-themes</summary><ul>${x.sub.map((v, k) => `<li>${esc(o.list.find(t => t.n === x.n).sub[k])}: ${nf(v)}</li>`).join('')}</ul></details>` }])), csvBtn(id)); };
+  h += `<div class="grid2">${stab('tImp', im, 'How can we improve? (suggestion themes)')}${stab('tAdd', ab, 'Benefits you would like added')}</div>`;
+  h += `<div class="grid3">${box('Top benefits', '<div class="chart" id="cBen"></div><p class="note">Each person picks three; count = times picked.</p>')}${box('What keeps you here', '<div class="chart" id="cKeep"></div><p class="note">Each person picks two.</p>')}${box('Preferred event frequency', '<div id="cFr"></div>')}</div>`;
+  $('view').innerHTML = h;
+  $('cTh').innerHTML = vbars({ w: cw('cTh'), h: 250, xs: D.sv.themes.map(t => t.n), wrap: 1, lw: 1, series: [{ n: String(A), c: C.a, v: sa.th }].concat(B ? [{ n: String(B), c: C.g2, v: sb.th }] : []), yf: v => spc(v), top: i => spc(sa.th[i]), min: 0, label: 'Net satisfaction by theme',
+    tip: i => `${D.sv.themes[i].n}\n${A}: ${spc(sa.th[i])}` + (B ? `\n${B}: ${spc(sb.th[i])}\nChange: ${spt(fin(sa.th[i]) && fin(sb.th[i]) ? sa.th[i] - sb.th[i] : null)}` : '') });
+  const py = SVY.map(y => ({ y, e: svElig(y), p: svFilter(y).length }));
+  $('cPa').innerHTML = vbars({ w: cw('cPa'), h: 230, xs: py.map(x => String(x.y)), series: [{ n: 'Eligible', c: C.g2, v: py.map(x => x.e) }, { n: 'Participants', c: C.a, v: py.map(x => x.p) }], top: i => pc(div(py[i].p, py[i].e), 0), label: 'Participation by year',
+    tip: i => `${py[i].y} survey\nEligible: ${nf(py[i].e)}\nParticipants: ${nf(py[i].p)}\nParticipation: ${pc(div(py[i].p, py[i].e), 1)}` });
+  D.sv.themes.forEach((t, i) => {
+    const qs = sa.q.filter(q => q.ti === i).sort((x, y) => (fin(x.net) ? x.net : 9) - (fin(y.net) ? y.net : 9));
+    $('cQ' + i).innerHTML = hbars({ w: cw('cQ' + i), lw: 200, lwr: .5, vw: B ? 76 : 46, min: -.2, max: 1, rows: qs.map(q => { const qb = sb ? sb.q.find(z => z.ti === i && z.k === q.k) : null, dd = qb && fin(qb.net) && fin(q.net) ? q.net - qb.net : null;
+      return { l: q.label, parts: fin(q.net) ? [{ v: q.net, c: q.net < 0 ? C.b : C.a }] : [], val: fin(q.net) ? spc(q.net) + (B && fin(dd) ? ' ' + (dd > 0 ? '▲' : dd < 0 ? '▼' : '●') + Math.abs(Math.round(dd * 100)) : '') : 'n<5',
+        tip: fin(q.net) ? `${q.label}\nNet ${spc(q.net)} (n=${q.N})\nSatisfied ${pc(q.s / q.N, 0)} · neutral ${pc(q.ne / q.N, 0)} · not satisfied ${pc(q.ns / q.N, 0)}` + (B ? `\n${B}: ${qb && fin(qb.net) ? spc(qb.net) : 'n<5'} · change ${spt(dd)}` : '') : `${q.label}\nn too small` }; }), label: t.n });
+  });
+  [['tImp', im], ['tAdd', ab]].forEach(([id, o]) => { $('c' + id).innerHTML = hbars({ w: cw('c' + id), lw: 130, vw: 52, rows: o.c.map(x => ({ l: x.n, parts: [{ v: x.v, c: C.b }], val: pc(div(x.v, o.n), 0), tip: `${x.n}\n${nf(x.v)} of ${nf(o.n)} coded suggestions` })), label: id }); });
+  const bn = rk(ra, 'ben', D.sv.benefits), kp = rk(ra, 'keep', D.sv.keeps), fq = rk(ra, 'fr', D.sv.freq);
+  const rkChart = (id, o, list) => { const ord = list.map((n, k) => ({ n, v: o.c[k] })).sort((a, b) => b.v - a.v); $(id).innerHTML = hbars({ w: cw(id), lw: 150, vw: 50, rows: ord.map(r => ({ l: r.n, parts: [{ v: r.v, c: C.a }], val: nf(r.v), tip: `${r.n}\nPicked ${nf(r.v)} times by ${nf(o.n)} people (${pc(r.v / o.n, 0)} of people)` })), label: id }); };
+  rkChart('cBen', bn, D.sv.benefits); rkChart('cKeep', kp, D.sv.keeps);
+  $('cFr').innerHTML = `<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="width:150px">${donut(D.sv.freq.map((n, k) => ({ n, v: fq.c[k], c: SEQ[4 - k] })), 150, 'Event frequency')}</div>${legend(D.sv.freq.map((n, k) => ({ n: `${n} ${pc(div(fq.c[k], fq.n), 0)}`, c: SEQ[4 - k] })))}</div>`;
+}
+
+const DEFS = [
+  ['Headcount', 'People on the books at month end: joined on or before the last day of the month and not yet left.'],
+  ['Joiners, leavers, net hire', 'Joiners started in the month; leavers had their last working day in it. People still serving notice and withdrawn resignations are not leavers. Net hire = joiners − leavers.'],
+  ['Serving notice / retained', 'Serving notice = resigned and still working at the date shown. Retained = a resignation withdrawn after a counter-offer, counted in the month it was withdrawn.'],
+  ['Joined & left', 'Leavers in the period who also joined in it: a sign of early or probation exits.'],
+  ['Turnover', 'Monthly = leavers ÷ month-end headcount. By default the monthly rates are added up to get the year; the toggle switches to leavers ÷ average headcount. Annualised = the period figure scaled up to a full year.'],
+  ['Tenure and experience', 'Tenure = years since joining. Experience = years before joining plus tenure, banded Entry (under 2), Junior (2–5), Mid (5–8), Senior (8–12) and Principal (12+).'],
+  ['Age bands', 'Each person carries only an age band at the data cut-off (under 25, 25–34, 35–44, 45–54, 55+), never a birth date or birth year.'],
+  ['Offer acceptance', 'Offers accepted and joined ÷ offers extended in the period. Declined includes offers accepted and then turned down.'],
+  ['Promoters, detractors, net score', 'For 1–5 questions: promoters score 5, passives 4, detractors 1 to 3. Net score = promoter % − detractor %, so it can be negative.'],
+  ['Favourable %', 'For yes/no questions: the share giving the good answer for that question (Yes for most, No for "faced challenges"). The switch shows the unfavourable share instead.'],
+  ['Response rate', 'Responses ÷ invited, per check-in. Invited = joiners whose 30, 60 or 90-day date fell in the period, minus people who had left and one team outside the programme.'],
+  ['Survey net satisfaction', 'Per question: (agree + strongly agree) % − (disagree + strongly disagree) %. Theme = average of its questions; overall = average of the themes. Participation = participants ÷ eligible headcount.'],
+  ['Small-number guard', `Any feedback, survey or share figure based on fewer than ${MINN} answers or people is hidden and shown as "n<5".`],
+];
+
+function render() {
+  if (!D) return;
+  renderBar(); renderTabs();
+  ({ ov: rOv, demo: rDemo, teams: rTeams, hire: rHire, fb: rFb, sv: rSv })[S.tab]();
+}
+function setFilter(fn) { fn(); MC = null; S.hm = null; render(); }
+
+document.addEventListener('click', ev => {
+  const t = ev.target;
+  const th = t.closest('[data-th]');
+  if (th) { S.theme = th.dataset.th; applyTheme(); keep(); if (D) render(); return; }
+  if (t.closest('#aboutBtn')) { const a = $('about'), o = a.hidden; a.hidden = !o; $('aboutBtn').setAttribute('aria-expanded', String(o)); return; }
+  const tb = t.closest('[data-tab]');
+  if (tb) { S.tab = tb.dataset.tab; keep(); render(); return; }
+  if (S.open && !t.closest('.pick')) { S.open = null; renderBar(); }
+  const a = t.closest('[data-act]'); if (!a || !D) return;
+  const v = a.dataset.v, k = a.dataset.k;
+  switch (a.dataset.act) {
+    case 'popen': S.open = S.open === k ? null : k; renderBar(); if (S.open) { const i = $('fbar').querySelector(`input[data-pq="${k}"]`); if (i) i.focus(); } break;
+    case 'pall': S[k] = PK[k].items().map(x => x.v); afterPick(k); break;
+    case 'pnone': S[k] = []; afterPick(k); break;
+    case 'y': setFilter(() => { S.y = +v; const mx = S.y === yr(D.last) ? D.last % 12 : 11; S.m1 = Math.min(S.m1, mx); if (S.m0 > S.m1) S.m0 = 0; if (S.y !== yr(D.last) && S.m1 < 11 && S.m0 === 0 && S.m1 === D.last % 12) S.m1 = 11; syncSurveyYears(); }); break;
+    case 'year': setFilter(() => { S.y = +v; S.m0 = 0; S.m1 = S.y === yr(D.last) ? D.last % 12 : 11; syncSurveyYears(); }); setTimeout(() => { const el = $('monthly'); if (el) el.scrollIntoView({ block: 'start' }); }, 0); break;
+    case 'seg': setFilter(() => { S.seg = +v; S.dept = S.dept.filter(d => S.seg < 0 || DEPTS[d].s === S.seg); S.team = S.team.filter(x => PK.team.items().some(i => i.v === x)); }); break;
+    case 'reset': setFilter(() => { S.seg = -1; ['dept', 'team', 'loc', 'grade', 'gender', 'band'].forEach(x => { S[x] = []; }); S.q = {}; S.open = null; }); break;
+    case 'tm': S.tm = v; keep(); render(); break;
+    case 'csv': exportCsv(a.dataset.id); break;
+    case 'dd': S.dd = +v; S.dt = -1; render(); break;
+    case 'dt': S.dt = S.dt === +v ? -1 : +v; render(); break;
+    case 'hm': S.hm = { k: a.dataset.q, m: +a.dataset.m }; if (S.tab === 'fb') { render(); const el = $('hmd'); if (el) el.scrollIntoView({ block: 'nearest' }); } break;
+    case 'hmx': S.hm = null; render(); break;
+    case 'fbs': S.fbS = +v; render(); break;
+    case 'fav': S.fav = v; render(); break;
+    case 'ex': if (v === '45' && EX[4] > 0) { EX[4]--; EX[5]++; } else if (v === '34' && EX[3] > 0) { EX[3]--; EX[4]++; } else if (v === 'r') EX = [0, 1, 1, 2, 4, 2]; renderExpl(); break;
+    case 'exu': EX[+v]++; renderExpl(); break;
+    case 'exd': if (EX[+v] > 0) EX[+v]--; renderExpl(); break;
+  }
+});
+function afterPick(k) {
+  if (k === 'dept') S.team = S.team.filter(x => PK.team.items().some(i => i.v === x));
+  MC = null; S.hm = null; render();
+}
+document.addEventListener('change', ev => {
+  const t = ev.target; if (!D) return;
+  if (t.matches('input[type=checkbox][data-pk]')) { const k = t.dataset.pk, v = +t.value; S[k] = t.checked ? [...new Set(S[k].concat(v))] : S[k].filter(x => x !== v); afterPick(k); return; }
+  if (t.id === 'm0' || t.id === 'm1') setFilter(() => { S[t.id] = +t.value; if (S.m0 > S.m1) { if (t.id === 'm0') S.m1 = S.m0; else S.m0 = S.m1; } });
+  else if (t.id === 'coh') { S.coh = +t.value; renderCohort(); }
+  else if (t.id === 'svA') { S.svA = +t.value; if (S.svB === S.svA) S.svB = 0; render(); }
+  else if (t.id === 'svB') { S.svB = +t.value; render(); }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target; if (!t.matches('input[data-pq]')) return;
+  const k = t.dataset.pq, q = t.value.toLowerCase(); S.q[k] = t.value;
+  t.closest('.pop').querySelectorAll('label[data-n]').forEach(l => { l.hidden = !!q && !l.dataset.n.includes(q); });
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && S.open) { S.open = null; renderBar(); return; }
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('tr[data-act]')) { ev.preventDefault(); ev.target.click(); }
+});
+const tip = $('tip');
+function showTip(el, x, y) {
+  const s = el.getAttribute('data-tip'); if (!s) { tip.hidden = true; return; }
+  const p = s.split('\n'); tip.innerHTML = `<b>${esc(p[0])}</b>` + p.slice(1).map(esc).join('<br>'); tip.hidden = false;
+  const r = tip.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+  tip.style.left = Math.max(8, Math.min(W - r.width - 8, x + 14)) + 'px'; tip.style.top = Math.max(8, y + 16 + r.height > H ? y - r.height - 12 : y + 16) + 'px';
+}
+document.addEventListener('mousemove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]'); if (!el) { tip.hidden = true; return; } showTip(el, ev.clientX, ev.clientY); });
+document.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+let RW = window.innerWidth, RT = 0;
+window.addEventListener('resize', () => { clearTimeout(RT); RT = setTimeout(() => { if (window.innerWidth !== RW) { RW = window.innerWidth; render(); } }, 160); });
+if (window.matchMedia) { const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', () => { if (D) render(); }); }
+
+$('defs').innerHTML = DEFS.map(d => `<dt>${esc(d[0])}</dt><dd>${esc(d[1])}</dd>`).join('');
+fetch('data.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  prep(d);
+  $('asof').textContent = `An invented mid-sized technology company · ${nf(E.filter(e => e.x === Infinity).length)} people on the books at ${lab(D.last)} · history from ${lab(D.hist)}, month detail from ${lab(D.first)}`;
+  render();
+}).catch(() => { $('asof').textContent = 'The demo data could not be loaded. Open this page through a web server so data.json can be read.'; });
+</script>
+</body></html>
