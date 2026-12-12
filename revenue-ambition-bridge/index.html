@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Revenue ambition bridge · FP&amp;A demo by Athar Karim</title>
+<title>Revenue ambition planner · FP&amp;A demo by Athar Karim</title>
 <meta name="description" content="Demo of a revenue planning model that puts leadership's top-down target against the teams' bottom-up plan: the stretch by stream with an owner, the run rate the year really starts from, new-sales scenarios and a five-year path built from deal cohorts. All data is synthetic.">
 <link rel="canonical" href="https://athar-karim.github.io/revenue-ambition-bridge/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athar Karim">
-<meta property="og:title" content="Revenue ambition bridge · FP&amp;A demo by Athar Karim">
+<meta property="og:title" content="Revenue ambition planner · FP&amp;A demo by Athar Karim">
 <meta property="og:description" content="Demo of a revenue planning model that puts leadership's top-down target against the teams' bottom-up plan: the stretch by stream with an owner, the run rate the year really starts from, new-sales scenarios and a five-year path built from deal cohorts. All data is synthetic.">
 <meta property="og:url" content="https://athar-karim.github.io/revenue-ambition-bridge/">
 <meta property="og:image" content="https://athar-karim.github.io/img/revenue-ambition-bridge.png">
-<meta property="og:image:alt" content="First screen of the Revenue ambition bridge demo">
+<meta property="og:image:alt" content="First screen of the Revenue ambition planner demo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Revenue ambition bridge · FP&amp;A demo by Athar Karim">
+<meta name="twitter:title" content="Revenue ambition planner · FP&amp;A demo by Athar Karim">
 <meta name="twitter:description" content="Demo of a revenue planning model that puts leadership's top-down target against the teams' bottom-up plan: the stretch by stream with an owner, the run rate the year really starts from, new-sales scenarios and a five-year path built from deal cohorts. All data is synthetic.">
 <meta name="twitter:image" content="https://athar-karim.github.io/img/revenue-ambition-bridge.png">
 <meta name="author" content="Athar Karim">
 <link rel="icon" type="image/png" href="../img/avatar.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Revenue ambition bridge","headline":"Revenue ambition bridge","description":"Demo of a revenue planning model that puts leadership's top-down target against the teams' bottom-up plan: the stretch by stream with an owner, the run rate the year really starts from, new-sales scenarios and a five-year path built from deal cohorts. All data is synthetic.","url":"https://athar-karim.github.io/revenue-ambition-bridge/","image":"https://athar-karim.github.io/img/revenue-ambition-bridge.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Revenue ambition planner","headline":"Revenue ambition planner","description":"Demo of a revenue planning model that puts leadership's top-down target against the teams' bottom-up plan: the stretch by stream with an owner, the run rate the year really starts from, new-sales scenarios and a five-year path built from deal cohorts. All data is synthetic.","url":"https://athar-karim.github.io/revenue-ambition-bridge/","image":"https://athar-karim.github.io/img/revenue-ambition-bridge.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -62,7 +62,7 @@ button{font:inherit;color:inherit}
 #vbar button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--act)}
 #vmain{display:flex;flex-direction:column;gap:12px;min-height:420px}
 .box{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;min-width:0}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px}
 .lead{color:var(--ink2);font-size:13px;margin:0 0 10px;max-width:90ch}
 /* tables */
 .tw{overflow-x:auto}
@@ -360,7 +360,7 @@ function renderKpis(R) {
 
 // ------------------------------------------------------------------ views
 const VIEWS = [
-  { id: "bridge", label: "Ambition bridge", render: vBridge },
+  { id: "bridge", label: "Target coverage", render: vBridge },
   { id: "runrate", label: "Exit run rates", render: vRunRate },
   { id: "scen", label: "New-sales scenarios", render: vScen },
   { id: "path", label: "Long-range path", render: vPath },
@@ -378,36 +378,31 @@ $("#vbar").addEventListener("click", (e) => {
 
 // 1. the bridge: FY26 actual -> growth in the bottom-up plan by stream -> bottom-up -> stretch by stream -> target
 function vBridge(R) {
-  const steps = [{ label: "FY26 actual*", v: R.tot.FY26, kind: "total" }];
-  for (const s of STREAMS) steps.push({ label: s.name, sub: "bottom-up change", v: R.BU[s.id] - R.FY26[s.id], color: s.color });
-  steps.push({ label: "FY27 bottom-up", v: R.tot.BU, kind: "total" });
-  for (const s of STREAMS) steps.push({ label: s.name, sub: "stretch", v: R.stretch[s.id], color: "var(--st)", stretch: true });
-  steps.push({ label: "FY27 target", v: R.tot.TD, kind: "total", target: true });
-  const W = 1000, H = 330, top = 26, bot = 64, plotH = H - top - bot;
-  const lo = Math.min(R.tot.FY26, R.tot.BU, R.tot.TD) * 0.86, hi = Math.max(R.tot.FY26, R.tot.BU, R.tot.TD) * 1.02;
-  const y = (v) => top + plotH * (1 - (v - lo) / (hi - lo));
-  const bw = W / steps.length, pad = bw * 0.2;
-  let run = 0, g = "";
-  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, yy = y(v); g += `<line class="c-grid" x1="0" x2="${W}" y1="${yy}" y2="${yy}"/><text class="c-t" x="-8" y="${yy + 4}" text-anchor="end">${money(v)}</text>`; }
-  steps.forEach((s, i) => {
-    const x = i * bw + pad, w = bw - 2 * pad;
-    let a, b, fill;
-    if (s.kind === "total") { a = lo; b = s.v; run = s.v; fill = s.target ? "var(--act)" : "var(--base)"; }
-    else { a = run; b = run + s.v; run = b; fill = s.color; }
-    const y1 = y(Math.max(a, b)), y2 = y(Math.min(a, b));
-    const hgt = Math.max(1.5, y2 - y1);
-    g += `<rect x="${x}" y="${y1}" width="${w}" height="${hgt}" rx="4" fill="${fill}" opacity="${s.kind === "total" ? 0.9 : s.v < 0 ? 0.55 : 1}" data-tip="${esc(s.label + (s.sub ? " · " + s.sub : ""))}|${esc(s.kind === "total" ? money(s.v) : signMoney(s.v))}"/>`;
-    if (i < steps.length - 1) g += `<line class="c-link" x1="${x + w}" x2="${x + bw}" y1="${y(run)}" y2="${y(run)}"/>`;
-    g += `<text class="c-v" x="${x + w / 2}" y="${y1 - 6}" text-anchor="middle">${s.kind === "total" ? money(s.v) : signMoney(s.v)}</text>`;
-    const words = s.label.split(" ");
-    const l1 = words.length > 2 ? words.slice(0, 2).join(" ") : s.label, l2 = words.length > 2 ? words.slice(2).join(" ") : "";
-    g += `<text class="c-l" x="${x + w / 2}" y="${H - bot + 18}" text-anchor="middle">${esc(l1)}</text>`;
-    if (l2) g += `<text class="c-l" x="${x + w / 2}" y="${H - bot + 32}" text-anchor="middle">${esc(l2)}</text>`;
-    if (s.sub) g += `<text class="c-t" x="${x + w / 2}" y="${H - bot + (l2 ? 46 : 32)}" text-anchor="middle">${s.sub}</text>`;
+  // coverage: how much of each stream's target the bottom-up plan already covers (each stream on its own target)
+  const rowsC = STREAMS.map((s) => ({ name: s.name, color: s.color, fy: R.FY26[s.id], bu: R.BU[s.id], td: R.TD[s.id], st: R.stretch[s.id], own: S.owners[s.id] }));
+  rowsC.push({ name: "All streams", color: "#4b5266", fy: R.tot.FY26, bu: R.tot.BU, td: R.tot.TD, st: R.tot.stretch, total: true });
+  const W = 1000, L = 190, Rr = 170, rowH = 64, top = 30, H = top + rowH * rowsC.length + 26, pw = W - L - Rr;
+  const max = Math.max(1.05, ...rowsC.map((r) => r.bu / r.td)), x = (f) => L + pw * f / max;
+  let g = "";
+  for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+    g += `<line class="${t === 1 ? "c-ax" : "c-grid"}" x1="${x(t)}" x2="${x(t)}" y1="${top - 8}" y2="${H - 22}"${t === 1 ? ' stroke-dasharray="4 4"' : ""}/>` +
+      `<text class="c-t" x="${x(t)}" y="${H - 6}" text-anchor="middle">${t === 1 ? "target" : pct0(t)}</text>`;
+  }
+  rowsC.forEach((r, i) => {
+    const yc = top + i * rowH + rowH / 2, bh = r.total ? 26 : 20, cov = r.bu / r.td, fyc = r.fy / r.td;
+    if (r.total) g += `<line class="c-grid" x1="0" x2="${W}" y1="${yc - rowH / 2 + 2}" y2="${yc - rowH / 2 + 2}"/>`;
+    g += `<text class="c-l" x="0" y="${yc - 2}"${r.total ? ' font-weight="700"' : ""}>${esc(r.name)}</text>` +
+      `<text class="c-t" x="0" y="${yc + 14}">plan ${money(r.bu)} · target ${money(r.td)}</text>`;
+    g += `<rect x="${x(0)}" y="${yc - bh / 2}" width="${x(1) - x(0)}" height="${bh}" rx="5" fill="var(--shade)"/>`;
+    g += `<rect x="${x(0)}" y="${yc - bh / 2}" width="${x(Math.min(cov, 1)) - x(0)}" height="${bh}" rx="5" fill="${r.color}" opacity="${r.total ? 0.9 : 1}" data-tip="${esc(r.name)} · bottom-up plan|${money(r.bu)} = ${pct0(cov)} of target"/>`;
+    if (r.st > 0) g += `<rect x="${x(cov)}" y="${yc - bh / 2}" width="${Math.max(2, x(1) - x(cov))}" height="${bh}" rx="3" fill="var(--st)" data-tip="${esc(r.name)} · stretch|${signMoney(r.st)}"/>`;
+    else g += `<rect x="${x(1)}" y="${yc - bh / 2}" width="${Math.max(2, x(cov) - x(1))}" height="${bh}" rx="3" fill="${r.color}" opacity=".45" data-tip="${esc(r.name)} · plan above target|${signMoney(-r.st)}"/>`;
+    g += `<line x1="${x(fyc)}" x2="${x(fyc)}" y1="${yc - bh / 2 - 6}" y2="${yc + bh / 2 + 6}" stroke="var(--ink)" stroke-width="2.5" data-tip="${esc(r.name)} · FY26 actual*|${money(r.fy)} = ${pct0(fyc)} of target"/>`;
+    g += `<text class="c-v" x="${x(0) + 10}" y="${yc + 4.5}" style="fill:#fff">${pct0(cov)} covered</text>`;
+    g += `<text class="c-v" x="${W - Rr + 16}" y="${yc - 1}" style="fill:var(--st)">${r.st > 0 ? signMoney(r.st) + " to find" : "covered"}</text>`;
+    if (!r.total) g += `<text class="c-t" x="${W - Rr + 16}" y="${yc + 15}"${r.own === "Unassigned" && r.st > 0 ? ' style="fill:var(--down)"' : ""}>${r.st > 0 ? "owner: " + esc(r.own) : ""}</text>`;
   });
-  const sep = 4 * bw;
-  g += `<line class="c-ax" x1="${sep}" x2="${sep}" y1="${top - 14}" y2="${H - bot + 50}" stroke-dasharray="2 4"/>`;
-  g += `<text class="c-t" x="${sep - 8}" y="${top - 16}" text-anchor="end">what the teams built</text><text class="c-t" x="${sep + bw + 8}" y="${top - 16}">what leadership asks for</text>`;
+  g += `<text class="c-t" x="${x(0)}" y="${top - 14}">▮ FY26 actual*  ·  coloured bar = the teams' bottom-up plan  ·  orange = stretch to the target</text>`;
 
   const rows = STREAMS.map((s) => {
     const own = S.owners[s.id];
@@ -416,9 +411,9 @@ function vBridge(R) {
       `<td class="stc">${signMoney(R.stretch[s.id])}</td><td><select data-own="${s.id}" class="${own === "Unassigned" && R.stretch[s.id] > 0 ? "none" : ""}" aria-label="Owner of the ${s.name} stretch">` +
       ["Account owners", "Sales lead", "Delivery lead", "Unassigned"].map((o) => `<option${o === own ? " selected" : ""}>${o}</option>`).join("") + `</select></td></tr>`;
   }).join("");
-  return `<section class="box"><h3>From last year to the target</h3>
-    <p class="lead">The bottom-up plan is what the teams built, client by client. The target is FY26 × (1 + target growth) for each stream. The orange steps are the <b>stretch</b>: the money the planning meeting still has to find, and who owns it.</p>
-    <svg class="ch" viewBox="-62 0 1072 ${H}" role="img" aria-label="Bridge from FY26 actual to the FY27 target">${g}</svg></section>
+  return `<section class="box"><h3>How much of the target the teams' plan already covers</h3>
+    <p class="lead">Each stream is measured against its own target (FY26 × (1 + target growth)), so a small stream and a large one compare fairly. The coloured bar is the bottom-up plan the teams built client by client; the orange end is the <b>stretch</b>: the money the planning meeting still has to find, and who owns it.</p>
+    <svg class="ch" viewBox="0 0 1000 ${H}" role="img" aria-label="Coverage of the FY27 target by the bottom-up plan, by stream">${g}</svg></section>
     <section class="box"><h3>Bottom-up against ambition, by stream</h3>
     <div class="tw"><table><thead><tr><th>Stream</th><th>FY25 actual</th><th>FY26 actual*</th><th>FY27 bottom-up</th><th>growth</th><th>target growth</th><th>FY27 target</th><th>stretch</th><th>owner of the stretch</th></tr></thead>
     <tbody>${rows}

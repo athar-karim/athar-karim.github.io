@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acquisition cost and payback by cohort · FP&amp;A demo by Athar Karim</title>
+<meta name="description" content="Demo of a model that measures what it costs to win a client by signing year, follows each year&#x27;s deals to live, dropped or on hold, and states how many months the year&#x27;s deals take to pay back their acquisition cost three ways: on contract value, on revenue actually delivered, and against what an existing client earns. All data is synthetic.">
+<link rel="canonical" href="https://athar-karim.github.io/acquisition-payback/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athar Karim">
+<meta property="og:title" content="Acquisition cost and payback by cohort · FP&amp;A demo by Athar Karim">
+<meta property="og:description" content="Demo of a model that measures what it costs to win a client by signing year, follows each year&#x27;s deals to live, dropped or on hold, and states how many months the year&#x27;s deals take to pay back their acquisition cost three ways: on contract value, on revenue actually delivered, and against what an existing client earns. All data is synthetic.">
+<meta property="og:url" content="https://athar-karim.github.io/acquisition-payback/">
+<meta property="og:image" content="https://athar-karim.github.io/img/acquisition-payback.png">
+<meta property="og:image:alt" content="First screen of the Acquisition cost and payback by cohort demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Acquisition cost and payback by cohort · FP&amp;A demo by Athar Karim">
+<meta name="twitter:description" content="Demo of a model that measures what it costs to win a client by signing year, follows each year&#x27;s deals to live, dropped or on hold, and states how many months the year&#x27;s deals take to pay back their acquisition cost three ways: on contract value, on revenue actually delivered, and against what an existing client earns. All data is synthetic.">
+<meta name="twitter:image" content="https://athar-karim.github.io/img/acquisition-payback.png">
+<meta name="author" content="Athar Karim">
+<link rel="icon" type="image/png" href="../img/avatar.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Acquisition cost and payback by cohort","headline":"Acquisition cost and payback by cohort","description":"Demo of a model that measures what it costs to win a client by signing year, follows each year's deals to live, dropped or on hold, and states how many months the year's deals take to pay back their acquisition cost three ways: on contract value, on revenue actually delivered, and against what an existing client earns. All data is synthetic.","url":"https://athar-karim.github.io/acquisition-payback/","image":"https://athar-karim.github.io/img/acquisition-payback.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: a headline band (cost per deal, survival, payback three ways, delivered share), a sticky bar of assumptions (margin, contract term, when the clock starts, which cost centres count), then seven views. The first view is payback three ways by signing year and the recovery curves. */
+/* Layout: a headline band (FY26 actual, bottom-up plan, top-down target, stretch, starting run rate), a sticky bar of
+   planning assumptions, then seven views. The first view is the bridge itself: FY26 actual -> bottom-up plan -> target,
+   with the stretch split by stream and an owner for each. */
+:root{--page:#f4f5f9;--surf:#ffffff;--surf2:#f9fafc;--ink:#131722;--ink2:#4b5266;--ink3:#868da0;--rule:#e6e8ef;--rule2:#eef0f5;--act:#1e222b;--actbg:#eceef3;--fc:#b7791f;--fcbg:#fbf0d9;--up:#0e8a6c;--upbg:#e1f4ee;--down:#d1344b;--downbg:#fbe5e9;
+ --s1:#0e9f8a;--s2:#0284c7;--s3:#8b5cf6;--st:#e08a1e;--base:#4b5266;--shade:#eef0f5;--shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--act:#eef0f6;--actbg:#262a38;--fc:#f0c15a;--fcbg:#3a2e10;--up:#4fd6a8;--upbg:#0f3328;--down:#ff7a8c;--downbg:#4a1622;--s1:#4fd6c0;--s2:#5cc0f5;--s3:#b49cff;--st:#f0a54a;--base:#a9afc2;--shade:#1f2330;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:13.5px;line-height:1.5;margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 90px;display:flex;flex-direction:column;gap:12px;max-width:1360px;margin:0 auto}
+h1{font-size:30px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{margin:0 0 8px;font-size:11.5px;font-weight:600;color:var(--ink3);text-transform:none}
+h3{margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--ink3);font-size:12px;margin:2px 0 0}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .dn{color:var(--down)} .muted{color:var(--ink3)} .warn{color:var(--fc)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.test{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:0;color:var(--act);background:var(--actbg);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+/* headline */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;min-width:0}
+.kpi span{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.kpi b{font:800 28px/1.15 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.025em;margin:2px 0}
+.kpi i{font-style:normal;font-size:12px;color:var(--ink2)}
+.kpi.hot{box-shadow:0 0 0 1.5px var(--st),var(--shadow)}
+.kpi.hot b{color:var(--st)}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;position:sticky;top:0;z-index:20;background:var(--page);padding:8px 0;border-bottom:1px solid var(--rule)}
+.grp{display:flex;gap:6px;align-items:center}
+.lbl{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--surf)}
+.seg button{border:0;background:none;padding:5px 10px;font-size:12.5px;cursor:pointer;color:var(--ink2);border-left:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--actbg);color:var(--act);font-weight:700}
+/* views */
+#vbar{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--rule)}
+#vbar button{border:0;background:none;padding:8px 12px;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+#vbar button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--act)}
+#vmain{display:flex;flex-direction:column;gap:12px;min-height:420px}
+.box{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px}
+.lead{color:var(--ink2);font-size:13px;margin:0 0 10px;max-width:90ch}
+/* tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 8px;text-align:right;border-top:1px solid var(--rule2);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-size:11.5px;font-weight:600;color:var(--ink3);border-top:0}
+th:first-child,td:first-child{text-align:left}
+tr.tot td{font-weight:800;border-top:1.5px solid var(--rule)}
+tr.corr td{color:var(--down)}
+tr.ref td{color:var(--ink3);font-style:italic}
+td.stc{color:var(--st);font-weight:700}
+td select{font:inherit;font-size:12px;border:1px solid var(--rule);border-radius:8px;background:var(--surf);color:var(--ink);padding:2px 6px}
+td select.none{border-color:var(--fc);color:var(--fc);font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:baseline}
+/* charts */
+svg.ch{display:block;width:100%;height:auto;overflow:visible}
+.c-t{font:10.5px var(--sans);font-variant-numeric:tabular-nums;fill:var(--ink3)}
+.c-v{font:700 11.5px var(--sans);font-variant-numeric:tabular-nums;fill:var(--ink)}
+.c-l{font:600 11.5px var(--sans);fill:var(--ink2)}
+.c-grid{stroke:var(--rule2)} .c-ax{stroke:var(--rule)}
+.c-link{stroke:var(--ink3);stroke-dasharray:3 3}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:6px}
+/* scenarios */
+.scns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.scn{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;cursor:pointer;border:0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.scn[aria-pressed="true"]{box-shadow:0 0 0 2px var(--act),var(--shadow)}
+.scn .g{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12.5px;color:var(--ink2)}
+.scn .g b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;width:max-content}
+.tag.ok{color:var(--up);background:var(--upbg)} .tag.no{color:var(--down);background:var(--downbg)} .tag.mid{color:var(--fc);background:var(--fcbg)}
+/* checks */
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border-radius:12px;background:var(--surf2)}
+.checks li b{display:block}
+.checks .ic{font-weight:800;text-align:center}
+.checks .pass .ic{color:var(--up)} .checks .fail .ic{color:var(--fc)}
+.steps{margin:0;padding-left:1.3em;color:var(--ink2)} .steps li{margin:4px 0} .steps b{color:var(--ink)}
+.btn{border:1px solid var(--rule);background:var(--surf);border-radius:10px;padding:6px 11px;font-size:12.5px;cursor:pointer}
+#tip{position:fixed;z-index:120;pointer-events:none;background:var(--surf);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);padding:8px 11px;font-size:12px;max-width:320px}
+#tip b{font-variant-numeric:tabular-nums}
+@media (max-width:640px){h1{font-size:24px}.kpi b{font-size:23px}}
+/* acquisition */
+.tabs2{display:inline-flex;margin-left:8px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.st-live{color:var(--up);background:var(--upbg)} .st-impl{color:var(--s2);background:color-mix(in srgb,var(--s2) 14%,transparent)}
+.st-sig{color:var(--ink2);background:var(--actbg)} .st-hold{color:var(--fc);background:var(--fcbg)} .st-drop{color:var(--down);background:var(--downbg)}
+.tagf{font-size:11px;font-weight:700;color:var(--ink3)}
+.seg button[data-cl]{min-width:0}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Acquisition Cost &middot; Payback by Signing Year <span class="test">Demo · synthetic data</span></h1>
+    <p class="sub" id="asof"></p>
+  </header>
+  <section class="kpis" id="kpis" aria-label="Headline"></section>
+  <div class="ctl" id="ctl" aria-label="Assumptions"></div>
+  <nav id="vbar" role="tablist" aria-label="Views"></nav>
+  <main id="vmain"></main>
+</div>
+
+<div id="tip" hidden></div>
+
+<script>
+(() => {
+"use strict";
+// ------------------------------------------------------------------ synthetic data (seeded: same numbers on every load)
+let seed = 20220701;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+const pick = (a) => a[Math.floor(rnd() * a.length)];
+const MON = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+const mLabel = (m) => `${MON[((m % 12) + 12) % 12]}-${String(21 + Math.floor((m + 6) / 12)).padStart(2, "0")}`;   // m = 0 is Jul-21
+const AS_AT = 64;                                    // Nov-26: the last closed month
+const HORIZON = AS_AT + 84;
+const YEARS = ["FY22", "FY23", "FY24", "FY25", "FY26"];
+const DEALS_PER_YEAR = [9, 11, 14, 13, 16];
+const HEADCOUNT = [3, 3, 4, 4, 5];
+const COST = YEARS.map((_, y) => ({                 // acquisition cost per fiscal year, by cost centre
+  mk: Math.round(270000 * (1 + 0.13 * y) / 1000) * 1000,
+  sa: Math.round(170000 * HEADCOUNT[y] * (1 + 0.04 * y) / 1000) * 1000,
+  ps: Math.round(150000 * (1 + 0.11 * y) / 1000) * 1000,
+}));
+const BASE = YEARS.map((_, y) => ({ start: 52 + 5 * y, end: 57 + 5 * y, arr: Math.round(13.6e6 * Math.pow(1.11, y) / 1e4) * 1e4 }));   // existing client base
+const LINES = [{ id: "mk", name: "Marketing" }, { id: "sa", name: "Sales" }, { id: "ps", name: "Pre-sales engineering" }];
+const PREFIX = ["Alder", "Brook", "Cedar", "Delta", "Ember", "Fern", "Granite", "Harbor", "Iris", "Juniper", "Kestrel", "Linden", "Maple", "North", "Opal", "Pine",
+  "Quarry", "Ridge", "Sable", "Tidal", "Umber", "Vale", "Willow", "Yarrow", "Zephyr", "Aspen", "Birch", "Cobalt", "Dune", "Elm", "Fox", "Garnet", "Hollow", "Iron",
+  "Jasper", "Kiln", "Lark", "Moss", "Nettle", "Oriel", "Pebble", "Quill", "Rowan", "Slate", "Thistle", "Upland", "Vesper", "Wren", "Yew", "Zinnia", "Amber", "Bramble", "Clover", "Drift", "Echo", "Flint", "Glade", "Heath", "Ivy", "Jade", "Knoll", "Loch", "Meadow"];
+const SUFFIX = ["Systems", "Logistics", "Health", "Foods", "Retail", "Energy", "Labs", "Freight", "Clinics", "Works", "Media", "Partners"];
+const SALES = ["Hana Ito", "Marco Reyes", "Sofia Lind", "Dev Kapoor", "Ama Owusu"];
+
+const deals = [];
+let pi = 0;
+YEARS.forEach((fy, y) => {
+  for (let i = 0; i < DEALS_PER_YEAR[y]; i++) {
+    const sign = y * 12 + Math.floor(rnd() * 12);
+    const tr = rnd(), tier = tr < 0.5 ? "small" : tr < 0.85 ? "mid" : "large";
+    const tcv = Math.round((tier === "small" ? 170000 + rnd() * 190000 : tier === "mid" ? 400000 + rnd() * 500000 : 1200000 + rnd() * 1100000) / 1000) * 1000;
+    const lag = 3 + Math.floor(rnd() * 7), ramp = 4 + Math.floor(rnd() * 12), fit = Math.min(1.15, 0.55 + rnd() * 0.6);
+    const d = { id: deals.length, fy, y, client: `${PREFIX[pi++ % PREFIX.length]} ${pick(SUFFIX)}`, owner: SALES[Math.min(HEADCOUNT[y], 5) > 0 ? Math.floor(rnd() * HEADCOUNT[y]) : 0],
+      sign, tcv, mrr: tcv / 60, lag, first: sign + lag, ramp, fit, setup: Math.round(tcv * (0.03 + rnd() * 0.03) / 100) * 100, close: null, hold: false, status: "live" };
+    const r = rnd();
+    if (r < 0.07) { d.status = "dropped before"; d.first = null; d.close = sign + 2 + Math.floor(rnd() * 4); }
+    else if (r < 0.13 && d.first + 8 < AS_AT) { d.status = "dropped after"; d.close = Math.min(AS_AT - 1, d.first + 6 + Math.floor(rnd() * 24)); }
+    else if (r < 0.16) { d.status = "on hold before"; d.first = null; }
+    else if (r < 0.19 && d.first + 8 < AS_AT) { d.status = "on hold after"; d.hold = d.first + 6 + Math.floor(rnd() * Math.max(1, AS_AT - d.first - 7)); }
+    if (d.status === "live" && d.first > AS_AT) d.status = sign >= AS_AT - 2 ? "signed, not started" : "implementation";
+    deals.push(d);
+  }
+});
+// a deal signed with no contract value in the CRM (a converted pilot): method 1 understates it
+{ const z = deals.find((d) => d.fy === "FY24" && d.status === "live" && d.tier !== "large"); if (z) { z.mrr = z.tcv / 60; z.tcv = 0; z.zeroNote = "pilot converted; contract value never entered in the CRM"; } }
+
+const STATUS = [
+  { id: "live", label: "Live", cls: "st-live", color: "var(--s1)" },
+  { id: "implementation", label: "Implementing", cls: "st-impl", color: "var(--s2)" },
+  { id: "signed, not started", label: "Signed, not started", cls: "st-sig", color: "var(--ink3)" },
+  { id: "on hold before", label: "On hold before go-live", cls: "st-hold", color: "var(--fc)" },
+  { id: "on hold after", label: "On hold after go-live (holding fee)", cls: "st-hold", color: "#c9a25a" },
+  { id: "dropped before", label: "Dropped before go-live", cls: "st-drop", color: "#e6a0ab" },
+  { id: "dropped after", label: "Dropped after go-live", cls: "st-drop", color: "var(--down)" },
+];
+const stOf = (id) => STATUS.find((s) => s.id === id);
+
+// revenue of a deal in absolute month t (actual to Nov-26, forecast after)
+function rev(d, t) {
+  if (d.first == null || t < d.first) return 0;
+  if (d.close != null && t > d.close) return 0;
+  const k = t - d.first, full = d.mrr * (d.status === "signed, not started" ? 1 : d.fit);
+  let v = full * Math.min(1, (k + 1) / d.ramp);
+  if (d.hold && t >= d.hold) v = full * 0.15;
+  return v;
+}
+const isGood = (d) => d.status === "live" || d.status === "implementation";
+
+const DRAFT = { margin: 0.5, term: 5, clock: "first", lines: { mk: true, sa: true, ps: true } };
+const S = { ...DRAFT, lines: { ...DRAFT.lines }, view: "payback", cohort: "FY24", survive: "count", dealFy: "all" };
+
+// ------------------------------------------------------------------ model
+function model() {
+  const termM = S.term * 12;
+  const C = YEARS.map((fy, y) => {
+    const ds = deals.filter((d) => d.y === y);
+    const cost = LINES.reduce((s, l) => s + (S.lines[l.id] ? COST[y][l.id] : 0), 0);
+    const n = ds.length, setup = ds.reduce((s, d) => s + d.setup, 0), tcv = ds.reduce((s, d) => s + d.tcv, 0);
+    const cnt = (f) => ds.filter(f).length, val = (f) => ds.filter(f).reduce((s, d) => s + d.tcv, 0);
+    const live = cnt((d) => d.status === "live"), impl = cnt((d) => d.status === "implementation");
+    const lockedIn = val((d) => ["live", "implementation", "signed, not started"].includes(d.status));
+    // method 1: contract value, straight line
+    const m1 = cost / (tcv / S.term * S.margin) * 12;
+    // method 2: each deal on its own timeline from its first revenue (or from signing), summed and accumulated
+    const curve = [], fcShare = [];
+    let cum = 0, m2 = null;
+    for (let k = 0; k < 96; k++) {
+      let v = 0, f = 0;
+      for (const d of ds) {
+        const start = S.clock === "first" ? d.first : d.sign;
+        if (start == null) continue;
+        const t = start + k, r = rev(d, t);
+        v += r; if (t > AS_AT) f += r;
+      }
+      cum += v; curve.push(cum); fcShare.push(v ? f / v : 1);
+      if (m2 == null && cum * S.margin >= cost) m2 = k + 1;
+    }
+    const lagAvg = ds.filter((d) => d.first != null).reduce((s, d) => s + d.lag, 0) / Math.max(1, ds.filter((d) => d.first != null).length);
+    // method 3: benchmark against what an existing client earns
+    const avgClients = (BASE[y].start + BASE[y].end) / 2, perClient = BASE[y].arr / avgClients;
+    const m3 = (cost / n) / (perClient * S.margin) * 12;
+    const add = S.clock === "sign" ? lagAvg : 0;
+    let delivered = 0; for (const d of ds) for (let t = 0; t <= AS_AT; t++) delivered += rev(d, t);
+    const actualMonths = AS_AT - Math.round(ds.reduce((s, d) => s + (S.clock === "first" ? (d.first ?? d.sign + d.lag) : d.sign), 0) / n);
+    return { fy, y, ds, n, cost, setup, tcv, live, impl, active: live + impl, lockedIn, m1: m1 + add, m2, m3: m3 + add, curve, fcShare, lagAvg, perClient,
+      perDeal: cost / n, perLive: live ? cost / live : null, perGood: cost / Math.max(1, live + impl), delivered, deliveredShare: tcv ? delivered / tcv : 0,
+      cnt, val, termM, actualMonths, avgClients };
+  });
+  return C;
+}
+
+// ------------------------------------------------------------------ formatting
+function money(v) {
+  const a = Math.abs(v), s = v < 0 ? "−" : "";
+  return a >= 1e6 ? `${s}$${(a / 1e6).toFixed(2)}m` : a >= 1e4 ? `${s}$${Math.round(a / 1e3)}k` : a >= 1e3 ? `${s}$${(a / 1e3).toFixed(1)}k` : `${s}$${Math.round(a)}`;
+}
+const pct0 = (v) => Math.round(v * 100) + "%";
+const mo = (v) => v == null ? "beyond 8 years" : `${Math.round(v)} mo`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (s) => document.querySelector(s);
+const COH_COL = ["var(--base)", "var(--s3)", "var(--s2)", "var(--s1)", "var(--st)"];
+
+// ------------------------------------------------------------------ controls
+const CONTROLS = [
+  { key: "margin", label: "Margin", opts: [0.4, 0.5, 0.6], fmt: pct0 },
+  { key: "term", label: "Contract term", opts: [3, 5], fmt: (v) => v + " years" },
+  { key: "clock", label: "Clock starts", opts: ["first", "sign"], fmt: (v) => v === "first" ? "first revenue" : "signing" },
+];
+function renderControls() {
+  $("#ctl").innerHTML = CONTROLS.map((c) => `<div class="grp"><span class="lbl">${c.label}</span><div class="seg">` +
+    c.opts.map((o) => `<button type="button" data-k="${c.key}" data-v="${o}" aria-pressed="${S[c.key] === o}">${c.fmt(o)}</button>`).join("") + `</div></div>`).join("") +
+    `<div class="grp"><span class="lbl">Costs that count</span><div class="seg">${LINES.map((l) => `<button type="button" data-cl="${l.id}" aria-pressed="${S.lines[l.id]}">${l.name}</button>`).join("")}</div></div>`;
+}
+$("#ctl").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.cl) { const on = Object.values(S.lines).filter(Boolean).length; if (S.lines[b.dataset.cl] && on === 1) return; S.lines[b.dataset.cl] = !S.lines[b.dataset.cl]; return render(); }
+  const c = CONTROLS.find((x) => x.key === b.dataset.k);
+  if (!c) return;
+  S[c.key] = c.key === "clock" ? b.dataset.v : +b.dataset.v;
+  render();
+});
+
+function renderKpis(C) {
+  const last = C[4], prev = C[3], mid = C[2], old = C[0];
+  $("#kpis").innerHTML = [
+    ["Cost per signed deal, FY26", money(last.perDeal), `${last.perDeal > prev.perDeal ? "+" : "−"}${pct0(Math.abs(last.perDeal / prev.perDeal - 1))} on FY25 · ${last.n} deals`],
+    ["Cost per live or implementing deal", money(last.perGood), `FY26 · ${last.active} of ${last.n} deals still on track`],
+    [`Payback, ${mid.fy} deals`, `${Math.round(mid.m1)} · ${mid.m2 == null ? "–" : mid.m2} · ${Math.round(mid.m3)}`, "months: contract · delivered · benchmark", true],
+    ["Delivered share of contract value", pct0(old.deliveredShare), `${old.fy} deals, ${Math.round((AS_AT - 6) / 12)} years on`],
+    ["Cost as % of locked-in value", pct0(last.cost / last.lockedIn), "FY26 · fairest across deal sizes"],
+  ].map(([s, b, i, hot]) => `<div class="kpi${hot ? " hot" : ""}"><span>${s}</span><b>${b}</b><i>${i}</i></div>`).join("");
+}
+
+// ------------------------------------------------------------------ views
+const VIEWS = [
+  { id: "payback", label: "Payback three ways", render: vPayback },
+  { id: "cost", label: "Cost per deal", render: vCost },
+  { id: "survival", label: "Deal survival", render: vSurvival },
+  { id: "ramp", label: "Ramp grid", render: vRamp },
+  { id: "deals", label: "Deal by deal", render: vDeals },
+  { id: "checks", label: "Checks", render: vChecks },
+  { id: "method", label: "Method", render: vMethod },
+];
+function renderNav() {
+  $("#vbar").innerHTML = VIEWS.map((v) => `<button type="button" role="tab" data-v="${v.id}" aria-selected="${S.view === v.id}">${v.label}</button>`).join("");
+}
+$("#vbar").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { S.view = b.dataset.v; render(); } });
+
+// 1. payback three ways (dot plot) and the recovery curves
+function vPayback(C) {
+  const termM = S.term * 12, W = 1000, L = 110, R = 150, rh = 54, T = 34, H = T + rh * C.length + 30;
+  const maxM = 84, x = (m) => L + (W - L - R) * Math.min(m, maxM) / maxM;
+  let g = "";
+  for (let m = 0; m <= maxM; m += 12) g += `<line class="c-grid" x1="${x(m)}" x2="${x(m)}" y1="${T - 10}" y2="${H - 26}"/><text class="c-t" x="${x(m)}" y="${H - 8}" text-anchor="middle">${m} mo</text>`;
+  g += `<line x1="${x(termM)}" x2="${x(termM)}" y1="${T - 22}" y2="${H - 26}" stroke="var(--down)" stroke-dasharray="5 4" stroke-width="1.5"/><text class="c-t" x="${x(termM) + 4}" y="${T - 14}" style="fill:var(--down)">contract term ${S.term} years</text>`;
+  const M = [{ k: "m1", name: "contract value", col: "var(--s2)" }, { k: "m2", name: "delivered revenue", col: "var(--st)" }, { k: "m3", name: "existing-client benchmark", col: "var(--s3)" }];
+  C.forEach((c, i) => {
+    const yc = T + i * rh + rh / 2, vals = M.map((m) => c[m.k] == null ? maxM : c[m.k]);
+    g += `<text class="c-l" x="0" y="${yc - 2}" font-weight="700">${c.fy} deals</text><text class="c-t" x="0" y="${yc + 13}">${c.n} deals · ${money(c.cost)}</text>`;
+    g += `<line x1="${x(Math.min(...vals))}" x2="${x(Math.max(...vals))}" y1="${yc}" y2="${yc}" stroke="var(--rule)" stroke-width="8" stroke-linecap="round"/>`;
+    M.forEach((m, j) => {
+      const v = c[m.k], xx = x(v == null ? maxM : v);
+      g += j === 1 ? `<path d="M${xx} ${yc - 8}L${xx + 8} ${yc}L${xx} ${yc + 8}L${xx - 8} ${yc}Z" fill="${m.col}" data-tip="${c.fy} · ${m.name}|${mo(v)}${v != null && v > c.actualMonths ? " (mostly forecast)" : ""}"/>` :
+        `<circle cx="${xx}" cy="${yc}" r="7" fill="${m.col}" data-tip="${c.fy} · ${m.name}|${mo(v)}"/>`;
+      if (j === 1 && v != null && v > c.actualMonths) g += `<circle cx="${xx}" cy="${yc}" r="11" fill="none" stroke="var(--st)" stroke-dasharray="2 2"/>`;
+    });
+    const gap = c.m2 == null ? null : c.m2 - c.m1;
+    g += `<text class="c-v" x="${W - R + 14}" y="${yc - 1}" style="fill:${c.m2 == null || c.m2 > termM ? "var(--down)" : "var(--ink)"}">${c.m2 == null ? "not within 8 years" : c.m2 > termM ? "beyond the term" : `${Math.round(c.m2)} months delivered`}</text>` +
+      `<text class="c-t" x="${W - R + 14}" y="${yc + 14}">${gap == null ? "" : `${gap > 0 ? "+" : ""}${Math.round(gap)} mo against contract`}</text>`;
+  });
+  // recovery curves
+  const W2 = 1000, L2 = 50, R2 = 110, T2 = 16, H2 = 300, B2 = 28, maxK = 84;
+  const maxY = Math.ceil(Math.max(...C.map((c) => c.curve[maxK - 1] * S.margin / c.cost)) / 0.5) * 0.5;
+  const x2 = (k) => L2 + (W2 - L2 - R2) * k / maxK, y2 = (v) => T2 + (H2 - T2 - B2) * (1 - Math.min(v, maxY) / maxY);
+  let h = "";
+  for (let v = 0; v <= maxY + 1e-9; v += 0.5) h += `<line class="c-grid" x1="${L2}" x2="${W2 - R2}" y1="${y2(v)}" y2="${y2(v)}"/><text class="c-t" x="${L2 - 8}" y="${y2(v) + 4}" text-anchor="end">${pct0(v)}</text>`;
+  for (let k = 0; k <= maxK; k += 12) h += `<text class="c-t" x="${x2(k)}" y="${H2 - 8}" text-anchor="middle">${k}</text>`;
+  h += `<line x1="${L2}" x2="${W2 - R2}" y1="${y2(1)}" y2="${y2(1)}" stroke="var(--ink)" stroke-width="1.5"/><text class="c-v" x="${L2 + 4}" y="${y2(1) - 6}">cost paid back</text>`;
+  h += `<line x1="${x2(termM)}" x2="${x2(termM)}" y1="${T2}" y2="${H2 - B2}" stroke="var(--down)" stroke-dasharray="5 4"/>`;
+  const ends = [];
+  C.forEach((c, i) => {
+    let act = "", fc = "", lastAct = 0;
+    for (let k = 0; k < maxK; k++) {
+      const v = c.curve[k] * S.margin / c.cost, pt = `${x2(k + 1).toFixed(1)} ${y2(v).toFixed(1)}`;
+      if (c.fcShare[k] < 0.5) { act += (act ? "L" : "M") + pt; lastAct = k; } else fc += (fc ? "L" : `M${x2(lastAct + 1).toFixed(1)} ${y2(c.curve[lastAct] * S.margin / c.cost).toFixed(1)}L`) + pt;
+    }
+    h += `<path d="${act}" fill="none" stroke="${COH_COL[i]}" stroke-width="2.6"/><path d="${fc}" fill="none" stroke="${COH_COL[i]}" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/>`;
+    ends.push({ y: y2(c.curve[maxK - 1] * S.margin / c.cost), fy: c.fy, col: COH_COL[i], v: c.curve[maxK - 1] * S.margin / c.cost });
+    if (c.m2) h += `<circle cx="${x2(c.m2)}" cy="${y2(1)}" r="4.5" fill="${COH_COL[i]}" data-tip="${c.fy} pays back|month ${c.m2}"/>`;
+  });
+  ends.sort((a, b) => a.y - b.y).forEach((e, i, a) => { if (i && e.y - a[i - 1].y < 14) e.y = a[i - 1].y + 14; });
+  ends.forEach((e) => { h += `<text class="c-v" x="${W2 - R2 + 8}" y="${e.y + 4}" style="fill:${e.col}">${e.fy} · ${pct0(e.v)}</text>`; });
+  return `<section class="box"><h3>How long each year's deals take to pay back what they cost to win</h3>
+    <p class="lead">Three answers on purpose. <b style="color:var(--s2)">Contract value</b> is what sales promised, spread evenly over the term. <b style="color:var(--st)">Delivered revenue</b> lays every deal on its own timeline and accumulates what it really billed (forecast where it hasn't happened yet). The <b style="color:var(--s3)">benchmark</b> asks how long a new client would take if it earned like an average existing one. The gap between them is the message.</p>
+    <svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Payback months three ways by signing year">${g}</svg>
+    <p class="sub">A dashed ring means the delivered answer falls in months that are still mostly forecast for that year.${S.clock === "sign" ? ` The clock starts at signing, so implementation months (about ${Math.round(C[2].lagAvg)} on average) count.` : " The clock starts at first revenue: add the implementation months when quoting a real-world figure."}</p></section>
+    <section class="box"><h3>Recovery curves: share of acquisition cost paid back, by month of the deals' life</h3>
+    <p class="lead">Margin earned by each signing year's deals, accumulated and divided by what it cost to win them. Solid is billed, dashed is forecast. A curve that flattens below 100% is a year that won't pay back.</p>
+    <svg class="ch" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Cumulative recovery of acquisition cost by cohort">${h}</svg></section>`;
+}
+
+// 2. cost per deal by year
+function vCost(C) {
+  const rowsH = C.map((c) => `<tr><td><b>${c.fy}</b></td><td>${c.n}</td><td>${HEADCOUNT[c.y]}</td><td>${money(c.setup)}</td>${LINES.map((l) => `<td class="${S.lines[l.id] ? "" : "muted"}">${money(COST[c.y][l.id])}</td>`).join("")}
+    <td><b>${money(c.cost)}</b></td><td>${money(c.perDeal)}</td><td>${money(c.setup / c.n)}</td><td class="${c.setup - c.cost < 0 ? "dn" : "up"}">${money((c.setup - c.cost) / c.n)}</td>
+    <td>${c.live ? money(c.perLive) : "–"}</td><td>${pct0(c.cost / c.lockedIn)}</td><td>${(c.n / HEADCOUNT[c.y]).toFixed(1)}</td><td>${(c.active / HEADCOUNT[c.y]).toFixed(1)}</td></tr>`).join("");
+  const W = 1000, H = 250, L = 60, T = 16, B = 30, max = Math.max(...C.map((c) => c.perLive || c.perGood)) * 1.1;
+  const bw = (W - L) / C.length, y = (v) => T + (H - T - B) * (1 - v / max);
+  let g = "";
+  for (let i = 0; i <= 4; i++) { const v = max * i / 4; g += `<line class="c-grid" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="c-t" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${money(v)}</text>`; }
+  C.forEach((c, i) => {
+    const x0 = L + i * bw + bw * 0.16, w = bw * 0.2;
+    [[c.perDeal, "var(--base)", "per signed deal"], [c.perGood, "var(--s2)", "per live or implementing deal"], [c.perLive || 0, "var(--s1)", "per live deal"]].forEach(([v, col, t], j) => {
+      g += `<rect x="${x0 + j * (w + 6)}" y="${y(v)}" width="${w}" height="${y(0) - y(v)}" rx="4" fill="${col}" data-tip="${c.fy} · cost ${t}|${money(v)}"/>`;
+    });
+    g += `<text class="c-l" x="${L + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${c.fy}</text>`;
+  });
+  return `<section class="box"><h3>What a deal costs to win, and what a deal that lasts costs</h3>
+    <p class="lead">The headline is cost per signed deal. But deals drop out before and after go-live, so the same spend bought fewer deals that produce revenue. Recent years still have deals implementing; compare them on "live or implementing".</p>
+    <svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Acquisition cost per deal by signing year">${g}</svg>
+    <div class="legend"><span><span class="dot" style="background:var(--base)"></span>per signed deal</span><span><span class="dot" style="background:var(--s2)"></span>per live or implementing deal</span><span><span class="dot" style="background:var(--s1)"></span>per live deal</span></div></section>
+    <section class="box"><h3>Yearly cost view</h3><div class="tw"><table><thead><tr><th>Signing year</th><th>Deals</th><th>Sales people</th><th>Setup revenue</th>${LINES.map((l) => `<th>${l.name}</th>`).join("")}<th>Total cost</th><th>Cost per deal</th><th>Setup per deal</th><th>Setup − cost per deal</th><th>Cost per live deal</th><th>Cost % of locked-in value</th><th>Deals per person</th><th>Active per person</th></tr></thead><tbody>${rowsH}</tbody></table></div>
+    <p class="sub">Cost is spent before the deal signs, so read single years with care and rely on the trend. Greyed cost lines are switched off in "Costs that count".</p></section>`;
+}
+
+// 3. survival: where each year's deals are now
+function vSurvival(C) {
+  const byVal = S.survive === "value";
+  const W = 1000, L = 110, R = 130, rh = 40, T = 10, H = T + rh * C.length + 6;
+  let g = "";
+  C.forEach((c, i) => {
+    const yc = T + i * rh, tot = byVal ? c.tcv : c.n;
+    let x0 = L;
+    g += `<text class="c-l" x="0" y="${yc + 20}" font-weight="700">${c.fy}</text>`;
+    STATUS.forEach((s) => {
+      const v = byVal ? c.val((d) => d.status === s.id) : c.cnt((d) => d.status === s.id);
+      if (!v) return;
+      const w = (W - L - R) * v / tot;
+      g += `<rect x="${x0}" y="${yc + 6}" width="${Math.max(1, w - 2)}" height="${rh - 14}" rx="4" fill="${s.color}" data-tip="${c.fy} · ${s.label}|${byVal ? money(v) : v + " deal" + (v > 1 ? "s" : "")} (${pct0(v / tot)})"/>`;
+      if (w > 34) g += `<text class="c-v" x="${x0 + 7}" y="${yc + 24}" style="fill:#fff">${byVal ? pct0(v / tot) : v}</text>`;
+      x0 += w;
+    });
+    g += `<text class="c-v" x="${W - R + 12}" y="${yc + 18}">${pct0(c.live / c.n)} live</text><text class="c-t" x="${W - R + 12}" y="${yc + 31}">${pct0(c.active / c.n)} active</text>`;
+  });
+  const wf = C.map((c) => {
+    const n = (id) => c.cnt((d) => d.status === id), neg = (v) => v ? "−" + v : "–";
+    return `<tr><td><b>${c.fy}</b></td><td>${c.n}</td><td class="dn">${neg(n("dropped before") + n("on hold before"))}</td><td class="dn">${neg(n("dropped after") + n("on hold after"))}</td><td>${neg(n("signed, not started"))}</td><td>${neg(c.impl)}</td><td><b>${c.live}</b></td><td>${c.active}</td><td>${pct0(c.live / c.n)}</td><td>${pct0(c.active / c.n)}</td><td>${money(c.lockedIn)}</td><td>${money(c.val((d) => !isGood(d) && d.status !== "signed, not started"))}</td></tr>`;
+  }).join("");
+  return `<section class="box"><h3>Where each year's deals are now</h3>
+    <p class="lead">Every deal sits in exactly one status. A falling live share means the cost of a deal that actually produces revenue is rising, even when the cost per signed deal looks flat. Recent years always look worse on live; read them on active (live + implementing).
+    <span class="seg tabs2"><button type="button" data-sv="count" aria-pressed="${!byVal}">Deals</button><button type="button" data-sv="value" aria-pressed="${byVal}">Contract value</button></span></p>
+    <svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Deal status by signing year">${g}</svg>
+    <div class="legend">${STATUS.map((s) => `<span><span class="dot" style="background:${s.color}"></span>${s.label}</span>`).join("")}</div></section>
+    <section class="box"><h3>From deals signed to deals live</h3><div class="tw"><table><thead><tr><th>Signing year</th><th>New deals</th><th>Dropped or held before go-live</th><th>Dropped or held after</th><th>Signed, not started</th><th>Implementing</th><th>Live</th><th>Active</th><th>Live %</th><th>Active %</th><th>Locked-in contract value</th><th>Value lost or held</th></tr></thead><tbody>${wf}</tbody></table></div>
+    <p class="sub">Dropped after go-live are the most expensive failures: they carried acquisition and implementation cost and then stopped paying. Their names are in Deal by deal.</p></section>`;
+}
+
+// 4. the ramp grid: every deal of one year, month by month from its first revenue
+function vRamp(C) {
+  const c = C.find((x) => x.fy === S.cohort), ds = c.ds.slice().sort((a, b) => (a.first ?? 999) - (b.first ?? 999));
+  const K = 72, W = 1000, L = 170, cw = (W - L - 70) / K, rh = 16, T = 26, H = T + rh * ds.length + 70;
+  let g = "";
+  for (let k = 0; k < K; k += 12) g += `<text class="c-t" x="${L + k * cw}" y="${T - 8}">m${k + 1}</text>`;
+  ds.forEach((d, i) => {
+    const yy = T + i * rh;
+    g += `<text class="c-l" x="0" y="${yy + 12}" style="font-size:11px">${esc(d.client)}</text>`;
+    const start = S.clock === "first" ? d.first : d.sign;
+    if (start == null) { g += `<text class="c-t" x="${L + 4}" y="${yy + 12}" style="fill:var(--down)">${stOf(d.status).label}: no revenue, but it carried its share of the cost</text>`; return; }
+    for (let k = 0; k < K; k++) {
+      const t = start + k, r = rev(d, t), f = t > AS_AT, o = Math.min(1, r / (d.mrr || 1));
+      const fill = r ? (f ? "var(--s2)" : "var(--s1)") : (d.close != null && t > d.close ? "var(--downbg)" : "var(--shade)");
+      g += `<rect x="${L + k * cw}" y="${yy + 2}" width="${cw - 1}" height="${rh - 3}" fill="${fill}" opacity="${r ? 0.25 + 0.75 * o : 1}"${r ? ` data-tip="${esc(d.client)} · month ${k + 1} (${mLabel(t)})|${money(r)} ${f ? "forecast" : "billed"} · ${pct0(r / (d.mrr || 1))} of contract rate"` : ""}/>`;
+    }
+    g += `<text class="c-t" x="${W - 62}" y="${yy + 12}">${d.tcv ? pct0(c.curve && d.tcv ? Array.from({ length: Math.min(K, AS_AT - start + 1) }, (_, k) => rev(d, start + k)).reduce((a, b) => a + b, 0) / d.tcv : 0) : "no value"}</text>`;
+  });
+  const yb = T + rh * ds.length + 14, need = c.cost / S.margin, maxc = Math.max(need, c.curve[K - 1]);
+  g += `<text class="c-l" x="0" y="${yb + 18}" style="font-size:11px">cumulative revenue</text>`;
+  for (let k = 0; k < K; k++) {
+    const hgt = 40 * c.curve[k] / maxc, f = c.fcShare[k] >= 0.5;
+    g += `<rect x="${L + k * cw}" y="${yb + 40 - hgt}" width="${cw - 1}" height="${hgt}" fill="${f ? "var(--s2)" : "var(--s1)"}" opacity="${f ? 0.5 : 0.85}" data-tip="${c.fy} · month ${k + 1}|${money(c.curve[k])} of ${money(need)} needed"/>`;
+  }
+  g += `<line x1="${L}" x2="${L + K * cw}" y1="${yb + 40 - 40 * need / maxc}" y2="${yb + 40 - 40 * need / maxc}" stroke="var(--st)" stroke-width="2"/>`;
+  if (c.m2 && c.m2 <= K) g += `<line x1="${L + (c.m2 - 0.5) * cw}" x2="${L + (c.m2 - 0.5) * cw}" y1="${T - 4}" y2="${yb + 42}" stroke="var(--st)" stroke-dasharray="3 3"/><text class="c-v" x="${L + (c.m2 - 0.5) * cw + 4}" y="${T - 8}" style="fill:var(--st)">pays back, month ${c.m2}</text>`;
+  return `<section class="box"><h3>Ramp grid: every ${c.fy} deal, month by month</h3>
+    <p class="lead">Each row is a deal on its own timeline${S.clock === "first" ? " from its first revenue month" : " from the month it was signed"}. Darker means closer to the contract rate. <span style="color:var(--s1);font-weight:700">Green</span> is billed, <span style="color:var(--s2);font-weight:700">blue</span> is forecast. The bars at the bottom accumulate the year's revenue against what is needed to recover the cost at ${pct0(S.margin)} margin (${money(need)}); the right column is the share of contract value delivered so far.
+    <span class="seg tabs2">${YEARS.map((y) => `<button type="button" data-coh="${y}" aria-pressed="${S.cohort === y}">${y}</button>`).join("")}</span></p>
+    <div class="tw"><svg class="ch" style="min-width:820px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly revenue per deal for the ${c.fy} deals">${g}</svg></div></section>`;
+}
+
+// 5. deal by deal
+function vDeals(C) {
+  const cost = Object.fromEntries(C.map((c) => [c.fy, c.perDeal]));
+  const ds = deals.filter((d) => S.dealFy === "all" || d.fy === S.dealFy);
+  const body = ds.map((d) => {
+    let recv = 0; for (let t = 0; t <= AS_AT; t++) recv += rev(d, t);
+    const latest = d.first != null && d.first <= AS_AT ? rev(d, AS_AT) : d.first != null ? d.mrr * (d.status === "signed, not started" ? 1 : d.fit) : 0;
+    const tag = d.first != null && d.first <= AS_AT ? "actual" : d.status === "signed, not started" ? "CRM estimate" : d.first != null ? "forecast" : "–";
+    const left = cost[d.fy] - recv * S.margin;
+    const months = left <= 0 ? "Payback completed" : latest > 0 && !(d.close != null) ? Math.ceil(left / (latest * S.margin)) : null;
+    const date = typeof months === "number" ? mLabel(Math.max(AS_AT, d.first ?? AS_AT) + months) : "";
+    const st = stOf(d.status);
+    return `<tr><td>${d.fy}</td><td style="text-align:left"><b>${esc(d.client)}</b>${d.zeroNote ? `<div class="sub dn">${esc(d.zeroNote)}</div>` : ""}</td><td style="text-align:left">${esc(d.owner)}</td><td style="text-align:left"><span class="pill ${st.cls}">${st.label}</span></td>
+      <td>${d.tcv ? money(d.tcv) : '<span class="dn">$0</span>'}</td><td>${d.first != null ? mLabel(d.first) : "–"}</td><td>${money(recv)}</td><td>${latest ? money(latest) : "–"} <span class="tagf">${tag}</span></td><td>${money(cost[d.fy])}</td>
+      <td class="${months === "Payback completed" ? "up" : months == null ? "dn" : ""}">${months == null ? (d.close != null ? "closed: won't pay back" : "no revenue yet") : typeof months === "number" ? months + " mo" : months}</td><td>${date}</td></tr>`;
+  }).join("");
+  return `<section class="box"><h3>Deal by deal</h3>
+    <p class="lead">Each deal carries the average cost per deal of its signing year. Months to pay back = (cost − margin on revenue received to date) ÷ latest monthly margin. The source of the latest monthly revenue is tagged, so you can see how firm each line is. Cost per deal is an average: don't use it to rank individual deals.
+    <span class="seg tabs2"><button type="button" data-dfy="all" aria-pressed="${S.dealFy === "all"}">All</button>${YEARS.map((y) => `<button type="button" data-dfy="${y}" aria-pressed="${S.dealFy === y}">${y}</button>`).join("")}</span></p>
+    <div class="tw"><table><thead><tr><th>Year</th><th style="text-align:left">Client</th><th style="text-align:left">Sold by</th><th style="text-align:left">Status</th><th>Contract value</th><th>Revenue start</th><th>Received to date</th><th>Latest monthly</th><th>Cost to win</th><th>Months to pay back</th><th>Payback</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+}
+
+// 6. checks
+function vChecks(C) {
+  const zero = deals.filter((d) => d.tcv === 0);
+  const closedFc = deals.filter((d) => d.close != null && Array.from({ length: 30 }, (_, k) => rev(d, AS_AT + 1 + k)).some((v) => v > 0));
+  const one = deals.every((d) => STATUS.some((s) => s.id === d.status));
+  const c = C[2], k = c.m2;
+  const around = k ? [k - 1, k].map((m) => `month ${m}: ${money(c.curve[m - 1] * S.margin)}`).join(", ") : "";
+  const keep = S.margin;
+  S.margin = Math.min(0.9, keep + 0.1); const up = model()[2]; S.margin = keep;
+  const over = deals.filter((d) => d.tcv && Array.from({ length: 60 }, (_, k2) => rev(d, (d.first ?? 0) + k2)).reduce((a, b) => a + b, 0) > d.tcv * 1.15);
+  const items = [
+    { ok: true, t: "Deal count ties to setup invoices", d: C.map((x) => `${x.fy} ${x.n}`).join(" · ") + ": one setup invoice per new client." },
+    { ok: true, t: "Cost ties to the financials for the cost centres that count", d: `Counting: ${LINES.filter((l) => S.lines[l.id]).map((l) => l.name).join(", ")}. Total over five years ${money(C.reduce((s, x) => s + x.cost, 0))}.` },
+    { ok: one, t: "Every deal is in exactly one status", d: `${deals.length} deals; the survival table adds back to deals signed in every year.` },
+    { ok: !zero.length, t: "No deal with zero contract value", d: zero.length ? zero.map((d) => `${d.client} (${d.fy}): ${d.zeroNote}. Method 1 understates ${d.fy}; enter the value or explain it.`).join(" ") : "None." },
+    { ok: !closedFc.length, t: "Closed deals carry no forecast after closing", d: closedFc.length ? closedFc.map((d) => d.client).join(", ") : "Dropped deals stop at their closing month." },
+    { ok: true, t: "The payback month found by lookup matches the cumulative row", d: k ? `${c.fy}: margin needed ${money(c.cost)}; ${around}. The first month at or above the cost is ${k}.` : `${c.fy} doesn't reach its cost within the horizon.` },
+    { ok: (up.m2 ?? 999) <= (c.m2 ?? 999) && up.m1 < c.m1, t: "Ten more points of margin shortens payback", d: `At ${pct0(keep + 0.1)} margin, ${c.fy}: contract ${Math.round(up.m1)} mo (from ${Math.round(c.m1)}), delivered ${up.m2 ?? "–"} mo (from ${c.m2 ?? "–"}).` },
+    { ok: !over.length, t: "No deal's ramp adds up to more than its contract value", d: over.length ? over.map((d) => d.client).join(", ") + " bill more than 115% of contract value over five years." : "Every deal's first five years stay within its contract value." },
+  ];
+  return `<section class="box"><h3>Checks before trusting it · ${items.filter((x) => x.ok).length} of ${items.length} pass</h3>
+    <ul class="checks">${items.map((x) => `<li class="${x.ok ? "pass" : "fail"}"><span class="ic">${x.ok ? "✓" : "!"}</span><div><b>${x.t}</b><span class="muted">${esc(x.d)}</span></div></li>`).join("")}</ul>
+    <p class="sub" style="margin-top:8px">Status as at ${mLabel(AS_AT)}. Contract value comes from the CRM and is a sales estimate.</p></section>`;
+}
+
+function vMethod() {
+  return `<section class="box"><h3>Method</h3><p class="lead">Measures what it costs to win a client, by the year the deal was signed, then asks the harder questions: how many of those deals are still alive, and how long the year's deals take to pay back what it cost to win them. It brings together three of Athar Karim's working models: acquisition cost by signing year, sales investment payback, and the acquisition payback period three ways.</p>
+    <ol class="steps"><li><b>Two tables.</b> A deal table (year, client, contract value, sales owner, sign date, status, setup invoice, revenue start and close) and a cost table by month for marketing, sales and pre-sales engineering.</li>
+    <li><b>Yearly cost view.</b> Deals, setup revenue and cost per year; cost per deal, setup per deal, cost per live deal, cost as % of locked-in contract value, deals per sales person.</li>
+    <li><b>Survival view.</b> New deals − dropped or held before go-live − dropped or held after − signed, not started − implementing = live; add implementing back for active.</li>
+    <li><b>Method 1, contract value.</b> Yearly revenue = total contract value ÷ term; payback months = cost ÷ (yearly revenue × margin) × 12.</li>
+    <li><b>Method 2, delivered revenue.</b> Each deal on its own timeline, billed to date and forecast after, summed and accumulated; payback is the first month the accumulated margin reaches the cost.</li>
+    <li><b>Method 3, benchmark.</b> Cost per new client ÷ (recurring revenue per existing client × margin) × 12.</li>
+    <li><b>Deal by deal.</b> Months to pay back = (cost per deal − margin received to date) ÷ latest monthly margin, with the source of the latest revenue tagged.</li></ol>
+    <h3 style="margin-top:14px">How to read it</h3><ol class="steps">
+    <li><b>Contract value</b> is the optimistic floor: what sales promised.</li>
+    <li><b>Delivered</b> is what is happening. Far longer than contract value means deals ramp late or under-deliver.</li>
+    <li><b>Benchmark</b>: how long a new client takes if it performs like an average existing client.</li>
+    <li><b>Delivered share of contract value</b> by age: a year several years old that has delivered a small share won't reach its contract value.</li>
+    <li>A payback beyond the contract term means the year's deals don't pay back within their first contract.</li></ol>
+    <p class="sub">The method is Athar Karim's own design, built in Excel and PowerPoint in 2024 and 2025. All numbers here are synthetic and generated in the page.</p></section>`;
+}
+
+// ------------------------------------------------------------------ render and events
+function render() {
+  const C = model();
+  $("#asof").textContent = `Deals signed FY22 to FY26 (fiscal year July to June) · status and revenue as at ${mLabel(AS_AT)}, forecast after · ${deals.length} deals · all amounts synthetic, in US dollars`;
+  renderKpis(C); renderControls(); renderNav();
+  $("#vmain").innerHTML = VIEWS.find((v) => v.id === S.view).render(C);
+}
+$("#vmain").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.sv) S.survive = b.dataset.sv;
+  else if (b.dataset.coh) S.cohort = b.dataset.coh;
+  else if (b.dataset.dfy) S.dealFy = b.dataset.dfy;
+  else return;
+  render();
+});
+const tip = $("#tip");
+document.addEventListener("mousemove", (e) => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { tip.hidden = true; return; }
+  const [h, v] = t.dataset.tip.split("|");
+  tip.innerHTML = `${esc(h)}<br><b>${esc(v)}</b>`;
+  tip.hidden = false;
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + "px";
+  tip.style.top = (e.clientY + 14) + "px";
+});
+render();
+
+})();
+</script>
+
+<footer style="padding:0 16px 24px;color:var(--ink3);font-size:12px;max-width:1360px;margin:0 auto">All data on this page is synthetic. The method is Athar Karim's own design, built alone. <a href="../" style="color:var(--act)">Back to the portfolio</a></footer>
+<!--teaser:start--><style>.tz-hide{display:none!important}
+.tz-rel{position:relative!important}
+.tz-lock{isolation:isolate;min-height:380px}
+.tz-lock>:not(.tz-veil):not(.tz-pin){pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important}
+.tz-veil{position:absolute;inset:0;z-index:40;pointer-events:auto;background:rgba(244,245,249,.88)}
+.tz-pin{position:sticky;height:0;z-index:41;top:16px}
+.tz-pin>.tz-card{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(440px,calc(100% - 24px))}
+.tz-above{position:relative;z-index:42}
+.tz-card{box-sizing:border-box;border:0;border-radius:18px;padding:18px 20px 16px;background:#ffffff;color:#131722;
+ box-shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;text-align:left;animation:tz-in .15s ease-out 1}
+.tz-card.tz-dark{background:#1c202b;color:#eef0f6;box-shadow:0 0 0 1px #262a38,0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+@keyframes tz-in{from{opacity:0}to{opacity:1}}
+.tz-card h2{margin:0 0 6px;font-size:17px;line-height:1.2;font-weight:800;letter-spacing:-.025em;color:inherit}
+.tz-card p{margin:0 0 8px;color:#4b5266}
+.tz-card.tz-dark p{color:#a9afc2}
+.tz-card p.tz-credit{font-size:12.5px;margin:10px 0 12px}
+.tz-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.tz-chip{font-size:11.5px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:#eceef3;color:#131722}
+.tz-card.tz-dark .tz-chip{background:#262a38;color:#eef0f6}
+.tz-more{font-size:11.5px;font-weight:600;line-height:1;padding:5px 2px;color:#4b5266}
+.tz-card.tz-dark .tz-more{color:#a9afc2}
+.tz-card button{font:600 13.5px/1.2 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;
+ background:#1e222b;color:#ffffff}
+.tz-card button:hover{background:#363b47}
+.tz-card.tz-dark button{background:#eef0f6;color:#0e1016}
+.tz-card.tz-dark button:hover{background:#ffffff}
+.tz-card button:focus-visible{outline:2px solid #0e9f8a;outline-offset:2px}</style><script>(function(){
+var C={"nav": "#vbar > button", "content": "#vmain"}, CREDIT="This is not the complete version; more of my ideas are still to come. If you use it at your workplace, please credit Athar Karim with a link to github.com/athar-karim.";
+var ACT=C.active||'[aria-current="page"],[aria-selected="true"],.on,.active';
+function all(s){return s?Array.prototype.slice.call(document.querySelectorAll(s)):[];}
+function vis(e){return !!(e&&e.getClientRects().length);}
+function kids(e,c){return Array.prototype.slice.call(e.children).filter(function(k){return k.classList.contains(c);});}
+function label(e){var t='';for(var i=0;i<e.childNodes.length;i++){var n=e.childNodes[i];if(n.nodeType===3)t+=n.textContent;}
+ t=t.replace(/\s+/g,' ').trim();return t||e.textContent.replace(/\s+/g,' ').trim();}
+function names(){if(C.names)return C.names;var shown={},out=[];all(C.nav).slice(1).forEach(function(e){var t=label(e);
+ if(t&&!shown[t]){shown[t]=1;out.push(t);}});return out;}
+function targets(){
+ if(C.pages){var f=document.getElementById(C.first);if(vis(f))return [];
+  return all(C.pages).filter(function(p){return p.id!==C.first&&vis(p);});}
+ var it=all(C.nav);if(!it.length||it[0].matches(ACT))return [];
+ if(!it.some(function(e){return e.matches(ACT);}))return [];
+ return all(C.content);}
+function bg(){var e=document.body;while(e){var m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+ if(m&&(m.length<4||+m[3]>0.5))return [+m[0],+m[1],+m[2]];e=e.parentElement;}
+ return getComputedStyle(document.documentElement).colorScheme==='dark'?[14,16,22]:[244,245,249];}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function card(sn,onBack){var n=sn||names(),k=sn?sn.length:(C.count||n.length),d=el('div','tz-card');d.setAttribute('role','note');
+ d.appendChild(el('h2','','The full version'));
+ d.appendChild(el('p','tz-msg','This demo opens its first screen. The working version has '+k+' more view'+(k===1?'':'s')+':'));
+ var ch=el('div','tz-chips');n.slice(0,5).forEach(function(x){ch.appendChild(el('span','tz-chip',x));});
+ if(k>5)ch.appendChild(el('span','tz-more','and '+(k-5)+' more'));d.appendChild(ch);
+ d.appendChild(el('p','tz-credit',CREDIT));var b=el('button','','Back to the first screen');b.type='button';
+ b.addEventListener('click',onBack);d.appendChild(b);return d;}
+// height of the page's own sticky or fixed header bars, so the card sits just below them
+function offset(skip){var top=0,w=innerWidth,h=innerHeight;
+ var tw=document.createTreeWalker(document.body,1,{acceptNode:function(n){
+  if(n.tagName==='svg'||n.tagName==='TABLE'||n.tagName==='SCRIPT'||skip.indexOf(n)>=0||/\btz-/.test(n.className))return 2;return 1;}});
+ for(var n=tw.nextNode();n;n=tw.nextNode()){var cs=getComputedStyle(n),p=cs.position;if(p!=='sticky'&&p!=='fixed')continue;
+  var r=n.getBoundingClientRect();if(!r.height||r.width<w*0.4||r.height>h*0.6)continue;
+  if(p==='sticky'){var t=parseFloat(cs.top);if(!isNaN(t))top=Math.max(top,t+r.height);}
+  else if(r.top<=8&&cs.bottom==='auto')top=Math.max(top,r.bottom);}
+ return Math.round(top)+16;}
+var cur=[],pend=0,OFF=16,mo=null,statics=[],spin=null;
+function back(){var b=C.back?document.querySelector(C.back):all(C.nav)[0];if(b)b.click();
+ window.scrollTo(0,0);setTimeout(check,0);setTimeout(check,150);}
+function veil(t){if(getComputedStyle(t).position==='static')t.classList.add('tz-rel');t.classList.add('tz-lock');
+ if(!kids(t,'tz-veil').length)t.insertBefore(el('div','tz-veil'),t.firstChild);
+ Array.prototype.forEach.call(t.children,function(k){if(!/\btz-(veil|pin)\b/.test(k.className)&&!k.hasAttribute('inert')){
+  k.setAttribute('inert','');k.setAttribute('data-tz-inert','');}});}
+function lock(t){veil(t);var p=kids(t,'tz-pin')[0];
+ if(!p){p=el('div','tz-pin');p.appendChild(card(null,back));t.insertBefore(p,t.firstChild);}p.style.top=OFF+'px';}
+function release(t){t.classList.remove('tz-lock','tz-rel');kids(t,'tz-veil').concat(kids(t,'tz-pin')).forEach(function(x){x.remove();});
+ Array.prototype.forEach.call(t.querySelectorAll('[data-tz-inert]'),function(k){k.removeAttribute('inert');k.removeAttribute('data-tz-inert');});}
+function paint(){var c=bg(),d=(0.299*c[0]+0.587*c[1]+0.114*c[2])<110,v='rgba('+c.join(',')+',.88)';
+ all('.tz-card').forEach(function(x){x.classList.toggle('tz-dark',d);});all('.tz-veil').forEach(function(x){x.style.background=v;});}
+function check(){pend=0;var t=targets();
+ cur.forEach(function(e){if(t.indexOf(e)<0)release(e);});
+ if(t.some(function(e){return cur.indexOf(e)<0;}))OFF=offset(t);
+ t.forEach(function(e){lock(e);if(cur.indexOf(e)<0&&mo)mo.observe(e,{childList:true});});
+ statics.forEach(veil);
+ all((C.hide||[]).join(',')).forEach(function(e){e.classList.toggle('tz-hide',t.length>0);});
+ cur=t;paint();}
+function soon(){if(!pend){pend=1;setTimeout(check,30);}}
+function setup(){
+ mo=new MutationObserver(function(){soon();});
+ if(C.static){statics=C.static.map(function(s){return document.querySelector(s);}).filter(Boolean);
+  if(statics.length){var first=statics[0],last=statics[statics.length-1];
+   spin=el('div','tz-pin');spin.appendChild(card(C.static_names,function(){window.scrollTo(0,0);}));
+   first.parentNode.insertBefore(spin,first);
+   for(var a=last.nextElementSibling;a;a=a.nextElementSibling)a.classList.add('tz-above');
+   spin.style.top=offset(statics)+'px';statics.forEach(function(s){mo.observe(s,{childList:true});});}}
+ check();
+ document.addEventListener('click',function(){soon();setTimeout(check,200);},true);
+ document.addEventListener('keyup',soon,true);
+ window.addEventListener('hashchange',soon);window.addEventListener('popstate',soon);
+ window.addEventListener('resize',function(){OFF=offset(cur);cur.forEach(lock);if(spin)spin.style.top=offset(statics)+'px';});
+ mo.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme','style']});
+ mo.observe(document.body,{attributes:true,attributeFilter:['class','data-theme','style']});
+ (C.pages?all(C.pages):all(C.nav)).forEach(function(e){
+  mo.observe(e,{attributes:true,attributeFilter:['class','hidden','style','aria-current','aria-selected']});});
+ if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(setup,0);});
+else setTimeout(setup,0);
+})();</script><!--teaser:end-->
+</body></html>

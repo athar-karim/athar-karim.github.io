@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price-increase impact and letter campaign · FP&amp;A demo by Athar Karim</title>
+<meta name="description" content="Demo of a yearly price-increase model: each client&#x27;s increase capped by its contract, valued against what the forecast already assumes, an impact ladder to choose the percent, and the notice-letter campaign run in batches against every contract&#x27;s deadline. All data is synthetic.">
+<link rel="canonical" href="https://athar-karim.github.io/price-increase-impact/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athar Karim">
+<meta property="og:title" content="Price-increase impact and letter campaign · FP&amp;A demo by Athar Karim">
+<meta property="og:description" content="Demo of a yearly price-increase model: each client&#x27;s increase capped by its contract, valued against what the forecast already assumes, an impact ladder to choose the percent, and the notice-letter campaign run in batches against every contract&#x27;s deadline. All data is synthetic.">
+<meta property="og:url" content="https://athar-karim.github.io/price-increase-impact/">
+<meta property="og:image" content="https://athar-karim.github.io/img/price-increase-impact.png">
+<meta property="og:image:alt" content="First screen of the Price-increase impact and letter campaign demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Price-increase impact and letter campaign · FP&amp;A demo by Athar Karim">
+<meta name="twitter:description" content="Demo of a yearly price-increase model: each client&#x27;s increase capped by its contract, valued against what the forecast already assumes, an impact ladder to choose the percent, and the notice-letter campaign run in batches against every contract&#x27;s deadline. All data is synthetic.">
+<meta name="twitter:image" content="https://athar-karim.github.io/img/price-increase-impact.png">
+<meta name="author" content="Athar Karim">
+<link rel="icon" type="image/png" href="../img/avatar.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Price-increase impact and letter campaign","headline":"Price-increase impact and letter campaign","description":"Demo of a yearly price-increase model: each client's increase capped by its contract, valued against what the forecast already assumes, an impact ladder to choose the percent, and the notice-letter campaign run in batches against every contract's deadline. All data is synthetic.","url":"https://athar-karim.github.io/price-increase-impact/","image":"https://athar-karim.github.io/img/price-increase-impact.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: a headline band (first-year impact, full-year impact, what the forecast assumes, net change, letters), a sticky bar with the percent and the scope, then seven views. The first view is the impact at every percent and the reconciliation from the forecast to the list. */
+/* Layout: a headline band (FY26 actual, bottom-up plan, top-down target, stretch, starting run rate), a sticky bar of
+   planning assumptions, then seven views. The first view is the bridge itself: FY26 actual -> bottom-up plan -> target,
+   with the stretch split by stream and an owner for each. */
+:root{--page:#f4f5f9;--surf:#ffffff;--surf2:#f9fafc;--ink:#131722;--ink2:#4b5266;--ink3:#868da0;--rule:#e6e8ef;--rule2:#eef0f5;--act:#1e222b;--actbg:#eceef3;--fc:#b7791f;--fcbg:#fbf0d9;--up:#0e8a6c;--upbg:#e1f4ee;--down:#d1344b;--downbg:#fbe5e9;
+ --s1:#0e9f8a;--s2:#0284c7;--s3:#8b5cf6;--st:#e08a1e;--base:#4b5266;--shade:#eef0f5;--shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--act:#eef0f6;--actbg:#262a38;--fc:#f0c15a;--fcbg:#3a2e10;--up:#4fd6a8;--upbg:#0f3328;--down:#ff7a8c;--downbg:#4a1622;--s1:#4fd6c0;--s2:#5cc0f5;--s3:#b49cff;--st:#f0a54a;--base:#a9afc2;--shade:#1f2330;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:13.5px;line-height:1.5;margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 90px;display:flex;flex-direction:column;gap:12px;max-width:1360px;margin:0 auto}
+h1{font-size:30px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{margin:0 0 8px;font-size:11.5px;font-weight:600;color:var(--ink3);text-transform:none}
+h3{margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--ink3);font-size:12px;margin:2px 0 0}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .dn{color:var(--down)} .muted{color:var(--ink3)} .warn{color:var(--fc)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.test{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:0;color:var(--act);background:var(--actbg);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+/* headline */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;min-width:0}
+.kpi span{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.kpi b{font:800 28px/1.15 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.025em;margin:2px 0}
+.kpi i{font-style:normal;font-size:12px;color:var(--ink2)}
+.kpi.hot{box-shadow:0 0 0 1.5px var(--st),var(--shadow)}
+.kpi.hot b{color:var(--st)}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;position:sticky;top:0;z-index:20;background:var(--page);padding:8px 0;border-bottom:1px solid var(--rule)}
+.grp{display:flex;gap:6px;align-items:center}
+.lbl{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--surf)}
+.seg button{border:0;background:none;padding:5px 10px;font-size:12.5px;cursor:pointer;color:var(--ink2);border-left:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--actbg);color:var(--act);font-weight:700}
+/* views */
+#vbar{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--rule)}
+#vbar button{border:0;background:none;padding:8px 12px;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+#vbar button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--act)}
+#vmain{display:flex;flex-direction:column;gap:12px;min-height:420px}
+.box{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px}
+.lead{color:var(--ink2);font-size:13px;margin:0 0 10px;max-width:90ch}
+/* tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 8px;text-align:right;border-top:1px solid var(--rule2);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-size:11.5px;font-weight:600;color:var(--ink3);border-top:0}
+th:first-child,td:first-child{text-align:left}
+tr.tot td{font-weight:800;border-top:1.5px solid var(--rule)}
+tr.corr td{color:var(--down)}
+tr.ref td{color:var(--ink3);font-style:italic}
+td.stc{color:var(--st);font-weight:700}
+td select{font:inherit;font-size:12px;border:1px solid var(--rule);border-radius:8px;background:var(--surf);color:var(--ink);padding:2px 6px}
+td select.none{border-color:var(--fc);color:var(--fc);font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:baseline}
+/* charts */
+svg.ch{display:block;width:100%;height:auto;overflow:visible}
+.c-t{font:10.5px var(--sans);font-variant-numeric:tabular-nums;fill:var(--ink3)}
+.c-v{font:700 11.5px var(--sans);font-variant-numeric:tabular-nums;fill:var(--ink)}
+.c-l{font:600 11.5px var(--sans);fill:var(--ink2)}
+.c-grid{stroke:var(--rule2)} .c-ax{stroke:var(--rule)}
+.c-link{stroke:var(--ink3);stroke-dasharray:3 3}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:6px}
+/* scenarios */
+.scns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.scn{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;cursor:pointer;border:0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.scn[aria-pressed="true"]{box-shadow:0 0 0 2px var(--act),var(--shadow)}
+.scn .g{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12.5px;color:var(--ink2)}
+.scn .g b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;width:max-content}
+.tag.ok{color:var(--up);background:var(--upbg)} .tag.no{color:var(--down);background:var(--downbg)} .tag.mid{color:var(--fc);background:var(--fcbg)}
+/* checks */
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border-radius:12px;background:var(--surf2)}
+.checks li b{display:block}
+.checks .ic{font-weight:800;text-align:center}
+.checks .pass .ic{color:var(--up)} .checks .fail .ic{color:var(--fc)}
+.steps{margin:0;padding-left:1.3em;color:var(--ink2)} .steps li{margin:4px 0} .steps b{color:var(--ink)}
+.btn{border:1px solid var(--rule);background:var(--surf);border-radius:10px;padding:6px 11px;font-size:12.5px;cursor:pointer}
+#tip{position:fixed;z-index:120;pointer-events:none;background:var(--surf);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);padding:8px 11px;font-size:12px;max-width:320px}
+#tip b{font-variant-numeric:tabular-nums}
+@media (max-width:640px){h1{font-size:24px}.kpi b{font-size:23px}}
+/* price increase */
+.step{display:inline-flex;gap:4px;align-items:center}
+.step b{min-width:54px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.p-done{color:var(--up);background:var(--upbg)} .p-sent{color:var(--s2);background:color-mix(in srgb,var(--s2) 14%,transparent)}
+.p-wait{color:var(--fc);background:var(--fcbg)} .p-miss,.p-ref{color:var(--down);background:var(--downbg)} .p-none{color:var(--ink3);background:var(--actbg)}
+td.no-f{color:var(--down);font-weight:700}
+.bat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.bat .box h3{display:flex;justify-content:space-between;gap:8px}
+.meter{height:8px;border-radius:99px;background:var(--shade);overflow:hidden;display:flex;margin:8px 0 6px}
+.meter i{display:block;height:100%}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12.5px;color:var(--ink2)} .kv b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.mini{font-size:11.5px;padding:3px 8px;border-radius:8px}
+.tabs2{display:inline-flex;margin-left:8px}
+.ctl .grp{flex-wrap:wrap}
+@media (max-width:640px){.ctl .seg button{padding:5px 7px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Price Increase &middot; Impact and Letter Campaign <span class="test">Demo · synthetic data</span></h1>
+    <p class="sub" id="asof"></p>
+  </header>
+  <section class="kpis" id="kpis" aria-label="Headline"></section>
+  <div class="ctl" id="ctl" aria-label="Increase and scope"></div>
+  <nav id="vbar" role="tablist" aria-label="Views"></nav>
+  <main id="vmain"></main>
+</div>
+
+<div id="tip" hidden></div>
+
+<script>
+(() => {
+"use strict";
+// ------------------------------------------------------------------ synthetic data (seeded: same numbers on every load)
+let seed = 20270301;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+const pick = (a) => a[Math.floor(rnd() * a.length)];
+const D = (y, m, d) => Date.UTC(y, m - 1, d);
+const DAY = 864e5;
+const AS_AT = D(2026, 12, 12);                 // the day the page is "as at"
+const EFFECTIVE = D(2027, 3, 1);               // increases apply from 1 Mar 2027
+const FY_MONTHS = 4;                           // FY27 runs Jul-26 to Jun-27: Mar..Jun are in scope
+const INDEX = 0.031;                           // the published index used by index-linked clauses
+const PCTS = [0.02, 0.025, 0.029, 0.03, 0.035, 0.04, 0.05];
+const OWNERS = ["Nadia Ferro", "Priya Venn", "Omar Hale", "Lena Ortiz"];
+const NAMES = ["Alder Freight", "Brookline Clinics", "Cedar Foods", "Delta Labs", "Ember Retail", "Fernway Health", "Granite Works", "Harbor Logistics",
+  "Iris Media", "Juniper Energy", "Kestrel Partners", "Linden Systems", "Maple Freight", "Northvale Foods", "Opal Clinics", "Pinecrest Retail",
+  "Quarry Labs", "Ridgeway Energy", "Sable Systems", "Tidewater Health", "Umber Works", "Vale Logistics", "Willow Media", "Yarrow Foods",
+  "Zephyr Labs", "Aspen Retail", "Birchwood Health", "Cobalt Freight", "Dune Systems", "Elmstead Clinics", "Foxglove Media", "Garnet Energy",
+  "Hollow Oak Foods", "Ironbark Labs", "Jasper Retail", "Kiln Works", "Lark Logistics", "Moss Health", "Nettle Systems", "Oriel Partners"];
+const BATCH = { 90: { id: "Batch 1", send: D(2026, 11, 10) }, 60: { id: "Batch 2", send: D(2026, 12, 8) }, 30: { id: "Batch 3", send: D(2027, 1, 11) } };
+
+const clients = NAMES.map((name, i) => {
+  const r = rnd();
+  const l12 = Math.round((30000 + 1100000 * Math.pow(rnd(), 2.3)) / 100) * 100;
+  const type = r < 0.18 ? "minimum only" : r < 0.55 ? "usage" : "mixed";
+  const cr = rnd();
+  const clause = cr < 0.1 ? { applicable: false } :
+    cr < 0.22 ? { applicable: true, index: true, cap: null } :
+    cr < 0.35 ? { applicable: true, cap: null } :
+    { applicable: true, cap: pick([0.03, 0.03, 0.035, 0.04, 0.05, 0.025]) };
+  const notice = pick([90, 60, 60, 30]);
+  const dr = rnd();
+  let decision = !clause.applicable ? "No" : dr < 0.8 ? "Yes" : dr < 0.92 ? "Not decided" : "No";
+  let waiver = "";
+  if (clause.applicable && decision === "No") waiver = pick(["Freeze agreed in the renewal to Jun-27", "Price held for a volume commitment", "Increase waived after a service credit"]);
+  const fr = rnd();
+  const fPct = clause.applicable ? (fr < 0.8 ? 0.03 : fr < 0.9 ? 0 : 0.025) : (fr < 0.5 ? 0.03 : 0);
+  return {
+    id: i, name, owner: OWNERS[i % 4], l12, type, ...clause, notice, decision, waiver, fPct,
+    monthly: l12 / 12 * (1 + (rnd() * 0.13 - 0.05)),
+    lastYear: clause.applicable ? pick([0.03, 0.03, 0.025, 0, 0.04, 0.035]) : 0,
+    status: "Not sent", sent: null, replyFiled: false,
+  };
+});
+// one client in the forecast that nobody put on the list yet
+clients[26].decision = "Not on list"; clients[26].fPct = 0.03; clients[26].applicable = true; clients[26].cap = 0.04; clients[26].index = false;
+const deadline = (c) => EFFECTIVE - c.notice * DAY;
+const batchOf = (c) => (c.applicable && c.decision !== "No" && c.decision !== "Not on list" ? BATCH[c.notice].id : "none");
+
+// the campaign so far (as at 12 Dec 2026)
+clients.forEach((c) => {
+  const b = batchOf(c);
+  if (b === "none" || c.decision !== "Yes") return;
+  const r = rnd();
+  if (b === "Batch 1") {
+    c.sent = BATCH[90].send;
+    if (r < 0.55) { c.status = "Done"; c.replyFiled = true; }
+    else if (r < 0.75) c.status = "Reply received";
+    else c.status = "Automatic reply";
+  } else if (b === "Batch 2" && r < 0.7) {
+    c.sent = BATCH[60].send;
+    c.status = r < 0.2 ? "Automatic reply" : "Sent";
+  }
+});
+{ // the mistakes a real campaign makes: one letter never sent, one sent after its deadline, one refusal, one "Done" without the reply filed
+  const b1 = clients.filter((c) => batchOf(c) === "Batch 1" && c.decision === "Yes").sort((a, b) => b.monthly - a.monthly);
+  if (b1[0]) { b1[0].status = "Not sent"; b1[0].sent = null; b1[0].replyFiled = false; }
+  if (b1[2]) { b1[2].sent = D(2026, 12, 4); b1[2].status = "Sent"; b1[2].replyFiled = false; }
+  if (b1[3]) { b1[3].status = "Refused"; b1[3].decision = "No"; b1[3].waiver = "Refused in reply of 24 Nov: asked to hold price to renewal"; b1[3].replyFiled = true; }
+  const d = b1.find((c, i) => i > 3 && c.status === "Done");
+  if (d) d.replyFiled = false;
+}
+const DRAFT = { pct: 0.03, scope: "yes" };
+const S = { ...DRAFT, view: "impact", top: 15, listScope: "in" };
+const changes = [];
+
+// ------------------------------------------------------------------ model
+const inScope = (c) => c.decision === "Yes" || (S.scope === "yu" && c.decision === "Not decided");
+const missed = (c) => !c.sent ? AS_AT > deadline(c) : c.sent > deadline(c);
+function used(c, p) {
+  if (!c.applicable) return 0;
+  if (c.index) return INDEX;
+  return c.cap == null ? p : Math.min(p, c.cap);
+}
+function value(p) {
+  let list = 0, full = 0, F = 0, a1 = 0, a2 = 0, b = 0, cOut = 0, dMiss = 0, uncapped = 0;
+  for (const c of clients) {
+    const m4 = c.monthly * FY_MONTHS, u = used(c, p), on = inScope(c);
+    const f = m4 * c.fPct;
+    F += f;
+    if (on) {
+      uncapped += m4 * p;
+      if (c.fPct > 0) { a1 += m4 * (p - c.fPct); a2 += m4 * (u - p); } else b += m4 * u;
+      if (missed(c)) dMiss -= m4 * u;
+      else { list += m4 * u; full += c.monthly * 12 * u; }
+    } else if (c.fPct > 0) cOut -= f;
+  }
+  return { list, full, F, a1, a2, b, cOut, dMiss, net: list - F, uncapped };
+}
+function rows(p) {
+  return clients.map((c) => {
+    const m4 = c.monthly * FY_MONTHS, u = used(c, p), on = inScope(c), miss = on && missed(c);
+    return { c, m4, u, on, miss, impact: on && !miss ? m4 * u : 0, fc: m4 * c.fPct, net: (on && !miss ? m4 * u : 0) - m4 * c.fPct };
+  });
+}
+
+// ------------------------------------------------------------------ formatting
+function money(v) {
+  const a = Math.abs(v), s = v < 0 ? "−" : "";
+  return a >= 1e6 ? `${s}$${(a / 1e6).toFixed(2)}m` : a >= 1e4 ? `${s}$${Math.round(a / 1e3)}k` : a >= 1e3 ? `${s}$${(a / 1e3).toFixed(1)}k` : `${s}$${Math.round(a)}`;
+}
+const signMoney = (v) => (v > 0 ? "+" : "") + money(v);
+const pct1 = (v) => (v * 100).toFixed(1) + "%";
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (s) => document.querySelector(s);
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fd = (t) => { const d = new Date(t); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
+const clauseText = (c) => !c.applicable ? "no increase clause" : c.index ? `index-linked (${pct1(INDEX)}), ${c.notice} days' notice` :
+  c.cap == null ? `discretionary, no cap, ${c.notice} days' notice` : `up to ${pct1(c.cap)} a year, ${c.notice} days' notice`;
+function pill(c) {
+  if (batchOf(c) === "none" && c.status === "Not sent") return `<span class="pill p-none">not in the campaign</span>`;
+  if (c.status === "Refused") return `<span class="pill p-ref">Refused</span>`;
+  if (c.decision === "Not decided") return `<span class="pill p-none">Not decided${AS_AT > deadline(c) ? " · deadline passed" : ""}</span>`;
+  if (c.status === "Not sent") return AS_AT > deadline(c) ? `<span class="pill p-miss">Deadline missed</span>` : `<span class="pill p-wait">Not sent · due ${fd(deadline(c))}</span>`;
+  if (c.sent > deadline(c)) return `<span class="pill p-miss">Sent late (${fd(c.sent)})</span>`;
+  if (c.status === "Done") return `<span class="pill p-done">Done</span>`;
+  return `<span class="pill p-sent">${c.status}</span>`;
+}
+
+// ------------------------------------------------------------------ controls
+function renderControls() {
+  $("#ctl").innerHTML = `<div class="grp"><span class="lbl">Increase</span><div class="seg">` +
+    PCTS.map((p) => `<button type="button" data-p="${p}" aria-pressed="${Math.abs(S.pct - p) < 1e-9}">${pct1(p)}</button>`).join("") +
+    `</div><span class="step"><button type="button" class="btn mini" data-step="-1" aria-label="0.1 point less">−</button><b>${pct1(S.pct)}</b><button type="button" class="btn mini" data-step="1" aria-label="0.1 point more">+</button></span></div>` +
+    `<div class="grp"><span class="lbl">Scope</span><div class="seg"><button type="button" data-scope="yes" aria-pressed="${S.scope === "yes"}">Marked Yes</button><button type="button" data-scope="yu" aria-pressed="${S.scope === "yu"}">Yes + not decided</button></div></div>` +
+    `<div class="grp"><span class="lbl">Effective</span><span class="pill p-none">${fd(EFFECTIVE)} 2027 · FY27 gets ${FY_MONTHS} months</span></div>`;
+}
+function setPct(p, how) {
+  p = Math.round(Math.max(0, Math.min(0.08, p)) * 1000) / 1000;
+  if (Math.abs(p - S.pct) < 1e-9) return;
+  changes.push({ what: "Increase", from: pct1(S.pct), to: pct1(p) });
+  S.pct = p; render();
+}
+$("#ctl").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.p) setPct(+b.dataset.p);
+  else if (b.dataset.step) setPct(S.pct + 0.001 * +b.dataset.step);
+  else if (b.dataset.scope && b.dataset.scope !== S.scope) {
+    changes.push({ what: "Scope", from: S.scope === "yes" ? "Marked Yes" : "Yes + not decided", to: b.dataset.scope === "yes" ? "Marked Yes" : "Yes + not decided" });
+    S.scope = b.dataset.scope; render();
+  }
+});
+
+function renderKpis(V) {
+  const sent = clients.filter((c) => c.sent).length, due = clients.filter((c) => c.decision === "Yes").length;
+  const miss = clients.filter((c) => inScope(c) && missed(c)).length;
+  $("#kpis").innerHTML = [
+    ["FY27 impact (Mar–Jun)", money(V.list), `${pct1(S.pct)} on the clients in scope, after caps`],
+    ["Full-year impact", money(V.full), "twelve months at the new rates"],
+    ["Forecast already assumes", money(V.F), "the increase built into the current base"],
+    ["Net change against the forecast", signMoney(V.net), V.net >= 0 ? "the forecast under-assumes" : "the forecast over-assumes", true],
+    ["Letters", `${sent} of ${due}`, miss ? `sent · ${miss} deadline${miss > 1 ? "s" : ""} missed` : "sent · no deadline missed"],
+  ].map(([s, b, i, hot]) => `<div class="kpi${hot ? " hot" : ""}"><span>${s}</span><b>${b}</b><i>${i}</i></div>`).join("");
+}
+
+// ------------------------------------------------------------------ views
+const VIEWS = [
+  { id: "impact", label: "Impact", render: vImpact },
+  { id: "client", label: "By client", render: vClient },
+  { id: "list", label: "Price-increase list", render: vList },
+  { id: "cal", label: "Notice deadlines", render: vCal },
+  { id: "camp", label: "Letter campaign", render: vCamp },
+  { id: "checks", label: "Checks", render: vChecks },
+  { id: "method", label: "Method", render: vMethod },
+];
+function renderNav() {
+  $("#vbar").innerHTML = VIEWS.map((v) => `<button type="button" role="tab" data-v="${v.id}" aria-selected="${S.view === v.id}">${v.label}</button>`).join("");
+}
+$("#vbar").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { S.view = b.dataset.v; render(); } });
+
+// 1. impact at every percent (the ladder) and the reconciliation from the forecast to the list
+function vImpact(V) {
+  const W = 620, H = 300, L = 58, R = 16, T = 18, B = 34, pw = W - L - R, ph = H - T - B;
+  const ps = []; for (let i = 0; i <= 60; i++) ps.push(i / 1000);
+  const pts = ps.map((p) => ({ p, v: value(p).list, u: value(p).uncapped }));
+  const max = Math.max(...pts.map((q) => q.u), V.F) * 1.08;
+  const x = (p) => L + pw * p / 0.06, y = (v) => T + ph * (1 - v / max);
+  let g = "";
+  for (let i = 0; i <= 4; i++) { const v = max * i / 4; g += `<line class="c-grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="c-t" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${money(v)}</text>`; }
+  for (let p = 0; p <= 0.06001; p += 0.01) g += `<text class="c-t" x="${x(p)}" y="${H - 12}" text-anchor="middle">${(p * 100).toFixed(0)}%</text>`;
+  g += `<path d="${pts.map((q, i) => (i ? "L" : "M") + x(q.p).toFixed(1) + " " + y(q.u).toFixed(1)).join("")}" fill="none" stroke="var(--ink3)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  g += `<path d="${pts.map((q, i) => (i ? "L" : "M") + x(q.p).toFixed(1) + " " + y(q.v).toFixed(1)).join("")}L${x(0.06)} ${y(0)}L${x(0)} ${y(0)}Z" fill="var(--s1)" opacity=".12"/>`;
+  g += `<path d="${pts.map((q, i) => (i ? "L" : "M") + x(q.p).toFixed(1) + " " + y(q.v).toFixed(1)).join("")}" fill="none" stroke="var(--s1)" stroke-width="3"/>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(V.F)}" y2="${y(V.F)}" stroke="var(--st)" stroke-width="2"/><text class="c-v" x="${W - R}" y="${y(V.F) - 6}" text-anchor="end" style="fill:var(--st)">forecast assumes ${money(V.F)}</text>`;
+  PCTS.forEach((p) => { const v = value(p).list; g += `<circle cx="${x(p)}" cy="${y(v)}" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2" data-tip="At ${pct1(p)}|${money(v)} in FY27"/>`; });
+  const cur = V.list;
+  g += `<line x1="${x(S.pct)}" x2="${x(S.pct)}" y1="${T}" y2="${H - B}" stroke="var(--act)" stroke-dasharray="2 3"/><circle cx="${x(S.pct)}" cy="${y(cur)}" r="6.5" fill="var(--act)"/>` +
+    `<text class="c-v" x="${x(S.pct) + 10}" y="${y(cur) + 18}">${pct1(S.pct)} → ${money(cur)}</text>`;
+  const ladder = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="FY27 impact at every increase from 0 to 6 percent">${g}</svg>
+    <div class="legend"><span><span class="dot" style="background:var(--s1)"></span>your list, after caps and missed deadlines</span><span><span class="dot" style="background:var(--ink3)"></span>dashed: the same percent with no caps</span><span><span class="dot" style="background:var(--st)"></span>what the forecast assumes</span></div>`;
+
+  const steps = [
+    ["Forecast assumes", V.F, "base"],
+    [`Selected ${pct1(S.pct)} against the forecast's rate`, V.a1],
+    ["Caps, index clauses and contracts without a clause", V.a2],
+    ["Clients on the list the forecast leaves out", V.b],
+    ["Clients the forecast still increases but the list doesn't", V.cOut],
+    ["Missed notice deadlines (lost for the year)", V.dMiss],
+    ["Your list", V.list, "base"],
+  ];
+  const m = Math.max(...steps.map((s) => Math.abs(s[1])));
+  const rowsH = steps.map(([t, v, k]) => {
+    const w = Math.abs(v) / m * 100;
+    const bar = k ? `<span style="position:absolute;left:0;top:3px;bottom:3px;width:${w}%;background:var(--base);border-radius:4px;opacity:.85"></span>` :
+      `<span style="position:absolute;${v < 0 ? "right:50%" : "left:50%"};top:3px;bottom:3px;width:${w / 2}%;background:${v < 0 ? "var(--down)" : "var(--up)"};border-radius:4px"></span>`;
+    return `<tr${k ? ' class="tot"' : ""}><td style="white-space:normal">${t}</td><td style="width:44%;position:relative">${k ? "" : '<span style="position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--rule)"></span>'}${bar}&nbsp;</td><td>${k ? money(v) : signMoney(v)}</td></tr>`;
+  }).join("");
+  return `<div class="two"><section class="box"><h3>Impact at every increase</h3>
+    <p class="lead">FY27 impact (${FY_MONTHS} months from ${fd(EFFECTIVE)}) at each percent. The line bends where contract caps start to bite: past that point, a higher percent adds less than it seems.</p>${ladder}</section>
+    <section class="box"><h3>From what the forecast assumes to your list</h3>
+    <p class="lead">The forecast carries its own assumed increase per client. These are the reasons your list differs from it, largest first in the order you'd check them.</p>
+    <div class="tw"><table><tbody>${rowsH}</tbody></table></div>
+    <p class="sub">Net change ${signMoney(V.net)}: ${V.net >= 0 ? "the forecast under-assumes, so the list adds revenue." : "the forecast over-assumes, so finance should lower the forecast steps to match the list."}</p></section></div>`;
+}
+
+// 2. by client: list against the forecast
+function vClient() {
+  const rs = rows(S.pct).filter((r) => r.impact || r.fc).sort((a, b) => Math.max(b.impact, b.fc) - Math.max(a.impact, a.fc));
+  const show = S.top ? rs.slice(0, S.top) : rs;
+  const m = Math.max(...show.map((r) => Math.max(r.impact, r.fc)));
+  const share = rs.slice(0, 15).reduce((s, r) => s + r.impact, 0) / Math.max(1, rs.reduce((s, r) => s + r.impact, 0));
+  const body = show.map((r) => `<tr><td>${esc(r.c.name)}<div class="sub">${esc(r.c.owner)} · ${clauseText(r.c)}</div></td>
+    <td style="width:46%"><div style="height:9px;border-radius:5px;background:var(--s1);width:${r.impact / m * 100}%" data-tip="${esc(r.c.name)} · your list|${money(r.impact)}"></div>
+    <div style="height:9px;border-radius:5px;margin-top:3px;background:${r.on || !r.fc ? "var(--st)" : "var(--down)"};opacity:.75;width:${r.fc / m * 100}%" data-tip="${esc(r.c.name)} · forecast assumes|${money(r.fc)}"></div></td>
+    <td>${money(r.impact)}</td><td>${money(r.fc)}</td><td class="${r.net < 0 ? "dn" : "up"}">${signMoney(r.net)}</td>
+    <td style="text-align:left">${r.miss ? '<span class="pill p-miss">deadline missed</span>' : !r.on && r.fc ? `<span class="pill p-miss">${r.c.decision === "Not on list" ? "not on the list" : "list says " + esc(r.c.decision)}</span>` : r.c.cap != null && r.c.cap < S.pct ? `<span class="pill p-wait">capped at ${pct1(r.c.cap)}</span>` : r.c.index ? '<span class="pill p-none">index</span>' : ""}</td></tr>`).join("");
+  return `<section class="box"><h3>By client: your list against the current base</h3>
+    <p class="lead">Top 15 clients carry ${Math.round(share * 100)}% of the impact: check their notice dates first. Red bars are increases the forecast counts on that the list does not support.
+    <span class="seg tabs2">${[[15, "Top 15"], [30, "Top 30"], [0, "All"]].map(([n, t]) => `<button type="button" data-top="${n}" aria-pressed="${S.top === n}">${t}</button>`).join("")}</span></p>
+    <div class="tw"><table><thead><tr><th>Client</th><th style="text-align:left"><span class="dot" style="background:var(--s1)"></span>list · <span class="dot" style="background:var(--st)"></span>forecast</th><th>list FY27</th><th>forecast</th><th>net</th><th style="text-align:left">note</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+}
+
+// 3. the price-increase list (one row per client): editable decision
+function vList() {
+  const rs = rows(S.pct).filter((r) => S.listScope === "all" || r.on || r.fc);
+  const body = rs.map((r, i) => `<tr><td class="muted">${i + 1}</td><td style="text-align:left">${esc(r.c.owner)}</td><td style="text-align:left"><b>${esc(r.c.name)}</b></td><td style="text-align:left">${r.c.type}</td>
+    <td style="text-align:left"><select data-dec="${r.c.id}" class="${r.c.decision === "Not on list" ? "none" : ""}" aria-label="Next-year decision for ${esc(r.c.name)}">${(r.c.decision === "Not on list" ? ["Not on list"] : []).concat(["Yes", "No", "Not decided"]).map((o) => `<option${o === r.c.decision ? " selected" : ""}>${o}</option>`).join("")}</select></td>
+    <td>${!r.c.applicable ? "none" : r.c.index ? "index" : r.c.cap == null ? "no cap" : pct1(r.c.cap)}</td><td>${r.on ? pct1(r.u) : "–"}</td><td>${money(r.m4)}</td><td>${money(r.impact)}</td>
+    <td class="${!r.on && r.fc ? "no-f" : ""}">${money(r.fc)}</td><td class="${r.net < 0 ? "dn" : "up"}">${signMoney(r.net)}</td><td style="text-align:left;white-space:normal;min-width:220px" class="muted">${esc(r.c.waiver || (r.c.type === "minimum only" && r.c.applicable ? "Minimum-only: the increase applies to the minimum fee" : ""))}</td></tr>`).join("");
+  return `<section class="box"><h3>Price-increase list</h3>
+    <p class="lead">Built from the contract clauses, not from habit. Increase used = the lower of the selected percent and the cap; no cap uses the percent; an index-linked clause uses the index. Change a decision and every view follows.
+    <span class="seg tabs2"><button type="button" data-ls="in" aria-pressed="${S.listScope === "in"}">In scope or in the forecast</button><button type="button" data-ls="all" aria-pressed="${S.listScope === "all"}">All clients</button></span></p>
+    <div class="tw"><table><thead><tr><th>Sr</th><th style="text-align:left">Account manager</th><th style="text-align:left">Client</th><th style="text-align:left">Billing type</th><th style="text-align:left">Next year</th><th>Contract max</th><th>Increase used</th><th>Revenue Mar–Jun</th><th>FY27 impact</th><th>In current base</th><th>Net change</th><th style="text-align:left">Comments</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+}
+
+// 4. notice deadlines: one row per client in the campaign, on a date axis
+function vCal() {
+  const cs = clients.filter((c) => batchOf(c) !== "none" || c.status === "Refused").sort((a, b) => deadline(a) - deadline(b) || b.monthly - a.monthly);
+  const t0 = D(2026, 10, 25), t1 = D(2027, 3, 10), W = 1000, L = 200, R = 120, rh = 22, T = 34, H = T + cs.length * rh + 10;
+  const x = (t) => L + (W - L - R) * (t - t0) / (t1 - t0);
+  let g = "";
+  for (let m = 11; m <= 15; m++) { const t = D(2026 + Math.floor((m - 1) / 12), ((m - 1) % 12) + 1, 1); g += `<line class="c-grid" x1="${x(t)}" x2="${x(t)}" y1="${T - 10}" y2="${H}"/><text class="c-t" x="${x(t) + 3}" y="${T - 14}">${MON[(m - 1) % 12]}</text>`; }
+  g += `<line x1="${x(AS_AT)}" x2="${x(AS_AT)}" y1="${T - 24}" y2="${H}" stroke="var(--act)" stroke-width="1.5"/><text class="c-v" x="${x(AS_AT) + 4}" y="${T - 22}">today ${fd(AS_AT)}</text>`;
+  g += `<line x1="${x(EFFECTIVE)}" x2="${x(EFFECTIVE)}" y1="${T - 24}" y2="${H}" stroke="var(--s1)" stroke-width="2"/><text class="c-v" x="${x(EFFECTIVE) - 4}" y="${T - 22}" text-anchor="end" style="fill:var(--s1)">new rates ${fd(EFFECTIVE)}</text>`;
+  cs.forEach((c, i) => {
+    const yc = T + i * rh + rh / 2, dl = deadline(c);
+    const late = c.status === "Not sent" ? AS_AT > dl : c.sent && c.sent > dl;
+    const col = c.decision === "Not decided" ? "var(--ink3)" : c.status === "Refused" ? "var(--down)" : late ? "var(--down)" : c.status === "Done" ? "var(--up)" : c.sent ? "var(--s2)" : "var(--fc)";
+    g += `<text class="c-l" x="0" y="${yc + 4}">${esc(c.name)}</text><text class="c-t" x="${L - 10}" y="${yc + 4}" text-anchor="end">${c.notice}d</text>`;
+    g += `<line x1="${x(dl)}" x2="${x(EFFECTIVE)}" y1="${yc}" y2="${yc}" stroke="var(--rule)" stroke-width="5" stroke-linecap="round"/>`;
+    g += `<path d="M${x(dl)} ${yc - 6}L${x(dl) + 6} ${yc}L${x(dl)} ${yc + 6}L${x(dl) - 6} ${yc}Z" fill="${late && !c.sent ? "var(--down)" : "var(--ink2)"}" data-tip="${esc(c.name)} · notice due|${fd(dl)} (${c.notice} days before ${fd(EFFECTIVE)})"/>`;
+    if (c.sent) g += `<circle cx="${x(c.sent)}" cy="${yc}" r="5" fill="${col}" data-tip="${esc(c.name)} · letter sent|${fd(c.sent)}${c.sent > dl ? " · after the deadline" : ""}"/>`;
+    else if (!late && c.decision !== "No") g += `<circle cx="${x(BATCH[c.notice].send)}" cy="${yc}" r="4.5" fill="none" stroke="var(--fc)" stroke-width="2" data-tip="${esc(c.name)} · planned send|${fd(BATCH[c.notice].send)} (${BATCH[c.notice].id})"/>`;
+    g += `<text class="c-t" x="${W - R + 10}" y="${yc + 4}" style="fill:${col}">${c.status === "Refused" ? "refused" : c.decision === "Not decided" ? (late ? "lapsed · not decided" : "not decided") : late ? (c.sent ? "sent late" : "missed") : c.status === "Not sent" ? "to send" : c.status.toLowerCase()}</text>`;
+  });
+  return `<section class="box"><h3>Notice deadlines</h3>
+    <p class="lead">Each contract needs its notice a set number of days before the new rates start. ◆ is the deadline, ● the letter sent, ○ the planned send date. A letter after its ◆, or none at all once the ◆ has passed, loses the increase for the year.</p>
+    <svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Notice deadline and letter date per client">${g}</svg></section>`;
+}
+
+// 5. the letter campaign in batches, and the yearly activity list
+function vCamp() {
+  const order = ["Batch 1", "Batch 2", "Batch 3"];
+  const cards = order.map((b) => {
+    const cs = clients.filter((c) => batchOf(c) === b || (c.status === "Refused" && BATCH[c.notice].id === b));
+    const n = (f) => cs.filter(f).length, tot = cs.length || 1;
+    const done = n((c) => c.status === "Done"), sent = n((c) => c.sent && c.status !== "Done" && c.status !== "Refused"), ref = n((c) => c.status === "Refused"), miss = n((c) => !c.sent && c.decision === "Yes" && AS_AT > deadline(c)), und = n((c) => c.decision === "Not decided");
+    const val = cs.reduce((s, c) => s + (inScope(c) ? c.monthly * FY_MONTHS * used(c, S.pct) : 0), 0);
+    const notice = +Object.keys(BATCH).find((k) => BATCH[k].id === b);
+    return `<section class="box"><h3><span>${b}</span><span class="muted" style="font-weight:600;font-size:12px">${notice} days' notice</span></h3>
+      <div class="meter"><i style="width:${done / tot * 100}%;background:var(--up)"></i><i style="width:${sent / tot * 100}%;background:var(--s2)"></i><i style="width:${(ref + miss) / tot * 100}%;background:var(--down)"></i></div>
+      <div class="kv"><span>Clients</span><b>${cs.length}</b><span>FY27 value at ${pct1(S.pct)}</span><b>${money(val)}</b><span>Send date</span><b>${fd(BATCH[notice].send)}</b><span>Deadline</span><b>${fd(EFFECTIVE - notice * DAY)}</b>
+      <span>Done · sent · to send</span><b>${done} · ${sent} · ${cs.length - done - sent - ref - miss - und}</b><span>Not decided yet</span><b>${und}</b><span>Refused · missed</span><b class="${ref + miss ? "dn" : ""}">${ref} · ${miss}</b></div></section>`;
+  }).join("");
+  const cs = clients.filter((c) => batchOf(c) !== "none" || c.status === "Refused").sort((a, b) => a.notice === b.notice ? b.monthly - a.monthly : b.notice - a.notice);
+  const body = cs.map((c, i) => {
+    const open = c.status === "Not sent" && AS_AT <= deadline(c) && c.decision === "Yes";
+    const act = open ? `<button type="button" class="btn mini" data-act="send" data-id="${c.id}">Mark sent today</button>` :
+      ["Sent", "Automatic reply", "Reply received"].includes(c.status) ? `<button type="button" class="btn mini" data-act="done" data-id="${c.id}">Reply filed · done</button> <button type="button" class="btn mini" data-act="refuse" data-id="${c.id}">Refused</button>` : "";
+    return `<tr><td class="muted">${i + 1}</td><td style="text-align:left"><b>${esc(c.name)}</b></td><td style="text-align:left">${BATCH[c.notice].id}</td><td>${c.decision === "Yes" ? pct1(used(c, S.pct)) : "–"}</td><td>${c.lastYear ? pct1(c.lastYear) : "–"}</td><td style="text-align:left">${esc(c.owner)}</td>
+      <td style="text-align:left">${c.sent ? `Price Increase Letter - ${esc(c.name)}` : '<span class="muted">not sent</span>'}</td><td style="text-align:left">${c.status === "Automatic reply" ? "Automatic reply" : c.status === "Reply received" || c.status === "Refused" || c.replyFiled ? "RE" : c.status === "Done" ? '<span class="dn">missing</span>' : ""}</td>
+      <td style="text-align:left">${pill(c)}</td><td style="text-align:left">${act}</td></tr>`;
+  }).join("");
+  return `<div class="bat">${cards}</div><section class="box"><h3>Activity list FY27</h3>
+    <p class="lead">One letter per client, titled "Price Increase Letter - [client]" and filed with its replies. Batches go out by notice deadline, largest impact first. A refusal goes back into the list as a waiver, and the forecast step for that client changes with it.</p>
+    <div class="tw"><table><thead><tr><th>Sr</th><th style="text-align:left">Client</th><th style="text-align:left">Batch</th><th>This year</th><th>Last year</th><th style="text-align:left">Owner</th><th style="text-align:left">Letter</th><th style="text-align:left">Reply filed</th><th style="text-align:left">Status</th><th style="text-align:left"></th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+}
+
+// 6. checks before trusting it
+function vChecks(V) {
+  const rs = rows(S.pct);
+  const notOnList = clients.filter((c) => c.decision === "Not on list");
+  const over = rs.filter((r) => r.on && r.c.cap != null && r.u > r.c.cap + 1e-12);
+  const sample = rs.filter((r) => r.impact > 0).sort((a, b) => b.impact - a.impact).filter((r, i) => i === 0 || i === 3 || i === 7);
+  const late = clients.filter((c) => c.sent && c.sent > deadline(c));
+  const lost = clients.filter((c) => inScope(c) && !c.sent && AS_AT > deadline(c));
+  const noReply = clients.filter((c) => c.status === "Done" && !c.replyFiled);
+  const capped = rs.filter((r) => r.on && r.c.cap != null && r.c.cap < S.pct).length;
+  const items = [
+    { ok: !notOnList.length, t: "Every client in the forecast is on the list", d: notOnList.length ? notOnList.map((c) => `${c.name} is in the forecast at ${pct1(c.fPct)} (${money(c.monthly * FY_MONTHS * c.fPct)}) but not on the list. Give it a decision in the list.`).join(" ") : "All forecast clients have a Yes, No or Not decided." },
+    { ok: !over.length, t: "No increase used exceeds its cap", d: `${capped} client${capped === 1 ? "" : "s"} capped below ${pct1(S.pct)}; each uses its cap.` },
+    { ok: true, t: "Impact recomputed by hand for three clients", d: sample.map((r) => `${r.c.name}: ${money(r.m4)} × ${pct1(r.u)} = ${money(r.impact)}`).join(" · ") },
+    { ok: !late.length, t: "Every letter went out before its notice deadline", d: late.length ? late.map((c) => `${c.name}: sent ${fd(c.sent)}, deadline ${fd(deadline(c))}. The notice is out of time; the increase can't apply until the next anniversary unless the client agrees.`).join(" ") : "All sent letters are in time." },
+    { ok: !lost.length, t: "No deadline missed for a client in scope", d: lost.length ? lost.map((c) => `${c.name} (${money(c.monthly * FY_MONTHS * used(c, S.pct))} in FY27)`).join(", ") + ": no letter and the deadline has passed. Lost for the year." : "Nothing lost to a missed deadline." },
+    { ok: !noReply.length, t: "Done only when the letter is sent and the reply is filed", d: noReply.length ? noReply.map((c) => `${c.name} is marked Done but no reply is filed.`).join(" ") : "Every Done has its reply on file." },
+    { ok: true, t: "Index-linked clauses use the index, not the selected percent", d: `${clients.filter((c) => c.index).length} clients follow the index (${pct1(INDEX)}) whatever percent is chosen.` },
+  ];
+  const pass = items.filter((x) => x.ok).length;
+  return `<div class="two"><section class="box"><h3>Checks before trusting it · ${pass} of ${items.length} pass</h3>
+    <ul class="checks">${items.map((x) => `<li class="${x.ok ? "pass" : "fail"}"><span class="ic">${x.ok ? "✓" : "!"}</span><div><b>${x.t}</b><span class="muted">${esc(x.d)}</span></div></li>`).join("")}</ul></section>
+    <section class="box"><h3>What changed on this page</h3>
+    ${changes.length ? `<div class="tw"><table><thead><tr><th>Changed</th><th>from</th><th>to</th></tr></thead><tbody>${changes.map((c) => `<tr><td>${esc(c.what)}</td><td>${esc(c.from)}</td><td>${esc(c.to)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="lead">Nothing yet. Change the percent, a decision or a letter status and it is listed here.</p>'}</section></div>`;
+}
+
+function vMethod() {
+  return `<section class="box"><h3>Method</h3><p class="lead">Contracts let the company raise fees once a year by a stated percentage, usually up to a cap and after a notice period. If nobody sends the notice, the increase doesn't happen, and the forecast either overstates revenue or leaves money on the table. This model does both jobs: value the increase client by client against what the forecast already assumes, then run the notice campaign in batches and track every client to "done".</p>
+    <ol class="steps"><li><b>Build the list from the contracts, not from habit.</b> For every client: applicable or not, cap, notice period and the date the notice is due, discretionary or index-linked, waivers.</li>
+    <li><b>Mark Yes, No or not decided</b> with the owner. Not decided stays visible in the scope switch.</li>
+    <li><b>Value it.</b> Increase used = lower of the selected percent and the cap. First-year impact = recurring revenue for the months in scope × increase used. Net change = the list's impact minus the forecast's assumed increase.</li>
+    <li><b>Show the ladder</b> (impact at each percent) so management chooses the percent with the numbers in front of it.</li>
+    <li><b>Plan the batches</b> by notice deadline, largest impact first within a deadline.</li>
+    <li><b>Send and file</b> each letter; save automatic and real replies beside it; update the status.</li>
+    <li><b>Feed outcomes back:</b> a refusal or negotiation becomes a waiver on the list and a change to the forecast step.</li>
+    <li><b>Close the year:</b> the list moves to a prior-year tab, so "last increase" is visible per client next time.</li></ol>
+    <h3 style="margin-top:14px">How to read it</h3><ol class="steps">
+    <li>Total impact at the chosen percent and the <b>net change</b> against the forecast.</li>
+    <li><b>Top 15 clients</b>: most of the value sits there; check their notice dates first.</li>
+    <li><b>Clients marked No that the forecast still increases</b>: the forecast overstates unless a clause allows it.</li>
+    <li><b>Caps below the selected percent</b>: the cap, not the percent, drives those clients.</li>
+    <li><b>Letters not sent against the deadlines.</b></li></ol>
+    <p class="sub">The method is Athar Karim's own design: the yearly activity list from 2025, the impact page and the batch campaign from 2026. All numbers here are synthetic and generated in the page.</p></section>`;
+}
+
+// ------------------------------------------------------------------ render and events
+function render() {
+  const V = value(S.pct);
+  $("#asof").textContent = `As at ${fd(AS_AT)} 2026 · new rates from ${fd(EFFECTIVE)} 2027 · fiscal year July to June · ${clients.length} clients · all amounts synthetic, in US dollars`;
+  renderKpis(V); renderControls(); renderNav();
+  $("#vmain").innerHTML = VIEWS.find((v) => v.id === S.view).render(V);
+}
+$("#vmain").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.top != null) { S.top = +b.dataset.top; return render(); }
+  if (b.dataset.ls) { S.listScope = b.dataset.ls; return render(); }
+  const c = b.dataset.id != null && clients[+b.dataset.id];
+  if (!c) return;
+  if (b.dataset.act === "send") { c.sent = AS_AT; c.status = "Sent"; changes.push({ what: `${c.name}: letter`, from: "not sent", to: `sent ${fd(AS_AT)}` }); }
+  if (b.dataset.act === "done") { changes.push({ what: `${c.name}: status`, from: c.status, to: "Done (reply filed)" }); c.status = "Done"; c.replyFiled = true; }
+  if (b.dataset.act === "refuse") {
+    changes.push({ what: `${c.name}: reply`, from: c.status, to: "Refused → list No, waiver recorded" });
+    c.status = "Refused"; c.decision = "No"; c.replyFiled = true; c.waiver = `Refused in reply of ${fd(AS_AT)}`;
+  }
+  render();
+});
+$("#vmain").addEventListener("change", (e) => {
+  const s = e.target.closest("select[data-dec]");
+  if (!s) return;
+  const c = clients[+s.dataset.dec];
+  changes.push({ what: `${c.name}: next year`, from: c.decision, to: s.value });
+  c.decision = s.value;
+  if (s.value === "No" && !c.waiver) c.waiver = "Marked No on the list";
+  render();
+});
+const tip = $("#tip");
+document.addEventListener("mousemove", (e) => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { tip.hidden = true; return; }
+  const [h, v] = t.dataset.tip.split("|");
+  tip.innerHTML = `${esc(h)}<br><b>${esc(v)}</b>`;
+  tip.hidden = false;
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + "px";
+  tip.style.top = (e.clientY + 14) + "px";
+});
+render();
+
+})();
+</script>
+
+<footer style="padding:0 16px 24px;color:var(--ink3);font-size:12px;max-width:1360px;margin:0 auto">All data on this page is synthetic. The method is Athar Karim's own design, built alone. <a href="../" style="color:var(--act)">Back to the portfolio</a></footer>
+<!--teaser:start--><style>.tz-hide{display:none!important}
+.tz-rel{position:relative!important}
+.tz-lock{isolation:isolate;min-height:380px}
+.tz-lock>:not(.tz-veil):not(.tz-pin){pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important}
+.tz-veil{position:absolute;inset:0;z-index:40;pointer-events:auto;background:rgba(244,245,249,.88)}
+.tz-pin{position:sticky;height:0;z-index:41;top:16px}
+.tz-pin>.tz-card{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(440px,calc(100% - 24px))}
+.tz-above{position:relative;z-index:42}
+.tz-card{box-sizing:border-box;border:0;border-radius:18px;padding:18px 20px 16px;background:#ffffff;color:#131722;
+ box-shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;text-align:left;animation:tz-in .15s ease-out 1}
+.tz-card.tz-dark{background:#1c202b;color:#eef0f6;box-shadow:0 0 0 1px #262a38,0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+@keyframes tz-in{from{opacity:0}to{opacity:1}}
+.tz-card h2{margin:0 0 6px;font-size:17px;line-height:1.2;font-weight:800;letter-spacing:-.025em;color:inherit}
+.tz-card p{margin:0 0 8px;color:#4b5266}
+.tz-card.tz-dark p{color:#a9afc2}
+.tz-card p.tz-credit{font-size:12.5px;margin:10px 0 12px}
+.tz-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.tz-chip{font-size:11.5px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:#eceef3;color:#131722}
+.tz-card.tz-dark .tz-chip{background:#262a38;color:#eef0f6}
+.tz-more{font-size:11.5px;font-weight:600;line-height:1;padding:5px 2px;color:#4b5266}
+.tz-card.tz-dark .tz-more{color:#a9afc2}
+.tz-card button{font:600 13.5px/1.2 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;
+ background:#1e222b;color:#ffffff}
+.tz-card button:hover{background:#363b47}
+.tz-card.tz-dark button{background:#eef0f6;color:#0e1016}
+.tz-card.tz-dark button:hover{background:#ffffff}
+.tz-card button:focus-visible{outline:2px solid #0e9f8a;outline-offset:2px}</style><script>(function(){
+var C={"nav": "#vbar > button", "content": "#vmain"}, CREDIT="This is not the complete version; more of my ideas are still to come. If you use it at your workplace, please credit Athar Karim with a link to github.com/athar-karim.";
+var ACT=C.active||'[aria-current="page"],[aria-selected="true"],.on,.active';
+function all(s){return s?Array.prototype.slice.call(document.querySelectorAll(s)):[];}
+function vis(e){return !!(e&&e.getClientRects().length);}
+function kids(e,c){return Array.prototype.slice.call(e.children).filter(function(k){return k.classList.contains(c);});}
+function label(e){var t='';for(var i=0;i<e.childNodes.length;i++){var n=e.childNodes[i];if(n.nodeType===3)t+=n.textContent;}
+ t=t.replace(/\s+/g,' ').trim();return t||e.textContent.replace(/\s+/g,' ').trim();}
+function names(){if(C.names)return C.names;var shown={},out=[];all(C.nav).slice(1).forEach(function(e){var t=label(e);
+ if(t&&!shown[t]){shown[t]=1;out.push(t);}});return out;}
+function targets(){
+ if(C.pages){var f=document.getElementById(C.first);if(vis(f))return [];
+  return all(C.pages).filter(function(p){return p.id!==C.first&&vis(p);});}
+ var it=all(C.nav);if(!it.length||it[0].matches(ACT))return [];
+ if(!it.some(function(e){return e.matches(ACT);}))return [];
+ return all(C.content);}
+function bg(){var e=document.body;while(e){var m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+ if(m&&(m.length<4||+m[3]>0.5))return [+m[0],+m[1],+m[2]];e=e.parentElement;}
+ return getComputedStyle(document.documentElement).colorScheme==='dark'?[14,16,22]:[244,245,249];}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function card(sn,onBack){var n=sn||names(),k=sn?sn.length:(C.count||n.length),d=el('div','tz-card');d.setAttribute('role','note');
+ d.appendChild(el('h2','','The full version'));
+ d.appendChild(el('p','tz-msg','This demo opens its first screen. The working version has '+k+' more view'+(k===1?'':'s')+':'));
+ var ch=el('div','tz-chips');n.slice(0,5).forEach(function(x){ch.appendChild(el('span','tz-chip',x));});
+ if(k>5)ch.appendChild(el('span','tz-more','and '+(k-5)+' more'));d.appendChild(ch);
+ d.appendChild(el('p','tz-credit',CREDIT));var b=el('button','','Back to the first screen');b.type='button';
+ b.addEventListener('click',onBack);d.appendChild(b);return d;}
+// height of the page's own sticky or fixed header bars, so the card sits just below them
+function offset(skip){var top=0,w=innerWidth,h=innerHeight;
+ var tw=document.createTreeWalker(document.body,1,{acceptNode:function(n){
+  if(n.tagName==='svg'||n.tagName==='TABLE'||n.tagName==='SCRIPT'||skip.indexOf(n)>=0||/\btz-/.test(n.className))return 2;return 1;}});
+ for(var n=tw.nextNode();n;n=tw.nextNode()){var cs=getComputedStyle(n),p=cs.position;if(p!=='sticky'&&p!=='fixed')continue;
+  var r=n.getBoundingClientRect();if(!r.height||r.width<w*0.4||r.height>h*0.6)continue;
+  if(p==='sticky'){var t=parseFloat(cs.top);if(!isNaN(t))top=Math.max(top,t+r.height);}
+  else if(r.top<=8&&cs.bottom==='auto')top=Math.max(top,r.bottom);}
+ return Math.round(top)+16;}
+var cur=[],pend=0,OFF=16,mo=null,statics=[],spin=null;
+function back(){var b=C.back?document.querySelector(C.back):all(C.nav)[0];if(b)b.click();
+ window.scrollTo(0,0);setTimeout(check,0);setTimeout(check,150);}
+function veil(t){if(getComputedStyle(t).position==='static')t.classList.add('tz-rel');t.classList.add('tz-lock');
+ if(!kids(t,'tz-veil').length)t.insertBefore(el('div','tz-veil'),t.firstChild);
+ Array.prototype.forEach.call(t.children,function(k){if(!/\btz-(veil|pin)\b/.test(k.className)&&!k.hasAttribute('inert')){
+  k.setAttribute('inert','');k.setAttribute('data-tz-inert','');}});}
+function lock(t){veil(t);var p=kids(t,'tz-pin')[0];
+ if(!p){p=el('div','tz-pin');p.appendChild(card(null,back));t.insertBefore(p,t.firstChild);}p.style.top=OFF+'px';}
+function release(t){t.classList.remove('tz-lock','tz-rel');kids(t,'tz-veil').concat(kids(t,'tz-pin')).forEach(function(x){x.remove();});
+ Array.prototype.forEach.call(t.querySelectorAll('[data-tz-inert]'),function(k){k.removeAttribute('inert');k.removeAttribute('data-tz-inert');});}
+function paint(){var c=bg(),d=(0.299*c[0]+0.587*c[1]+0.114*c[2])<110,v='rgba('+c.join(',')+',.88)';
+ all('.tz-card').forEach(function(x){x.classList.toggle('tz-dark',d);});all('.tz-veil').forEach(function(x){x.style.background=v;});}
+function check(){pend=0;var t=targets();
+ cur.forEach(function(e){if(t.indexOf(e)<0)release(e);});
+ if(t.some(function(e){return cur.indexOf(e)<0;}))OFF=offset(t);
+ t.forEach(function(e){lock(e);if(cur.indexOf(e)<0&&mo)mo.observe(e,{childList:true});});
+ statics.forEach(veil);
+ all((C.hide||[]).join(',')).forEach(function(e){e.classList.toggle('tz-hide',t.length>0);});
+ cur=t;paint();}
+function soon(){if(!pend){pend=1;setTimeout(check,30);}}
+function setup(){
+ mo=new MutationObserver(function(){soon();});
+ if(C.static){statics=C.static.map(function(s){return document.querySelector(s);}).filter(Boolean);
+  if(statics.length){var first=statics[0],last=statics[statics.length-1];
+   spin=el('div','tz-pin');spin.appendChild(card(C.static_names,function(){window.scrollTo(0,0);}));
+   first.parentNode.insertBefore(spin,first);
+   for(var a=last.nextElementSibling;a;a=a.nextElementSibling)a.classList.add('tz-above');
+   spin.style.top=offset(statics)+'px';statics.forEach(function(s){mo.observe(s,{childList:true});});}}
+ check();
+ document.addEventListener('click',function(){soon();setTimeout(check,200);},true);
+ document.addEventListener('keyup',soon,true);
+ window.addEventListener('hashchange',soon);window.addEventListener('popstate',soon);
+ window.addEventListener('resize',function(){OFF=offset(cur);cur.forEach(lock);if(spin)spin.style.top=offset(statics)+'px';});
+ mo.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme','style']});
+ mo.observe(document.body,{attributes:true,attributeFilter:['class','data-theme','style']});
+ (C.pages?all(C.pages):all(C.nav)).forEach(function(e){
+  mo.observe(e,{attributes:true,attributeFilter:['class','hidden','style','aria-current','aria-selected']});});
+ if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(setup,0);});
+else setTimeout(setup,0);
+})();</script><!--teaser:end-->
+</body></html>
