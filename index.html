@@ -434,8 +434,8 @@ footer{margin-top:22px;padding:14px 0 30px;color:var(--ink3);font-size:13px;bord
   </section>
 
   <div class="bottom">
-    <div class="note rv"><p><b>This is not the complete version; more of my ideas are still to come.</b> If you use it at your workplace, please credit Athar Karim with a link to <a href="https://github.com/athar-karim">github.com/athar-karim</a>.</p></div>
-    <ul class="skills rv" style="--d:100ms" aria-label="Skills"><li>FP&amp;A</li><li>People analytics</li><li>Compensation and benefits design</li><li>Revenue forecasting</li><li>Back-testing</li><li>Revenue operations</li><li>Time-series methods</li><li>Python</li><li>JavaScript</li><li>C#</li><li>PowerShell</li><li>SQL</li><li>Applied encryption</li><li>Data privacy</li><li>AI-assisted workflows</li></ul>
+    <div class="note"><p><b>This is not the complete version; more of my ideas are still to come.</b> If you use it at your workplace, please credit Athar Karim with a link to <a href="https://github.com/athar-karim">github.com/athar-karim</a>.</p></div>
+    <ul class="skills" aria-label="Skills"><li>FP&amp;A</li><li>People analytics</li><li>Compensation and benefits design</li><li>Revenue forecasting</li><li>Back-testing</li><li>Revenue operations</li><li>Time-series methods</li><li>Python</li><li>JavaScript</li><li>C#</li><li>PowerShell</li><li>SQL</li><li>Applied encryption</li><li>Data privacy</li><li>AI-assisted workflows</li></ul>
   </div>
   </main>
 
@@ -496,25 +496,29 @@ footer{margin-top:22px;padding:14px 0 30px;color:var(--ink3);font-size:13px;bord
       if(t.parentNode&&t.parentNode.id==='flow') d.getElementById('flow').classList.add('in');
     })},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     d.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+    /* safety net: whatever has not played after 2 s is simply shown, so nothing stays faint */
+    setTimeout(function(){
+      d.querySelectorAll('.rv:not(.in)').forEach(function(el){el.classList.add('in');io.unobserve(el);el.querySelectorAll('[data-to]').forEach(function(n){n.textContent=n.getAttribute('data-to')})});
+      var fl=d.getElementById('flow'); if(fl) fl.classList.add('in');
+    },2000);
   } else {
     d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
     var fl=d.getElementById('flow'); if(fl) fl.classList.add('in');
   }
 
-  /* replayed activity feed: plays once when in view, pauses when out of view, never loops */
+  /* replayed activity feed: starts when first in view, then plays to the end (about 5 s), never loops */
   var feed=d.getElementById('feed'), evs=d.querySelectorAll('#events .ev'), prog=d.getElementById('prog'), task=d.getElementById('task'), btn=d.getElementById('replay');
   var at=0, timer=null, inView=false, done=false;
   function show(n){evs.forEach(function(ev,i){ev.classList.toggle('on',i<n)});prog.style.transform='scaleX('+(n/evs.length)+')';task.classList.toggle('done',n>=evs.length-1)}
-  function tick(){if(at>=evs.length){done=true;timer=null;return}at++;show(at);timer=setTimeout(tick,at===1?500:950)}
+  function tick(){if(at>=evs.length){done=true;timer=null;return}at++;show(at);timer=setTimeout(tick,at===1?350:550)}
   function stop(){if(timer){clearTimeout(timer);timer=null}}
   if(!animate){show(evs.length);done=true;btn.hidden=true}
   else{
     show(0);
     new IntersectionObserver(function(es){es.forEach(function(e){
       inView=e.isIntersecting;
-      if(inView&&!done&&!timer) timer=setTimeout(tick,400);
-      if(!inView) stop();
-    })},{threshold:.35}).observe(feed);
+      if(inView&&!done&&!timer&&at===0) timer=setTimeout(tick,250);
+    })},{threshold:.2}).observe(feed);
     btn.addEventListener('click',function(){stop();at=0;done=false;show(0);timer=setTimeout(tick,250)});
   }
 })();
