@@ -7,7 +7,7 @@
   (async () => {
     try { AI.sample = await window.claude.use('sample'); } catch (e) { AI.sample = null; }
     if (!AI.sample) return;
-    document.querySelectorAll('#dash-root [data-ask]').forEach((b) => { b.hidden = false; b.title = 'Ask Claude about what this page shows'; });
+    document.querySelectorAll('#dash-root [data-ask]').forEach((b) => { b.hidden = false; b.title = 'Ask about what this page shows'; });
   })();
   function pageText() {
     const p = prm(); const pg = p.pg || 'brief';
@@ -22,9 +22,9 @@
   function buildPanel() {
     if (AI.root) return AI.root;
     const host = document.querySelector('#dash-root .rm') || document.getElementById('dash-root');
-    const r = el('aside', 'rmai'); r.hidden = true; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', 'Ask Claude');
+    const r = el('aside', 'rmai'); r.hidden = true; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', 'Ask about this page');
     const head = el('div', 'rmai-head');
-    const ttl = el('div', 'rmai-ttl'); ttl.append(el('b', '', 'Ask Claude'), el('span', 'rmai-sub', ''));
+    const ttl = el('div', 'rmai-ttl'); ttl.append(el('b', '', 'Ask about this page'), el('span', 'rmai-sub', ''));
     const close = el('button', 'rmai-x', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Close'); close.onclick = () => AI.close();
     head.append(ttl, close);
     const log = el('div', 'rmai-log'); log.setAttribute('aria-live', 'polite');
@@ -106,10 +106,10 @@
     } catch (e) {
       out.classList.remove('rmai-wait');
       const c = e && e.code;
-      const msg = c === 'not_granted' ? 'Claude isn\'t allowed on this page for you. Allow it when the page asks, or ask an editor.'
-        : c === 'rate_limited' ? 'Claude is busy. Try again in a minute.'
+      const msg = c === 'not_granted' ? 'The AI assistant isn\'t allowed on this page for you. Allow it when the page asks, or ask an editor.'
+        : c === 'rate_limited' ? 'The AI assistant is busy. Try again in a minute.'
         : (e && e.name === 'AbortError') || c === 'aborted' || c === 'cancelled' ?(e && e.text ? e.text + '\n\n(stopped)' : 'Stopped.')
-        : 'Claude couldn\'t answer just now' + (e && e.message ? ' (' + e.message + ')' : '') + '. Try again.';
+        : 'The AI assistant couldn\'t answer just now' + (e && e.message ? ' (' + e.message + ')' : '') + '. Try again.';
       render(out, (e && e.text && c !== 'aborted' && c !== 'cancelled' ? e.text + '\n\n' : '') + msg); out.classList.add('rmai-err');
     } finally { AI.busy = false; AI.go.disabled = false; AI.stop.hidden = true; AI.ctl = null; AI.rowText = ''; }
   }

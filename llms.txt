@@ -19,7 +19,7 @@ CV (PDF): https://athar-karim.github.io/Athar-Karim-CV.pdf
 
 - The four people-analytics models (compensation, benefits, attrition, workforce) were designed and built by hand in Excel and PowerPoint between 2022 and 2025, with no AI involved. They are rebuilt here as browser demos.
 - The three decision frameworks (position priority score, problem register, nine-box extension) are his own designs from the same period, turned into working tools here.
-- The finance systems, the recruitment dashboard and the task board were designed by him and built with AI coding assistance. Every method, rule and check in them is his.
+- The finance systems, the recruitment dashboard and the task board are his ideas and methods. An AI coding assistant helped execute them, and he refined each one against the big picture and his own checks.
 
 ## Systems
 
@@ -31,9 +31,9 @@ CV (PDF): https://athar-karim.github.io/Athar-Karim-CV.pdf
 - [Managed-services revenue check](https://athar-karim.github.io/managed-services-revenue-check/): a monthly service-line report (demo, synthetic data) that derives a status for every client × service from billing rules (subscribed, new, bundled, no usage, stopped, not availed) and sets billed against should-have-been-billed. Every unbilled item gets one reason code from settings lists, and the unknown ones are flagged as findings; self-checks tie the line to the billing master and a code-level check row. The method is his own design.
 - [Forecast accuracy scorecard](https://athar-karim.github.io/forecast-accuracy-scorecard/): scores each account owner monthly and year to date (demo, synthetic data) on absolute, non-offsetting forecast error (accuracy = 1 − sum of |actual − forecast| ÷ forecast), with under- and over-estimation, rank, trend, target flags and bias labels. It cleans one-offs from actuals, scores each client with its owner of that month, and compares the finance team's forecast and the plan with the owners'. The method is his own design.
 - [Invoice variance commentary](https://athar-karim.github.io/invoice-variance-commentary/): a demo on synthetic data that compares two months of invoices line by line for every client, marks every change, and drafts a comment per client in a fixed house style with a size rule and a regeneration flag.
-- [Data Dummifier](https://github.com/athar-karim/data-dummifier) (open-source tool): an offline Windows tool that makes protected copies of Word, Excel, PDF and image files before they go to an AI assistant, then maps the answer back to the real names. One decision per kind of data, an encrypted local vault, nothing leaves the PC. It removes the main blocker to using AI on confidential business files.
+- [Data Dummifier](https://github.com/athar-karim/data-dummifier) (open-source tool): an offline Windows tool that makes protected copies of Word, Excel, PDF and image files before they go to an AI assistant, then maps the answer back to the real names. One decision per kind of data, an encrypted local vault, nothing leaves the PC.
 - [Revenue Ops Manager](https://athar-karim.github.io/revenue-ops-case-study/) (case study): a secure, zero-install desktop application that runs a revenue team's monthly work on locked-down PCs. Encrypted database with a custom storage layer, per-user sign-in, offline-first sync, and reports run as audited sequences of checked steps.
-- [AI-assisted task board](https://athar-karim.github.io/task-board/): a work board that proposes tasks from mail, calendar and chats with the evidence for each, verifies when work was really finished, and raises the questions still open.
+- [Month-end task board](https://athar-karim.github.io/task-board/): a work board that proposes tasks from mail, calendar and chats with the evidence for each, verifies when work was really finished, and raises the questions still open.
 - [Recruitment dashboard](https://athar-karim.github.io/recruitment-dashboard/): the whole hiring year on one page. Fill rate, a funnel from applicants to hires with a deep dive behind every step, recruiter effectiveness, and the roles and candidates that need a decision.
 - [Compensation review model](https://athar-karim.github.io/compensation-review/): the annual pay review end to end. Rating calibration, merit and pay-position factors, internal parity, market position, a budget roll-up by department, and a long-term incentive plan. Every individual increase is explained step by step.
 - [Benefits design toolkit](https://athar-karim.github.io/benefits-toolkit/): four benefit designs costed for both sides of the table (a housing-loan plan, a car programme, an exchange-rate-linked allowance, a total rewards valuation), with employee saving set against company cash and profit-and-loss cost, and tax, eligibility and early-exit rules built in.
@@ -45,7 +45,7 @@ CV (PDF): https://athar-karim.github.io/Athar-Karim-CV.pdf
 
 ## Profile
 
-- **Range:** financial planning and analysis, revenue forecasting, revenue operations, compensation and benefits design, recruitment and workforce analytics, data privacy for AI workflows.
+- **Range:** financial planning and analysis, revenue forecasting, revenue operations, compensation and benefits design, recruitment and workforce analytics, data privacy.
 - **Build skills:** Python, JavaScript, C#, PowerShell, SQL and SQLite, Excel modelling, time-series forecasting methods, applied encryption (authenticated encryption, key derivation, OS key protection), browser applications, AI-assisted development.
 - **Working style:** frames the problem, designs the method, builds the tool, and builds the checks that prove the tool is right. Works alone from question to finished system.
 

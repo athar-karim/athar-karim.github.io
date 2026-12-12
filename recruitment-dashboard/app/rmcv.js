@@ -123,7 +123,7 @@
     if (ix.status === 'locked') { e.replaceChildren(); return; }
     if (ix.status !== 'ok' || !m) { e.replaceChildren(); return; }
     const x = ix.byId.get(id);
-    if (!x) { e.replaceChildren(el('div', 'rm-cvpick', 'Pick a candidate in the list to see the whole profile: every tracker column, the hire chance, and Claude\'s judgement.')); return; }
+    if (!x) { e.replaceChildren(el('div', 'rm-cvpick', 'Pick a candidate in the list to see the whole profile: every tracker column, the hire chance, and the AI assessment.')); return; }
     const fr = fullRow(x);
     const card = el('article', 'rm-card rm-cvcard');
     const head = el('div', 'rm-cvhead');
@@ -188,7 +188,7 @@
   }
   function aiCard(x, m, fr) {
     const c = el('div', 'rm-kpi rm-cvscore rm-cvai');
-    c.append(el('span', 'rm-kl', 'Claude\'s judgement'));
+    c.append(el('span', 'rm-kl', 'AI assessment'));
     const got = CV.ai.get(x.i);
     if (got && got.score != null) {
       c.append(el('span', 'rm-kv', got.score + '%'));
@@ -196,10 +196,10 @@
       const b = el('button', 'rm-link', 'Ask again'); b.type = 'button'; b.dataset.cvai = x.i; c.append(b);
       return c;
     }
-    if (!CV.sample) { c.append(el('span', 'rm-ks', 'Claude isn\'t available on this page for you.')); return c; }
-    if (CV.aiBusy.has(x.i)) { c.append(el('span', 'rm-ks', 'Claude is reading the tracker row…')); return c; }
+    if (!CV.sample) { c.append(el('span', 'rm-ks', 'The AI assistant isn\'t available on this page for you.')); return c; }
+    if (CV.aiBusy.has(x.i)) { c.append(el('span', 'rm-ks', 'Reading the tracker row…')); return c; }
     if (got && got.err) c.append(el('span', 'rm-ks rm-cvwarn', got.err));
-    const b = el('button', 'rm-lkgo', 'Ask Claude'); b.type = 'button'; b.dataset.cvai = x.i; b.disabled = fr.status !== 'ok';
+    const b = el('button', 'rm-lkgo', 'Get AI assessment'); b.type = 'button'; b.dataset.cvai = x.i; b.disabled = fr.status !== 'ok';
     c.append(el('span', 'rm-ks', 'Reads the remarks, scores, experience, pay and timing in this row and says how likely a hire looks.'), b);
     return c;
   }
@@ -231,10 +231,10 @@
     try {
       const r = await CV.sample.json(prompt, { modelTier: 'default' });
       const s = Math.round(Number(r && r.score));
-      CV.ai.set(id, Number.isFinite(s) ? { score: Math.max(0, Math.min(100, s)), reason: String((r && r.reason) || '').slice(0, 300) } : { err: 'Claude\'s answer could not be read. Try again.' });
+      CV.ai.set(id, Number.isFinite(s) ? { score: Math.max(0, Math.min(100, s)), reason: String((r && r.reason) || '').slice(0, 300) } : { err: 'The AI answer could not be read. Try again.' });
     } catch (e) {
       const c = e && e.code;
-      CV.ai.set(id, { err: c === 'not_granted' ? 'Claude isn\'t allowed on this page for you.' : c === 'rate_limited' ? 'Claude is busy. Try again in a minute.' : 'Claude couldn\'t answer just now. Try again.' });
+      CV.ai.set(id, { err: c === 'not_granted' ? 'The AI assistant isn\'t allowed on this page for you.' : c === 'rate_limited' ? 'The AI assistant is busy. Try again in a minute.' : 'The AI assistant couldn\'t answer just now. Try again.' });
       if (c === 'not_granted') CV.sample = null;
     } finally { CV.aiBusy.delete(id); dash.draw('cvprof'); }
   }

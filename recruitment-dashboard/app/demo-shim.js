@@ -199,7 +199,7 @@
       return Promise.resolve({ ok: true });
     },
   };
-  const MARK = 'Demo · in the real dashboard Claude reads the figures on the page you have open and answers your question in a few lines, quoting the numbers it used. This answer is canned.';
+  const MARK = 'Demo · in the real dashboard an AI assistant reads the figures on the page you have open and answers your question in a few lines, quoting the numbers it used. This answer is canned.';
   const CANNED = {
     'Overview': 'Start with the positions under **Needs a decision**: they are the ones where an offer is waiting for a reply or a seat has had no candidate activity for weeks. Then look at the dial: seats filled against seats approved shows whether hiring is keeping pace.',
     Demand: 'The positions open longest are listed under **Open positions**, oldest first. The fill-rate tab shows how long seats take to fill by department.',
@@ -230,7 +230,7 @@
     let j = {}; try { j = JSON.parse(prompt); } catch (e) { j = {}; }
     const base = j.o === 'h' ? 95 : j.o === 'l' ? 3 : Math.max(1, Math.min(99, Math.round(Number(j.pr) || 0)));
     await new Promise((r) => setTimeout(r, 600));
-    return { score: base, reason: 'Demo · in the real dashboard Claude reads this candidate’s tracker row and gives its own judgement. This answer is canned: it repeats the historical hire chance.' };
+    return { score: base, reason: 'Demo · in the real dashboard an AI assistant reads this candidate’s tracker row and gives its own judgement. This answer is canned: it repeats the historical hire chance.' };
   };
   const CAPS = { db, user, downloads, sample };
   window.claude = { use: (name) => Promise.resolve(CAPS[name] || null) };
