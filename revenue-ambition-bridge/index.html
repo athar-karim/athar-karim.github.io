@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revenue ambition bridge · FP&amp;A demo by Athar Karim</title>
+<meta name="description" content="Demo of a revenue planning model that puts leadership's top-down target against the teams' bottom-up plan: the stretch by stream with an owner, the run rate the year really starts from, new-sales scenarios and a five-year path built from deal cohorts. All data is synthetic.">
+<link rel="canonical" href="https://athar-karim.github.io/revenue-ambition-bridge/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athar Karim">
+<meta property="og:title" content="Revenue ambition bridge · FP&amp;A demo by Athar Karim">
+<meta property="og:description" content="Demo of a revenue planning model that puts leadership's top-down target against the teams' bottom-up plan: the stretch by stream with an owner, the run rate the year really starts from, new-sales scenarios and a five-year path built from deal cohorts. All data is synthetic.">
+<meta property="og:url" content="https://athar-karim.github.io/revenue-ambition-bridge/">
+<meta property="og:image" content="https://athar-karim.github.io/img/revenue-ambition-bridge.png">
+<meta property="og:image:alt" content="First screen of the Revenue ambition bridge demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Revenue ambition bridge · FP&amp;A demo by Athar Karim">
+<meta name="twitter:description" content="Demo of a revenue planning model that puts leadership's top-down target against the teams' bottom-up plan: the stretch by stream with an owner, the run rate the year really starts from, new-sales scenarios and a five-year path built from deal cohorts. All data is synthetic.">
+<meta name="twitter:image" content="https://athar-karim.github.io/img/revenue-ambition-bridge.png">
+<meta name="author" content="Athar Karim">
+<link rel="icon" type="image/png" href="../img/avatar.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Revenue ambition bridge","headline":"Revenue ambition bridge","description":"Demo of a revenue planning model that puts leadership's top-down target against the teams' bottom-up plan: the stretch by stream with an owner, the run rate the year really starts from, new-sales scenarios and a five-year path built from deal cohorts. All data is synthetic.","url":"https://athar-karim.github.io/revenue-ambition-bridge/","image":"https://athar-karim.github.io/img/revenue-ambition-bridge.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: a headline band (FY26 actual, bottom-up plan, top-down target, stretch, starting run rate), a sticky bar of
+   planning assumptions, then seven views. The first view is the bridge itself: FY26 actual -> bottom-up plan -> target,
+   with the stretch split by stream and an owner for each. */
+:root{--page:#f4f5f9;--surf:#ffffff;--surf2:#f9fafc;--ink:#131722;--ink2:#4b5266;--ink3:#868da0;--rule:#e6e8ef;--rule2:#eef0f5;--act:#1e222b;--actbg:#eceef3;--fc:#b7791f;--fcbg:#fbf0d9;--up:#0e8a6c;--upbg:#e1f4ee;--down:#d1344b;--downbg:#fbe5e9;
+ --s1:#0e9f8a;--s2:#0284c7;--s3:#8b5cf6;--st:#e08a1e;--base:#4b5266;--shade:#eef0f5;--shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--act:#eef0f6;--actbg:#262a38;--fc:#f0c15a;--fcbg:#3a2e10;--up:#4fd6a8;--upbg:#0f3328;--down:#ff7a8c;--downbg:#4a1622;--s1:#4fd6c0;--s2:#5cc0f5;--s3:#b49cff;--st:#f0a54a;--base:#a9afc2;--shade:#1f2330;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:13.5px;line-height:1.5;margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 90px;display:flex;flex-direction:column;gap:12px;max-width:1360px;margin:0 auto}
+h1{font-size:30px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{margin:0 0 8px;font-size:11.5px;font-weight:600;color:var(--ink3);text-transform:none}
+h3{margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--ink3);font-size:12px;margin:2px 0 0}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .dn{color:var(--down)} .muted{color:var(--ink3)} .warn{color:var(--fc)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.test{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:0;color:var(--act);background:var(--actbg);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+/* headline */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;min-width:0}
+.kpi span{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.kpi b{font:800 28px/1.15 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.025em;margin:2px 0}
+.kpi i{font-style:normal;font-size:12px;color:var(--ink2)}
+.kpi.hot{box-shadow:0 0 0 1.5px var(--st),var(--shadow)}
+.kpi.hot b{color:var(--st)}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;position:sticky;top:0;z-index:20;background:var(--page);padding:8px 0;border-bottom:1px solid var(--rule)}
+.grp{display:flex;gap:6px;align-items:center}
+.lbl{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--surf)}
+.seg button{border:0;background:none;padding:5px 10px;font-size:12.5px;cursor:pointer;color:var(--ink2);border-left:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--actbg);color:var(--act);font-weight:700}
+/* views */
+#vbar{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--rule)}
+#vbar button{border:0;background:none;padding:8px 12px;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+#vbar button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--act)}
+#vmain{display:flex;flex-direction:column;gap:12px;min-height:420px}
+.box{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px}
+.lead{color:var(--ink2);font-size:13px;margin:0 0 10px;max-width:90ch}
+/* tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 8px;text-align:right;border-top:1px solid var(--rule2);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-size:11.5px;font-weight:600;color:var(--ink3);border-top:0}
+th:first-child,td:first-child{text-align:left}
+tr.tot td{font-weight:800;border-top:1.5px solid var(--rule)}
+tr.corr td{color:var(--down)}
+tr.ref td{color:var(--ink3);font-style:italic}
+td.stc{color:var(--st);font-weight:700}
+td select{font:inherit;font-size:12px;border:1px solid var(--rule);border-radius:8px;background:var(--surf);color:var(--ink);padding:2px 6px}
+td select.none{border-color:var(--fc);color:var(--fc);font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:baseline}
+/* charts */
+svg.ch{display:block;width:100%;height:auto;overflow:visible}
+.c-t{font:10.5px var(--sans);font-variant-numeric:tabular-nums;fill:var(--ink3)}
+.c-v{font:700 11.5px var(--sans);font-variant-numeric:tabular-nums;fill:var(--ink)}
+.c-l{font:600 11.5px var(--sans);fill:var(--ink2)}
+.c-grid{stroke:var(--rule2)} .c-ax{stroke:var(--rule)}
+.c-link{stroke:var(--ink3);stroke-dasharray:3 3}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:6px}
+/* scenarios */
+.scns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.scn{background:var(--surf);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;cursor:pointer;border:0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.scn[aria-pressed="true"]{box-shadow:0 0 0 2px var(--act),var(--shadow)}
+.scn .g{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12.5px;color:var(--ink2)}
+.scn .g b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;width:max-content}
+.tag.ok{color:var(--up);background:var(--upbg)} .tag.no{color:var(--down);background:var(--downbg)} .tag.mid{color:var(--fc);background:var(--fcbg)}
+/* checks */
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border-radius:12px;background:var(--surf2)}
+.checks li b{display:block}
+.checks .ic{font-weight:800;text-align:center}
+.checks .pass .ic{color:var(--up)} .checks .fail .ic{color:var(--fc)}
+.steps{margin:0;padding-left:1.3em;color:var(--ink2)} .steps li{margin:4px 0} .steps b{color:var(--ink)}
+.btn{border:1px solid var(--rule);background:var(--surf);border-radius:10px;padding:6px 11px;font-size:12.5px;cursor:pointer}
+#tip{position:fixed;z-index:120;pointer-events:none;background:var(--surf);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);padding:8px 11px;font-size:12px;max-width:320px}
+#tip b{font-variant-numeric:tabular-nums}
+@media (max-width:640px){h1{font-size:24px}.kpi b{font-size:23px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Revenue Ambition &middot; Top-Down Against Bottom-Up <span class="test">Demo · synthetic data</span></h1>
+    <p class="sub" id="asof"></p>
+  </header>
+  <section class="kpis" id="kpis" aria-label="Headline"></section>
+  <div class="ctl" id="ctl" aria-label="Planning assumptions"></div>
+  <nav id="vbar" role="tablist" aria-label="Views"></nav>
+  <main id="vmain"></main>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+(() => {
+"use strict";
+// ------------------------------------------------------------------ synthetic data (seeded: same numbers on every load)
+let seed = 20261213;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+const between = (a, b) => a + (b - a) * rnd();
+const MONTHS = 36;                       // Jan-25 .. Dec-27
+const LAST_ACTUAL = 22;                  // Nov-26 is the last closed month; Dec-26 is the latest estimate
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const mLabel = (m) => MON[m % 12] + "-" + (25 + Math.floor(m / 12));
+const YEARS = { FY25: [0, 11], FY26: [12, 23], FY27: [24, 35] };
+
+const STREAMS = [
+  { id: "ex", name: "Existing clients", color: "var(--s1)", owner: "Account owners", note: "clients billing before the plan year" },
+  { id: "ns", name: "New sales", color: "var(--s2)", owner: "Sales lead", note: "clients whose first revenue falls in the year" },
+  { id: "pj", name: "Projects & one-time", color: "var(--s3)", owner: "Unassigned", note: "implementation fees and one-time orders" },
+];
+const COHORTS = [
+  { id: "top", name: "Top clients" }, { id: "mature", name: "Mature" }, { id: "ramp", name: "Ramping" }, { id: "closed", name: "Closed" },
+  { id: "first", name: "First revenue this year" }, { id: "newly", name: "Newly signed" }, { id: "notyet", name: "Not yet signed" },
+  { id: "onetime", name: "One-time orders" },
+];
+const NAMES = ["Harbor Freight Co","Alder Health","Northgate Retail","Cobalt Insurance","Meridian Foods","Silverline Bank","Juniper Schools","Kestrel Logistics",
+  "Brightwater Utilities","Oakfield Clinics","Pinecrest Hotels","Quarry Media","Redwood Legal","Summit Pharma","Tidewater Ports","Union Textiles",
+  "Vantage Telecom","Westbrook Council","Yarrow Energy","Zenith Motors","Amberly Estates","Birchway Travel","Cedar Analytics","Dovetail Studios",
+  "Elmstead Care","Fernhill Mills","Granite Labs","Hollis Brewing","Ironbark Mining","Jasper Airlines","Kingsley Water","Larch Group",
+  "Maple & Co","Northwind Foods","Orchard Dental","Prism Retail","Quill Publishing","Rowan Freight"];
+// cohort, how many, first revenue month, monthly recurring revenue at start, monthly growth, months to ramp to full
+const SPEC = [
+  ["top", 6, () => -24, () => between(62e3, 108e3), 0.0035, 0],          // billing since before the data starts
+  ["mature", 12, () => -24, () => between(13e3, 34e3), 0.0022, 0],
+  ["ramp", 6, () => Math.floor(rnd() * 7), () => between(18e3, 30e3), 0.002, 12],
+  ["closed", 3, () => -24, () => between(9e3, 19e3), 0, 0],
+  ["first", 4, () => 12 + Math.floor(rnd() * 4), () => between(14e3, 22e3), 0.002, 6],
+  ["newly", 4, () => 24 + Math.floor(rnd() * 3), () => between(12e3, 20e3), 0.002, 6],
+];
+const clients = [];
+let ni = 0;
+for (const [cohort, n, start, full, g, ramp] of SPEC) for (let k = 0; k < n; k++) {
+  const c = { name: NAMES[ni++], cohort, start: start(), full: full(), g, ramp, mrr: new Array(MONTHS).fill(0),
+              renewal: rnd() < 0.35 && cohort !== "closed" && cohort !== "newly", devices: 0 };
+  c.end = cohort === "closed" ? 16 + Math.floor(rnd() * 6) : MONTHS;                // closed clients stop during FY26
+  for (let m = Math.max(0, c.start); m < Math.min(MONTHS, c.end); m++) {
+    const age = m - c.start, r = ramp ? Math.min(1, (age + 1) / ramp) : 1;
+    const noise = m <= LAST_ACTUAL ? between(0.97, 1.03) : 1;                        // actuals wobble, the plan is smooth
+    c.mrr[m] = c.full * r * Math.pow(1 + g, age) * noise;
+  }
+  c.devices = Math.round(c.full / between(95, 125));
+  clients.push(c);
+}
+// one-time orders by month (actual, then the delivery team's plan)
+const onetime = Array.from({ length: MONTHS }, (_, m) => m <= LAST_ACTUAL ? between(70e3, 190e3) : 100e3 + 25e3 * Math.sin(m));
+const MARKET_GROWTH = 0.07;              // comparable companies, from public reports
+const HEADCOUNT = { FY25: 64, FY26: 71, FY27: 76 };
+const HIST_DEALS_PER_PERSON = { FY25: 3.4, FY26: 3.8 };
+const MAX_DEALS_PER_PERSON = 4.2;        // best year achieved before
+const MONTHS_LIVE_Y1 = 5.5;              // deals land evenly across the year and bill from the month after signing
+// deal size tiers: monthly recurring revenue and one-time implementation fee per deal
+const TIERS = [{ id: "s", name: "Small", mrr: 3.2e3, fee: 9e3 }, { id: "m", name: "Mid-size", mrr: 9.5e3, fee: 22e3 }, { id: "l", name: "Large", mrr: 26e3, fee: 48e3 }];
+const SCENARIOS = [
+  { id: "A", name: "All small deals", deals: { s: 16, m: 0, l: 0 }, people: 4 },
+  { id: "B", name: "Mixed sizes", deals: { s: 8, m: 4, l: 1 }, people: 4 },
+  { id: "C", name: "Mixed + 2 sales hires", deals: { s: 11, m: 6, l: 3 }, people: 6 },
+];
+const SALES_PLAN = "B";                  // the sales team's bottom-up plan uses this mix
+const RAMP = [0.09, 0.20, 0.20, 0.20, 0.20, 0.11];    // share of a cohort's contract value landing in life year 1..6
+const CLIENT_LIFE_YEARS = 5;
+const EX_PATH_GROWTH = 0.06;             // existing-client growth in the long-range path, tapering each year
+const DRAFT = { gEx: 0.13, gNs: 1.3, gPj: 0.05, churn: 0.05, price: -0.02, scn: "B", taper: 0.01 };
+
+// ------------------------------------------------------------------ state
+const S = { ...DRAFT, owners: Object.fromEntries(STREAMS.map((s) => [s.id, s.owner])), view: "bridge" };
+const changes = [];
+
+// ------------------------------------------------------------------ the model
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+const yr = (arr, Y) => { const [a, b] = YEARS[Y]; let t = 0; for (let m = a; m <= b; m++) t += arr[m] || 0; return t; };
+function scenarioNumbers(sc) {
+  const deals = sum(TIERS.map((t) => sc.deals[t.id]));
+  const mrr = sum(TIERS.map((t) => sc.deals[t.id] * t.mrr));
+  const recurring = mrr * MONTHS_LIVE_Y1, fees = sum(TIERS.map((t) => sc.deals[t.id] * t.fee));
+  return { n: deals, mrr, recurring, fees, total: recurring + fees, carried: mrr * 12, perPerson: deals / sc.people, avgMrr: deals ? mrr / deals : 0 };
+}
+function model() {
+  const R = {};
+  // stream revenue by year: a client counts as "new sales" in the year of its first revenue, "existing" after that
+  const byStream = (Y) => {
+    const first = YEARS[Y][0];
+    const ex = sum(clients.filter((c) => c.start < first).map((c) => yr(c.mrr, Y)));
+    const ns = sum(clients.filter((c) => c.start >= first && c.start <= YEARS[Y][1]).map((c) => yr(c.mrr, Y)));
+    return { ex, ns, pj: yr(onetime, Y) };
+  };
+  R.FY25 = byStream("FY25");
+  // FY26: 11 closed months + the December estimate; marked as annualised wherever it shows
+  R.FY26 = byStream("FY26");
+  const plan = scenarioNumbers(SCENARIOS.find((s) => s.id === SALES_PLAN));
+  const bu = byStream("FY27");                                 // existing + newly signed from the client plan
+  R.notYetPlan = plan.recurring;
+  R.BU = { ex: bu.ex, ns: bu.ns + plan.recurring, pj: bu.pj + plan.fees };
+  R.growth = { ex: S.gEx, ns: S.gNs, pj: S.gPj };
+  R.TD = Object.fromEntries(STREAMS.map((s) => [s.id, R.FY26[s.id] * (1 + R.growth[s.id])]));
+  R.stretch = Object.fromEntries(STREAMS.map((s) => [s.id, R.TD[s.id] - R.BU[s.id]]));
+  const tot = (o) => o.ex + o.ns + o.pj;
+  R.tot = { FY25: tot(R.FY25), FY26: tot(R.FY26), BU: tot(R.BU), TD: tot(R.TD) };
+  R.tot.stretch = R.tot.TD - R.tot.BU;
+
+  // exit run rates by cohort (monthly revenue at fixed points)
+  R.exits = [{ m: 17, kind: "actual" }, { m: 23, kind: "estimate" }, { m: 29, kind: "plan" }, { m: 35, kind: "plan" }].map((p) => {
+    const row = {};
+    for (const co of COHORTS) row[co.id] = 0;
+    for (const c of clients) {
+      const firstYear = Math.floor(p.m / 12) * 12;
+      const id = c.cohort === "first" && c.start < firstYear ? "ramp" : c.cohort === "newly" && p.m >= 24 && c.start < firstYear ? "ramp" : c.cohort;
+      row[id] += c.mrr[p.m];
+    }
+    // not-yet-signed deals in the plan: deals land evenly, so by month k of FY27, k/12 of them bill
+    if (p.m >= 24) row.notyet = plan.mrr * Math.min(1, (p.m - 23) / 12);
+    row.onetime = onetime[p.m];
+    return { ...p, label: mLabel(p.m), row, total: sum(Object.values(row)) };
+  });
+  // corrections at the starting point: renewals due next year (price effect) and churn
+  const dec = R.exits[1];
+  const recurringDec = dec.total - dec.row.onetime;
+  const renewBase = sum(clients.filter((c) => c.renewal).map((c) => c.mrr[23]));
+  R.corr = { renewal: renewBase * S.price, churn: -(recurringDec - dec.row.first - dec.row.newly) * S.churn, renewBase };
+  R.start = recurringDec + R.corr.renewal + R.corr.churn;      // recurring monthly run rate FY27 really starts from
+  R.planRecurring = R.BU.ex + R.BU.ns;
+  R.startX12 = R.start * 12;
+  R.dependency = R.planRecurring / R.startX12 - 1;              // how much of the plan is not yet in the run rate
+
+  // new-sales scenarios
+  R.need = R.TD.ns - bu.ns;                                     // what not-yet-signed deals must bring in FY27
+  R.scn = SCENARIOS.map((s) => ({ ...s, ...scenarioNumbers(s) }));
+  R.chosen = R.scn.find((s) => s.id === S.scn);
+
+  // long-range path FY27..FY31
+  const ch = R.chosen, years = ["FY27", "FY28", "FY29", "FY30", "FY31"];
+  const people = years.map((_, i) => ch.people + i);                                  // one hire a year
+  const dealsY = people.map((p, i) => Math.round(p * Math.min(MAX_DEALS_PER_PERSON, ch.perPerson + 0.1 * i)));
+  const newlyMrr = sum(clients.filter((c) => c.cohort === "newly").map((c) => c.full));
+  const quota = dealsY.map((d, i) => ch.avgMrr * d * CLIENT_LIFE_YEARS * 12 + (i === 0 ? newlyMrr * CLIENT_LIFE_YEARS * 12 : 0));
+  const exG = years.map((_, i) => Math.max(0.02, EX_PATH_GROWTH - S.taper * i));
+  const path = [];
+  let exRev = R.BU.ex;
+  years.forEach((Y, i) => {
+    if (i > 0) exRev *= 1 + exG[i];
+    let ns = 0;
+    for (let c = 0; c <= i; c++) ns += quota[c] * (RAMP[i - c] || 0);
+    const pj = dealsY[i] * (ch.fees / Math.max(1, ch.n)) + bu.pj * Math.pow(0.9, i);
+    path.push({ Y, ex: exRev, ns, pj, total: exRev + ns + pj, people: people[i], deals: dealsY[i], perPerson: dealsY[i] / people[i], exG: exG[i], quota: quota[i] });
+  });
+  R.goal = R.tot.FY26 * 1.8;                                    // leadership's long-range goal: 1.8x FY26 by FY31
+  const cagr = Math.pow(R.goal / R.tot.TD, 1 / 4) - 1;
+  path.forEach((p, i) => { p.goal = R.tot.TD * Math.pow(1 + cagr, i); });
+  R.path = path;
+  R.cross = path.find((p, i) => i > 0 && p.ns - path[i - 1].ns > p.ex - path[i - 1].ex);
+
+  // KPI strip
+  const billed = (Y) => clients.filter((c) => yr(c.mrr, Y) > 0).length;
+  const devices = (Y) => sum(clients.filter((c) => yr(c.mrr, Y) > 0).map((c) => c.devices));
+  R.kpi = ["FY25", "FY26", "FY27"].map((Y) => {
+    const rev = Y === "FY27" ? R.tot.BU : R.tot[Y];
+    const cl = billed(Y) + (Y === "FY27" ? ch.n : 0), dv = devices(Y) + (Y === "FY27" ? Math.round(ch.mrr / 110) : 0);
+    const hc = HEADCOUNT[Y] + (Y === "FY27" ? ch.people - 4 : 0);
+    return { Y, rev, cl, hc, dv, perClient: rev / cl, perHead: rev / hc, devPerClient: dv / cl, perDevice: rev / dv };
+  });
+
+  // checks before trusting it
+  const clientPlanEx = sum(clients.filter((c) => c.start < 24).map((c) => yr(c.mrr, "FY27")));
+  const exitOk = R.exits.every((e) => Math.abs(sum(Object.values(e.row)) - e.total) < 1);
+  R.checks = [
+    { ok: Math.abs(clientPlanEx - R.BU.ex) < 1, t: "Bottom-up ties to the client plan file", d: `Existing-client stream ${money(R.BU.ex)} = sum of ${clients.filter((c) => c.start < 24).length} client plans ${money(clientPlanEx)}.` },
+    { ok: exitOk, t: "Cohorts are complete and don't overlap", d: "At every exit point the cohorts add up to total monthly revenue; every client sits in exactly one cohort." },
+    { ok: Math.abs(sum(RAMP) - 1) < 1e-9, t: "Ramp-up adds to 100%", d: `Life-year shares ${RAMP.map(pct0).join(" + ")} = ${pct0(sum(RAMP))}.` },
+    { ok: path.every((p) => p.perPerson <= MAX_DEALS_PER_PERSON + 1e-9) && ch.perPerson <= MAX_DEALS_PER_PERSON, t: "Deals per sales person within what has been done before",
+      d: `Best year so far: ${MAX_DEALS_PER_PERSON} per person. This path needs up to ${Math.max(ch.perPerson, ...path.map((p) => p.perPerson)).toFixed(1)}.` },
+    { ok: true, t: "Annualised figures are marked", d: "FY26 uses 11 closed months plus the December estimate; it is marked with * wherever it shows." },
+    { ok: STREAMS.every((s) => R.stretch[s.id] <= 0 || S.owners[s.id] !== "Unassigned"), t: "Every stretch amount has an owner",
+      d: STREAMS.filter((s) => R.stretch[s.id] > 0 && S.owners[s.id] === "Unassigned").map((s) => `${s.name}: ${money(R.stretch[s.id])} has no owner.`).join(" ") || "Each positive stretch is assigned." },
+    { ok: R.dependency <= 0.1, t: "Plan is within reach of the starting run rate",
+      d: `Recurring plan ${money(R.planRecurring)} against starting run rate × 12 = ${money(R.startX12)} (${signPct(R.dependency)}). Above +10% the plan depends on revenue that isn't billing yet.` },
+  ];
+  return R;
+}
+
+// ------------------------------------------------------------------ formatting
+function money(v) {
+  const a = Math.abs(v), s = v < 0 ? "−" : "";
+  return a >= 1e6 ? `${s}$${(a / 1e6).toFixed(2)}m` : a >= 1e4 ? `${s}$${Math.round(a / 1e3)}k` : a >= 1e3 ? `${s}$${(a / 1e3).toFixed(1)}k` : `${s}$${Math.round(a)}`;
+}
+const signMoney = (v) => (v > 0 ? "+" : "") + money(v);
+function pct0(v) { return Math.round(v * 100) + "%"; }
+function signPct(v, d = 1) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(d) + "%"; }
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (s) => document.querySelector(s);
+
+// ------------------------------------------------------------------ controls (each change is logged against the draft)
+const CONTROLS = [
+  { key: "gEx", label: "Target growth · existing", opts: [0.1, 0.13, 0.16], fmt: (v) => "+" + pct0(v) },
+  { key: "gNs", label: "· new sales", opts: [0.9, 1.3, 1.7], fmt: (v) => "+" + pct0(v) },
+  { key: "gPj", label: "· projects", opts: [0, 0.05, 0.1], fmt: (v) => "+" + pct0(v) },
+  { key: "churn", label: "Churn", opts: [0.03, 0.05, 0.08], fmt: pct0 },
+  { key: "price", label: "Renewal price effect", opts: [-0.04, -0.02, 0, 0.02], fmt: (v) => signPct(v, 0) },
+  { key: "scn", label: "New-sales scenario", opts: SCENARIOS.map((s) => s.id), fmt: (v) => v },
+];
+function setVal(key, v, label) {
+  const old = S[key];
+  if (old === v) return;
+  S[key] = v;
+  changes.push({ what: label, from: old, to: v, key });
+  render();
+}
+function renderControls() {
+  $("#ctl").innerHTML = CONTROLS.map((c) => `<div class="grp"><span class="lbl">${c.label}</span><div class="seg">` +
+    c.opts.map((o) => `<button type="button" data-k="${c.key}" data-v="${o}" aria-pressed="${S[c.key] === o}" title="${c.key === "scn" ? esc(SCENARIOS.find((s) => s.id === o).name) : ""}">${c.fmt(o)}</button>`).join("") +
+    `</div></div>`).join("");
+}
+$("#ctl").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-k]");
+  if (!b) return;
+  const c = CONTROLS.find((x) => x.key === b.dataset.k);
+  const v = c.key === "scn" ? b.dataset.v : +b.dataset.v;
+  setVal(c.key, v, c.label.replace(/^· /, "Target growth · "));
+});
+
+// ------------------------------------------------------------------ headline
+function renderKpis(R) {
+  const st = R.tot.stretch;
+  $("#kpis").innerHTML = [
+    ["FY26 actual*", money(R.tot.FY26), `${signPct(R.tot.FY26 / R.tot.FY25 - 1)} on FY25 · market ${signPct(MARKET_GROWTH, 0)}`],
+    ["FY27 bottom-up plan", money(R.tot.BU), `${signPct(R.tot.BU / R.tot.FY26 - 1)} on FY26 · from the teams`],
+    ["FY27 top-down target", money(R.tot.TD), `${signPct(R.tot.TD / R.tot.FY26 - 1)} on FY26 · from leadership`],
+    ["Stretch to find", signMoney(st), `${signPct(st / R.tot.BU)} above the bottom-up plan`, st > 0],
+    ["Starting run rate × 12", money(R.startX12), `recurring plan is ${signPct(R.dependency)} above it`],
+  ].map(([s, b, i, hot]) => `<div class="kpi${hot ? " hot" : ""}"><span>${s}</span><b>${b}</b><i>${i}</i></div>`).join("");
+}
+
+// ------------------------------------------------------------------ views
+const VIEWS = [
+  { id: "bridge", label: "Ambition bridge", render: vBridge },
+  { id: "runrate", label: "Exit run rates", render: vRunRate },
+  { id: "scen", label: "New-sales scenarios", render: vScen },
+  { id: "path", label: "Long-range path", render: vPath },
+  { id: "kpi", label: "KPI strip", render: vKpi },
+  { id: "checks", label: "Checks and changes", render: vChecks },
+  { id: "method", label: "Method", render: vMethod },
+];
+function renderNav() {
+  $("#vbar").innerHTML = VIEWS.map((v) => `<button type="button" role="tab" data-v="${v.id}" aria-selected="${S.view === v.id}">${v.label}</button>`).join("");
+}
+$("#vbar").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-v]");
+  if (b) { S.view = b.dataset.v; render(); }
+});
+
+// 1. the bridge: FY26 actual -> growth in the bottom-up plan by stream -> bottom-up -> stretch by stream -> target
+function vBridge(R) {
+  const steps = [{ label: "FY26 actual*", v: R.tot.FY26, kind: "total" }];
+  for (const s of STREAMS) steps.push({ label: s.name, sub: "bottom-up change", v: R.BU[s.id] - R.FY26[s.id], color: s.color });
+  steps.push({ label: "FY27 bottom-up", v: R.tot.BU, kind: "total" });
+  for (const s of STREAMS) steps.push({ label: s.name, sub: "stretch", v: R.stretch[s.id], color: "var(--st)", stretch: true });
+  steps.push({ label: "FY27 target", v: R.tot.TD, kind: "total", target: true });
+  const W = 1000, H = 330, top = 26, bot = 64, plotH = H - top - bot;
+  const lo = Math.min(R.tot.FY26, R.tot.BU, R.tot.TD) * 0.86, hi = Math.max(R.tot.FY26, R.tot.BU, R.tot.TD) * 1.02;
+  const y = (v) => top + plotH * (1 - (v - lo) / (hi - lo));
+  const bw = W / steps.length, pad = bw * 0.2;
+  let run = 0, g = "";
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, yy = y(v); g += `<line class="c-grid" x1="0" x2="${W}" y1="${yy}" y2="${yy}"/><text class="c-t" x="-8" y="${yy + 4}" text-anchor="end">${money(v)}</text>`; }
+  steps.forEach((s, i) => {
+    const x = i * bw + pad, w = bw - 2 * pad;
+    let a, b, fill;
+    if (s.kind === "total") { a = lo; b = s.v; run = s.v; fill = s.target ? "var(--act)" : "var(--base)"; }
+    else { a = run; b = run + s.v; run = b; fill = s.color; }
+    const y1 = y(Math.max(a, b)), y2 = y(Math.min(a, b));
+    const hgt = Math.max(1.5, y2 - y1);
+    g += `<rect x="${x}" y="${y1}" width="${w}" height="${hgt}" rx="4" fill="${fill}" opacity="${s.kind === "total" ? 0.9 : s.v < 0 ? 0.55 : 1}" data-tip="${esc(s.label + (s.sub ? " · " + s.sub : ""))}|${esc(s.kind === "total" ? money(s.v) : signMoney(s.v))}"/>`;
+    if (i < steps.length - 1) g += `<line class="c-link" x1="${x + w}" x2="${x + bw}" y1="${y(run)}" y2="${y(run)}"/>`;
+    g += `<text class="c-v" x="${x + w / 2}" y="${y1 - 6}" text-anchor="middle">${s.kind === "total" ? money(s.v) : signMoney(s.v)}</text>`;
+    const words = s.label.split(" ");
+    const l1 = words.length > 2 ? words.slice(0, 2).join(" ") : s.label, l2 = words.length > 2 ? words.slice(2).join(" ") : "";
+    g += `<text class="c-l" x="${x + w / 2}" y="${H - bot + 18}" text-anchor="middle">${esc(l1)}</text>`;
+    if (l2) g += `<text class="c-l" x="${x + w / 2}" y="${H - bot + 32}" text-anchor="middle">${esc(l2)}</text>`;
+    if (s.sub) g += `<text class="c-t" x="${x + w / 2}" y="${H - bot + (l2 ? 46 : 32)}" text-anchor="middle">${s.sub}</text>`;
+  });
+  const sep = 4 * bw;
+  g += `<line class="c-ax" x1="${sep}" x2="${sep}" y1="${top - 14}" y2="${H - bot + 50}" stroke-dasharray="2 4"/>`;
+  g += `<text class="c-t" x="${sep - 8}" y="${top - 16}" text-anchor="end">what the teams built</text><text class="c-t" x="${sep + bw + 8}" y="${top - 16}">what leadership asks for</text>`;
+
+  const rows = STREAMS.map((s) => {
+    const own = S.owners[s.id];
+    return `<tr><td><span class="dot" style="background:${s.color}"></span>${s.name}</td><td>${money(R.FY25[s.id])}</td><td>${money(R.FY26[s.id])}</td>` +
+      `<td>${money(R.BU[s.id])}</td><td>${signPct(R.BU[s.id] / R.FY26[s.id] - 1)}</td><td>${signPct(R.growth[s.id], 0)}</td><td>${money(R.TD[s.id])}</td>` +
+      `<td class="stc">${signMoney(R.stretch[s.id])}</td><td><select data-own="${s.id}" class="${own === "Unassigned" && R.stretch[s.id] > 0 ? "none" : ""}" aria-label="Owner of the ${s.name} stretch">` +
+      ["Account owners", "Sales lead", "Delivery lead", "Unassigned"].map((o) => `<option${o === own ? " selected" : ""}>${o}</option>`).join("") + `</select></td></tr>`;
+  }).join("");
+  return `<section class="box"><h3>From last year to the target</h3>
+    <p class="lead">The bottom-up plan is what the teams built, client by client. The target is FY26 × (1 + target growth) for each stream. The orange steps are the <b>stretch</b>: the money the planning meeting still has to find, and who owns it.</p>
+    <svg class="ch" viewBox="-62 0 1072 ${H}" role="img" aria-label="Bridge from FY26 actual to the FY27 target">${g}</svg></section>
+    <section class="box"><h3>Bottom-up against ambition, by stream</h3>
+    <div class="tw"><table><thead><tr><th>Stream</th><th>FY25 actual</th><th>FY26 actual*</th><th>FY27 bottom-up</th><th>growth</th><th>target growth</th><th>FY27 target</th><th>stretch</th><th>owner of the stretch</th></tr></thead>
+    <tbody>${rows}
+    <tr class="tot"><td>Total</td><td>${money(R.tot.FY25)}</td><td>${money(R.tot.FY26)}</td><td>${money(R.tot.BU)}</td><td>${signPct(R.tot.BU / R.tot.FY26 - 1)}</td><td>${signPct(R.tot.TD / R.tot.FY26 - 1)}</td><td>${money(R.tot.TD)}</td><td class="stc">${signMoney(R.tot.stretch)}</td><td></td></tr>
+    <tr class="ref"><td>Market reference: comparable companies</td><td></td><td></td><td></td><td>${signPct(MARKET_GROWTH, 0)}</td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+    <p class="sub">* FY26 = 11 closed months (Jan–Nov) + the December estimate. New sales FY27 bottom-up includes ${money(R.notYetPlan)} from deals not yet signed (sales plan: scenario ${SALES_PLAN}).</p></section>`;
+}
+
+// 4-5. exit run rates by cohort, corrections, change between exit points
+function vRunRate(R) {
+  const E = R.exits, colors = ["#0e9f8a", "#38b2a0", "#7ad3c6", "#9aa3b5", "#0284c7", "#5cc0f5", "#a5d8f5", "#8b5cf6"];
+  const W = 1000, H = 280, top = 14, bot = 40, max = Math.max(...E.map((e) => e.total)) * 1.08, bw = 110, gap = (W - 4 * bw) / 4;
+  let g = "";
+  E.forEach((e, i) => {
+    const x = gap / 2 + i * (bw + gap);
+    let acc = 0;
+    COHORTS.forEach((co, k) => {
+      const v = e.row[co.id];
+      if (v <= 0) return;
+      const h = (H - top - bot) * v / max, yy = H - bot - (H - top - bot) * (acc + v) / max;
+      g += `<rect x="${x}" y="${yy}" width="${bw}" height="${h}" fill="${colors[k]}" data-tip="${esc(e.label + " · " + co.name)}|${money(v)} a month"/>`;
+      acc += v;
+    });
+    g += `<text class="c-v" x="${x + bw / 2}" y="${H - bot - (H - top - bot) * acc / max - 6}" text-anchor="middle">${money(acc)}</text>`;
+    g += `<text class="c-l" x="${x + bw / 2}" y="${H - bot + 16}" text-anchor="middle">${e.label}</text><text class="c-t" x="${x + bw / 2}" y="${H - bot + 30}" text-anchor="middle">${e.kind}</text>`;
+  });
+  const leg = COHORTS.map((c, k) => `<span><span class="dot" style="background:${colors[k]}"></span>${c.name}</span>`).join("");
+  const rows = COHORTS.map((co) => `<tr><td>${co.name}</td>${E.map((e) => `<td>${money(e.row[co.id])}</td>`).join("")}` +
+    `<td>${signMoney(E[3].row[co.id] - E[1].row[co.id])}</td><td>${E[1].row[co.id] > 0 ? signPct(E[3].row[co.id] / E[1].row[co.id] - 1, 0) : E[3].row[co.id] > 0 ? "new" : "–"}</td></tr>`).join("");
+  return `<section class="box"><h3>Monthly revenue at the exit points, by cohort</h3>
+    <p class="lead">Where the run rate really stands, and which cohort is expected to deliver the growth. Growth from <b>not yet signed</b> is the least certain.</p>
+    <svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Stacked monthly revenue by cohort at four exit points">${g}</svg><div class="legend">${leg}</div></section>
+    <div class="two"><section class="box"><h3>By cohort</h3><div class="tw"><table><thead><tr><th>Cohort</th>${E.map((e) => `<th>${e.label}</th>`).join("")}<th>Dec-26 → Dec-27</th><th>%</th></tr></thead>
+    <tbody>${rows}<tr class="tot"><td>Total</td>${E.map((e) => `<td>${money(e.total)}</td>`).join("")}<td>${signMoney(E[3].total - E[1].total)}</td><td>${signPct(E[3].total / E[1].total - 1, 0)}</td></tr></tbody></table></div></section>
+    <section class="box"><h3>The run rate FY27 starts from</h3><div class="tw"><table><tbody>
+    <tr><td>Recurring revenue, Dec-26 estimate</td><td>${money(E[1].total - E[1].row.onetime)}</td></tr>
+    <tr class="corr"><td>Renewals due in FY27 (${money(R.corr.renewBase)} at ${signPct(S.price, 0)} price effect)</td><td>${signMoney(R.corr.renewal)}</td></tr>
+    <tr class="corr"><td>Churn (${pct0(S.churn)} of the established run rate)</td><td>${signMoney(R.corr.churn)}</td></tr>
+    <tr class="tot"><td>Starting run rate, a month</td><td>${money(R.start)}</td></tr>
+    <tr><td>× 12</td><td>${money(R.startX12)}</td></tr>
+    <tr><td>FY27 recurring plan (existing + new sales)</td><td>${money(R.planRecurring)}</td></tr>
+    <tr class="tot"><td>Plan above the starting run rate</td><td class="${R.dependency > 0.1 ? "warn" : ""}">${signPct(R.dependency)}</td></tr></tbody></table></div>
+    <p class="sub">Run rate × 12 ignores seasonality and one-time items; it is a reality check, not a forecast.</p></section></div>`;
+}
+
+// 6. new-sales scenarios
+function vScen(R) {
+  const cards = R.scn.map((s) => {
+    const cover = s.recurring - R.need;
+    const tag = cover >= 0 ? `<span class="tag ok">covers the new-sales target, ${signMoney(cover)}</span>` : `<span class="tag no">short by ${money(-cover)}</span>`;
+    const dpp = s.perPerson > MAX_DEALS_PER_PERSON ? `<span class="tag mid">${s.perPerson.toFixed(1)} deals a person: above the best year (${MAX_DEALS_PER_PERSON})</span>` : "";
+    return `<button type="button" class="scn" data-scn="${s.id}" aria-pressed="${S.scn === s.id}"><h3>${s.id} · ${s.name}${s.id === SALES_PLAN ? ' <span class="muted" style="font-weight:600;font-size:12px">sales plan</span>' : ""}</h3>
+      <div class="g">${TIERS.map((t) => `<span>${t.name} deals</span><b>${s.deals[t.id]}</b>`).join("")}
+      <span>Sales people</span><b>${s.people}</b><span>Deals per person</span><b>${s.perPerson.toFixed(1)}</b>
+      <span>First-year recurring</span><b>${money(s.recurring)}</b><span>One-time revenue</span><b>${money(s.fees)}</b>
+      <span>Total in FY27</span><b>${money(s.total)}</b><span>Recurring base into FY28</span><b>${money(s.carried)}</b></div>${tag}${dpp}</button>`;
+  }).join("");
+  return `<section class="box"><h3>Which deal mix covers the new-sales target?</h3>
+    <p class="lead">New-sales target ${money(R.TD.ns)} less ${money(R.TD.ns - R.need)} from clients already signed leaves <b>${money(R.need)}</b> to come from deals not yet signed. Only first-year <b>recurring</b> revenue counts here; the one-time fees land in the projects stream. Deals land evenly across the year, so each bills ${MONTHS_LIVE_Y1} months on average in FY27. Pick a scenario to carry it into the long-range path.</p></section>
+    <div class="scns">${cards}</div>
+    <section class="box"><h3>Deal size tiers</h3><div class="tw"><table><thead><tr><th>Tier</th><th>monthly recurring</th><th>one-time fee</th></tr></thead><tbody>
+    ${TIERS.map((t) => `<tr><td>${t.name}</td><td>${money(t.mrr)}</td><td>${money(t.fee)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="sub">Deals per sales person achieved: FY25 ${HIST_DEALS_PER_PERSON.FY25}, FY26 ${HIST_DEALS_PER_PERSON.FY26}.</p></section>`;
+}
+
+// 7. long-range path from deal cohorts
+function vPath(R) {
+  const P = R.path, W = 1000, H = 300, top = 16, bot = 36, left = 10;
+  const max = Math.max(...P.map((p) => Math.max(p.total, p.goal))) * 1.08, bw = 120, gap = (W - left - 5 * bw) / 5;
+  const yv = (v) => H - bot - (H - top - bot) * v / max;
+  let g = "", gl = "";
+  P.forEach((p, i) => {
+    const x = left + gap / 2 + i * (bw + gap);
+    let acc = 0;
+    for (const s of STREAMS) {
+      const v = p[s.id];
+      g += `<rect x="${x}" y="${yv(acc + v)}" width="${bw}" height="${yv(acc) - yv(acc + v)}" fill="${s.color}" data-tip="${p.Y} · ${esc(s.name)}|${money(v)}"/>`;
+      acc += v;
+    }
+    g += `<text class="c-v" x="${x + bw / 2}" y="${yv(acc) - 6}" text-anchor="middle">${money(acc)}</text><text class="c-l" x="${x + bw / 2}" y="${H - bot + 18}" text-anchor="middle">${p.Y}</text>`;
+    gl += `${i ? "L" : "M"}${x + bw / 2},${yv(p.goal)}`;
+  });
+  g += `<path d="${gl}" fill="none" stroke="var(--st)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  P.forEach((p, i) => { const x = left + gap / 2 + i * (bw + gap) + bw / 2; g += `<circle cx="${x}" cy="${yv(p.goal)}" r="4" fill="var(--st)" data-tip="${p.Y} · goal path|${money(p.goal)}"/>`; });
+  const row = (label, f, cls = "") => `<tr class="${cls}"><td>${label}</td>${P.map((p) => `<td>${f(p)}</td>`).join("")}</tr>`;
+  const last = P[P.length - 1];
+  return `<section class="box"><h3>Five-year path: tapering existing clients plus deal cohorts</h3>
+    <p class="lead">From the FY27 bottom-up plan, existing clients grow ${pct0(EX_PATH_GROWTH)} a year, tapering ${pct0(S.taper)} a year. New sales are built from yearly deal cohorts: quota sold = average monthly revenue per deal × deals × ${CLIENT_LIFE_YEARS * 12} months of client life, landing over the cohort's life by the ramp-up pattern. The dashed line is leadership's goal of ${money(R.goal)} by FY31.
+    ${R.cross ? `New-sales cohorts add more revenue than existing clients from <b>${R.cross.Y}</b>.` : "New-sales cohorts don't overtake existing-client growth within five years."}
+    FY31 lands at ${money(last.total)}, <b class="${last.total < last.goal ? "dn" : "up"}">${signMoney(last.total - last.goal)}</b> against the goal.</p>
+    <svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue by stream FY27 to FY31 against the goal">${g}</svg>
+    <div class="legend">${STREAMS.map((s) => `<span><span class="dot" style="background:${s.color}"></span>${s.name}</span>`).join("")}<span><span class="dot" style="background:var(--st)"></span>Goal path</span></div></section>
+    <section class="box"><h3>Assumptions row and results</h3><div class="tw"><table><thead><tr><th></th>${P.map((p) => `<th>${p.Y}</th>`).join("")}</tr></thead><tbody>
+    ${row("Existing-client growth", (p, ) => signPct(p.exG, 0))}
+    ${row("Sales people", (p) => p.people)}
+    ${row("Deals", (p) => p.deals)}
+    ${row("Deals per person", (p) => `<span class="${p.perPerson > MAX_DEALS_PER_PERSON ? "warn" : ""}">${p.perPerson.toFixed(1)}</span>`)}
+    ${row("Quota sold (contract value)", (p) => money(p.quota))}
+    ${row("Existing clients", (p) => money(p.ex))}${row("New sales (cohorts)", (p) => money(p.ns))}${row("Projects & one-time", (p) => money(p.pj))}
+    ${row("Total", (p) => money(p.total), "tot")}${row("Goal path", (p) => money(p.goal), "ref")}</tbody></table></div>
+    <p class="sub">Ramp-up by life year: ${RAMP.map(pct0).join(", ")}, taken from the pattern of existing deals. Client life: ${CLIENT_LIFE_YEARS} years. One sales hire a year. FY27 here is rebuilt from deal cohorts (${money(P[0].total)}), so it differs from the client-by-client bottom-up plan (${money(R.tot.BU)}).</p></section>`;
+}
+
+// 8. KPI strip
+function vKpi(R) {
+  const K = R.kpi;
+  const row = (label, f) => `<tr><td>${label}</td>${K.map((k) => `<td>${f(k)}</td>`).join("")}</tr>`;
+  return `<section class="box"><h3>Revenue, growth and unit measures</h3>
+    <p class="lead">Falling revenue per device means price pressure even when revenue grows.</p>
+    <div class="tw"><table><thead><tr><th></th><th>FY25</th><th>FY26*</th><th>FY27 plan</th></tr></thead><tbody>
+    ${STREAMS.map((s) => `<tr><td><span class="dot" style="background:${s.color}"></span>${s.name}</td><td>${money(R.FY25[s.id])}</td><td>${money(R.FY26[s.id])}</td><td>${money(R.BU[s.id])}</td></tr>`).join("")}
+    ${row("Total revenue", (k) => `<b>${money(k.rev)}</b>`)}
+    ${row("Growth", (k, i) => k.Y === "FY25" ? "" : signPct(k.rev / K[K.indexOf(k) - 1].rev - 1))}
+    ${row("Clients billed", (k) => k.cl)}${row("Headcount", (k) => k.hc)}${row("Devices managed", (k) => k.dv.toLocaleString("en-US"))}
+    ${row("Revenue per client", (k) => money(k.perClient))}${row("Revenue per head", (k) => money(k.perHead))}
+    ${row("Devices per client", (k) => k.devPerClient.toFixed(0))}${row("Revenue per device", (k) => "$" + Math.round(k.perDevice).toLocaleString("en-US"))}
+    </tbody></table></div><p class="sub">* FY26 annualised: 11 closed months + the December estimate.</p></section>`;
+}
+
+// checks and pre-final against final
+function vChecks(R) {
+  const ok = R.checks.filter((c) => c.ok).length;
+  const fmtV = (key, v) => { const c = CONTROLS.find((x) => x.key === key); return c ? c.fmt(v) : esc(v); };
+  const log = changes.length ? changes.map((c) => `<tr><td>${esc(c.what)}</td><td>${fmtV(c.key, c.from)}</td><td>${fmtV(c.key, c.to)}</td></tr>`).join("")
+    : `<tr><td colspan="3" class="muted">Nothing changed yet: this is still the draft shown first. Change an assumption above or an owner on the bridge.</td></tr>`;
+  return `<div class="two"><section class="box"><h3>Checks before trusting it · ${ok} of ${R.checks.length} pass</h3><ul class="checks">
+    ${R.checks.map((c) => `<li class="${c.ok ? "pass" : "fail"}"><span class="ic">${c.ok ? "✓" : "!"}</span><span><b>${c.t}</b>${esc(c.d)}</span></li>`).join("")}</ul></section>
+    <section class="box"><h3>Pre-final against final</h3><p class="lead">What changed between the draft shown first and this version, in order.</p>
+    <div class="tw"><table><thead><tr><th>Changed</th><th>draft</th><th>now</th></tr></thead><tbody>${log}</tbody></table></div>
+    ${changes.length ? '<button type="button" class="btn" id="reset">Back to the draft</button>' : ""}</section></div>`;
+}
+
+function vMethod() {
+  return `<section class="box"><h3>How the model works</h3><ol class="steps">
+    <li><b>Split revenue into streams</b> with different owners: existing clients, new sales, and projects &amp; one-time orders.</li>
+    <li><b>Bottom-up summary.</b> For each stream: the last two years actual, next year's plan and growth, with a market growth reference above it.</li>
+    <li><b>Ambition summary.</b> Target = last year × (1 + target growth) per stream. <b>Stretch</b> = target − bottom-up, per stream and in total, each with an owner.</li>
+    <li><b>Exit run rates.</b> Monthly revenue at mid-year and year-end, actual and planned, stacked by cohort, then corrected for renewals due (price effect) and churn. The result is the run rate the next year really starts from.</li>
+    <li><b>Change between exit points</b> per cohort shows which cohort is expected to deliver the growth.</li>
+    <li><b>New-sales scenarios.</b> Three mixes of deal sizes: deals by tier, first-year recurring revenue, one-time revenue, and the recurring base carried into the next year.</li>
+    <li><b>Long-range path.</b> Existing clients grow at a tapering rate. New sales come from yearly deal cohorts: quota sold = monthly revenue per deal × deals × client life, landing by a ramp-up pattern.</li>
+    <li><b>KPI strip.</b> Revenue and growth by stream, then revenue per client, per head, per device. Incomplete years are annualised and marked.</li>
+    <li><b>Pre-final against final.</b> Every change after the first draft is listed.</li></ol>
+    <h3 style="margin-top:14px">How to read it</h3><ol class="steps">
+    <li>The <b>stretch</b>, in total and by stream: the number the meeting has to find.</li>
+    <li><b>Starting run rate × 12</b> against the plan: if the plan is far above it, it depends on things that haven't happened yet.</li>
+    <li><b>Cohort changes</b>: growth expected from "not yet signed" is the least certain.</li>
+    <li><b>Scenarios</b>: which deal mix covers the new-sales stretch, and how many people it needs.</li>
+    <li><b>Long-range path</b>: when new-sales cohorts take over from the tapering existing base, and the deals per person it assumes.</li></ol>
+    <p class="sub">The method is Athar Karim's own design, first built in Excel in 2024 for annual revenue planning. All numbers here are synthetic and generated in the page.</p></section>`;
+}
+
+// ------------------------------------------------------------------ render
+function render() {
+  const R = model();
+  $("#asof").textContent = `Plan year FY27 · actuals to Nov-26, December estimated · ${clients.length} clients · all amounts synthetic, in US dollars`;
+  renderKpis(R);
+  renderControls();
+  renderNav();
+  $("#vmain").innerHTML = VIEWS.find((v) => v.id === S.view).render(R);
+}
+$("#vmain").addEventListener("change", (e) => {
+  const s = e.target.closest("select[data-own]");
+  if (!s) return;
+  const st = STREAMS.find((x) => x.id === s.dataset.own);
+  const old = S.owners[st.id];
+  S.owners[st.id] = s.value;
+  changes.push({ what: `Owner of the ${st.name} stretch`, from: old, to: s.value, key: "owner" });
+  render();
+});
+$("#vmain").addEventListener("click", (e) => {
+  const sc = e.target.closest("button[data-scn]");
+  if (sc) return setVal("scn", sc.dataset.scn, "New-sales scenario");
+  if (e.target.id === "reset") {
+    Object.assign(S, DRAFT);
+    STREAMS.forEach((s) => (S.owners[s.id] = s.owner));
+    changes.length = 0;
+    render();
+  }
+});
+// tooltips on chart pieces
+const tip = $("#tip");
+document.addEventListener("mousemove", (e) => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { tip.hidden = true; return; }
+  const [h, v] = t.dataset.tip.split("|");
+  tip.innerHTML = `${esc(h)}<br><b>${esc(v)}</b>`;
+  tip.hidden = false;
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + "px";
+  tip.style.top = (e.clientY + 14) + "px";
+});
+render();
+})();
+</script>
+
+<footer style="padding:0 16px 24px;color:var(--ink3);font-size:12px;max-width:1360px;margin:0 auto">All data on this page is synthetic. The method is Athar Karim's own design, built alone. <a href="../" style="color:var(--act)">Back to the portfolio</a></footer>
+<!--teaser:start--><style>.tz-hide{display:none!important}
+.tz-rel{position:relative!important}
+.tz-lock{isolation:isolate;min-height:380px}
+.tz-lock>:not(.tz-veil):not(.tz-pin){pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important}
+.tz-veil{position:absolute;inset:0;z-index:40;pointer-events:auto;background:rgba(244,245,249,.88)}
+.tz-pin{position:sticky;height:0;z-index:41;top:16px}
+.tz-pin>.tz-card{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(440px,calc(100% - 24px))}
+.tz-above{position:relative;z-index:42}
+.tz-card{box-sizing:border-box;border:0;border-radius:18px;padding:18px 20px 16px;background:#ffffff;color:#131722;
+ box-shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;text-align:left;animation:tz-in .15s ease-out 1}
+.tz-card.tz-dark{background:#1c202b;color:#eef0f6;box-shadow:0 0 0 1px #262a38,0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+@keyframes tz-in{from{opacity:0}to{opacity:1}}
+.tz-card h2{margin:0 0 6px;font-size:17px;line-height:1.2;font-weight:800;letter-spacing:-.025em;color:inherit}
+.tz-card p{margin:0 0 8px;color:#4b5266}
+.tz-card.tz-dark p{color:#a9afc2}
+.tz-card p.tz-credit{font-size:12.5px;margin:10px 0 12px}
+.tz-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.tz-chip{font-size:11.5px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:#eceef3;color:#131722}
+.tz-card.tz-dark .tz-chip{background:#262a38;color:#eef0f6}
+.tz-more{font-size:11.5px;font-weight:600;line-height:1;padding:5px 2px;color:#4b5266}
+.tz-card.tz-dark .tz-more{color:#a9afc2}
+.tz-card button{font:600 13.5px/1.2 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;
+ background:#1e222b;color:#ffffff}
+.tz-card button:hover{background:#363b47}
+.tz-card.tz-dark button{background:#eef0f6;color:#0e1016}
+.tz-card.tz-dark button:hover{background:#ffffff}
+.tz-card button:focus-visible{outline:2px solid #0e9f8a;outline-offset:2px}</style><script>(function(){
+var C={"nav": "#vbar > button", "content": "#vmain"}, CREDIT="This is not the complete version; more of my ideas are still to come. If you use it at your workplace, please credit Athar Karim with a link to github.com/athar-karim.";
+var ACT=C.active||'[aria-current="page"],[aria-selected="true"],.on,.active';
+function all(s){return s?Array.prototype.slice.call(document.querySelectorAll(s)):[];}
+function vis(e){return !!(e&&e.getClientRects().length);}
+function kids(e,c){return Array.prototype.slice.call(e.children).filter(function(k){return k.classList.contains(c);});}
+function label(e){var t='';for(var i=0;i<e.childNodes.length;i++){var n=e.childNodes[i];if(n.nodeType===3)t+=n.textContent;}
+ t=t.replace(/\s+/g,' ').trim();return t||e.textContent.replace(/\s+/g,' ').trim();}
+function names(){if(C.names)return C.names;var shown={},out=[];all(C.nav).slice(1).forEach(function(e){var t=label(e);
+ if(t&&!shown[t]){shown[t]=1;out.push(t);}});return out;}
+function targets(){
+ if(C.pages){var f=document.getElementById(C.first);if(vis(f))return [];
+  return all(C.pages).filter(function(p){return p.id!==C.first&&vis(p);});}
+ var it=all(C.nav);if(!it.length||it[0].matches(ACT))return [];
+ if(!it.some(function(e){return e.matches(ACT);}))return [];
+ return all(C.content);}
+function bg(){var e=document.body;while(e){var m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+ if(m&&(m.length<4||+m[3]>0.5))return [+m[0],+m[1],+m[2]];e=e.parentElement;}
+ return getComputedStyle(document.documentElement).colorScheme==='dark'?[14,16,22]:[244,245,249];}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function card(sn,onBack){var n=sn||names(),k=sn?sn.length:(C.count||n.length),d=el('div','tz-card');d.setAttribute('role','note');
+ d.appendChild(el('h2','','The full version'));
+ d.appendChild(el('p','tz-msg','This demo opens its first screen. The working version has '+k+' more view'+(k===1?'':'s')+':'));
+ var ch=el('div','tz-chips');n.slice(0,5).forEach(function(x){ch.appendChild(el('span','tz-chip',x));});
+ if(k>5)ch.appendChild(el('span','tz-more','and '+(k-5)+' more'));d.appendChild(ch);
+ d.appendChild(el('p','tz-credit',CREDIT));var b=el('button','','Back to the first screen');b.type='button';
+ b.addEventListener('click',onBack);d.appendChild(b);return d;}
+// height of the page's own sticky or fixed header bars, so the card sits just below them
+function offset(skip){var top=0,w=innerWidth,h=innerHeight;
+ var tw=document.createTreeWalker(document.body,1,{acceptNode:function(n){
+  if(n.tagName==='svg'||n.tagName==='TABLE'||n.tagName==='SCRIPT'||skip.indexOf(n)>=0||/\btz-/.test(n.className))return 2;return 1;}});
+ for(var n=tw.nextNode();n;n=tw.nextNode()){var cs=getComputedStyle(n),p=cs.position;if(p!=='sticky'&&p!=='fixed')continue;
+  var r=n.getBoundingClientRect();if(!r.height||r.width<w*0.4||r.height>h*0.6)continue;
+  if(p==='sticky'){var t=parseFloat(cs.top);if(!isNaN(t))top=Math.max(top,t+r.height);}
+  else if(r.top<=8&&cs.bottom==='auto')top=Math.max(top,r.bottom);}
+ return Math.round(top)+16;}
+var cur=[],pend=0,OFF=16,mo=null,statics=[],spin=null;
+function back(){var b=C.back?document.querySelector(C.back):all(C.nav)[0];if(b)b.click();
+ window.scrollTo(0,0);setTimeout(check,0);setTimeout(check,150);}
+function veil(t){if(getComputedStyle(t).position==='static')t.classList.add('tz-rel');t.classList.add('tz-lock');
+ if(!kids(t,'tz-veil').length)t.insertBefore(el('div','tz-veil'),t.firstChild);
+ Array.prototype.forEach.call(t.children,function(k){if(!/\btz-(veil|pin)\b/.test(k.className)&&!k.hasAttribute('inert')){
+  k.setAttribute('inert','');k.setAttribute('data-tz-inert','');}});}
+function lock(t){veil(t);var p=kids(t,'tz-pin')[0];
+ if(!p){p=el('div','tz-pin');p.appendChild(card(null,back));t.insertBefore(p,t.firstChild);}p.style.top=OFF+'px';}
+function release(t){t.classList.remove('tz-lock','tz-rel');kids(t,'tz-veil').concat(kids(t,'tz-pin')).forEach(function(x){x.remove();});
+ Array.prototype.forEach.call(t.querySelectorAll('[data-tz-inert]'),function(k){k.removeAttribute('inert');k.removeAttribute('data-tz-inert');});}
+function paint(){var c=bg(),d=(0.299*c[0]+0.587*c[1]+0.114*c[2])<110,v='rgba('+c.join(',')+',.88)';
+ all('.tz-card').forEach(function(x){x.classList.toggle('tz-dark',d);});all('.tz-veil').forEach(function(x){x.style.background=v;});}
+function check(){pend=0;var t=targets();
+ cur.forEach(function(e){if(t.indexOf(e)<0)release(e);});
+ if(t.some(function(e){return cur.indexOf(e)<0;}))OFF=offset(t);
+ t.forEach(function(e){lock(e);if(cur.indexOf(e)<0&&mo)mo.observe(e,{childList:true});});
+ statics.forEach(veil);
+ all((C.hide||[]).join(',')).forEach(function(e){e.classList.toggle('tz-hide',t.length>0);});
+ cur=t;paint();}
+function soon(){if(!pend){pend=1;setTimeout(check,30);}}
+function setup(){
+ mo=new MutationObserver(function(){soon();});
+ if(C.static){statics=C.static.map(function(s){return document.querySelector(s);}).filter(Boolean);
+  if(statics.length){var first=statics[0],last=statics[statics.length-1];
+   spin=el('div','tz-pin');spin.appendChild(card(C.static_names,function(){window.scrollTo(0,0);}));
+   first.parentNode.insertBefore(spin,first);
+   for(var a=last.nextElementSibling;a;a=a.nextElementSibling)a.classList.add('tz-above');
+   spin.style.top=offset(statics)+'px';statics.forEach(function(s){mo.observe(s,{childList:true});});}}
+ check();
+ document.addEventListener('click',function(){soon();setTimeout(check,200);},true);
+ document.addEventListener('keyup',soon,true);
+ window.addEventListener('hashchange',soon);window.addEventListener('popstate',soon);
+ window.addEventListener('resize',function(){OFF=offset(cur);cur.forEach(lock);if(spin)spin.style.top=offset(statics)+'px';});
+ mo.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme','style']});
+ mo.observe(document.body,{attributes:true,attributeFilter:['class','data-theme','style']});
+ (C.pages?all(C.pages):all(C.nav)).forEach(function(e){
+  mo.observe(e,{attributes:true,attributeFilter:['class','hidden','style','aria-current','aria-selected']});});
+ if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(setup,0);});
+else setTimeout(setup,0);
+})();</script><!--teaser:end-->
+</body></html>
