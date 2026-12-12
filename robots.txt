@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://athar-karim.github.io/sitemap.xml
