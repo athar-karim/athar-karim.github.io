@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Decision split for reports · reporting demo by Athar Karim</title>
-<meta name="description" content="Demo on synthetic data: sort every assumption in a revenue budget into four boxes with a three-question ownership filter, so the analyst finishes the technical work and the manager owns the strategic and political calls.">
+<title>Decision split for reports · reporting dashboard by Athar Karim</title>
+<meta name="description" content="Demo on synthetic data: a year of reports with every assumption sorted into four boxes by a three-question ownership filter. Shows hidden strategic calls and needless escalations, the rework they cause, the manager&#x27;s decision queue, and a live budget with a sensitivity chart.">
 <link rel="canonical" href="https://athar-karim.github.io/decision-split/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athar Karim">
-<meta property="og:title" content="Decision split for reports · reporting demo by Athar Karim">
-<meta property="og:description" content="Demo on synthetic data: sort every assumption in a revenue budget into four boxes with a three-question ownership filter, so the analyst finishes the technical work and the manager owns the strategic and political calls.">
+<meta property="og:title" content="Decision split for reports · reporting dashboard by Athar Karim">
+<meta property="og:description" content="Demo on synthetic data: a year of reports with every assumption sorted into four boxes by a three-question ownership filter. Shows hidden strategic calls and needless escalations, the rework they cause, the manager&#x27;s decision queue, and a live budget with a sensitivity chart.">
 <meta property="og:url" content="https://athar-karim.github.io/decision-split/">
 <meta property="og:image" content="https://athar-karim.github.io/img/decision-split.png">
 <meta property="og:image:alt" content="First screen of the Decision split for reports demo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Decision split for reports · reporting demo by Athar Karim">
-<meta name="twitter:description" content="Demo on synthetic data: sort every assumption in a revenue budget into four boxes with a three-question ownership filter, so the analyst finishes the technical work and the manager owns the strategic and political calls.">
+<meta name="twitter:title" content="Decision split for reports · reporting dashboard by Athar Karim">
+<meta name="twitter:description" content="Demo on synthetic data: a year of reports with every assumption sorted into four boxes by a three-question ownership filter. Shows hidden strategic calls and needless escalations, the rework they cause, the manager&#x27;s decision queue, and a live budget with a sensitivity chart.">
 <meta name="twitter:image" content="https://athar-karim.github.io/img/decision-split.png">
 <meta name="author" content="Athar Karim">
 <link rel="icon" type="image/png" href="../img/avatar.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Decision split for reports", "headline": "Decision split for reports", "description": "Demo on synthetic data: sort every assumption in a revenue budget into four boxes with a three-question ownership filter, so the analyst finishes the technical work and the manager owns the strategic and political calls.", "url": "https://athar-karim.github.io/decision-split/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Athar Karim", "@id": "https://athar-karim.github.io/#athar-karim", "url": "https://athar-karim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Decision split for reports", "headline": "Decision split for reports", "description": "Demo on synthetic data: a year of reports with every assumption sorted into four boxes by a three-question ownership filter. Shows hidden strategic calls and needless escalations, the rework they cause, the manager's decision queue, and a live budget with a sensitivity chart.", "url": "https://athar-karim.github.io/decision-split/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Athar Karim", "@id": "https://athar-karim.github.io/#athar-karim", "url": "https://athar-karim.github.io/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -156,157 +156,430 @@ td.ti small{display:block;color:var(--ink3);font-size:12px}
 td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
 #cap .num{width:64px}
 </style>
+<link rel="stylesheet" href="../kit/kit.css">
 </head><body>
-<header class="wrap hd">
-  <div>
-    <h1>Decision split for reports <span class="badge">Demo · synthetic data</span></h1>
-    <p class="sub">An analyst prepares next year's revenue budget for a manager who must present it upward. Every assumption in the report goes into one of four boxes: technical facts and tactical assumptions the analyst finishes; strategic assumptions and political calls the manager owns. Answer the three ownership questions for any item and watch it move, then see the report the manager receives.</p>
-  </div>
-  <div class="hr">
-    <div class="seg" role="group" aria-label="Colour theme" id="thm"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
-    <a class="back" href="#about" id="abl">About this demo</a>
-    <a class="back" href="../">Back to the portfolio</a>
-  </div>
-</header>
-<nav class="tabs wrap" aria-label="Views">
-  <button type="button" data-tab="sort">Sort the assumptions</button>
-  <button type="button" data-tab="mgr">What the manager receives</button>
-  <button type="button" data-tab="checks">Checks</button>
-  <button type="button" data-tab="about">About</button>
-</nav>
-<main class="wrap">
-  <div class="pane" data-pane="sort">
-    <div class="kpis" id="kpis"></div>
-    <p class="call" id="verdict"></p>
-    <div class="box">
-      <h3>Ownership filter</h3>
-      <p class="note" style="margin:0 0 8px"><b>Q1</b> Does it change direction or policy? · <b>Q2</b> Does it carry risk the manager must defend upward? · <b>Q3</b> Would leadership ask the manager, not the analyst, why it was chosen? Any yes puts a judgment in box 3 (a number) or box 4 (a message or a risk call). Pure mechanics are box 1 whatever the answers.</p>
-      <div class="tw sc" id="items"></div>
-      <div class="ctl" style="margin-top:10px"><button type="button" class="btn" id="reset">Reset everything</button></div>
+<div class="wrap">
+  <header class="kit-top">
+    <div>
+      <h1>Decision split<span class="dot">.</span> <span class="badge">Demo · synthetic data</span></h1>
+      <div class="kit-meta"><span>Data to <b id="asof">–</b></span><button type="button" class="kit-refresh" id="refresh">Refresh data</button><span id="lastref">Last refresh –</span></div>
     </div>
+    <div class="hr">
+      <div class="seg" role="group" aria-label="Colour theme"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
+      <a class="back" href="../">Back to the portfolio</a>
+    </div>
+  </header>
+
+  <div class="kit-bar" aria-label="Filters">
+    <span id="fPeriod"></span>
+    <label class="lbl" for="fType">Report type</label><select id="fType"></select>
+    <label class="lbl" for="fAn">Analyst</label><select id="fAn"></select>
+    <label class="lbl" for="fMg">Manager</label><select id="fMg"></select>
+    <button type="button" class="kit-clear" id="fClear">Clear all filters</button>
+    <button type="button" class="kit-find" id="findBtn" aria-expanded="false" aria-controls="findBox" title="Search (shortcut: press /)">Search</button>
+  </div>
+  <div class="kit-search" id="findBox" hidden>
+    <input type="search" placeholder="Search a report, an assumption, an analyst or a manager" aria-label="Search" autocomplete="off">
+    <div class="seg" role="group" aria-label="Show"><button type="button" data-st="" aria-pressed="true">All</button><button type="button" data-st="report" aria-pressed="false">Reports</button><button type="button" data-st="item" aria-pressed="false">Assumptions</button><button type="button" data-st="person" aria-pressed="false">People</button></div>
+    <div class="kit-sres"></div>
   </div>
 
-  <div class="pane" data-pane="mgr" hidden>
-    <p class="lead">The report as it is handed over: open points first, then the inputs the manager sets with the analyst's suggested values, then the labelled working. Change an input and the budget moves.</p>
-    <div class="cols">
-      <div class="box"><h3>Open points for you to decide (box 4)</h3><div id="open"></div></div>
-      <div class="box"><h3>Your inputs (box 3)</h3><div id="inputs"></div><div class="kpis" id="result" style="margin-top:10px"></div></div>
-    </div>
-    <div class="box"><h3>Assumptions made by the analyst, for your review (box 2)</h3><div class="tw" id="tact"></div><p class="note" id="b1note"></p></div>
-  </div>
+  <nav class="kit-spine" aria-label="Views">
+    <button type="button" data-go="ov">Overview</button>
+    <button type="button" data-go="budget">This budget</button>
+    <button type="button" data-go="queue">Manager queue</button>
+    <button type="button" data-go="place">Misplaced calls</button>
+    <button type="button" data-go="reg">Assumption register</button>
+    <button type="button" data-go="reports">Reports</button>
+  </nav>
+  <div class="kit-util"><button type="button" data-go="people">Analysts and managers</button><button type="button" data-go="defs">Definitions and method</button></div>
+  <button type="button" class="kit-home" data-go="ov" hidden>← Back to the overview</button>
 
-  <div class="pane" data-pane="checks" hidden>
-    <p class="lead">The checks the method asks for before the report goes to the manager, run on the current sorting.</p>
-    <div class="box"><div class="tw" id="chk"></div></div>
-  </div>
-
-  <div class="pane" data-pane="about" hidden>
-    <div class="box about" id="about">
-      <h2>About this demo</h2>
-      <p><b>The problem.</b> An expert asked for a report can finish everything, making every assumption alone, or finish most of it and leave the judgment calls to the manager who must present and defend it. This method says which decisions belong to whom, so the report is complete where expertise decides and open, clearly labelled, where leadership judgment decides.</p>
-      <dl>
-        <dt>Box 1 · Technical facts</dt><dd>Formulas, calculations, data-cleaning rules, reconciliations. The analyst decides, always; not raised.</dd>
-        <dt>Box 2 · Tactical assumptions</dt><dd>An averaging window, a sourced inflation rate, a seasonality pattern. The analyst decides, shows the working and labels it "subject to your review".</dd>
-        <dt>Box 3 · Strategic assumptions</dt><dd>Growth stance, pricing direction, which clients to include. The manager decides; the analyst builds an input cell with a suggested value and its effect.</dd>
-        <dt>Box 4 · Political, risk or narrative</dt><dd>What leadership hears first, how a sensitive result is framed, which risk to escalate. The manager only; listed at the front.</dd>
-        <dt>How to read it</dt><dd>Nothing in boxes 3 and 4 means the report has overstepped or is purely technical. A long box 3 means the brief was unclear: agree the direction before the next draft.</dd>
-        <dt>Origin</dt><dd>Athar Karim's own framework, written in 2025 as a one-page model after choosing to hand over reports "95% done" rather than "perfect". This page was built with an AI coding assistant from his method. All figures are invented.</dd>
-      </dl>
+  <main>
+  <section class="kit-page" id="pg-ov">
+    <div class="kit-ph"><span class="ctx" id="ctx-ov"></span>
+      <details class="kit-q"><summary>Questions</summary><div class="kit-qm">
+        <div><span>For managers</span>
+          <button type="button" data-go="q-over">Is the analyst making calls that are mine?</button>
+          <button type="button" data-go="q-pulled">Am I being pulled into technical work?</button>
+          <button type="button" data-go="q-wait">Which decisions are waiting on me?</button>
+          <button type="button" data-go="q-move">Which of my calls moves the budget most?</button></div>
+        <div><span>For the team</span>
+          <button type="button" data-go="q-rework">Where does the rework come from?</button>
+          <button type="button" data-go="q-fast">Has the split shortened sign-off?</button>
+          <button type="button" data-go="q-done">How much can the analyst finish alone?</button>
+          <button type="button" data-go="q-who">Who places calls best?</button></div>
+      </div></details>
     </div>
-  </div>
-</main>
+    <p class="kit-ans" id="ov-ans"></p>
+    <div class="kpis" id="ov-kpis"></div>
+    <div class="g21">
+      <div class="box"><div class="chead"><h3>Calls placed with the wrong owner, by month</h3><button type="button" class="more" data-go="place">All →</button></div><div id="ov-trend"></div><p class="note">Hidden calls: strategic or political choices the analyst settled without raising. Raised facts: technical items sent to the manager. The split was introduced in June. Click a month for its reports.</p></div>
+      <div class="box"><div class="chead"><h3>Needs a decision</h3><button type="button" class="more" data-go="queue">Queue →</button></div><ul class="kit-dec" id="ov-dec"></ul></div>
+    </div>
+    <div class="g2">
+      <div class="box"><div class="chead"><h3>Who owns the items, by report type</h3><button type="button" class="more" data-go="reports">Reports →</button></div><div id="ov-type"></div><p class="note">Boxes 1–2 the analyst settles; boxes 3–4 the manager decides.</p></div>
+      <div class="box"><div class="chead"><h3>Days from hand-in to sign-off</h3><button type="button" class="more" data-go="q-fast">Has it helped? →</button></div><div id="ov-days"></div></div>
+    </div>
+  </section>
+
+  <section class="kit-page" id="pg-budget" hidden>
+    <div class="kit-ph"><h2>This budget: next year's revenue</h2><span class="ctx">Draft handed in this week</span></div>
+    <p class="kit-ans" id="bud-ans"></p>
+    <div class="kpis" id="bud-kpis"></div>
+    <div class="box"><h3>Every assumption, through the three-question filter</h3>
+      <p class="note" style="margin:0 0 8px"><b>Q1</b> Does it change direction or policy? · <b>Q2</b> Does it carry risk the manager must defend upward? · <b>Q3</b> Would leadership ask the manager, not the analyst, why it was chosen? Any yes moves a judgement to the manager. Tick or untick to test a different reading.</p>
+      <div id="bud-items"></div></div>
+    <div class="g2">
+      <div class="box"><h3>The manager's inputs</h3><div id="bud-inputs"></div><div class="ctl" style="margin-top:8px"><button type="button" class="btn" id="bud-reset">Reset to the analyst's suggestions</button></div></div>
+      <div class="box"><h3>What moves the budget most</h3><div id="bud-tor"></div><p class="note">Each manager input moved across its range with everything else held. Hover for the values, click to jump to the input.</p></div>
+    </div>
+    <div class="box"><h3>The one page the manager reads</h3><div id="bud-memo"></div></div>
+  </section>
+
+  <section class="kit-page" id="pg-queue" hidden><div class="kit-ph"><h2>Manager queue</h2><span class="ctx" id="ctx-queue"></span></div><p class="kit-ans" id="q-ans"></p>
+    <div class="g2"><div class="box"><h3>Open calls by days waiting</h3><div id="q-age"></div></div><div class="box"><h3>Open calls by manager</h3><div id="q-mgr"></div></div></div>
+    <div class="box"><div id="q-tbl"></div><p class="note">Click a call to decide it. Decisions are saved in this browser and close the item everywhere on the page.</p></div></section>
+  <section class="kit-page" id="pg-place" hidden><div class="kit-ph"><h2>Misplaced calls</h2><span class="ctx" id="ctx-place"></span></div><p class="kit-ans" id="pl-ans"></p>
+    <div class="g2"><div class="box"><h3>Box at hand-in against box after review</h3><div id="pl-heat"></div><p class="note">The diagonal is right first time. Above it: the analyst settled something that was the manager's. Below it: the manager was asked about a technical item.</p></div><div class="box"><h3>Most often misplaced assumptions</h3><div id="pl-items"></div></div></div>
+    <div class="box"><h3>What a hidden call costs</h3><div id="pl-cost"></div></div></section>
+  <section class="kit-page" id="pg-reg" hidden><div class="kit-ph"><h2>Assumption register</h2><span class="ctx" id="ctx-reg"></span></div><p class="kit-ans" id="reg-ans"></p><div class="box"><div id="reg-tbl"></div></div></section>
+  <section class="kit-page" id="pg-reports" hidden><div class="kit-ph"><h2>Reports</h2><span class="ctx" id="ctx-reports"></span></div><div class="box"><div class="ctl" id="rep-f"></div><div id="rep-tbl"></div></div></section>
+  <section class="kit-page" id="pg-people" hidden><div class="kit-ph"><h2>Analysts and managers</h2><span class="ctx" id="ctx-people"></span></div><p class="kit-ans" id="pp-ans"></p><div class="box"><h3>Analysts</h3><div id="pp-an"></div></div><div class="box"><h3>Managers</h3><div id="pp-mg"></div></div></section>
+  <section class="kit-page" id="pg-q-over" hidden><div class="kit-ph"><h2>Is the analyst making calls that are mine?</h2><span class="ctx" id="ctx-q-over"></span></div><p class="kit-ans" id="qo-ans"></p><div class="box"><div id="qo-chart"></div></div><div class="box"><div id="qo-tbl"></div></div></section>
+  <section class="kit-page" id="pg-q-pulled" hidden><div class="kit-ph"><h2>Am I being pulled into technical work?</h2><span class="ctx" id="ctx-q-pulled"></span></div><p class="kit-ans" id="qp-ans"></p><div class="box"><div id="qp-chart"></div></div></section>
+  <section class="kit-page" id="pg-q-wait" hidden><div class="kit-ph"><h2>Which decisions are waiting on me?</h2><span class="ctx" id="ctx-q-wait"></span></div><p class="kit-ans" id="qw-ans"></p><div class="box"><div id="qw-tbl"></div></div></section>
+  <section class="kit-page" id="pg-q-move" hidden><div class="kit-ph"><h2>Which of my calls moves the budget most?</h2></div><p class="kit-ans" id="qm-ans"></p><div class="box"><div id="qm-tor"></div></div></section>
+  <section class="kit-page" id="pg-q-rework" hidden><div class="kit-ph"><h2>Where does the rework come from?</h2><span class="ctx" id="ctx-q-rework"></span></div><p class="kit-ans" id="qr-ans"></p><div class="box"><div id="qr-chart"></div></div></section>
+  <section class="kit-page" id="pg-q-fast" hidden><div class="kit-ph"><h2>Has the split shortened sign-off?</h2><span class="ctx" id="ctx-q-fast"></span></div><p class="kit-ans" id="qf-ans"></p><div class="box"><div id="qf-tbl"></div></div></section>
+  <section class="kit-page" id="pg-q-done" hidden><div class="kit-ph"><h2>How much can the analyst finish alone?</h2><span class="ctx" id="ctx-q-done"></span></div><p class="kit-ans" id="qd-ans"></p><div class="box"><div id="qd-chart"></div></div></section>
+  <section class="kit-page" id="pg-q-who" hidden><div class="kit-ph"><h2>Who places calls best?</h2><span class="ctx" id="ctx-q-who"></span></div><p class="kit-ans" id="qwh-ans"></p><div class="box"><div id="qwh-chart"></div></div></section>
+
+  <section class="kit-page" id="pg-defs" hidden><div class="kit-ph"><h2>Definitions and method</h2></div>
+    <div class="box about"><dl class="kit-def">
+      <dt>The problem</dt><dd>Analysts either take every judgement upward, so the manager rebuilds the model, or settle strategic choices quietly, so the manager is surprised in front of leadership. Either way the report goes round again.</dd>
+      <dt>Box 1 · Technical facts</dt><dd>Formulas, calculations, data-cleaning rules, reconciliations. The analyst decides, always; not raised.</dd>
+      <dt>Box 2 · Tactical assumptions</dt><dd>An averaging window, a sourced inflation rate, a seasonality pattern. The analyst decides, shows the working and labels it "subject to your review".</dd>
+      <dt>Box 3 · Strategic assumptions</dt><dd>Growth stance, pricing direction, which clients to include. The manager decides; the analyst builds an input cell with a suggested value and its effect.</dd>
+      <dt>Box 4 · Political, risk or narrative</dt><dd>What leadership hears first, how a sensitive result is framed, which risk to escalate. The manager only; listed at the front of the report.</dd>
+      <dt>The filter</dt><dd>Three questions on every judgement: does it change direction or policy; does it carry risk the manager must defend upward; would leadership ask the manager why it was chosen. Any yes and it belongs to the manager.</dd>
+      <dt>Hidden call</dt><dd>A box 3 or 4 item the analyst settled without raising it. Upward challenge: leadership questioned it after the report went up.</dd>
+      <dt>Raised fact</dt><dd>A box 1 or 2 item sent to the manager. Each costs about half an hour of the manager's time and a day of waiting.</dd>
+      <dt>Rework round</dt><dd>The report goes back to the analyst for a change after hand-in. Sign-off days run from hand-in to the manager's sign-off.</dd>
+      <dt>Data</dt><dd>Three invented analysts, three managers and about forty invented reports over a year, with the split introduced in June. "This budget" is a live model on invented figures. "Refresh data" moves the data forward one week.</dd>
+      <dt>Origin</dt><dd>Athar Karim's own framework, written in 2025 after choosing to hand over reports "95% done" rather than "perfect". This page was built with an AI coding assistant from his method.</dd>
+    </dl></div></section>
+  </main>
+</div>
 <footer class="wrap">All data on this page is synthetic. <a href="../">Back to the portfolio</a></footer>
+<script src="../kit/kit.js"></script>
 <script>
-const KEY = 'decision-split-demo-v1';
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const money = v => (v < 0 ? '\u2212' : '') + '$' + (Math.abs(v) / 1e6).toFixed(2) + 'm';
-// kind: tech (mechanics), num (a number), msg (a message or risk call). q: suggested answers to Q1-Q3. param: drives the budget.
-const ITEMS0 = [
+(function () {
+'use strict';
+const { esc, sum, mean, median, f1, f2, fN, fP, group, uniq } = K;
+const KEY = 'dsp-dash-v2';
+K.theme(KEY);
+const money = v => (v < 0 ? '−' : '') + '$' + (Math.abs(v) / 1e6).toFixed(2) + 'm';
+const BOX = { 1: ['Technical fact', 'Analyst, always', ''], 2: ['Tactical assumption', 'Analyst, labelled for review', 'ok'], 3: ['Strategic assumption', 'Manager sets an input', 'warn'], 4: ['Political, risk or narrative', 'Manager only', 'bad'] };
+const BCOL = { 1: 'var(--s3)', 2: 'var(--acc2)', 3: 'var(--warn)', 4: 'var(--bad)' };
+const owner = b => b <= 2 ? 'analyst' : 'manager';
+
+/* ---------------- people, catalogue, reports ---------------- */
+const PEOPLE = {
+  sara: { name: 'Sara Lindqvist', role: 'FP&A analyst', kind: 'an', silent: 0.38, raise: 0.22 },
+  daniel: { name: 'Daniel Osei', role: 'Business analyst', kind: 'an', silent: 0.22, raise: 0.4 },
+  mina: { name: 'Mina Park', role: 'Reporting analyst', kind: 'an', silent: 0.3, raise: 0.18 },
+  victor: { name: 'Victor Hale', role: 'FP&A manager', kind: 'mg', speed: 1.5 },
+  grace: { name: 'Grace Mwangi', role: 'Commercial finance manager', kind: 'mg', speed: 3 },
+  leila: { name: 'Leila Farouk', role: 'Head of reporting', kind: 'mg', speed: 2 }
+};
+// id, name, true box, report types it appears in (B budget, F forecast, P board pack, V variance commentary, R pricing review, H headcount plan), value maker
+const CAT = [
+  ['fx', 'Currency conversion at the policy rate', 1, 'BFPVRH'], ['rec', 'Revenue base reconciled to the ledger', 1, 'BFPV'], ['dup', 'Duplicate client records merged', 1, 'BFR'],
+  ['cut', 'Accrual cut-off rule', 1, 'PV'], ['ic', 'Intercompany eliminations', 1, 'BFPV'], ['tie', 'Data refresh and tie-out checks', 1, 'BFPVRH'], ['map', 'Account mapping for the new cost centres', 1, 'BPV'], ['hcsrc', 'Headcount taken from the HR system snapshot', 1, 'HB'], ['alloc', 'Shared-cost allocation key', 2, 'BFPV'],
+  ['seas', 'Seasonality averaging window', 2, 'BF'], ['infl', 'Cost inflation rate (sourced range)', 2, 'BFH'], ['churn', 'Client churn from history', 2, 'BFR'],
+  ['sal', 'Salary increase from the market survey', 2, 'HB'], ['run', 'Run-rate from the last quarter', 2, 'FV'], ['dso', 'Payment days assumed', 2, 'BF'], ['bad', 'Bad-debt provision rate from history', 2, 'BFP'], ['fte', 'Vacancy rate on open roles', 2, 'HF'],
+  ['grow', 'Volume growth stance for existing clients', 3, 'BF'], ['price', 'Price increase assumed', 3, 'BFR'], ['newc', 'New clients signed', 3, 'BF'],
+  ['big', 'Whether to include the at-risk large client', 3, 'BFP'], ['hire', 'Hiring plan phasing', 3, 'HB'], ['disc', 'Discount policy in the forecast', 3, 'FR'],
+  ['save', 'Cost-saving target', 3, 'BP'], ['lead', 'What leadership hears first', 4, 'BFPV'], ['esc', 'Whether to escalate the at-risk client now', 4, 'BP'],
+  ['frame', 'How the miss against target is framed', 4, 'PV'], ['restr', 'Whether to show the restructuring scenario', 4, 'BH']
+].map(r => ({ id: r[0], name: r[1], box: r[2], types: r[3] }));
+const CATI = Object.fromEntries(CAT.map(c => [c.id, c]));
+const TYPES = { B: 'Annual budget', F: 'Rolling forecast', P: 'Board pack', V: 'Variance commentary', R: 'Pricing review', H: 'Headcount plan' };
+const NW = 60, START = new Date(2025, 11, 19), SPLIT_WK = 25; // week 0 ends Fri 19 Dec 2025; split from June
+const wkEnd = i => K.addDays(START, i * 7);
+const REPORTS = (() => {
+  const r = K.rng(77031), out = []; let n = 0;
+  const plan = [];
+  for (let m = 0; m < 14; m++) { plan.push(['P', 2 + m * 4.33]); plan.push(['V', 1 + m * 4.33]); }
+  [10, 23, 36, 49].forEach(w => plan.push(['F', w])); [44, 51].forEach(w => plan.push(['B', w])); [8, 30, 54].forEach(w => plan.push(['R', w])); [15, 41].forEach(w => plan.push(['H', w]));
+  plan.sort((a, b) => a[1] - b[1]).forEach(([ty, wf]) => {
+    const w = Math.round(wf); if (w >= NW) return;
+    const an = ty === 'V' || ty === 'P' ? (r() < 0.7 ? 'mina' : 'sara') : ty === 'R' ? 'daniel' : ty === 'H' ? 'daniel' : (r() < 0.75 ? 'sara' : 'daniel');
+    const mg = ty === 'R' ? 'grace' : ty === 'P' || ty === 'V' ? 'leila' : ty === 'F' && r() < 0.4 ? 'grace' : 'victor';
+    const after = w >= SPLIT_WK, A = PEOPLE[an];
+    const pool = CAT.filter(c => c.types.includes(ty));
+    const items = pool.filter(c => r() < (c.box >= 3 ? 0.5 : 0.92)).map(c => {
+      let cls = c.box;
+      if (c.box >= 3 && r() < A.silent * (after ? 0.22 : 1)) cls = r() < 0.7 ? 2 : 1;
+      else if (c.box <= 2 && r() < A.raise * (after ? 0.25 : 1)) cls = 3;
+      const hidden = c.box >= 3 && cls <= 2, raised = c.box <= 2 && cls >= 3;
+      return { c, cls, fin: c.box, hidden, raised, chal: hidden && r() < 0.5 };
+    });
+    const hid = items.filter(i => i.hidden).length, rai = items.filter(i => i.raised).length, chal = items.filter(i => i.chal).length;
+    const rework = Math.round(Math.max(0, 0.2 + hid * 0.7 + chal * 0.5 + rai * 0.15 + (r() - 0.5) * 0.8));
+    const hand = K.addDays(wkEnd(w), -Math.floor(r() * 4));
+    const days = Math.round(3 + PEOPLE[mg].speed * (0.6 + r() * 0.8) + rework * 2.2 + rai * 0.8 + (ty === 'B' ? 6 : ty === 'F' ? 2 : 0));
+    out.push({ id: 'R-' + String(++n).padStart(3, '0'), ty, w, an, mg, hand, days, sign: K.addDays(hand, days), items, hid, rai, chal, rework, after, title: `${TYPES[ty]} · ${K.fM(hand)}` });
+  });
+  return out;
+})();
+
+let S = { cut: 51, period: 6, ty: '', an: '', mg: '', dec: {}, q: {}, P: null, refreshed: null };
+try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && o.v === 2) S = Object.assign(S, o.S); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 2, S })); } catch (e) {} };
+const cutDate = () => wkEnd(S.cut);
+const PERIODS = [[3, 'Last 3 months'], [6, 'Last 6 months'], [12, 'Last 12 months']];
+const fromDate = () => K.addDays(cutDate(), -Math.round(S.period * 30.4));
+const pn = id => PEOPLE[id] ? PEOPLE[id].name : id;
+const sel = r => (!S.ty || r.ty === S.ty) && (!S.an || r.an === S.an) && (!S.mg || r.mg === S.mg);
+const handed = () => REPORTS.filter(r => r.hand <= cutDate() && r.hand > fromDate() && sel(r));
+const signed = () => handed().filter(r => r.sign <= cutDate());
+const openR = () => REPORTS.filter(r => r.hand <= cutDate() && r.sign > cutDate() && sel(r));
+const items = rs => rs.flatMap(r => r.items.map(i => Object.assign({ r }, i)));
+const rate = (xs, f) => xs.length ? xs.filter(f).length / xs.length : NaN;
+function ctx() { return `${K.fD(fromDate())} – ${K.fD(cutDate())} · ${S.ty ? TYPES[S.ty] : 'all report types'} · ${S.an ? pn(S.an) : 'all analysts'} · ${S.mg ? pn(S.mg) : 'all managers'}`; }
+const bTag = b => `<span class="tag ${BOX[b][2]}" data-tip="${esc(BOX[b][0])}: ${esc(BOX[b][1])}">Box ${b}</span>`;
+function months() { const out = [], a = K.mkey(fromDate()), b = K.mkey(cutDate()); for (let k = a; k <= b; k++) out.push({ k, label: K.fM(K.mfrom(k)) }); return out; }
+
+/* queue: manager items in open reports, plus raised facts */
+const qkey = (r, i) => r.id + ':' + i.c.id;
+function queue() {
+  return openR().flatMap(r => r.items.filter(i => i.cls >= 3).map(i => ({ r, i, k: qkey(r, i), age: K.days(r.hand, cutDate()) }))).filter(x => !S.dec[x.k]);
+}
+
+/* ---------------- drill-downs ---------------- */
+function reportCard(r) {
+  const el = K.drill(`${r.id} · ${r.title}`, `
+    <p class="kit-ans" style="margin:0">${r.hid ? `<b>${r.hid} strategic call${r.hid === 1 ? ' was' : 's were'} settled by the analyst without being raised</b>${r.chal ? `; leadership challenged ${r.chal}` : ''}. ` : '<b>No hidden calls.</b> '}${r.rai ? `${r.rai} technical item${r.rai === 1 ? ' was' : 's were'} sent to the manager that the analyst could have settled. ` : ''}${r.rework} rework round${r.rework === 1 ? '' : 's'}; ${r.sign > cutDate() ? 'still open, ' + K.days(r.hand, cutDate()) + ' days since hand-in' : 'signed off after ' + r.days + ' days'}.</p>
+    <div class="kpis">${K.kpi('Analyst', esc(pn(r.an)), esc(PEOPLE[r.an].role))}${K.kpi('Manager', esc(pn(r.mg)), esc(PEOPLE[r.mg].role))}${K.kpi('Handed in', K.fD(r.hand), r.after ? 'with the split' : 'before the split')}${K.kpi('Settled by the analyst', fP(rate(r.items, i => i.fin <= 2)), r.items.length + ' items')}</div>
+    <div class="box"><h3>Items: box at hand-in and after review</h3><div id="rc-t"></div></div>`);
+  K.table(el.querySelector('#rc-t'), { rows: r.items, sort: 2, desc: true, cols: [{ h: 'Assumption or decision', k: i => i.c.name, al: 'l', f: i => `${esc(i.c.name)} ${i.hidden ? K.tag(i.chal ? 'Hidden, challenged' : 'Hidden call', 'bad') : i.raised ? K.tag('Raised fact', 'warn') : ''}` }, { h: 'At hand-in', k: 'cls', f: i => bTag(i.cls) }, { h: 'After review', k: 'fin', f: i => bTag(i.fin) }, { h: 'Decided by', k: i => owner(i.fin), f: i => owner(i.fin) === 'analyst' ? esc(pn(r.an)) : esc(pn(r.mg)) }] });
+}
+function itemCard(c) {
+  const occ = items(REPORTS.filter(r => r.hand <= cutDate())).filter(i => i.c.id === c.id).sort((a, b) => a.r.hand - b.r.hand);
+  const el = K.drill(c.name, `<div class="kpis">${K.kpi('Box', bTag(c.box), esc(BOX[c.box][1]))}${K.kpi('Appeared in', occ.length + ' reports', uniq(occ.map(o => TYPES[o.r.ty])).join(', '))}${K.kpi('Misplaced at hand-in', fP(rate(occ, o => owner(o.cls) !== owner(o.fin))), occ.filter(o => owner(o.cls) !== owner(o.fin)).length + ' times')}${K.kpi('Challenged upward', occ.filter(o => o.chal).length, 'after a hidden call')}</div>
+    <div class="box"><h3>Box at hand-in, report by report</h3><div id="ic-b"></div></div><div class="box"><div id="ic-t"></div></div>`);
+  K.bars(el.querySelector('#ic-b'), { cats: occ.map(o => K.fD(o.r.hand)), series: [{ name: 'Box at hand-in', color: 'var(--acc2)', values: occ.map(o => o.cls) }], max: 4, h: 170, fmt: v => 'Box ' + v, tip: j => `<b>${esc(occ[j].r.title)}</b><br>At hand-in: box ${occ[j].cls}<br>Correct: box ${occ[j].fin}`, click: j => reportCard(occ[j].r) });
+  K.table(el.querySelector('#ic-t'), { rows: occ, sort: 0, desc: true, onRow: o => reportCard(o.r), cols: [{ h: 'Report', k: o => +o.r.hand, f: o => esc(o.r.title), al: 'l', x: o => o.r.title }, { h: 'Analyst', k: o => pn(o.r.an), al: 'l' }, { h: 'At hand-in', k: 'cls', f: o => bTag(o.cls) }, { h: 'Outcome', k: o => o.chal ? 2 : o.hidden || o.raised ? 1 : 0, f: o => o.chal ? K.tag('Challenged', 'bad') : o.hidden ? K.tag('Hidden call', 'bad') : o.raised ? K.tag('Raised fact', 'warn') : K.tag('Right first time', 'ok') }] });
+}
+function decideCard(x) {
+  const draw = () => {
+    const d = S.dec[x.k];
+    const el = K.drill(x.i.c.name, `<p class="kit-ans" style="margin:0">${x.i.raised ? `<b>This is a ${BOX[x.i.fin][0].toLowerCase()} (box ${x.i.fin}).</b> It reached you, but ${esc(pn(x.r.an))} can settle it: send it back with "your call".` : x.i.fin === 4 ? `<b>${BOX[4][0]} (box 4): yours alone.</b> The analyst has set out the options and their effect; the report waits on this.` : `<b>${BOX[3][0]} (box 3): your decision.</b> The analyst has built the input with a suggested value; the report waits on this.`}</p>
+      <div class="kpis">${K.kpi('Report', esc(x.r.id), esc(x.r.title))}${K.kpi('Waiting', x.age + ' days', 'since hand-in ' + K.fD(x.r.hand), { cls: x.age > 5 ? 'bad' : '' })}${K.kpi('Analyst', esc(pn(x.r.an)), '')}</div>
+      <div class="ctl">${x.i.raised ? '<button type="button" class="btn" data-d="returned">Send back: analyst decides</button>' : '<button type="button" class="btn" data-d="accepted">Accept the suggestion</button><button type="button" class="btn" data-d="changed">Decide differently</button>' + (x.r.ty === 'B' && x.r.w === 51 ? '<button type="button" class="btn" data-g="budget">Open the budget inputs</button>' : '')}${d ? '<button type="button" class="btn" data-d="">Undo</button>' : ''}</div>${d ? `<p class="note">Decided: ${esc(d)}.</p>` : ''}`);
+    el.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { K.closeDrill(); K.go(b.dataset.g); }));
+    el.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { if (b.dataset.d) S.dec[x.k] = b.dataset.d; else delete S.dec[x.k]; save(); draw(); K.rerender(); }));
+  };
+  draw();
+}
+function personCard(id) {
+  const P = PEOPLE[id], isA = P.kind === 'an', rs = REPORTS.filter(r => r.hand <= cutDate() && (isA ? r.an === id : r.mg === id)), it = items(rs);
+  const ms = months();
+  const el = K.drill(`${P.name} · ${P.role}`, `<div class="kpis">${K.kpi('Reports', rs.length, 'in the last year')}${K.kpi('Hidden calls', it.filter(i => i.hidden).length, fP(rate(it.filter(i => i.fin >= 3), i => i.hidden)) + ' of manager calls')}${K.kpi('Raised facts', it.filter(i => i.raised).length, fP(rate(it.filter(i => i.fin <= 2), i => i.raised)) + ' of analyst items')}${K.kpi('Sign-off days', f1(mean(rs.filter(r => r.sign <= cutDate()).map(r => r.days))), 'average')}</div>
+    <div class="box"><h3>Before and after the split</h3><div id="pc-b"></div></div><div class="box"><div id="pc-t"></div></div>`);
+  const b = rs.filter(r => !r.after), a = rs.filter(r => r.after), ib = items(b), ia = items(a);
+  K.bars(el.querySelector('#pc-b'), { cats: ['Hidden calls per report', 'Raised facts per report', 'Rework rounds', 'Sign-off days ÷ 5'], series: [{ name: 'Before', color: 'var(--s3)', values: [ib.filter(i => i.hidden).length / Math.max(1, b.length), ib.filter(i => i.raised).length / Math.max(1, b.length), mean(b.map(r => r.rework)), mean(b.map(r => r.days)) / 5] }, { name: 'With the split', color: 'var(--acc2)', values: [ia.filter(i => i.hidden).length / Math.max(1, a.length), ia.filter(i => i.raised).length / Math.max(1, a.length), mean(a.map(r => r.rework)), mean(a.map(r => r.days)) / 5] }], fmt: f1, h: 190 });
+  K.table(el.querySelector('#pc-t'), { rows: rs, sort: 0, desc: true, max: 12, onRow: reportCard, cols: REPCOLS });
+}
+const REPCOLS = [
+  { h: 'Report', k: r => +r.hand, al: 'l', f: r => `<b>${esc(r.id)}</b> ${esc(r.title)}`, x: r => r.id + ' ' + r.title },
+  { h: 'Analyst', k: r => pn(r.an), al: 'l' }, { h: 'Manager', k: r => pn(r.mg), al: 'l' },
+  { h: 'Items', k: r => r.items.length }, { h: 'Hidden calls', k: 'hid', f: r => r.hid ? K.tag(r.hid + (r.chal ? ' · ' + r.chal + ' challenged' : ''), 'bad') : '0' },
+  { h: 'Raised facts', k: 'rai', f: r => r.rai ? K.tag(r.rai, 'warn') : '0' }, { h: 'Rework', k: 'rework' },
+  { h: 'Sign-off', k: r => r.sign > cutDate() ? 999 : r.days, f: r => r.sign > cutDate() ? K.tag('open') : r.days + ' d', x: r => r.sign > cutDate() ? 'open' : r.days }
+];
+
+/* ---------------- decisions ---------------- */
+function decisions() {
+  const out = [];
+  queue().forEach(x => out.push({ sev: (x.i.raised ? 1.2 : 2) + x.age / 6 + (x.i.fin === 4 ? 0.4 : 0), title: x.i.raised ? `Send back: ${x.i.c.name}` : `${x.i.c.name} (${x.r.id})`, why: x.i.raised ? `Box ${x.i.fin}, raised by ${pn(x.r.an)}; the analyst can settle it. ${x.age} days waiting.` : `Box ${x.i.fin} in ${x.r.title}; ${pn(x.r.mg)} to decide. ${x.age} days waiting.`, act: () => decideCard(x) }));
+  openR().forEach(r => r.items.filter(i => i.hidden).forEach(i => out.push({ sev: 2.6, title: `Hidden call in ${r.id}: ${i.c.name}`, why: `Settled by ${pn(r.an)} as box ${i.cls}; it is box ${i.fin}. Review before the report goes up.`, act: () => reportCard(r) })));
+  return out.sort((a, b) => b.sev - a.sev);
+}
+
+/* ---------------- this budget (live) ---------------- */
+const BI = [
   { id: 'fx', name: 'Currency conversion at the month-end rate', kind: 'tech', q: [0, 0, 0], why: 'Group policy rate table' },
   { id: 'rec', name: 'Revenue base reconciled to the ledger', kind: 'tech', q: [0, 0, 0], why: 'Bridge ties to the closed books' },
-  { id: 'dedupe', name: 'Duplicate client records merged', kind: 'tech', q: [0, 0, 0], why: 'Master-data rule' },
-  { id: 'win', name: 'Three-year average for seasonality', kind: 'num', q: [0, 0, 0], why: 'Three full years of clean history; shorter windows swing with one-off deals', param: null },
-  { id: 'infl', name: 'Cost inflation 6% (sourced range 5–7%)', kind: 'num', q: [0, 0, 0], why: 'Central-bank projection, mid-point', param: null },
-  { id: 'churn', name: 'Client churn 4%', kind: 'num', q: [0, 0, 0], why: 'Last three years averaged 3.6–4.4%', param: 'churn', val: 0.04, min: 0, max: 0.15, step: 0.005 },
-  { id: 'growth', name: 'Volume growth for existing clients', kind: 'num', q: [1, 1, 1], why: 'Conservative 5% or aggressive 8% is a stance, not a calculation', param: 'growth', val: 0.05, min: 0, max: 0.15, step: 0.005 },
-  { id: 'price', name: 'Price increase applied in the budget', kind: 'num', q: [1, 1, 0], why: 'Contract caps allow up to 7%; how much to assume is commercial direction', param: 'price', val: 0.03, min: 0, max: 0.07, step: 0.005 },
-  { id: 'newc', name: 'New clients signed next year', kind: 'num', q: [1, 1, 1], why: 'Depends on sales investment leadership has not yet approved', param: 'newc', val: 6, min: 0, max: 20, step: 1 },
-  { id: 'big', name: 'Whether to include the at-risk large client', kind: 'num', q: [1, 1, 1], why: 'One client is 9% of revenue and has signalled it may leave', param: 'big', val: 1, min: 0, max: 1, step: 1 },
+  { id: 'dup', name: 'Duplicate client records merged', kind: 'tech', q: [0, 0, 0], why: 'Master-data rule' },
+  { id: 'seas', name: 'Three-year average for seasonality', kind: 'num', q: [0, 0, 0], why: 'Three full years of clean history; shorter windows swing with one-off deals' },
+  { id: 'infl', name: 'Cost inflation 6% (sourced range 5–7%)', kind: 'num', q: [0, 0, 0], why: 'Central-bank projection, mid-point' },
+  { id: 'churn', name: 'Client churn', kind: 'num', q: [0, 0, 0], why: 'Last three years averaged 3.6–4.4%', param: 'churn', val: 0.04, min: 0, max: 0.12, step: 0.005, f: fP, lab: 'Client churn' },
+  { id: 'grow', name: 'Volume growth for existing clients', kind: 'num', q: [1, 1, 1], why: 'Conservative 5% or aggressive 8% is a stance, not a calculation', param: 'growth', val: 0.05, min: 0, max: 0.12, step: 0.005, f: fP, lab: 'Volume growth' },
+  { id: 'price', name: 'Price increase applied in the budget', kind: 'num', q: [1, 1, 0], why: 'Contract caps allow up to 7%; how much to assume is commercial direction', param: 'price', val: 0.03, min: 0, max: 0.07, step: 0.005, f: fP, lab: 'Price increase' },
+  { id: 'newc', name: 'New clients signed next year', kind: 'num', q: [1, 1, 1], why: 'Depends on sales investment leadership has not yet approved', param: 'newc', val: 6, min: 0, max: 16, step: 1, f: v => String(v), lab: 'New clients' },
+  { id: 'big', name: 'Whether to include the at-risk large client', kind: 'num', q: [1, 1, 1], why: 'One client is 9% of revenue and has signalled it may leave', param: 'big', val: 1, min: 0, max: 1, step: 1, f: v => v ? 'Included' : 'Excluded', lab: 'At-risk client' },
   { id: 'lead', name: 'What leadership is told first: the gap to target', kind: 'msg', q: [0, 1, 1], why: 'The bottom-up budget sits below the top-down target' },
   { id: 'esc', name: 'Whether to escalate the at-risk client now', kind: 'msg', q: [1, 1, 1], why: 'Escalating early may change the client conversation' }
 ];
-const BASE = 12.0e6, AVGNEW = 0.15e6, BIGSHARE = 0.09;
-let I, P, THEME = 'auto';
-function fresh() { I = ITEMS0.map(x => Object.assign({}, x, { q: x.q.slice() })); P = {}; ITEMS0.forEach(x => { if (x.param) P[x.param] = x.val; }); }
-function load() {
-  fresh();
-  try {
-    const o = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if (o.theme === 'light' || o.theme === 'dark') THEME = o.theme;
-    if (o.q) I.forEach(x => { if (Array.isArray(o.q[x.id]) && o.q[x.id].length === 3) x.q = o.q[x.id].map(v => v ? 1 : 0); });
-    if (o.P) for (const k in P) if (typeof o.P[k] === 'number') P[k] = o.P[k];
-  } catch (e) {}
-}
-function persist() { const q = {}; I.forEach(x => q[x.id] = x.q); try { localStorage.setItem(KEY, JSON.stringify({ theme: THEME, q, P })); } catch (e) {} }
-function applyTheme() {
-  const r = document.documentElement;
-  if (THEME === 'light' || THEME === 'dark') r.setAttribute('data-theme', THEME); else r.removeAttribute('data-theme');
-  document.querySelectorAll('#thm button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === THEME)));
-}
-const box = x => x.kind === 'tech' ? 1 : x.q.some(Boolean) ? (x.kind === 'msg' ? 4 : 3) : 2;
-const BOX = { 1: ['Technical fact', 'Analyst, always', ''], 2: ['Tactical assumption', 'Analyst, labelled for review', 't'], 3: ['Strategic assumption', 'Manager sets an input', 'warn'], 4: ['Political, risk or narrative', 'Manager only', 'bad'] };
+const BASE = 12.0e6, AVGNEW = 0.15e6, BIGSHARE = 0.09, TARGET = 13.4e6;
+const bq = x => (S.q[x.id] || x.q);
+const bbox = x => x.kind === 'tech' ? 1 : bq(x).some(Boolean) ? (x.kind === 'msg' ? 4 : 3) : 2;
+const params = () => { const P = {}; BI.forEach(x => { if (x.param) P[x.param] = S.P && typeof S.P[x.param] === 'number' ? S.P[x.param] : x.val; }); return P; };
 function budget(p) {
-  const v = k => I.find(x => x.param === k && box(x) === 3) ? p[k] : ITEMS0.find(x => x.param === k).val;
-  const big = v('big') ? 1 : 0;
-  const existing = BASE * (1 - BIGSHARE * (1 - big));
+  const v = k => { const x = BI.find(y => y.param === k); return bbox(x) === 3 ? p[k] : x.val; };
+  const existing = BASE * (1 - BIGSHARE * (1 - v('big')));
   return existing * (1 + v('growth')) * (1 + v('price')) * (1 - v('churn')) + v('newc') * AVGNEW;
 }
-function render() {
-  const n = [1, 2, 3, 4].map(b => I.filter(x => box(x) === b).length);
-  $('kpis').innerHTML = [1, 2, 3, 4].map(b => `<div class="kpi"><span>Box ${b} · ${BOX[b][0]}</span><b>${n[b - 1]}</b><i>${BOX[b][1]}</i></div>`).join('');
-  const done = n[0] + n[1], all = I.length;
-  $('verdict').innerHTML = `<b>The analyst has settled ${done} of the ${all} items; ${n[2] + n[3]} decision${n[2] + n[3] === 1 ? ' is' : 's are'} left for the manager.</b> ` +
-    (n[2] + n[3] === 0 ? 'Nothing is left for the manager: either the report is purely technical or the analyst has made the manager’s calls.' : n[2] > 5 ? 'A long box 3 means the brief was unclear: agree the direction before the next draft.' : 'That is the intended shape: complete where expertise decides, open where leadership judgment decides.');
-  $('items').innerHTML = `<table><thead><tr><th style="text-align:left">Assumption or decision</th><th>Q1</th><th>Q2</th><th>Q3</th><th style="text-align:left">Box</th><th style="text-align:left">Reasoning or source</th></tr></thead><tbody>` +
-    I.map((x, i) => { const b = box(x); return `<tr class="row"><td style="text-align:left;white-space:normal">${esc(x.name)}</td>` +
-      [0, 1, 2].map(k => `<td>${x.kind === 'tech' ? '<span class="note" style="margin:0">–</span>' : `<input type="checkbox" data-i="${i}" data-k="${k}" ${x.q[k] ? 'checked' : ''} aria-label="Question ${k + 1} for ${esc(x.name)}">`}</td>`).join('') +
-      `<td style="text-align:left"><span class="tag ${BOX[b][2]}">${b} · ${BOX[b][0]}</span></td><td style="text-align:left;white-space:normal;color:var(--ink2)">${esc(x.why)}</td></tr>`; }).join('') + `</tbody></table>`;
-  // manager view
-  const b4 = I.filter(x => box(x) === 4), b3 = I.filter(x => box(x) === 3), b2 = I.filter(x => box(x) === 2);
-  $('open').innerHTML = b4.length ? `<ol style="margin:0;padding-left:18px">${b4.map(x => `<li style="margin:0 0 6px">${esc(x.name)}<br><span class="note" style="margin:0">${esc(x.why)}</span></li>`).join('')}</ol>` : '<p class="note" style="margin:0">None. If leadership will ask about framing or risk, an item is missing here.</p>';
-  const fmt = (x, v) => x.param === 'newc' ? String(v) : x.param === 'big' ? (v ? 'Included' : 'Excluded') : (v * 100).toFixed(1) + '%';
-  $('inputs').innerHTML = b3.length ? b3.map(x => x.param ? `<div class="sl"><label for="p_${x.param}">${esc(x.name)} <span class="tag">suggested ${fmt(x, x.val)}</span></label><output>${fmt(x, P[x.param])}</output><input type="range" id="p_${x.param}" data-p="${x.param}" min="${x.min}" max="${x.max}" step="${x.step}" value="${P[x.param]}"></div>` : `<p class="note">${esc(x.name)}: needs an input cell before hand-over.</p>`).join('') : '<p class="note" style="margin:0">No strategic inputs: every number was set by the analyst.</p>';
-  const sug = {}; ITEMS0.forEach(x => { if (x.param) sug[x.param] = x.val; });
-  const now = budget(P), atSug = budget(sug);
-  const alt = Object.assign({}, sug, { growth: 0.08 });
-  $('result').innerHTML = [['Budget with your inputs', money(now), now === atSug ? 'same as suggested' : `${now > atSug ? '+' : ''}${money(now - atSug)} against the suggested values`], ['At the analyst’s suggested values', money(atSug), 'growth 5% · price 3% · 6 new clients'], ['If growth were aggressive (8%)', money(budget(alt)), 'one alternative, shown for comparison']].map(k => `<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b><i>${esc(k[2])}</i></div>`).join('');
-  $('tact').innerHTML = `<table><tbody>${b2.map(x => `<tr><td style="text-align:left;white-space:normal"><b>${esc(x.name)}</b> <span class="tag t">Assumption: subject to your review</span><br><span class="note" style="margin:0">${esc(x.why)}</span></td></tr>`).join('') || '<tr><td style="text-align:left">None</td></tr>'}</tbody></table>`;
-  $('b1note').textContent = `${I.filter(x => box(x) === 1).length} technical items (currency, ledger reconciliation, data clean-up) are done and not raised.`;
-  // checks
-  const drives = b3.filter(x => x.param).every(x => { const p2 = Object.assign({}, P); p2[x.param] = x.param === 'big' ? 1 - P.big : P[x.param] + (x.param === 'newc' ? 1 : 0.01); return Math.abs(budget(p2) - budget(P)) > 1; });
-  const chk = [
-    ['Every box 2 item has a source or reasoning written next to it', b2.every(x => x.why), `${b2.length} tactical assumption${b2.length === 1 ? '' : 's'} labelled`],
-    ['Every box 3 input drives the result', drives && b3.every(x => x.param), 'Each input is nudged and the budget must move'],
-    ['Nothing in box 1 is left open', true, 'Technical work is finished, never handed to the manager'],
-    ['Box 3 is short enough to discuss', b3.length <= 5, b3.length > 5 ? `${b3.length} strategic inputs: talk to the manager before building further` : `${b3.length} strategic input${b3.length === 1 ? '' : 's'}`],
-    ['Open points are listed at the front', b4.length > 0, b4.length ? `${b4.length} open point${b4.length === 1 ? '' : 's'} on the first page` : 'No box 4 items: check that framing and risk calls are not hidden elsewhere']
-  ];
-  $('chk').innerHTML = `<table><tbody>` + chk.map(r => `<tr><td style="text-align:left;white-space:normal"><b>${esc(r[0])}</b><br><span class="note" style="margin:0">${esc(r[2])}</span></td><td>${r[1] ? '<span class="tag ok">Pass</span>' : '<span class="tag bad">Check</span>'}</td></tr>`).join('') + `</tbody></table>`;
-  persist();
+function tornado(elId) {
+  const P = params(), base = budget(P);
+  const rows = BI.filter(x => x.param && bbox(x) === 3).map(x => { const lo = budget(Object.assign({}, P, { [x.param]: x.min })), hi = budget(Object.assign({}, P, { [x.param]: x.max })); return { x, lo: Math.min(lo, hi), hi: Math.max(lo, hi), loV: lo < hi ? x.min : x.max, hiV: lo < hi ? x.max : x.min }; }).sort((a, b) => (b.hi - b.lo) - (a.hi - a.lo));
+  K.tornado(elId, { base, fmt: money, rows: rows.map(r => ({ label: r.x.lab, lo: r.lo, hi: r.hi, loText: r.x.f(r.loV), hiText: r.x.f(r.hiV), tip: `<b>${esc(r.x.lab)}</b><br>${esc(r.x.f(r.loV))}: ${money(r.lo)}<br>${esc(r.x.f(r.hiV))}: ${money(r.hi)}<br>Swing ${money(r.hi - r.lo)}`, click: () => { K.go('budget'); setTimeout(() => { const i = document.querySelector(`#bud-inputs [data-p="${r.x.param}"]`); if (i) { i.focus(); i.scrollIntoView({ block: 'center' }); } }, 60); } })) });
+  return { base, rows };
 }
-function tab(name) {
-  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
-  document.querySelectorAll('.pane').forEach(p => p.hidden = p.dataset.pane !== name);
+
+/* ---------------- pages ---------------- */
+const R = {};
+R.ov = () => {
+  const rs = handed(), it = items(rs), mgr = it.filter(i => i.fin >= 3), ana = it.filter(i => i.fin <= 2);
+  const hid = it.filter(i => i.hidden), rai = it.filter(i => i.raised), q = queue();
+  document.getElementById('ov-ans').innerHTML = `<b>The analyst settles ${fP(ana.length / Math.max(1, it.length))} of every report alone</b>; the manager's ${mgr.length} calls are the rest. ${hid.length} strategic call${hid.length === 1 ? ' was' : 's were'} still settled quietly (${hid.filter(i => i.chal).length} challenged by leadership) and ${rai.length} technical item${rai.length === 1 ? ' was' : 's were'} sent up needlessly. ${q.length} call${q.length === 1 ? ' is' : 's are'} waiting on a manager now.`;
+  const sg = signed();
+  document.getElementById('ov-kpis').innerHTML =
+    K.kpi('Reports handed in', rs.length, `${openR().length} still open`, { go: 'reports' }) +
+    K.kpi('Settled by the analyst', fP(ana.length / Math.max(1, it.length)), 'boxes 1 and 2', { go: 'q-done' }) +
+    K.kpi('Right owner at hand-in', fP(rate(it, i => owner(i.cls) === owner(i.fin))), 'of all items', { go: 'place', cls: rate(it, i => owner(i.cls) === owner(i.fin)) < 0.9 ? 'warn' : 'ok' }) +
+    K.kpi('Hidden strategic calls', hid.length, `${hid.filter(i => i.chal).length} challenged upward`, { go: 'q-over', cls: hid.length ? 'bad' : 'ok' }) +
+    K.kpi('Rework rounds', f1(mean(rs.map(r => r.rework))), 'per report', { go: 'q-rework' }) +
+    K.kpi('Sign-off', f1(mean(sg.map(r => r.days))) + ' d', 'hand-in to sign-off', { go: 'q-fast' }) +
+    K.kpi('Waiting on a manager', q.length, q.length ? `oldest ${Math.max(...q.map(x => x.age))} days` : 'none', { go: 'queue', cls: q.some(x => x.age > 5) ? 'bad' : '' });
+  const ms = months(), byM = m => items(rs.filter(r => K.mkey(r.hand) === m.k));
+  K.bars('ov-trend', { cats: ms.map(m => m.label), stacked: true, series: [{ name: 'Hidden calls', color: 'var(--bad)', values: ms.map(m => byM(m).filter(i => i.hidden).length) }, { name: 'Raised facts', color: 'var(--warn)', values: ms.map(m => byM(m).filter(i => i.raised).length) }], h: 220,
+    tip: i => { const x = byM(ms[i]); return `<b>${ms[i].label}</b>${ms[i].k >= K.mkey(wkEnd(SPLIT_WK)) ? ' · with the split' : ' · before the split'}<br>Hidden calls ${x.filter(y => y.hidden).length}<br>Raised facts ${x.filter(y => y.raised).length}<br>${rs.filter(r => K.mkey(r.hand) === ms[i].k).length} reports, ${x.length} items`; },
+    click: i => { const sub = rs.filter(r => K.mkey(r.hand) === ms[i].k); const el = K.drill(`Reports handed in, ${ms[i].label}`, '<div class="box"><div id="mt"></div></div>'); K.table(el.querySelector('#mt'), { rows: sub, onRow: reportCard, cols: REPCOLS }); } });
+  const decAll = decisions(), dec = decAll.slice(0, 5), D = document.getElementById('ov-dec');
+  D.previousElementSibling.querySelector('h3').textContent = `Needs a decision (${decAll.length})`;
+  D.innerHTML = dec.length ? dec.map((d, i) => `<li><span class="tag ${d.sev >= 2.5 ? 'bad' : 'warn'}">${d.sev >= 2.5 ? 'Now' : 'Soon'}</span><button type="button" class="t" data-i="${i}">${esc(d.title)}</button><span>→</span><span class="why">${esc(d.why)}</span></li>`).join('') : '<li><span></span><span>Nothing is waiting for this selection.</span></li>';
+  D.querySelectorAll('button.t').forEach(b => b.addEventListener('click', () => dec[+b.dataset.i].act()));
+  const tys = Object.keys(TYPES).filter(t => rs.some(r => r.ty === t));
+  K.bars('ov-type', { cats: tys.map(t => TYPES[t]), stacked: true, series: [1, 2, 3, 4].map(b => ({ name: 'Box ' + b, color: BCOL[b], values: tys.map(t => { const x = items(rs.filter(r => r.ty === t)); return x.filter(i => i.fin === b).length / Math.max(1, rs.filter(r => r.ty === t).length); }) })), fmt: f1, h: 220,
+    tip: (i, j) => `<b>${TYPES[tys[i]]}</b><br>Box ${j + 1} (${BOX[j + 1][0]}): ${f1(items(rs.filter(r => r.ty === tys[i])).filter(x => x.fin === j + 1).length / Math.max(1, rs.filter(r => r.ty === tys[i]).length))} items per report`, click: i => K.go('reports', { t: tys[i] }) });
+  const sgAll = REPORTS.filter(r => r.sign <= cutDate() && sel(r)), tyD = Object.keys(TYPES).filter(t => sgAll.some(r => r.ty === t));
+  K.bars('ov-days', { cats: tyD.map(t => TYPES[t]), series: [{ name: 'Before the split', color: 'var(--s3)', values: tyD.map(t => mean(sgAll.filter(r => r.ty === t && !r.after).map(r => r.days))) }, { name: 'With the split', color: 'var(--acc2)', values: tyD.map(t => mean(sgAll.filter(r => r.ty === t && r.after).map(r => r.days))) }], fmt: f1, h: 220 });
+};
+R.budget = () => {
+  const P = params(), b = budget(P);
+  const n = [1, 2, 3, 4].map(k => BI.filter(x => bbox(x) === k).length);
+  document.getElementById('bud-ans').innerHTML = `<b>${n[0] + n[1]} of ${BI.length} items are finished by the analyst</b>; ${n[2]} strategic input${n[2] === 1 ? '' : 's'} and ${n[3]} message${n[3] === 1 ? '' : 's'} wait for the manager. With the current inputs the budget is <b>${money(b)}</b>, ${money(b - TARGET)} against the top-down target of ${money(TARGET)}.`;
+  document.getElementById('bud-kpis').innerHTML = [1, 2, 3, 4].map(k => K.kpi(`Box ${k} · ${BOX[k][0]}`, n[k - 1], BOX[k][1])).join('') + K.kpi('Budget', money(b), `${b >= TARGET ? '+' : ''}${money(b - TARGET)} against target`, { cls: b >= TARGET ? 'ok' : 'bad' });
+  const host = document.getElementById('bud-items');
+  K.table(host, { rows: BI, cols: [{ h: 'Assumption or decision', k: 'name', al: 'l', f: x => `<b>${esc(x.name)}</b><br><span class="note" style="margin:0">${esc(x.why)}</span>` }].concat([0, 1, 2].map(j => ({ h: 'Q' + (j + 1), k: x => bq(x)[j], f: x => x.kind === 'tech' ? '–' : `<input type="checkbox" data-q="${x.id}" data-j="${j}" ${bq(x)[j] ? 'checked' : ''} aria-label="Q${j + 1} for ${esc(x.name)}">` }))).concat([{ h: 'Box', k: bbox, f: x => bTag(bbox(x)) }, { h: 'Who decides', k: x => BOX[bbox(x)][1], al: 'l' }]) });
+  host.onchange = e => { const c = e.target; if (!c.dataset.q) return; const x = BI.find(y => y.id === c.dataset.q); const q = bq(x).slice(); q[+c.dataset.j] = c.checked ? 1 : 0; S.q[x.id] = q; save(); R.budget(); };
+  const ins = BI.filter(x => x.param && bbox(x) === 3);
+  document.getElementById('bud-inputs').innerHTML = ins.length ? ins.map(x => `<div class="kit-chk" style="grid-template-columns:1fr auto"><label><b>${esc(x.lab)}</b><span>${esc(x.why)}</span><input type="range" min="${x.min}" max="${x.max}" step="${x.step}" value="${P[x.param]}" data-p="${x.param}" style="width:100%"></label><b>${esc(x.f(P[x.param]))}</b></div>`).join('') : '<p class="note">No strategic inputs: every judgement is being treated as the analyst’s.</p>';
+  document.querySelectorAll('#bud-inputs [data-p]').forEach(i => i.addEventListener('input', () => { S.P = Object.assign(params(), { [i.dataset.p]: +i.value }); save(); R.budget(); const j = document.querySelector(`#bud-inputs [data-p="${i.dataset.p}"]`); if (j) j.focus(); }));
+  document.getElementById('bud-reset').onclick = () => { S.P = null; S.q = {}; save(); R.budget(); };
+  const t = BI.some(x => x.param && bbox(x) === 3) ? tornado('bud-tor') : (document.getElementById('bud-tor').innerHTML = '<p class="note">No manager inputs to test.</p>', null);
+  const m4 = BI.filter(x => bbox(x) === 4), m3 = BI.filter(x => bbox(x) === 3);
+  document.getElementById('bud-memo').innerHTML = `<dl class="kit-def"><dt>For you to decide first</dt><dd>${m4.map(x => esc(x.name)).join('; ') || 'Nothing political or narrative.'}</dd><dt>Your inputs</dt><dd>${m3.map(x => esc(x.name) + (x.param ? ' (suggested ' + esc(x.f(x.val)) + ', set to ' + esc(x.f(P[x.param])) + ')' : '')).join('; ') || 'None.'}</dd><dt>Done, for review only</dt><dd>${BI.filter(x => bbox(x) === 2).map(x => esc(x.name)).join('; ')}. Labelled "subject to your review".</dd><dt>Not raised</dt><dd>${BI.filter(x => bbox(x) === 1).length} technical items, reconciled and checked.</dd>${t && t.rows.length ? `<dt>Biggest lever</dt><dd>${esc(t.rows[0].x.lab)}: a swing of ${money(t.rows[0].hi - t.rows[0].lo)} across its range.</dd>` : ''}</dl>`;
+};
+R.queue = () => {
+  const q = queue();
+  document.getElementById('q-ans').innerHTML = q.length ? `<b>${q.length} call${q.length === 1 ? '' : 's'} waiting</b> across ${uniq(q.map(x => x.r.id)).length} open report${uniq(q.map(x => x.r.id)).length === 1 ? '' : 's'}. ${(n => n === 1 ? 'One of them is a technical item' : n + ' of them are technical items')(q.filter(x => x.i.raised).length)} the analyst can take back. Oldest: ${Math.max(...q.map(x => x.age))} days.` : '<b>Nothing waiting.</b> Every open report has its manager calls decided.';
+  const bands = [[0, 2, '0–2 days'], [3, 5, '3–5 days'], [6, 10, '6–10 days'], [11, 999, 'Over 10 days']];
+  K.bars('q-age', { cats: bands.map(b => b[2]), series: [{ name: 'Open calls', color: 'var(--acc2)', values: bands.map(b => q.filter(x => x.age >= b[0] && x.age <= b[1]).length) }], h: 190 });
+  K.hbars('q-mgr', { rows: Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === 'mg').map(id => ({ label: pn(id), value: q.filter(x => x.r.mg === id).length, click: () => { S.mg = id; save(); bar(); K.rerender(); } })), fmt: v => String(v) });
+  K.table('q-tbl', { rows: q, sort: 4, desc: true, csv: 'manager-queue', onRow: decideCard, cols: [{ h: 'Call', k: x => x.i.c.name, al: 'l', f: x => `${esc(x.i.c.name)} ${x.i.raised ? K.tag('Raised fact', 'warn') : ''}` }, { h: 'Box', k: x => x.i.fin, f: x => bTag(x.i.fin) }, { h: 'Report', k: x => x.r.id, al: 'l', f: x => esc(x.r.id + ' ' + x.r.title) }, { h: 'Manager', k: x => pn(x.r.mg), al: 'l' }, { h: 'Days waiting', k: 'age', f: x => x.age > 5 ? K.tag(x.age, 'bad') : x.age }] });
+};
+R.place = () => {
+  const it = items(handed()), mis = it.filter(i => owner(i.cls) !== owner(i.fin));
+  document.getElementById('pl-ans').innerHTML = `<b>${fP(rate(it, i => owner(i.cls) === owner(i.fin)))} of items reached the right owner first time.</b> ${it.filter(i => i.hidden).length} hidden calls cost ${f1(mean(handed().filter(r => r.hid).map(r => r.rework)))} rework rounds per report against ${f1(mean(handed().filter(r => !r.hid).map(r => r.rework)))} without one.`;
+  K.heat('pl-heat', { rows: [1, 2, 3, 4].map(b => 'At hand-in: box ' + b), cols: [1, 2, 3, 4].map(b => 'Correct: box ' + b), v: (a, b) => it.filter(i => i.cls === a + 1 && i.fin === b + 1).length || NaN, fmt: v => String(v), color: v => K.mix('var(--surf)', 'var(--acc2)', K.clamp(v / 60, 0.08, 0.8)),
+    tip: (a, b) => `<b>Box ${a + 1} at hand-in, box ${b + 1} correct</b><br>${it.filter(i => i.cls === a + 1 && i.fin === b + 1).length} items` + (owner(a + 1) !== owner(b + 1) ? '<br>Wrong owner' : ''), click: (a, b) => { const x = it.filter(i => i.cls === a + 1 && i.fin === b + 1); const el = K.drill(`Box ${a + 1} at hand-in, box ${b + 1} correct`, '<div class="box"><div id="ph"></div></div>'); K.table(el.querySelector('#ph'), { rows: x, onRow: i => reportCard(i.r), cols: [{ h: 'Item', k: i => i.c.name, al: 'l' }, { h: 'Report', k: i => i.r.id + ' ' + i.r.title, al: 'l' }, { h: 'Analyst', k: i => pn(i.r.an), al: 'l' }] }); } });
+  const byC = [...group(mis, i => i.c.id)].map(([id, xs]) => ({ label: CATI[id].name, value: xs.length, color: CATI[id].box >= 3 ? 'var(--bad)' : 'var(--warn)', click: () => itemCard(CATI[id]), tip: `<b>${esc(CATI[id].name)}</b><br>Misplaced ${xs.length} times<br>${CATI[id].box >= 3 ? 'Settled quietly by the analyst' : 'Sent to the manager needlessly'}` })).sort((a, b) => b.value - a.value).slice(0, 10);
+  K.hbars('pl-items', { rows: byC, fmt: v => String(v), lw: 230 });
+  const rs = handed(), g = [['No hidden call', rs.filter(r => !r.hid)], ['Hidden, not challenged', rs.filter(r => r.hid && !r.chal)], ['Hidden and challenged', rs.filter(r => r.chal)]];
+  K.bars('pl-cost', { cats: g.map(x => x[0]), series: [{ name: 'Rework rounds', color: 'var(--warn)', values: g.map(x => mean(x[1].map(r => r.rework))) }, { name: 'Sign-off days ÷ 5', color: 'var(--acc2)', values: g.map(x => mean(x[1].filter(r => r.sign <= cutDate()).map(r => r.days)) / 5) }], fmt: f1, h: 200, tip: (i) => `<b>${g[i][0]}</b><br>${g[i][1].length} reports<br>Rework ${f1(mean(g[i][1].map(r => r.rework)))} rounds<br>Sign-off ${f1(mean(g[i][1].filter(r => r.sign <= cutDate()).map(r => r.days)))} days` });
+};
+R.reg = () => {
+  const it = items(handed()), rows = CAT.map(c => { const x = it.filter(i => i.c.id === c.id); return { c, n: x.length, mis: x.filter(i => owner(i.cls) !== owner(i.fin)).length, chal: x.filter(i => i.chal).length, last: x.length ? x.sort((a, b) => b.r.hand - a.r.hand)[0].r.hand : null }; }).filter(r => r.n);
+  document.getElementById('reg-ans').innerHTML = `<b>${rows.length} recurring assumptions</b> across ${handed().length} reports. ${rows.filter(r => r.mis).length} were misplaced at least once; each has a fixed box, so the decision is made once and reused.`;
+  K.table('reg-tbl', { rows, sort: 3, desc: true, csv: 'assumption-register', onRow: r => itemCard(r.c), cols: [{ h: 'Assumption or decision', k: r => r.c.name, al: 'l' }, { h: 'Box', k: r => r.c.box, f: r => bTag(r.c.box) }, { h: 'Who decides', k: r => BOX[r.c.box][1], al: 'l' }, { h: 'Misplaced', k: 'mis', f: r => r.mis ? K.tag(r.mis + ' of ' + r.n, r.c.box >= 3 ? 'bad' : 'warn') : '0 of ' + r.n }, { h: 'Challenged', k: 'chal' }, { h: 'Last used', k: r => +r.last, f: r => K.fD(r.last), x: r => K.fDY(r.last) }] });
+};
+R.reports = () => {
+  const p = K.params(), t = p.t || '';
+  document.getElementById('rep-f').innerHTML = K.seg('Type', [['', 'All']].concat(Object.entries(TYPES)), t);
+  document.querySelectorAll('#rep-f [data-seg]').forEach(b => b.addEventListener('click', () => K.go('reports', { t: b.dataset.v })));
+  K.table('rep-tbl', { rows: handed().filter(r => !t || r.ty === t), sort: 0, desc: true, csv: 'reports', onRow: reportCard, cols: REPCOLS });
+};
+function anRows(rs) { return Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === 'an').map(id => { const x = rs.filter(r => r.an === id), it = items(x); return { id, n: x.length, right: rate(it, i => owner(i.cls) === owner(i.fin)), hid: it.filter(i => i.hidden).length, rai: it.filter(i => i.raised).length, rw: mean(x.map(r => r.rework)) }; }).filter(r => r.n); }
+function mgRows(rs) { return Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === 'mg').map(id => { const x = rs.filter(r => r.mg === id); return { id, n: x.length, days: mean(x.filter(r => r.sign <= cutDate()).map(r => r.days)), calls: items(x).filter(i => i.fin >= 3).length, open: queue().filter(q => q.r.mg === id).length, rai: items(x).filter(i => i.raised).length }; }).filter(r => r.n); }
+R.people = () => {
+  const rs = handed(), a = anRows(rs), m = mgRows(rs);
+  const best = a.slice().sort((x, y) => y.right - x.right)[0];
+  document.getElementById('pp-ans').innerHTML = `<b>${esc(pn(best.id))}</b> places calls best (${fP(best.right)} to the right owner first time). Managers sign off in ${m.map(x => esc(pn(x.id).split(' ')[0]) + ' ' + f1(x.days) + ' d').join(', ')}.`;
+  K.table('pp-an', { rows: a, onRow: r => personCard(r.id), cols: [{ h: 'Analyst', k: r => pn(r.id), al: 'l' }, { h: 'Reports', k: 'n' }, { h: 'Right owner first time', k: 'right', f: r => fP(r.right) }, { h: 'Hidden calls', k: 'hid' }, { h: 'Raised facts', k: 'rai' }, { h: 'Rework / report', k: 'rw', f: r => f1(r.rw) }] });
+  K.table('pp-mg', { rows: m, onRow: r => personCard(r.id), cols: [{ h: 'Manager', k: r => pn(r.id), al: 'l' }, { h: 'Reports', k: 'n' }, { h: 'Their calls', k: 'calls' }, { h: 'Technical items sent to them', k: 'rai' }, { h: 'Sign-off days', k: 'days', f: r => f1(r.days) }, { h: 'Waiting now', k: 'open' }] });
+};
+R['q-over'] = () => {
+  const rs = handed(), a = anRows(rs).sort((x, y) => y.hid - x.hid), it = items(rs).filter(i => i.hidden);
+  document.getElementById('qo-ans').innerHTML = it.length ? `<b>Sometimes: ${it.length} strategic or political call${it.length === 1 ? ' was' : 's were'} settled without being raised</b>, most often "${esc([...group(it, i => i.c.name)].sort((x, y) => y[1].length - x[1].length)[0][0])}". ${it.filter(i => i.chal).length} came back as a challenge from leadership.` : '<b>No.</b> Every strategic and political call in this selection was raised.';
+  K.hbars('qo-chart', { rows: a.map(r => ({ label: pn(r.id), value: r.hid, color: 'var(--bad)', click: () => personCard(r.id) })), fmt: v => String(v) });
+  K.table('qo-tbl', { rows: it, sort: 0, desc: true, onRow: i => reportCard(i.r), cols: [{ h: 'Report', k: i => +i.r.hand, f: i => esc(i.r.id + ' ' + i.r.title), al: 'l', x: i => i.r.title }, { h: 'Call', k: i => i.c.name, al: 'l' }, { h: 'Box at hand-in → correct', k: 'cls', f: i => bTag(i.cls) + ' → ' + bTag(i.fin) }, { h: 'Challenged', k: i => i.chal ? 1 : 0, f: i => i.chal ? K.tag('Yes', 'bad') : 'No' }] });
+};
+R['q-pulled'] = () => {
+  const rs = handed(), it = items(rs).filter(i => i.raised), m = mgRows(rs);
+  document.getElementById('qp-ans').innerHTML = `<b>${it.length} technical item${it.length === 1 ? '' : 's'}</b> reached a manager in this period, about ${f1(it.length * 0.5)} hours of manager time and ${it.length} days of waiting. Send them back with "your call": they are box 1 and 2.`;
+  K.hbars('qp-chart', { rows: [...group(it, i => i.c.name)].map(([k, xs]) => ({ label: k, value: xs.length, color: 'var(--warn)', click: () => itemCard(xs[0].c) })).sort((a, b) => b.value - a.value), fmt: v => String(v), lw: 240 });
+};
+R['q-wait'] = () => { R.queue(); const q = queue(); document.getElementById('qw-ans').innerHTML = document.getElementById('q-ans').innerHTML; K.table('qw-tbl', { rows: q, sort: 3, desc: true, onRow: decideCard, cols: [{ h: 'Call', k: x => x.i.c.name, al: 'l' }, { h: 'Report', k: x => x.r.id, al: 'l' }, { h: 'Manager', k: x => pn(x.r.mg), al: 'l' }, { h: 'Days waiting', k: 'age' }] }); };
+R['q-move'] = () => { const t = tornado('qm-tor'); document.getElementById('qm-ans').innerHTML = t.rows.length ? `<b>${esc(t.rows[0].x.lab)}</b> moves the budget most: ${money(t.rows[0].lo)} to ${money(t.rows[0].hi)}. Decide it first; the smaller levers can follow the analyst's suggestion.` : '<b>No manager inputs</b> in the current reading of the filter.'; };
+R['q-rework'] = () => {
+  const rs = handed(), src = [['Hidden call challenged upward', rs.filter(r => r.chal)], ['Hidden call caught in review', rs.filter(r => r.hid && !r.chal)], ['Technical item raised', rs.filter(r => !r.hid && r.rai)], ['Clean hand-in', rs.filter(r => !r.hid && !r.rai)]];
+  const tot = sum(rs.map(r => r.rework));
+  document.getElementById('qr-ans').innerHTML = `<b>${fP(sum(rs.filter(r => r.hid).map(r => r.rework)) / Math.max(1, tot))} of rework rounds</b> come from reports with a hidden strategic call, though they are ${fP(rs.filter(r => r.hid).length / Math.max(1, rs.length))} of reports.`;
+  K.hbars('qr-chart', { rows: src.map(s => ({ label: s[0], value: sum(s[1].map(r => r.rework)), tip: `<b>${s[0]}</b><br>${s[1].length} reports<br>${sum(s[1].map(r => r.rework))} rework rounds`, click: () => { const el = K.drill(s[0], '<div class="box"><div id="rr"></div></div>'); K.table(el.querySelector('#rr'), { rows: s[1], onRow: reportCard, cols: REPCOLS }); } })), fmt: v => String(v), lw: 220 });
+};
+R['q-fast'] = () => {
+  const all = REPORTS.filter(r => r.sign <= cutDate() && sel(r)), b = all.filter(r => !r.after), a = all.filter(r => r.after);
+  document.getElementById('qf-ans').innerHTML = `<b>Yes: sign-off fell from ${f1(mean(b.map(r => r.days)))} to ${f1(mean(a.map(r => r.days)))} days</b> and rework from ${f1(mean(b.map(r => r.rework)))} to ${f1(mean(a.map(r => r.rework)))} rounds per report since the split was introduced.`;
+  const m = [['Sign-off days', r => r.days], ['Rework rounds', r => r.rework], ['Hidden calls per report', r => r.hid], ['Raised facts per report', r => r.rai], ['Upward challenges per report', r => r.chal]];
+  K.table('qf-tbl', { rows: m.map(x => ({ x, b: mean(b.map(x[1])), a: mean(a.map(x[1])) })), cols: [{ h: 'Measure', k: r => r.x[0], al: 'l' }, { h: `Before (${b.length} reports)`, k: 'b', f: r => f1(r.b) }, { h: `With the split (${a.length})`, k: 'a', f: r => f1(r.a) }, { h: 'Change', k: r => r.a - r.b, f: r => K.sgn(r.a - r.b) }] });
+};
+R['q-done'] = () => {
+  const rs = handed(), tys = Object.keys(TYPES).filter(t => rs.some(r => r.ty === t));
+  const share = t => { const x = items(rs.filter(r => r.ty === t)); return rate(x, i => i.fin <= 2); };
+  document.getElementById('qd-ans').innerHTML = `<b>About ${fP(rate(items(rs), i => i.fin <= 2))} of the items</b> in a typical report are the analyst's to finish: the report can arrive finished except for the manager's calls, each set out as an input with a suggested value.`;
+  K.hbars('qd-chart', { rows: tys.map(t => ({ label: TYPES[t], value: share(t), click: () => K.go('reports', { t }) })), fmt: v => fP(v), max: 1 });
+};
+R['q-who'] = () => { const a = anRows(handed()).sort((x, y) => y.right - x.right); document.getElementById('qwh-ans').innerHTML = `<b>${esc(pn(a[0].id))}</b>: ${fP(a[0].right)} of items to the right owner first time, against ${fP(a[a.length - 1].right)} for ${esc(pn(a[a.length - 1].id))}.`; K.hbars('qwh-chart', { rows: a.map(r => ({ label: pn(r.id), value: r.right, click: () => personCard(r.id) })), fmt: v => fP(v), max: 1 }); };
+R.defs = () => {};
+
+/* ---------------- filters, search, refresh ---------------- */
+function bar() {
+  document.getElementById('fPeriod').innerHTML = K.seg('Period', PERIODS, S.period);
+  document.getElementById('fType').innerHTML = '<option value="">All types</option>' + Object.entries(TYPES).map(([k, v]) => `<option value="${k}"${k === S.ty ? ' selected' : ''}>${v}</option>`).join('');
+  const opt = (kind, cur) => '<option value="">Everyone</option>' + Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === kind).map(i => `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(pn(i))}</option>`).join('');
+  document.getElementById('fAn').innerHTML = opt('an', S.an); document.getElementById('fMg').innerHTML = opt('mg', S.mg);
+  document.getElementById('asof').textContent = K.fDY(cutDate());
+  document.getElementById('lastref').textContent = 'Last refresh ' + (S.refreshed || '12 Dec 2026, 07:30');
 }
-load(); applyTheme();
-document.addEventListener('change', e => { const t = e.target; if (t.type === 'checkbox' && t.dataset.i) { I[+t.dataset.i].q[+t.dataset.k] = t.checked ? 1 : 0; render(); } });
-document.addEventListener('input', e => { const t = e.target; if (t.type === 'range' && t.dataset.p) { P[t.dataset.p] = +t.value; render(); const n = $('p_' + t.dataset.p); if (n) n.focus(); } });
-$('thm').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { THEME = b.dataset.th; applyTheme(); persist(); } });
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
-$('abl').addEventListener('click', e => { e.preventDefault(); tab('about'); window.scrollTo(0, 0); });
-$('reset').addEventListener('click', () => { fresh(); render(); });
-tab(location.hash === '#about' ? 'about' : 'sort');
-render();
+document.getElementById('fPeriod').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (!b) return; S.period = +b.dataset.v; save(); bar(); K.rerender(); });
+[['fType', 'ty'], ['fAn', 'an'], ['fMg', 'mg']].forEach(([id, k]) => document.getElementById(id).addEventListener('change', e => { S[k] = e.target.value; save(); bar(); K.rerender(); }));
+document.getElementById('fClear').addEventListener('click', () => { S.period = 6; S.ty = ''; S.an = ''; S.mg = ''; save(); bar(); K.rerender(); });
+document.getElementById('refresh').addEventListener('click', e => {
+  const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); b.textContent = 'Refreshing…';
+  setTimeout(() => { if (S.cut < NW - 3) S.cut++; const d = new Date(); S.refreshed = K.fD(d) + ' ' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); save(); bar(); K.rerender(); b.removeAttribute('aria-busy'); b.textContent = S.cut >= NW - 3 ? 'Up to date' : 'Refresh data'; }, 700);
+});
+K.search({ box: 'findBox', button: 'findBtn', index: () => [].concat(
+  REPORTS.filter(r => r.hand <= cutDate()).map(r => ({ type: 'report', typeLabel: 'Report', label: r.id + ' ' + r.title, sub: pn(r.an) + ' → ' + pn(r.mg), act: () => reportCard(r) })),
+  CAT.map(c => ({ type: 'item', typeLabel: 'Assumption', label: c.name, sub: 'Box ' + c.box + ' · ' + BOX[c.box][1], act: () => itemCard(c) })),
+  Object.keys(PEOPLE).map(id => ({ type: 'person', typeLabel: PEOPLE[id].kind === 'an' ? 'Analyst' : 'Manager', label: pn(id), sub: PEOPLE[id].role, act: () => personCard(id) }))) });
+bar();
+K.router({ first: 'ov', render: id => { const c = document.getElementById('ctx-' + id); if (c) c.textContent = ctx(); (R[id] || (() => {}))(); } });
+})();
 </script>
+
 </body></html>

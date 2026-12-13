@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Key-person capacity check · workload demo by Athar Karim</title>
-<meta name="description" content="Demo on synthetic data: how many teams one expert can carry. Usable hours, criticality-weighted demand, a load ratio and the critical work with no backup, computed in your browser.">
+<title>Key-person capacity check · workload dashboard by Athar Karim</title>
+<meta name="description" content="Demo on synthetic data: a capacity dashboard for the experts many teams depend on. A year of weekly load ratios, overtime against slipped work, single-point critical tasks, requests tested before they are accepted, and a what-if on every register.">
 <link rel="canonical" href="https://athar-karim.github.io/key-person-capacity/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athar Karim">
-<meta property="og:title" content="Key-person capacity check · workload demo by Athar Karim">
-<meta property="og:description" content="Demo on synthetic data: how many teams one expert can carry. Usable hours, criticality-weighted demand, a load ratio and the critical work with no backup, computed in your browser.">
+<meta property="og:title" content="Key-person capacity check · workload dashboard by Athar Karim">
+<meta property="og:description" content="Demo on synthetic data: a capacity dashboard for the experts many teams depend on. A year of weekly load ratios, overtime against slipped work, single-point critical tasks, requests tested before they are accepted, and a what-if on every register.">
 <meta property="og:url" content="https://athar-karim.github.io/key-person-capacity/">
 <meta property="og:image" content="https://athar-karim.github.io/img/key-person-capacity.png">
 <meta property="og:image:alt" content="First screen of the Key-person capacity check demo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Key-person capacity check · workload demo by Athar Karim">
-<meta name="twitter:description" content="Demo on synthetic data: how many teams one expert can carry. Usable hours, criticality-weighted demand, a load ratio and the critical work with no backup, computed in your browser.">
+<meta name="twitter:title" content="Key-person capacity check · workload dashboard by Athar Karim">
+<meta name="twitter:description" content="Demo on synthetic data: a capacity dashboard for the experts many teams depend on. A year of weekly load ratios, overtime against slipped work, single-point critical tasks, requests tested before they are accepted, and a what-if on every register.">
 <meta name="twitter:image" content="https://athar-karim.github.io/img/key-person-capacity.png">
 <meta name="author" content="Athar Karim">
 <link rel="icon" type="image/png" href="../img/avatar.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Key-person capacity check", "headline": "Key-person capacity check", "description": "Demo on synthetic data: how many teams one expert can carry. Usable hours, criticality-weighted demand, a load ratio and the critical work with no backup, computed in your browser.", "url": "https://athar-karim.github.io/key-person-capacity/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Athar Karim", "@id": "https://athar-karim.github.io/#athar-karim", "url": "https://athar-karim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Key-person capacity check", "headline": "Key-person capacity check", "description": "Demo on synthetic data: a capacity dashboard for the experts many teams depend on. A year of weekly load ratios, overtime against slipped work, single-point critical tasks, requests tested before they are accepted, and a what-if on every register.", "url": "https://athar-karim.github.io/key-person-capacity/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Athar Karim", "@id": "https://athar-karim.github.io/#athar-karim", "url": "https://athar-karim.github.io/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -156,213 +156,577 @@ td.ti small{display:block;color:var(--ink3);font-size:12px}
 td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
 #cap .num{width:64px}
 </style>
+<link rel="stylesheet" href="../kit/kit.css">
 </head><body>
-<header class="wrap hd">
-  <div>
-    <h1>Key-person capacity check <span class="badge">Demo · synthetic data</span></h1>
-    <p class="sub">An invented company whose only data analyst serves nine people across finance, HR, sales and leadership. The check turns "too much work" into hours: usable time, demand weighted by how critical each task is, a load ratio, and the critical work nobody else can do. Change a setting, defer a task or add a backup, and watch the numbers move.</p>
-  </div>
-  <div class="hr">
-    <div class="seg" role="group" aria-label="Colour theme" id="thm"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
-    <a class="back" href="#about" id="abl">About this demo</a>
-    <a class="back" href="../">Back to the portfolio</a>
-  </div>
-</header>
-<nav class="tabs wrap" aria-label="Views">
-  <button type="button" data-tab="load">Load and register</button>
-  <button type="button" data-tab="people">By dependent</button>
-  <button type="button" data-tab="checks">Checks</button>
-  <button type="button" data-tab="about">About</button>
-</nav>
-<main class="wrap">
-  <div class="pane" data-pane="load">
-    <div class="kpis" id="kpis"></div>
-    <p class="call" id="verdict"></p>
-    <div class="lay">
-      <aside class="box">
-        <h3>Usable hours</h3>
-        <div id="hrs"></div>
-        <h3 style="margin-top:14px">Criticality weights</h3>
-        <div id="wts"></div>
-        <p class="note">Critical work carries a buffer for rework; low-criticality work counts for less. The method leaves the weights to each company.</p>
-        <h3 style="margin-top:14px">Try a fix</h3>
-        <div class="ctl" style="flex-direction:column;align-items:stretch">
-          <button type="button" class="btn" id="fxDefer">Defer all low-criticality tasks</button>
-          <button type="button" class="btn" id="fxBackup">Document and back up every critical task</button>
-          <button type="button" class="btn" id="reset">Reset everything</button>
-        </div>
-      </aside>
-      <div class="box">
-        <h3>Workload register</h3>
-        <div class="legend"><span><span class="tag bad">Single point</span> critical, no backup and not documented</span><span><span class="tag warn">Partly covered</span> critical with a backup or documentation, not both</span></div>
-        <div class="tw sc" id="reg"></div>
-        <p class="note">Untick "In plan" to defer a task. Tick "Backup" or "Documented" to see the single-point risk fall. Weekly hours for occasional work are averaged over the month.</p>
-      </div>
+<div class="wrap">
+  <header class="kit-top">
+    <div>
+      <h1>Key-person capacity<span class="dot">.</span> <span class="badge">Demo · synthetic data</span></h1>
+      <div class="kit-meta"><span>Data to <b id="asof">–</b></span><button type="button" class="kit-refresh" id="refresh">Refresh data</button><span id="lastref">Last refresh –</span></div>
     </div>
+    <div class="hr">
+      <div class="seg" role="group" aria-label="Colour theme"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
+      <a class="back" href="../">Back to the portfolio</a>
+    </div>
+  </header>
+
+  <div class="kit-bar" aria-label="Filters">
+    <span id="fPeriod"></span>
+    <label class="lbl" for="fDept">Department</label><select id="fDept"></select>
+    <label class="lbl" for="fPerson">Key person</label><select id="fPerson"></select>
+    <button type="button" class="kit-clear" id="fClear">Clear all filters</button>
+    <button type="button" class="kit-find" id="findBtn" aria-expanded="false" aria-controls="findBox" title="Search (shortcut: press /)">Search</button>
+  </div>
+  <div class="kit-search" id="findBox" hidden>
+    <input type="search" placeholder="Search a key person, a task, a team that depends on them, or a request" aria-label="Search" autocomplete="off">
+    <div class="seg" role="group" aria-label="Show"><button type="button" data-st="" aria-pressed="true">All</button><button type="button" data-st="person" aria-pressed="false">Key people</button><button type="button" data-st="task" aria-pressed="false">Tasks</button><button type="button" data-st="dep" aria-pressed="false">Dependents</button><button type="button" data-st="req" aria-pressed="false">Requests</button></div>
+    <div class="kit-sres"></div>
   </div>
 
-  <div class="pane" data-pane="people" hidden>
-    <p class="lead">How much of the analyst's weighted week each person takes. The sustainable number of dependents is usable hours divided by the average weighted demand per dependent.</p>
-    <div class="cols">
-      <div class="box"><h3>Weighted hours by dependent</h3><div id="bars"></div><p class="note" id="barsNote"></p></div>
-      <div class="box"><h3>By department</h3><div class="tw" id="dept"></div></div>
-    </div>
-  </div>
+  <nav class="kit-spine" aria-label="Views">
+    <button type="button" data-go="ov">Overview</button>
+    <button type="button" data-go="people">Load by person</button>
+    <button type="button" data-go="demand">Who takes the hours</button>
+    <button type="button" data-go="cont">Continuity</button>
+    <button type="button" data-go="req">Requests</button>
+    <button type="button" data-go="trend">By month</button>
+  </nav>
+  <div class="kit-util"><button type="button" data-go="move">What to move first</button><button type="button" data-go="defs">Definitions and method</button></div>
+  <button type="button" class="kit-home" data-go="ov" hidden>← Back to the overview</button>
 
-  <div class="pane" data-pane="checks" hidden>
-    <p class="lead">The checks the method asks for before the numbers go to leadership, run on the current settings.</p>
-    <div class="cols">
-      <div class="box"><h3>Before trusting the load ratio</h3><div class="tw" id="chk"></div></div>
-      <div class="box"><h3>Where the gap is being paid for</h3><div class="tw" id="gap"></div><p class="note">Raw demand above usable hours is covered either by overtime or by work that slips or loses quality. Overtime that roughly matches the gap confirms the estimate; a large unexplained remainder means work is quietly being dropped.</p></div>
+  <main>
+  <section class="kit-page" id="pg-ov">
+    <div class="kit-ph"><span class="ctx" id="ctx-ov"></span>
+      <details class="kit-q"><summary>Questions</summary><div class="kit-qm">
+        <div><span>For leadership</span>
+          <button type="button" data-go="q-over">Who is overloaded, and for how long?</button>
+          <button type="button" data-go="q-away">What stops if someone is away?</button>
+          <button type="button" data-go="q-accept">Can we take on the new requests?</button>
+          <button type="button" data-go="q-hire">Where would a hire or a backup help most?</button></div>
+        <div><span>For managers</span>
+          <button type="button" data-go="q-ot">Is the overtime structural or a peak?</button>
+          <button type="button" data-go="q-who">Which teams take most of their time?</button>
+          <button type="button" data-go="move">What should be moved first?</button>
+          <button type="button" data-go="q-health">Who has gone longest without a normal week?</button></div>
+      </div></details>
     </div>
-  </div>
+    <p class="kit-ans" id="ov-ans"></p>
+    <div class="kpis" id="ov-kpis"></div>
+    <div class="g21">
+      <div class="box"><div class="chead"><h3>Load ratio by key person</h3><button type="button" class="more" data-go="people">All →</button></div><div id="ov-load"></div><p class="note">Average of the period. The dark tick is the same person a quarter earlier. Click a person for the profile and a what-if on their register.</p></div>
+      <div class="box"><div class="chead"><h3>Needs a decision</h3><button type="button" class="more" data-go="move">All →</button></div><ul class="kit-dec" id="ov-dec"></ul></div>
+    </div>
+    <div class="g21">
+      <div class="box"><div class="chead"><h3>Weekly load ratio</h3><button type="button" class="more" data-go="trend">By month →</button></div><div id="ov-trend"></div><p class="note">Bands: below 0.9 room for new work, 0.9–1.1 full, above 1.1 overtime is structural. Click a week to see where the hours went.</p></div>
+      <div class="box"><div class="chead"><h3>Next 30 days</h3><button type="button" class="more" data-go="cont">Continuity →</button></div><div id="ov-next"></div></div>
+    </div>
+    <div class="g2">
+      <div class="box"><div class="chead"><h3>How the gap is paid</h3><button type="button" class="more" data-go="q-ot">Structural or peak? →</button></div><div id="ov-gap"></div><p class="note">Raw demand above usable hours is paid for with overtime or with work that slips. Click a month for the people behind it.</p></div>
+      <div class="box"><div class="chead"><h3>Single-point critical work</h3><button type="button" class="more" data-go="cont">All →</button></div><div id="ov-sp"></div></div>
+    </div>
+  </section>
 
-  <div class="pane" data-pane="about" hidden>
-    <div class="box about" id="about">
-      <h2>About this demo</h2>
-      <p><b>The problem.</b> Some experts are the only person who can do work that many others depend on. They cover the gap with overtime until quality, deadlines or health give way, and "I'm overloaded" rarely persuades anyone. This check puts the same point in hours.</p>
-      <dl>
-        <dt>Usable hours</dt><dd>(Contracted hours − meetings − administration) × focus factor. The focus factor allows for interruptions and context switching; 0.8 is a common starting point.</dd>
-        <dt>Weighted demand</dt><dd>The sum of each task's weekly hours × its criticality weight.</dd>
-        <dt>Load ratio</dt><dd>Weighted demand ÷ usable hours. Below 0.9 there is room for new work; 0.9 to 1.1 is full; above 1.1 overtime is structural, not occasional.</dd>
-        <dt>Sustainable dependents</dt><dd>Usable hours ÷ average weighted hours per dependent, rounded down. Each dependent beyond it adds overtime.</dd>
-        <dt>Single-point risk</dt><dd>Critical tasks with no backup person and no documentation: a business-continuity risk whatever the load ratio.</dd>
-        <dt>What to do above 1.1</dt><dd>Defer or drop low-criticality work, automate repeated tasks, document and hand critical tasks to a backup, and use the numbers in a hiring or backup request.</dd>
-        <dt>Pitfalls</dt><dd>Counting only project work and forgetting day-to-day reporting; reading a high load ratio as efficiency (it is a risk measure); leaving health out of the conversation.</dd>
-        <dt>Origin</dt><dd>Athar Karim's own framework, first written up in 2024 as a capacity note and workload tracker. This page was built with an AI coding assistant from his method. All names, tasks and hours are invented.</dd>
-      </dl>
+  <section class="kit-page" id="pg-people" hidden>
+    <div class="kit-ph"><h2>Load by person</h2><span class="ctx" id="ctx-people"></span></div>
+    <p class="kit-ans" id="people-ans"></p>
+    <div class="box"><div id="people-tbl"></div></div>
+    <div class="box"><h3>Weekly load ratio by person</h3><div id="people-heat"></div><p class="note">One cell per person per week. Leave weeks are blank. Click a cell for that week's register.</p></div>
+  </section>
+
+  <section class="kit-page" id="pg-demand" hidden>
+    <div class="kit-ph"><h2>Who takes the hours</h2><span class="ctx" id="ctx-demand"></span></div>
+    <p class="kit-ans" id="demand-ans"></p>
+    <div class="g2">
+      <div class="box"><h3>Weighted hours a week by dependent</h3><div id="demand-dep"></div></div>
+      <div class="box"><h3>By department and key person</h3><div id="demand-heat"></div></div>
     </div>
-  </div>
-</main>
+    <div class="g2">
+      <div class="box"><h3>By type of work</h3><div id="demand-rec"></div><p class="note">Day-to-day and monthly reporting usually fill a third of the week and are the first thing missed when only projects are counted.</p></div>
+      <div class="box"><h3>By criticality</h3><div id="demand-crit"></div></div>
+    </div>
+  </section>
+
+  <section class="kit-page" id="pg-cont" hidden>
+    <div class="kit-ph"><h2>Continuity</h2><span class="ctx" id="ctx-cont"></span></div>
+    <p class="kit-ans" id="cont-ans"></p>
+    <div class="g2">
+      <div class="box"><h3>Critical tasks by cover</h3><div id="cont-cover"></div></div>
+      <div class="box"><h3>Leave in the next 90 days and what it leaves uncovered</h3><div id="cont-leave"></div></div>
+    </div>
+    <div class="box"><h3>Critical task register</h3><div id="cont-tbl"></div></div>
+  </section>
+
+  <section class="kit-page" id="pg-req" hidden>
+    <div class="kit-ph"><h2>Requests waiting for a decision</h2><span class="ctx" id="ctx-req"></span></div>
+    <p class="kit-ans" id="req-ans"></p>
+    <div class="box"><div id="req-list"></div><p class="note">Each request is tested against the key person's current load before it is accepted. Accepting, deferring or declining is saved in this browser and flows into every view.</p></div>
+    <div class="box"><h3>Requests by month received</h3><div id="req-hist"></div></div>
+  </section>
+
+  <section class="kit-page" id="pg-trend" hidden>
+    <div class="kit-ph"><h2>By month</h2><span class="ctx" id="ctx-trend"></span></div>
+    <div class="g2">
+      <div class="box"><h3>Load ratio by month</h3><div id="tr-load"></div></div>
+      <div class="box"><h3>Overtime and slipped hours a week</h3><div id="tr-ot"></div></div>
+    </div>
+    <div class="box"><h3>Month by month</h3><div id="tr-tbl"></div></div>
+  </section>
+
+  <section class="kit-page" id="pg-move" hidden>
+    <div class="kit-ph"><h2>What to move first</h2><span class="ctx" id="ctx-move"></span></div>
+    <p class="kit-ans" id="move-ans"></p>
+    <div class="box"><div id="move-tbl"></div><p class="note">Ranked by weighted hours freed per change, with critical single-point work first among equals. Moves go to a named backup when one exists; deferrals apply to low-criticality work only.</p></div>
+  </section>
+
+  <section class="kit-page" id="pg-q-over" hidden><div class="kit-ph"><h2>Who is overloaded, and for how long?</h2><span class="ctx" id="ctx-q-over"></span></div><p class="kit-ans" id="qover-ans"></p><div class="box"><div id="qover-chart"></div></div><div class="box"><div id="qover-tbl"></div></div></section>
+  <section class="kit-page" id="pg-q-away" hidden><div class="kit-ph"><h2>What stops if someone is away?</h2><span class="ctx" id="ctx-q-away"></span></div><p class="kit-ans" id="qaway-ans"></p><div class="box"><div class="ctl" id="qaway-pick"></div><div id="qaway-tbl"></div></div></section>
+  <section class="kit-page" id="pg-q-accept" hidden><div class="kit-ph"><h2>Can we take on the new requests?</h2><span class="ctx" id="ctx-q-accept"></span></div><p class="kit-ans" id="qacc-ans"></p><div class="box"><div id="qacc-chart"></div></div></section>
+  <section class="kit-page" id="pg-q-hire" hidden><div class="kit-ph"><h2>Where would a hire or a backup help most?</h2><span class="ctx" id="ctx-q-hire"></span></div><p class="kit-ans" id="qhire-ans"></p><div class="box"><div id="qhire-tbl"></div></div></section>
+  <section class="kit-page" id="pg-q-ot" hidden><div class="kit-ph"><h2>Is the overtime structural or a peak?</h2><span class="ctx" id="ctx-q-ot"></span></div><p class="kit-ans" id="qot-ans"></p><div class="box"><div id="qot-chart"></div></div><div class="box"><div id="qot-tbl"></div></div></section>
+  <section class="kit-page" id="pg-q-who" hidden><div class="kit-ph"><h2>Which teams take most of their time?</h2><span class="ctx" id="ctx-q-who"></span></div><p class="kit-ans" id="qwho-ans"></p><div class="box"><div id="qwho-chart"></div></div></section>
+  <section class="kit-page" id="pg-q-health" hidden><div class="kit-ph"><h2>Who has gone longest without a normal week?</h2><span class="ctx" id="ctx-q-health"></span></div><p class="kit-ans" id="qh-ans"></p><div class="box"><div id="qh-tbl"></div></div></section>
+
+  <section class="kit-page" id="pg-defs" hidden>
+    <div class="kit-ph"><h2>Definitions and method</h2></div>
+    <div class="box about"><dl class="kit-def">
+      <dt>The problem</dt><dd>Some experts are the only person who can do work that many others depend on. They cover the gap with overtime until quality, deadlines or health give way, and "I'm overloaded" rarely persuades anyone. This dashboard puts the same point in hours, week by week.</dd>
+      <dt>Usable hours</dt><dd>(Contracted hours − meetings − administration) × focus factor. Zero in a leave week. The focus factor allows for interruptions and context switching; 0.8 is the starting value here.</dd>
+      <dt>Weighted demand</dt><dd>Each task's hours × its criticality weight (critical 1.2, normal 1.0, low 0.8), so critical work carries a buffer for rework.</dd>
+      <dt>Load ratio</dt><dd>Weighted demand ÷ usable hours. Below 0.9 there is room for new work; 0.9–1.1 is full; above 1.1 overtime is structural, not occasional. Periods average the working weeks only.</dd>
+      <dt>Structural overload</dt><dd>Eight or more of the last thirteen working weeks above 1.1.</dd>
+      <dt>Overtime and slipped hours</dt><dd>Raw demand above usable hours is the gap. The part covered by logged overtime is overtime; the rest is work that slipped to a later week or was done to a lower standard.</dd>
+      <dt>Sustainable dependents</dt><dd>Usable hours ÷ average weighted hours per dependent, rounded down. Each dependent beyond it adds overtime.</dd>
+      <dt>Single-point risk</dt><dd>A critical task with no backup person and no documentation. Partly covered: one of the two.</dd>
+      <dt>Request test</dt><dd>A new request is accepted only if the key person's load ratio stays at or below 1.1 with it, or if something of equal weight is deferred or moved at the same time.</dd>
+      <dt>Checks before trusting it</dt><dd>Task hours add up to the hours actually worked within 10%; every task has a criticality and a requester; the register is reviewed with the manager so the hours are not only the person's own estimate.</dd>
+      <dt>Data</dt><dd>Six invented key people, their task registers and fifty-two weeks of invented time logs, with leave, month-end and budget-season peaks and new requests. "Refresh data" moves the data forward one week.</dd>
+      <dt>Origin</dt><dd>Athar Karim's own framework, first written in 2024 as a capacity note and workload tracker. This page was built with an AI coding assistant from his method.</dd>
+    </dl></div>
+  </section>
+  </main>
+</div>
 <footer class="wrap">All data on this page is synthetic. <a href="../">Back to the portfolio</a></footer>
+<script src="../kit/kit.js"></script>
 <script>
-const KEY = 'key-person-capacity-demo-v1';
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const f1 = v => isFinite(v) ? v.toFixed(1) : '–';
-const f2 = v => isFinite(v) ? v.toFixed(2) : '–';
-const sum = a => a.reduce((t, v) => t + v, 0);
+(function () {
+'use strict';
+const { esc, sum, mean, f1, f2, fN, fP, group, uniq } = K;
+const KEY = 'kpc-dash-v2';
+K.theme(KEY);
 
-// Synthetic register: [task, requester, department, weekly hours, criticality, backup, documented]
-const TASKS0 = [
-  ['Monthly revenue flash', 'FP&A lead', 'Finance', 4, 'critical', false, true],
-  ['Daily cash position report', 'Finance controller', 'Finance', 3, 'critical', false, false],
-  ['Billing reconciliation', 'Revenue ops lead', 'Finance', 5, 'critical', false, false],
-  ['Forecast model refresh', 'FP&A lead', 'Finance', 3, 'critical', true, true],
-  ['Board pack figures', 'Finance chief office', 'Leadership', 2.5, 'critical', false, false],
-  ['Payroll variance check', 'Payroll lead', 'HR', 2, 'critical', false, true],
-  ['Commission calculation', 'Sales ops manager', 'Sales', 3, 'critical', false, false],
-  ['Headcount dashboard', 'HR head', 'HR', 2, 'normal', false, true],
-  ['Recruitment tracker refresh', 'Recruitment lead', 'HR', 2.5, 'normal', true, true],
-  ['Attrition analysis (quarterly)', 'HR head', 'HR', 1.5, 'normal', false, false],
-  ['Pipeline report', 'Sales ops manager', 'Sales', 2, 'normal', false, true],
-  ['Ad-hoc leadership requests', 'Finance chief office', 'Leadership', 3, 'normal', false, false],
-  ['Client master-data clean-up', 'Revenue ops lead', 'Finance', 2, 'normal', false, false],
-  ['Benefits cost model', 'Benefits lead', 'HR', 1, 'low', false, false],
-  ['Report automation backlog', 'FP&A lead', 'Finance', 1.5, 'low', false, false],
-  ['Pricing what-ifs', 'Sales ops manager', 'Sales', 1, 'low', false, false]
-].map(r => ({ task: r[0], req: r[1], dept: r[2], h: r[3], crit: r[4], backup: r[5], doc: r[6], on: true }));
-const SET0 = { contracted: 45, meetings: 6, admin: 4, focus: 0.8, overtime: 5, wc: 1.2, wn: 1.0, wl: 0.8 };
-const HRS = [['contracted', 'Contracted hours a week', 35, 50, 1], ['meetings', 'Meetings', 0, 15, 0.5], ['admin', 'Administration', 0, 10, 0.5], ['focus', 'Focus factor', 0.5, 1, 0.05], ['overtime', 'Overtime actually worked', 0, 20, 0.5]];
-const WTS = [['wc', 'Critical', 0.8, 2, 0.05], ['wn', 'Normal', 0.5, 1.5, 0.05], ['wl', 'Low', 0.2, 1.2, 0.05]];
+/* ---------------- synthetic data ---------------- */
+const WEIGHT = { critical: 1.2, normal: 1.0, low: 0.8 };
+const PEOPLE = [
+  { id: 'p1', name: 'Maya Okafor', role: 'Finance data analyst', dept: 'Finance', contracted: 45, meet: 7, admin: 4 },
+  { id: 'p2', name: 'Omar Haddad', role: 'Payroll specialist', dept: 'HR', contracted: 45, meet: 4, admin: 5 },
+  { id: 'p3', name: 'Lena Fischer', role: 'ERP administrator', dept: 'IT', contracted: 45, meet: 8, admin: 4 },
+  { id: 'p4', name: 'Tariq Nasser', role: 'Revenue operations analyst', dept: 'Finance', contracted: 45, meet: 5, admin: 4 },
+  { id: 'p5', name: 'Ines Duarte', role: 'Tax specialist', dept: 'Finance', contracted: 40, meet: 4, admin: 3 },
+  { id: 'p6', name: 'Kofi Mensah', role: 'Integration engineer', dept: 'IT', contracted: 45, meet: 6, admin: 3 }
+];
+// [person, task, requester, requester dept, criticality, base hours a week, rhythm, backup name or '', documented, project start week, project end week]
+// rhythm: d daily, w weekly, m month-end, q quarter-end, b budget season, p project
+const TASKS = [
+  ['p1', 'Monthly revenue flash', 'FP&A lead', 'Finance', 'critical', 4, 'm', '', 1],
+  ['p1', 'Daily cash position', 'Finance controller', 'Finance', 'critical', 3, 'd', '', 0],
+  ['p1', 'Board pack figures', 'Finance chief office', 'Leadership', 'critical', 2.5, 'm', '', 0],
+  ['p1', 'Headcount dashboard', 'HR head', 'HR', 'normal', 2, 'w', '', 1],
+  ['p1', 'Attrition analysis', 'HR head', 'HR', 'normal', 1.5, 'q', '', 0],
+  ['p1', 'Ad-hoc leadership requests', 'Finance chief office', 'Leadership', 'normal', 4, 'd', '', 0],
+  ['p1', 'Budget model build', 'FP&A lead', 'Finance', 'critical', 4, 'b', 'FP&A analyst', 1],
+  ['p1', 'Report automation backlog', 'FP&A lead', 'Finance', 'low', 1.5, 'w', '', 0],
+  ['p1', 'Pricing what-ifs', 'Sales ops manager', 'Sales', 'low', 1, 'w', '', 0],
+  ['p1', 'Commission data extract', 'Sales ops manager', 'Sales', 'critical', 2, 'm', '', 0],
+  ['p2', 'Monthly payroll run', 'HR head', 'HR', 'critical', 9, 'm', 'HR officer', 1],
+  ['p2', 'Payroll variance check', 'Finance controller', 'Finance', 'critical', 2, 'm', '', 1],
+  ['p2', 'Final settlements', 'HR head', 'HR', 'critical', 3, 'w', '', 0],
+  ['p2', 'Tax deduction filings', 'Tax lead', 'Finance', 'critical', 2, 'm', '', 0],
+  ['p2', 'Benefits enrolment changes', 'Benefits lead', 'HR', 'normal', 2.5, 'w', 'HR officer', 1],
+  ['p2', 'Salary certificates', 'HR head', 'HR', 'low', 2, 'w', 'HR officer', 1],
+  ['p2', 'Year-end pay review load', 'Compensation lead', 'HR', 'critical', 5, 'b', '', 0],
+  ['p2', 'Payroll system upgrade testing', 'IT service lead', 'IT', 'normal', 5, 'p', '', 0, 20, 30],
+  ['p3', 'User access requests', 'IT service lead', 'IT', 'normal', 5, 'd', 'IT support analyst', 1],
+  ['p3', 'Month-end close support', 'Finance controller', 'Finance', 'critical', 3, 'm', '', 0],
+  ['p3', 'ERP patching', 'IT service lead', 'IT', 'critical', 3, 'w', '', 1],
+  ['p3', 'Report fixes', 'FP&A lead', 'Finance', 'normal', 3, 'w', '', 0],
+  ['p3', 'Audit evidence pulls', 'Internal audit', 'Leadership', 'critical', 2, 'q', '', 0],
+  ['p3', 'Procurement workflow change', 'Procurement head', 'Operations', 'normal', 6, 'p', '', 0, 6, 26],
+  ['p3', 'New entity set-up', 'Finance chief office', 'Leadership', 'critical', 7, 'p', '', 0, 34, 52],
+  ['p3', 'Role clean-up', 'Internal audit', 'Leadership', 'low', 1.5, 'w', '', 0],
+  ['p4', 'Billing reconciliation', 'Revenue ops lead', 'Finance', 'critical', 5, 'm', '', 0],
+  ['p4', 'Order-to-billing check', 'Revenue ops lead', 'Finance', 'critical', 3, 'w', '', 1],
+  ['p4', 'Client master-data clean-up', 'Revenue ops lead', 'Finance', 'normal', 2, 'w', '', 0],
+  ['p4', 'Price increase letters', 'Sales ops manager', 'Sales', 'normal', 3, 'p', '', 1, 36, 46],
+  ['p4', 'Pipeline report', 'Sales ops manager', 'Sales', 'normal', 2, 'w', 'Sales analyst', 1],
+  ['p4', 'Revenue forecast inputs', 'FP&A lead', 'Finance', 'critical', 2.5, 'm', '', 1],
+  ['p4', 'Contract register upkeep', 'Legal counsel', 'Operations', 'low', 1, 'w', '', 0],
+  ['p5', 'Monthly sales tax return', 'Tax lead', 'Finance', 'critical', 4, 'm', '', 1],
+  ['p5', 'Withholding tax statements', 'Tax lead', 'Finance', 'critical', 2, 'q', '', 0],
+  ['p5', 'Tax audit responses', 'Finance chief office', 'Leadership', 'critical', 3, 'p', '', 0, 12, 24],
+  ['p5', 'Transfer pricing file', 'Finance chief office', 'Leadership', 'normal', 2, 'b', '', 0],
+  ['p5', 'Vendor tax queries', 'Procurement head', 'Operations', 'low', 2, 'w', 'Accounts payable lead', 1],
+  ['p5', 'Payroll tax review', 'HR head', 'HR', 'normal', 1.5, 'm', '', 0],
+  ['p6', 'Bank file interface', 'Finance controller', 'Finance', 'critical', 3, 'd', '', 0],
+  ['p6', 'HR system integration', 'HR head', 'HR', 'critical', 3, 'w', '', 0],
+  ['p6', 'CRM to billing sync', 'Revenue ops lead', 'Finance', 'critical', 3, 'w', '', 1],
+  ['p6', 'Interface monitoring', 'IT service lead', 'IT', 'normal', 4, 'd', 'IT support analyst', 1],
+  ['p6', 'Data warehouse loads', 'FP&A lead', 'Finance', 'normal', 3, 'w', '', 0],
+  ['p6', 'Vendor API changes', 'Procurement head', 'Operations', 'normal', 4, 'p', '', 0, 28, 44],
+  ['p6', 'Security review fixes', 'IT service lead', 'IT', 'critical', 2, 'q', '', 1]
+].map((r, i) => ({ id: 't' + (i + 1), person: r[0], task: r[1], req: r[2], rdept: r[3], crit: r[4], h: r[5], rh: r[6], backup: r[7], doc: !!r[8], from: r[9], to: r[10] }));
+const RHYTHM = { d: 'Day to day', w: 'Weekly', m: 'Month-end', q: 'Quarter-end', b: 'Budget season', p: 'Project' };
+const LEAVE = { p1: [14, 15, 31, 57], p2: [8, 27, 28, 50, 58], p3: [20, 41, 42], p4: [11, 33, 34, 56], p5: [5, 6, 38, 55, 56], p6: [24, 25, 46] }; // week indexes
+const REQS = [
+  { id: 'r1', person: 'p1', task: 'Weekly sales margin pack', req: 'Sales ops manager', rdept: 'Sales', crit: 'normal', h: 3, wk: 49 },
+  { id: 'r2', person: 'p3', task: 'Second warehouse in the ERP', req: 'Procurement head', rdept: 'Operations', crit: 'critical', h: 5, wk: 50 },
+  { id: 'r3', person: 'p6', task: 'Expense app integration', req: 'Finance controller', rdept: 'Finance', crit: 'normal', h: 3.5, wk: 51 },
+  { id: 'r4', person: 'p4', task: 'Usage-based billing pilot', req: 'Revenue ops lead', rdept: 'Finance', crit: 'critical', h: 4, wk: 51 },
+  { id: 'r5', person: 'p5', task: 'E-invoicing readiness', req: 'Tax lead', rdept: 'Finance', crit: 'critical', h: 3, wk: 53 },
+  { id: 'r6', person: 'p2', task: 'Shift allowance calculation', req: 'Operations head', rdept: 'Operations', crit: 'normal', h: 2, wk: 54 },
+  { id: 'r7', person: 'p1', task: 'Investor KPI deck', req: 'Finance chief office', rdept: 'Leadership', crit: 'critical', h: 2.5, wk: 55 }
+];
+const NW = 60, START = new Date(2025, 11, 19); // week 0 ends Fri 19 Dec 2025; week 51 ends Fri 11 Dec 2026
+const wkEnd = i => K.addDays(START, i * 7);
+const FOCUS = 0.8;
 
-let S, T, THEME = 'auto';
-function load() {
-  S = Object.assign({}, SET0); T = TASKS0.map(t => Object.assign({}, t));
-  try {
-    const o = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if (o.theme === 'light' || o.theme === 'dark') THEME = o.theme;
-    if (o.S) for (const k in SET0) if (typeof o.S[k] === 'number') S[k] = o.S[k];
-    if (Array.isArray(o.T) && o.T.length === T.length) o.T.forEach((x, i) => { T[i].on = !!x[0]; T[i].backup = !!x[1]; T[i].doc = !!x[2]; });
-  } catch (e) {}
-}
-function persist() { try { localStorage.setItem(KEY, JSON.stringify({ theme: THEME, S, T: T.map(t => [t.on, t.backup, t.doc]) })); } catch (e) {} }
-function applyTheme() {
-  const r = document.documentElement;
-  if (THEME === 'light' || THEME === 'dark') r.setAttribute('data-theme', THEME); else r.removeAttribute('data-theme');
-  document.querySelectorAll('#thm button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === THEME)));
-}
-const W = c => c === 'critical' ? S.wc : c === 'normal' ? S.wn : S.wl;
-const risk = t => t.crit !== 'critical' ? '' : (!t.backup && !t.doc) ? 'bad' : (!t.backup || !t.doc) ? 'warn' : '';
+let S = { cut: 51, period: 13, dept: '', person: '', task: {}, reqs: {}, refreshed: null };
+try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && o.v === 2) S = Object.assign(S, o.S); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 2, S })); } catch (e) {} };
 
-function calc() {
-  const live = T.filter(t => t.on);
-  const usable = Math.max(0, (S.contracted - S.meetings - S.admin) * S.focus);
-  const raw = sum(live.map(t => t.h));
-  const weighted = sum(live.map(t => t.h * W(t.crit)));
-  const ratio = usable > 0 ? weighted / usable : Infinity;
-  const deps = [...new Set(live.map(t => t.req))];
-  const perDep = deps.length ? weighted / deps.length : 0;
-  const maxDeps = perDep > 0 ? Math.floor(usable / perDep) : Infinity;
-  const single = live.filter(t => risk(t) === 'bad');
-  const partial = live.filter(t => risk(t) === 'warn');
-  return { live, usable, raw, weighted, ratio, deps, perDep, maxDeps, single, partial };
+// effective register (with what-if and accepted requests)
+function register(pid) {
+  const base = TASKS.filter(t => t.person === pid).map(t => Object.assign({}, t, S.task[t.id] || {}));
+  REQS.filter(r => r.person === pid && r.wk <= S.cut && S.reqs[r.id] === 'accepted').forEach(r => base.push({ id: r.id, person: pid, task: r.task + ' (new)', req: r.req, rdept: r.rdept, crit: r.crit, h: r.h, rh: 'w', backup: '', doc: false, isNew: true, ...(S.task[r.id] || {}) }));
+  return base;
 }
-function band(r) {
-  if (r < 0.9) return ['ok', 'Room for new work'];
-  if (r <= 1.1) return ['warn', 'Full'];
-  return ['bad', 'Overtime is structural'];
+// weekly hours of a task in week i (deterministic noise)
+const noise = (t, i) => { const r = K.rng((+t.id.slice(1) * 7919 + i * 104729) >>> 0); r(); return 0.85 + r() * 0.3; };
+function hoursIn(t, i) {
+  const d = wkEnd(i), m = d.getMonth(), last = K.addDays(d, 7).getMonth() !== m;
+  let f = 1;
+  if (t.rh === 'm') f = last ? 2.2 : 0.7;
+  else if (t.rh === 'q') f = (m % 3 === 2) ? (last ? 3.2 : 1.4) : 0.55;
+  else if (t.rh === 'b') f = (m >= 8 && m <= 10) ? 2.3 : 0.45;
+  else if (t.rh === 'p') f = (i >= t.from && i <= t.to) ? 1 : 0;
+  return t.h * f * noise(t, i);
 }
-function sliders(el, defs) {
-  $(el).innerHTML = defs.map(d => `<div class="sl"><label for="s_${d[0]}">${esc(d[1])}</label><output id="o_${d[0]}"></output><input type="range" id="s_${d[0]}" data-k="${d[0]}" min="${d[2]}" max="${d[3]}" step="${d[4]}" value="${S[d[0]]}"></div>`).join('');
+const usableOf = p => (p.contracted - p.meet - p.admin) * FOCUS;
+function weekly() {
+  const W = {};
+  PEOPLE.forEach(p => {
+    const reg = TASKS.filter(t => t.person === p.id), arr = []; let carry = 0;
+    for (let i = 0; i < NW; i++) {
+      const away = (LEAVE[p.id] || []).includes(i);
+      const accepted = REQS.filter(r => r.person === p.id && S.reqs[r.id] === 'accepted' && i >= Math.max(r.wk, S.decidedAt && S.decidedAt[r.id] || r.wk));
+      const byTask = reg.map(t => ({ t, h: hoursIn(t, i) })).concat(accepted.map(r => ({ t: { id: r.id, task: r.task + ' (new)', req: r.req, rdept: r.rdept, crit: r.crit, rh: 'w' }, h: r.h })));
+      const raw0 = sum(byTask.map(x => x.h)), wtd0 = sum(byTask.map(x => x.h * WEIGHT[x.t.crit]));
+      if (away) {
+        // covered tasks go to the backup; the rest waits for the return
+        const waits = sum(byTask.filter(x => !x.t.backup).map(x => x.h));
+        carry += waits * 0.7;
+        arr.push({ i, away: true, usable: 0, raw: 0, wtd: 0, ratio: NaN, ot: 0, slip: 0, byTask: [], waiting: waits });
+        continue;
+      }
+      const catchup = carry; carry = 0;
+      const raw = raw0 + catchup, wtd = wtd0 + catchup * 1.1, usable = usableOf(p);
+      const gap = Math.max(0, raw - usable), ot = Math.min(gap * 0.65, 14), slip = gap - ot;
+      arr.push({ i, away: false, usable, raw, wtd, ratio: wtd / usable, ot, slip, catchup, byTask });
+    }
+    W[p.id] = arr;
+  });
+  return W;
 }
-function render() {
-  const c = calc(), b = band(c.ratio);
-  HRS.concat(WTS).forEach(d => { $('o_' + d[0]).textContent = d[4] < 1 ? (+S[d[0]]).toFixed(d[4] < 0.1 ? 2 : 1) : S[d[0]]; $('s_' + d[0]).value = S[d[0]]; });
-  $('kpis').innerHTML = [
-    ['Usable hours a week', f1(c.usable), `(${S.contracted} − ${S.meetings} − ${S.admin}) × ${S.focus.toFixed(2)}`],
-    ['Weighted demand', f1(c.weighted), `${f1(c.raw)} raw hours in ${c.live.length} tasks`],
-    ['Load ratio', `<span class="tag ${b[0]}" style="font-size:22px;padding:2px 12px">${f2(c.ratio)}</span>`, b[1]],
-    ['Sustainable dependents', isFinite(c.maxDeps) ? c.maxDeps : '–', `${c.deps.length} served now, ${f1(c.perDep)} weighted h each`],
-    ['Single-point critical tasks', c.single.length, `${c.partial.length} more partly covered`]
-  ].map(k => `<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b><i>${esc(k[2])}</i></div>`).join('');
-  const over = c.weighted - c.usable;
-  $('verdict').innerHTML = c.ratio > 1.1
-    ? `<b>${f1(over)} weighted hours a week more than the analyst can give.</b> At this demand the role can carry ${c.maxDeps} dependents; it serves ${c.deps.length}. ${c.single.length} critical task${c.single.length === 1 ? ' has' : 's have'} no backup and no documentation.`
-    : c.ratio >= 0.9
-      ? `<b>Full.</b> Any new request needs something else deferred first. ${c.single.length} critical task${c.single.length === 1 ? '' : 's'} still depend on one person.`
-      : `<b>Room for about ${f1(-over)} weighted hours of new work.</b> ${c.single.length ? `Still fix the ${c.single.length} single-point task${c.single.length === 1 ? '' : 's'} before adding more.` : 'Every critical task has cover.'}`;
-  const crit = { critical: 'Critical', normal: 'Normal', low: 'Low' };
-  $('reg').innerHTML = `<table><thead><tr><th style="text-align:left">Task</th><th style="text-align:left">Requested by</th><th>Criticality</th><th>Hours / wk</th><th>Weighted</th><th>In plan</th><th>Backup</th><th>Documented</th></tr></thead><tbody>` +
-    T.map((t, i) => { const r = risk(t); return `<tr class="row" style="${t.on ? '' : 'opacity:.45'}"><td style="text-align:left;white-space:normal">${esc(t.task)} ${r && t.on ? `<span class="tag ${r}">${r === 'bad' ? 'Single point' : 'Partly covered'}</span>` : ''}</td><td style="text-align:left">${esc(t.req)}<br><span class="note" style="margin:0">${esc(t.dept)}</span></td><td>${crit[t.crit]}</td><td>${f1(t.h)}</td><td>${t.on ? f1(t.h * W(t.crit)) : '–'}</td>` +
-      ['on', 'backup', 'doc'].map(k => `<td><input type="checkbox" data-i="${i}" data-k="${k}" ${t[k] ? 'checked' : ''} aria-label="${k} for ${esc(t.task)}"></td>`).join('') + `</tr>`; }).join('') +
-    `<tr class="tot"><td style="text-align:left">Total in plan</td><td></td><td></td><td>${f1(c.raw)}</td><td>${f1(c.weighted)}</td><td colspan="3"></td></tr></tbody></table>`;
-  // by dependent
-  const byReq = c.deps.map(d => { const ts = c.live.filter(t => t.req === d); return { d, dept: ts[0].dept, w: sum(ts.map(t => t.h * W(t.crit))), n: ts.length }; }).sort((a, z) => z.w - a.w);
-  const mx = Math.max(c.perDep, ...byReq.map(x => x.w), 0.1);
-  $('bars').innerHTML = byReq.map(x => `<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13px;padding:3px 0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.d)}</span><span style="position:relative;height:14px;background:var(--rule2);border-radius:4px"><span style="position:absolute;inset:0 auto 0 0;width:${x.w / mx * 100}%;background:var(--acc2);border-radius:4px"></span><span title="Average" style="position:absolute;top:-3px;bottom:-3px;left:${c.perDep / mx * 100}%;width:2px;background:var(--ink)"></span></span><b style="text-align:right">${f1(x.w)}</b></div>`).join('');
-  $('barsNote').textContent = `The dark line is the average, ${f1(c.perDep)} weighted hours per dependent. ${f1(c.usable)} usable hours ÷ ${f1(c.perDep)} = ${isFinite(c.maxDeps) ? c.maxDeps : '–'} sustainable dependents; ${c.deps.length} are served now.`;
-  const depts = [...new Set(c.live.map(t => t.dept))].map(d => { const ts = c.live.filter(t => t.dept === d); return [d, ts.length, sum(ts.map(t => t.h)), sum(ts.map(t => t.h * W(t.crit))), ts.filter(t => risk(t) === 'bad').length]; }).sort((a, z) => z[3] - a[3]);
-  $('dept').innerHTML = `<table><thead><tr><th style="text-align:left">Department</th><th>Tasks</th><th>Raw h</th><th>Weighted h</th><th>Share</th><th>Single points</th></tr></thead><tbody>` + depts.map(r => `<tr><td style="text-align:left">${esc(r[0])}</td><td>${r[1]}</td><td>${f1(r[2])}</td><td>${f1(r[3])}</td><td>${(r[3] / c.weighted * 100).toFixed(0)}%</td><td>${r[4] ? `<span class="tag bad">${r[4]}</span>` : '0'}</td></tr>`).join('') + `</tbody></table>`;
-  // checks
-  const worked = S.contracted - S.meetings - S.admin + S.overtime;
-  const dev = worked ? Math.abs(c.raw - worked) / worked : 1;
-  const chk = [
-    ['Task hours match hours actually worked (within 10%)', dev <= 0.1, `${f1(c.raw)} task hours against ${f1(worked)} worked on tasks (contracted − meetings − admin + overtime): ${(dev * 100).toFixed(0)}% apart`],
-    ['Every task has a criticality and a requester', T.every(t => t.crit && t.req), `${T.length} of ${T.length} tasks complete`],
-    ['Day-to-day reporting is in the register, not only projects', T.some(t => /daily|monthly|report|refresh/i.test(t.task) && t.on), 'Recurring reports are listed alongside project work'],
-    ['Hours reviewed by the manager', null, 'Outside the data: the register must be reviewed with the manager so the hours are not only the analyst’s own estimate']
-  ];
-  $('chk').innerHTML = `<table><tbody>` + chk.map(r => `<tr><td style="text-align:left;white-space:normal"><b>${esc(r[0])}</b><br><span class="note" style="margin:0">${esc(r[2])}</span></td><td>${r[1] === null ? '<span class="tag">Manual</span>' : r[1] ? '<span class="tag ok">Pass</span>' : '<span class="tag bad">Check</span>'}</td></tr>`).join('') + `</tbody></table>`;
-  const gapRaw = Math.max(0, c.raw - c.usable), byOT = Math.min(gapRaw, S.overtime), rest = gapRaw - byOT;
-  $('gap').innerHTML = `<table><tbody><tr><td style="text-align:left">Raw demand</td><td>${f1(c.raw)}</td></tr><tr><td style="text-align:left">Usable hours</td><td>${f1(c.usable)}</td></tr><tr class="tot"><td style="text-align:left">Gap</td><td>${f1(gapRaw)}</td></tr><tr><td style="text-align:left">Covered by overtime</td><td>${f1(byOT)}</td></tr><tr><td style="text-align:left">Covered by slipped work or lower quality</td><td>${rest > 0.05 ? `<span class="tag warn">${f1(rest)}</span>` : '0.0'}</td></tr></tbody></table>`;
-  persist();
+let WK = weekly();
+
+/* ---------------- filters ---------------- */
+const people = () => PEOPLE.filter(p => (!S.dept || p.dept === S.dept) && (!S.person || p.id === S.person));
+const range = () => { const b = S.cut - S.period + 1; return [Math.max(0, b), S.cut]; };
+const inRange = (w, r) => w.i >= r[0] && w.i <= r[1];
+const PERIODS = [[4, 'Last 4 weeks'], [13, 'Last 13 weeks'], [26, 'Last 26 weeks'], [52, 'Last 52 weeks']];
+function ctx() { const r = range(); return `${K.fD(K.addDays(wkEnd(r[0]), -4))} – ${K.fD(wkEnd(r[1]))} · ${S.dept || 'all departments'} · ${S.person ? pname(S.person) : 'all key people'}`; }
+const pname = id => (PEOPLE.find(p => p.id === id) || {}).name || id;
+const P = id => PEOPLE.find(p => p.id === id);
+
+function stats(p, r) {
+  r = r || range();
+  const ws = WK[p.id].filter(w => inRange(w, r)), work = ws.filter(w => !w.away);
+  const reg = register(p.id).filter(t => !t.deferred);
+  const usable = usableOf(p);
+  const curW = sum(reg.map(t => t.h * WEIGHT[t.crit])), curRaw = sum(reg.map(t => t.h));
+  const deps = uniq(reg.map(t => t.req)), perDep = deps.length ? curW / deps.length : 0;
+  const last13 = WK[p.id].filter(w => w.i > S.cut - 13 && w.i <= S.cut && !w.away);
+  const r13 = WK[p.id].filter(w => w.i > S.cut - 26 && w.i <= S.cut - 13 && !w.away);
+  let streak = 0; for (let i = S.cut; i >= 0; i--) { const w = WK[p.id][i]; if (w.away) continue; if (w.ratio > 1.1) streak++; else break; }
+  let sinceNormal = 0; for (let i = S.cut; i >= 0; i--) { const w = WK[p.id][i]; if (w.away) { sinceNormal++; continue; } if (w.ratio <= 1.0) break; sinceNormal++; }
+  return {
+    p, ws, work, ratio: mean(work.map(w => w.ratio)), ratioPrev: mean(r13.map(w => w.ratio)),
+    ot: mean(work.map(w => w.ot)), slip: mean(work.map(w => w.slip)), raw: mean(work.map(w => w.raw)), wtd: mean(work.map(w => w.wtd)),
+    over: last13.filter(w => w.ratio > 1.1).length, streak, sinceNormal, usable, reg, curW, curRaw, curRatio: curW / usable,
+    deps, perDep, maxDeps: perDep ? Math.floor(usable / perDep) : Infinity,
+    single: reg.filter(t => t.crit === 'critical' && !t.backup && !t.doc), partial: reg.filter(t => t.crit === 'critical' && (!t.backup !== !t.doc)),
+    leaveSoon: (LEAVE[p.id] || []).filter(i => i > S.cut && i <= S.cut + 13)
+  };
 }
-function tab(name) {
-  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
-  document.querySelectorAll('.pane').forEach(p => p.hidden = p.dataset.pane !== name);
+const band = r => !K.ok(r) ? ['', 'On leave'] : r < 0.9 ? ['ok', 'Room for new work'] : r <= 1.1 ? ['warn', 'Full'] : ['bad', 'Structural overtime'];
+const bandColor = r => !K.ok(r) ? 'var(--rule)' : r < 0.9 ? 'var(--ok)' : r <= 1.1 ? 'var(--warn)' : 'var(--bad)';
+const rTag = r => K.ok(r) ? `<span class="tag ${band(r)[0]}">${f2(r)}</span>` : K.tag('leave');
+
+/* ---------------- decisions ---------------- */
+function decisions() {
+  const out = [];
+  people().forEach(p => {
+    const s = stats(p, [S.cut - 12, S.cut]);
+    if (s.over >= 8) out.push({ sev: 3 + s.over / 13, who: p.id, title: `${p.name}: above 1.1 in ${s.over} of the last 13 weeks`, why: `Current register ${f2(s.curRatio)}; ${f1(s.ot)} h overtime and ${f1(s.slip)} h slipped a week. Move or defer work.`, act: () => profile(p.id) });
+    s.single.forEach(t => { const lv = s.leaveSoon; if (lv.length) out.push({ sev: lv[0] - S.cut <= 4 ? 2.6 : 1.8, who: p.id, title: `${t.task} stops when ${p.name.split(' ')[0]} is away`, why: `Critical, no backup, not documented; leave booked w/e ${lv.map(i => K.fD(wkEnd(i))).join(', ')}.`, act: () => taskCard(t) }); });
+  });
+  REQS.filter(r => r.wk <= S.cut && !S.reqs[r.id] && (!S.person || r.person === S.person) && (!S.dept || P(r.person).dept === S.dept)).forEach(r => {
+    const s = stats(P(r.person)), after = (s.curW + r.h * WEIGHT[r.crit]) / s.usable;
+    out.push({ sev: after > 1.1 ? 2.8 : 1.5, who: r.person, title: `New request: ${r.task}`, why: `${r.req} → ${pname(r.person)}; load ${f2(s.curRatio)} → ${f2(after)} if accepted.`, act: () => reqCard(r) });
+  });
+  return out.sort((a, b) => b.sev - a.sev);
 }
-load(); applyTheme();
-sliders('hrs', HRS); sliders('wts', WTS);
-document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (e.target.type === 'range' && k) { S[k] = +e.target.value; render(); } });
-document.addEventListener('change', e => { const t = e.target; if (t.type === 'checkbox' && t.dataset.i) { T[+t.dataset.i][t.dataset.k] = t.checked; render(); } });
-$('thm').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { THEME = b.dataset.th; applyTheme(); persist(); } });
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
-$('abl').addEventListener('click', e => { e.preventDefault(); tab('about'); window.scrollTo(0, 0); });
-$('fxDefer').addEventListener('click', () => { T.forEach(t => { if (t.crit === 'low') t.on = false; }); render(); });
-$('fxBackup').addEventListener('click', () => { T.forEach(t => { if (t.crit === 'critical') { t.backup = true; t.doc = true; } }); render(); });
-$('reset').addEventListener('click', () => { S = Object.assign({}, SET0); T = TASKS0.map(t => Object.assign({}, t)); render(); });
-tab(location.hash === '#about' ? 'about' : 'load');
-render();
+
+/* ---------------- drill-downs ---------------- */
+function profile(pid) {
+  const p = P(pid);
+  const draw = () => {
+    const s = stats(p), b = band(s.curRatio);
+    const el = K.drill(`${p.name} · ${p.role}`, `
+      <p class="kit-ans" style="margin:0">${s.curRatio > 1.1 ? `<b>${f1(s.curW - s.usable)} weighted hours a week more than ${p.name.split(' ')[0]} can give.</b> The register supports ${s.maxDeps} dependents; ${s.deps.length} are served.` : s.curRatio >= 0.9 ? `<b>Full.</b> Any new request needs something else deferred first.` : `<b>Room for about ${f1(s.usable - s.curW)} weighted hours.</b>`} ${s.single.length} critical task${s.single.length === 1 ? ' has' : 's have'} no backup and no documentation.</p>
+      <div class="kpis">${K.kpi('Usable hours', f1(s.usable), `(${p.contracted} − ${p.meet} − ${p.admin}) × ${FOCUS}`)}${K.kpi('Weighted demand', f1(s.curW), `${f1(s.curRaw)} raw hours, ${s.reg.length} tasks`)}${K.kpi('Load ratio now', `<span class="tag ${b[0]}" style="font-size:20px">${f2(s.curRatio)}</span>`, b[1])}${K.kpi('Weeks above 1.1', s.over + ' of 13', `${s.streak} in a row now`)}</div>
+      <div class="box"><h3>Weekly load ratio</h3><div id="pf-line"></div></div>
+      <div class="box"><h3>Register: try a change</h3><p class="note" style="margin:0 0 6px">Untick "In plan" to defer a task; tick Backup or Documented to see the single-point risk fall. Saved in this browser.</p><div id="pf-reg"></div><div class="ctl" style="margin-top:8px"><button type="button" class="btn" id="pf-reset">Reset this register</button></div></div>
+      <div class="box"><h3>Who takes the hours</h3><div id="pf-dep"></div></div>`);
+    const ws = WK[pid].filter(w => w.i <= S.cut && w.i > S.cut - 52);
+    K.line(el.querySelector('#pf-line'), { cats: ws.map(w => K.fD(wkEnd(w.i))), series: [{ name: 'Load ratio', color: 'var(--acc2)', values: ws.map(w => w.ratio) }], bands: [{ from: 0, to: 0.9, color: 'var(--okbg)' }, { from: 0.9, to: 1.1, color: 'var(--warnbg)' }, { from: 1.1, to: 9, color: 'var(--badbg)' }], fmt: f2, h: 180, legend: false, min: 0, max: 2,
+      tip: i => { const w = ws[i]; return `<b>Week to ${K.fD(wkEnd(w.i))}</b><br>` + (w.away ? 'On leave' : `Load ratio ${f2(w.ratio)}<br>Raw ${f1(w.raw)} h · usable ${f1(w.usable)} h<br>Overtime ${f1(w.ot)} h · slipped ${f1(w.slip)} h`); },
+      click: i => weekCard(ws[i].i) });
+    const regEl = el.querySelector('#pf-reg');
+    K.table(regEl, { rows: s.reg.concat(register(pid).filter(t => t.deferred)).filter((t, i, a) => a.indexOf(t) === i), cols: [
+      { h: 'Task', k: 'task', al: 'l', f: t => `${esc(t.task)} ${t.crit === 'critical' && !t.backup && !t.doc ? K.tag('Single point', 'bad') : t.crit === 'critical' && (!t.backup || !t.doc) ? K.tag('Partly covered', 'warn') : ''}<br><span class="note" style="margin:0">${esc(t.req)} · ${RHYTHM[t.rh]}</span>` },
+      { h: 'Criticality', k: 'crit' }, { h: 'h / wk', k: 'h', f: t => f1(t.h) }, { h: 'Weighted', k: t => t.h * WEIGHT[t.crit], f: t => f1(t.h * WEIGHT[t.crit]) },
+      { h: 'In plan', k: t => t.deferred ? 0 : 1, f: t => `<input type="checkbox" data-t="${t.id}" data-k="deferred" ${t.deferred ? '' : 'checked'} aria-label="In plan">` },
+      { h: 'Backup', k: t => t.backup ? 1 : 0, f: t => `<input type="checkbox" data-t="${t.id}" data-k="backup" ${t.backup ? 'checked' : ''} aria-label="Backup">` },
+      { h: 'Documented', k: t => t.doc ? 1 : 0, f: t => `<input type="checkbox" data-t="${t.id}" data-k="doc" ${t.doc ? 'checked' : ''} aria-label="Documented">` }] });
+    regEl.addEventListener('change', e => { const c = e.target; if (!c.dataset.t) return; const o = S.task[c.dataset.t] = S.task[c.dataset.t] || {};
+      if (c.dataset.k === 'deferred') o.deferred = !c.checked; else o[c.dataset.k] = c.checked ? (c.dataset.k === 'backup' ? 'Named backup' : true) : (c.dataset.k === 'backup' ? '' : false);
+      save(); draw(); K.rerender(); });
+    el.querySelector('#pf-reset').addEventListener('click', () => { register(pid).forEach(t => delete S.task[t.id]); save(); draw(); K.rerender(); });
+    const byDep = [...group(s.reg, t => t.req)].map(([d, ts]) => ({ label: d, value: sum(ts.map(t => t.h * WEIGHT[t.crit])), tip: `<b>${esc(d)}</b><br>${ts.map(t => esc(t.task) + ': ' + f1(t.h * WEIGHT[t.crit]) + ' h').join('<br>')}` })).sort((a, b) => b.value - a.value);
+    K.hbars(el.querySelector('#pf-dep'), { rows: byDep, fmt: f1, refs: [{ v: s.perDep, label: 'avg' }] });
+  };
+  draw();
+}
+function weekCard(i) {
+  const rows = people().filter(p => !WK[p.id][i].away).flatMap(p => WK[p.id][i].byTask.map(x => ({ p, t: x.t, h: x.h })));
+  const awayP = people().filter(p => WK[p.id][i].away);
+  const el = K.drill(`Week to ${K.fDY(wkEnd(i))}`, `<div class="kpis">${people().map(p => { const w = WK[p.id][i]; return K.kpi(esc(p.name), w.away ? 'Leave' : f2(w.ratio), w.away ? `${f1(w.waiting)} h waiting` : `${f1(w.raw)} h · OT ${f1(w.ot)} h`); }).join('')}</div>${awayP.length ? `<p class="note">On leave: ${awayP.map(p => esc(p.name)).join(', ')}. Uncovered work waits and comes back as catch-up the week after.</p>` : ''}<div class="box"><div id="wk-tbl"></div></div>`);
+  K.table(el.querySelector('#wk-tbl'), { rows, sort: 2, desc: true, csv: 'week-' + K.fD(wkEnd(i)), cols: [{ h: 'Key person', k: r => r.p.name, al: 'l' }, { h: 'Task', k: r => r.t.task, al: 'l' }, { h: 'Hours', k: 'h', f: r => f1(r.h) }, { h: 'Criticality', k: r => r.t.crit }, { h: 'Requested by', k: r => r.t.req, al: 'l' }] });
+}
+function taskCard(t) {
+  const p = P(t.person), hist = WK[p.id].filter(w => w.i <= S.cut && w.i > S.cut - 26);
+  const el = K.drill(t.task, `<div class="kpis">${K.kpi('Key person', esc(p.name), esc(p.role))}${K.kpi('Requested by', esc(t.req), esc(t.rdept))}${K.kpi('Criticality', esc(t.crit), 'weight ' + WEIGHT[t.crit])}${K.kpi('Cover', t.backup ? esc(t.backup) : 'No backup', t.doc ? 'Documented' : 'Not documented', { cls: !t.backup && !t.doc ? 'bad' : '' })}</div>
+    <div class="box"><h3>Hours a week, last 26 weeks</h3><div id="tc-b"></div></div>
+    <div class="box"><h3>What to do</h3><p style="margin:0">${t.crit === 'critical' && !t.backup && !t.doc ? `Write the procedure (one page: inputs, steps, checks, where the files live) and name a backup who runs it once with ${esc(p.name.split(' ')[0])} watching. Until then, this work stops whenever ${esc(p.name.split(' ')[0])} is away.` : t.crit === 'critical' ? 'Close the remaining gap: ' + (!t.backup ? 'name a backup.' : !t.doc ? 'document the procedure.' : 'nothing; keep the procedure current.') : t.crit === 'low' ? 'A candidate to defer when the load ratio is above 1.1.' : 'Keep in plan; review if the load ratio stays above 1.1.'}</p></div>`);
+  K.bars(el.querySelector('#tc-b'), { cats: hist.map(w => K.fD(wkEnd(w.i))), series: [{ name: 'Hours', color: 'var(--acc2)', values: hist.map(w => w.away ? 0 : ((w.byTask.find(x => x.t.id === t.id) || {}).h || 0)) }], fmt: f1, h: 170, tip: (i) => { const w = hist[i]; return `<b>Week to ${K.fD(wkEnd(w.i))}</b><br>` + (w.away ? 'On leave: task waited' : f1((w.byTask.find(x => x.t.id === t.id) || {}).h || 0) + ' h'); } });
+}
+function reqCard(r) {
+  const p = P(r.person);
+  const draw = () => {
+    const s = stats(p), add = r.h * WEIGHT[r.crit], after = (s.curW + add) / s.usable;
+    const cands = s.reg.filter(t => t.crit === 'low' || t.backup).map(t => ({ t, w: t.h * WEIGHT[t.crit] })).sort((a, b) => b.w - a.w);
+    let need = Math.max(0, s.curW + add - 1.1 * s.usable), pick = []; for (const c of cands) { if (need <= 0) break; pick.push(c); need -= c.w; }
+    const st = S.reqs[r.id];
+    const el = K.drill(`Request: ${r.task}`, `<p class="kit-ans" style="margin:0">${after > 1.1 ? `<b>Accepting it takes ${esc(p.name)} from ${f2(s.curRatio)} to ${f2(after)}.</b> ` + (pick.length ? `To stay at 1.1, ${pick.map(c => (c.t.crit === 'low' ? 'defer ' : 'move to ' + esc(c.t.backup) + ': ') + esc(c.t.task)).join('; ')}.` : 'Nothing in the register can be deferred or moved to make room: this is a hiring or backup case.') : `<b>Fits:</b> load goes from ${f2(s.curRatio)} to ${f2(after)}, still at or below 1.1.`}</p>
+      <div class="kpis">${K.kpi('Requested by', esc(r.req), esc(r.rdept))}${K.kpi('Hours a week', f1(r.h), esc(r.crit) + ', weighted ' + f1(add))}${K.kpi('Received', K.fD(wkEnd(r.wk)), st ? 'Decision: ' + st : 'Waiting')}</div>
+      <div class="box"><div id="rq-b"></div></div>
+      <div class="ctl"><button type="button" class="btn" data-d="accepted">Accept</button><button type="button" class="btn" data-d="deferred">Defer a quarter</button><button type="button" class="btn" data-d="declined">Decline</button>${st ? '<button type="button" class="btn" data-d="">Undo decision</button>' : ''}</div>`);
+    K.hbars(el.querySelector('#rq-b'), { rows: [{ label: 'Now', value: s.curRatio, color: bandColor(s.curRatio) }, { label: 'If accepted', value: after, color: bandColor(after) }, { label: 'If accepted + changes', value: (s.curW + add - sum(pick.map(c => c.w))) / s.usable, color: bandColor((s.curW + add - sum(pick.map(c => c.w))) / s.usable) }], fmt: f2, max: 2, refs: [{ v: 1.1, label: '1.1' }] });
+    el.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { if (b.dataset.d) { S.reqs[r.id] = b.dataset.d; (S.decidedAt = S.decidedAt || {})[r.id] = S.cut; } else delete S.reqs[r.id]; save(); WK = weekly(); draw(); K.rerender(); }));
+  };
+  draw();
+}
+
+/* ---------------- pages ---------------- */
+function teamWeek(i) { const ps = people(), ws = ps.map(p => WK[p.id][i]).filter(w => !w.away); return { ratio: ws.length ? sum(ws.map(w => w.wtd)) / sum(ws.map(w => w.usable)) : NaN, ot: sum(ws.map(w => w.ot)), slip: sum(ws.map(w => w.slip)), raw: sum(ws.map(w => w.raw)), usable: sum(ws.map(w => w.usable)), away: ps.length - ws.length }; }
+function months(r) { const m = new Map(); for (let i = r[0]; i <= r[1]; i++) { const k = K.mkey(wkEnd(i)); if (!m.has(k)) m.set(k, []); m.get(k).push(i); } return [...m].map(([k, is]) => ({ k, is, label: K.fM(K.mfrom(k)) })); }
+
+const R = {};
+R.ov = () => {
+  const ss = people().map(p => stats(p)), r = range();
+  const over = ss.filter(s => s.over >= 8), team = teamWeek(S.cut);
+  const singles = ss.flatMap(s => s.single), pend = REQS.filter(q => q.wk <= S.cut && !S.reqs[q.id] && people().some(p => p.id === q.person));
+  const totW = sum(ss.map(s => s.wtd)), totU = sum(ss.map(s => s.usable)), periodRatio = totW / totU;
+  document.getElementById('ov-ans').innerHTML = over.length
+    ? `<b>${over.length} of ${ss.length} key people ${over.length === 1 ? 'is' : 'are'} structurally overloaded</b> (above 1.1 in 8 or more of the last 13 weeks): ${over.map(s => esc(s.p.name)).join(', ')}. Together the team gives ${f1(mean(ss.map(s => s.ot)) * ss.length)} hours of overtime a week and lets ${f1(sum(ss.map(s => s.slip)))} hours slip. ${singles.length} critical task${singles.length === 1 ? '' : 's'} would stop if ${singles.length === 1 ? 'its owner were' : 'their owners were'} away.`
+    : `<b>No one is structurally overloaded in this selection.</b> ${singles.length} critical task${singles.length === 1 ? '' : 's'} still depend on one person.`;
+  document.getElementById('ov-kpis').innerHTML =
+    K.kpi('Team load ratio', `<span class="tag ${band(periodRatio)[0]}" style="font-size:22px">${f2(periodRatio)}</span>`, band(periodRatio)[1], { go: 'trend', tip: 'Weighted demand ÷ usable hours, all selected key people, working weeks in the period' }) +
+    K.kpi('Structurally overloaded', `${over.length} of ${ss.length}`, 'above 1.1 in 8+ of 13 weeks', { go: 'q-over', cls: over.length ? 'bad' : 'ok' }) +
+    K.kpi('Overtime a week', f1(sum(ss.map(s => s.ot))) + ' h', `+ ${f1(sum(ss.map(s => s.slip)))} h slipped`, { go: 'q-ot' }) +
+    K.kpi('Single-point critical tasks', singles.length, `${ss.flatMap(s => s.partial).length} more partly covered`, { go: 'cont', cls: singles.length ? 'bad' : 'ok' }) +
+    K.kpi('Requests waiting', pend.length, pend.length ? `${pend.filter(q => { const s = stats(P(q.person)); return (s.curW + q.h * WEIGHT[q.crit]) / s.usable > 1.1; }).length} would push someone over 1.1` : 'none', { go: 'req' }) +
+    K.kpi('Dependents served', sum(ss.map(s => s.deps.length)), `sustainable at today's demand: ${sum(ss.map(s => Math.min(s.maxDeps, 99)))}`, { go: 'demand' });
+  K.hbars('ov-load', { rows: ss.slice().sort((a, b) => b.ratio - a.ratio).map(s => ({ label: s.p.name, value: s.ratio, color: bandColor(s.ratio), marker: s.ratioPrev, click: () => profile(s.p.id),
+    tip: `<b>${esc(s.p.name)}</b> · ${esc(s.p.role)}<br>Load ratio ${f2(s.ratio)} (quarter before: ${f2(s.ratioPrev)})<br>Above 1.1 in ${s.over} of the last 13 weeks<br>Overtime ${f1(s.ot)} h · slipped ${f1(s.slip)} h a week<br>${s.single.length} single-point critical tasks` })), fmt: f2, max: 2, refs: [{ v: 0.9, label: '0.9' }, { v: 1.1, label: '1.1', color: 'var(--bad)' }] });
+  const decAll = decisions(), dec = decAll.slice(0, 5), D = document.getElementById('ov-dec');
+  document.querySelector('#pg-ov .kit-dec').previousElementSibling.querySelector('h3').textContent = `Needs a decision (${decAll.length})`;
+  D.innerHTML = dec.length ? dec.map((d, i) => `<li><span class="tag ${d.sev >= 2.5 ? 'bad' : 'warn'}">${d.sev >= 2.5 ? 'Now' : 'Soon'}</span><button type="button" class="t" data-i="${i}">${esc(d.title)}</button><span>→</span><span class="why">${esc(d.why)}</span></li>`).join('') : '<li><span></span><span>Nothing needs a decision for this selection.</span></li>';
+  D.querySelectorAll('button.t').forEach(b => b.addEventListener('click', () => dec[+b.dataset.i].act()));
+  const is = []; for (let i = r[0]; i <= r[1]; i++) is.push(i);
+  const series = S.person ? [{ name: pname(S.person), color: 'var(--acc2)', values: is.map(i => WK[S.person][i].ratio) }] : [{ name: 'Team', color: 'var(--acc2)', values: is.map(i => teamWeek(i).ratio), width: 3 }].concat(people().length <= 6 && S.period <= 26 ? [] : []);
+  K.line('ov-trend', { cats: is.map(i => K.fD(wkEnd(i))), series, bands: [{ from: 0, to: 0.9, color: 'var(--okbg)' }, { from: 0.9, to: 1.1, color: 'var(--warnbg)' }, { from: 1.1, to: 9, color: 'var(--badbg)' }], fmt: f2, min: 0.4, max: 1.8, legend: false,
+    tip: k => { const i = is[k], t = teamWeek(i); return `<b>Week to ${K.fD(wkEnd(i))}</b><br>` + people().map(p => { const w = WK[p.id][i]; return `${esc(p.name)}: ${w.away ? 'leave' : f2(w.ratio)}`; }).join('<br>') + `<br><b>Team ${f2(t.ratio)}</b>`; }, click: k => weekCard(is[k]) });
+  // next 30 days
+  const nx = []; for (let i = S.cut + 1; i <= S.cut + 4; i++) nx.push(i);
+  const leaves = people().flatMap(p => (LEAVE[p.id] || []).filter(i => nx.includes(i)).map(i => ({ p, i })));
+  const peaks = nx.filter(i => K.addDays(wkEnd(i), 7).getMonth() !== wkEnd(i).getMonth());
+  const fcast = nx.map(i => teamWeek(i));
+  document.getElementById('ov-next').innerHTML = `<div class="kit-steps"><div><b>${leaves.length}</b><span>leave week${leaves.length === 1 ? '' : 's'} booked${leaves.length ? ': ' + leaves.map(l => esc(l.p.name.split(' ')[0]) + ' w/e ' + K.fD(wkEnd(l.i))).join(', ') : ''}</span></div><div><b>${peaks.length ? K.fD(wkEnd(peaks[0])) : '–'}</b><span>next month-end peak week</span></div><div><b>${f2(Math.max(...fcast.map(f => f.ratio).filter(K.ok)))}</b><span>highest expected team load ratio</span></div><div><b>${leaves.reduce((n, l) => n + stats(l.p).single.length, 0)}</b><span>critical tasks with no cover during that leave</span></div></div>`;
+  const ms = months(r);
+  K.bars('ov-gap', { cats: ms.map(m => m.label), stacked: true, series: [{ name: 'Overtime', color: 'var(--acc2)', values: ms.map(m => mean(m.is.map(i => teamWeek(i).ot))) }, { name: 'Slipped', color: 'var(--warn)', values: ms.map(m => mean(m.is.map(i => teamWeek(i).slip))) }], fmt: f1, h: 200,
+    tip: (i, j) => { const m = ms[i]; return `<b>${m.label}</b> · hours a week<br>Overtime ${f1(mean(m.is.map(k => teamWeek(k).ot)))}<br>Slipped ${f1(mean(m.is.map(k => teamWeek(k).slip)))}`; },
+    click: i => { const m = ms[i]; const rows = people().map(p => { const ws = WK[p.id].filter(w => m.is.includes(w.i) && !w.away); return { p, ot: mean(ws.map(w => w.ot)), slip: mean(ws.map(w => w.slip)), ratio: mean(ws.map(w => w.ratio)) }; });
+      const el = K.drill(`${m.label}: how the gap was paid`, '<div class="box"><div id="gm"></div></div>'); K.table(el.querySelector('#gm'), { rows, sort: 1, desc: true, onRow: x => profile(x.p.id), cols: [{ h: 'Key person', k: x => x.p.name, al: 'l' }, { h: 'Overtime h / wk', k: 'ot', f: x => f1(x.ot) }, { h: 'Slipped h / wk', k: 'slip', f: x => f1(x.slip) }, { h: 'Load ratio', k: 'ratio', f: x => rTag(x.ratio) }] }); } });
+  const cov = ss.map(s => ({ label: s.p.name, value: s.single.length, color: 'var(--bad)', click: () => profile(s.p.id), tip: `<b>${esc(s.p.name)}</b><br>${s.single.map(t => esc(t.task)).join('<br>') || 'No single-point critical tasks'}` })).sort((a, b) => b.value - a.value);
+  K.hbars('ov-sp', { rows: cov, fmt: v => String(v), max: Math.max(4, ...cov.map(c => c.value)) });
+};
+R.people = () => {
+  const ss = people().map(p => stats(p));
+  document.getElementById('people-ans').innerHTML = `<b>${ss.filter(s => s.ratio > 1.1).length} of ${ss.length}</b> key people averaged above 1.1 in the period; the highest is <b>${esc(ss.slice().sort((a, b) => b.ratio - a.ratio)[0].p.name)}</b> at ${f2(Math.max(...ss.map(s => s.ratio)))}.`;
+  K.table('people-tbl', { rows: ss, sort: 2, desc: true, csv: 'load-by-person', onRow: s => profile(s.p.id), cols: [
+    { h: 'Key person', k: s => s.p.name, al: 'l', f: s => `<b>${esc(s.p.name)}</b><br><span class="note" style="margin:0">${esc(s.p.role)} · ${esc(s.p.dept)}</span>` },
+    { h: 'Usable h', k: 'usable', f: s => f1(s.usable) }, { h: 'Load ratio', k: 'ratio', f: s => rTag(s.ratio), x: s => f2(s.ratio) },
+    { h: 'vs quarter before', k: s => s.ratio - s.ratioPrev, f: s => K.sgn(s.ratio - s.ratioPrev, f2) }, { h: 'Weeks > 1.1 (of 13)', k: 'over' },
+    { h: 'Overtime h / wk', k: 'ot', f: s => f1(s.ot) }, { h: 'Slipped h / wk', k: 'slip', f: s => f1(s.slip) },
+    { h: 'Dependents', k: s => s.deps.length, f: s => `${s.deps.length} <span class="note" style="margin:0">(max ${s.maxDeps})</span>` }, { h: 'Single points', k: s => s.single.length, f: s => s.single.length ? K.tag(s.single.length, 'bad') : '0' }] });
+  const r = range(), is = []; for (let i = r[0]; i <= r[1]; i++) is.push(i);
+  const ps = people();
+  K.heat('people-heat', { rows: ps.map(p => p.name), cols: is.map(i => K.fD(wkEnd(i))), v: (a, b) => WK[ps[a].id][is[b]].ratio, fmt: f2, color: v => v < 0.9 ? K.mix('var(--surf)', 'var(--ok)', 0.35) : v <= 1.1 ? K.mix('var(--surf)', 'var(--warn)', 0.45) : K.mix('var(--surf)', 'var(--bad)', K.clamp((v - 1.1) / 0.6, 0.3, 0.8)),
+    tip: (a, b) => { const w = WK[ps[a].id][is[b]]; return `<b>${esc(ps[a].name)}</b>, week to ${K.fD(wkEnd(is[b]))}<br>` + (w.away ? 'On leave' : `Load ${f2(w.ratio)} · OT ${f1(w.ot)} h · slipped ${f1(w.slip)} h`); }, click: (a, b) => weekCard(is[b]) });
+};
+R.demand = () => {
+  const ss = people().map(p => stats(p)), tasks = ss.flatMap(s => s.reg.map(t => ({ t, s, w: t.h * WEIGHT[t.crit] })));
+  const byDep = [...group(tasks, x => x.t.req)].map(([d, xs]) => ({ d, w: sum(xs.map(x => x.w)), xs })).sort((a, b) => b.w - a.w);
+  document.getElementById('demand-ans').innerHTML = `<b>${esc(byDep[0].d)}</b> takes the most key-person time: ${f1(byDep[0].w)} weighted hours a week across ${uniq(byDep[0].xs.map(x => x.s.p.name)).length} key people. The top three dependents take ${fP(sum(byDep.slice(0, 3).map(x => x.w)) / sum(byDep.map(x => x.w)))} of the total.`;
+  K.hbars('demand-dep', { rows: byDep.map(x => ({ label: x.d, value: x.w, click: () => { const el = K.drill(x.d, '<div class="box"><div id="dd"></div></div>'); K.table(el.querySelector('#dd'), { rows: x.xs, sort: 3, desc: true, onRow: y => taskCard(y.t), cols: [{ h: 'Task', k: y => y.t.task, al: 'l' }, { h: 'Key person', k: y => y.s.p.name, al: 'l' }, { h: 'Criticality', k: y => y.t.crit }, { h: 'Weighted h', k: 'w', f: y => f1(y.w) }] }); },
+    tip: `<b>${esc(x.d)}</b><br>${x.xs.map(y => esc(y.s.p.name.split(' ')[0]) + ': ' + esc(y.t.task) + ' ' + f1(y.w)).join('<br>')}` })), fmt: f1 });
+  const depts = uniq(tasks.map(x => x.t.rdept)).sort(), ps = people();
+  K.heat('demand-heat', { rows: depts, cols: ps.map(p => p.name.split(' ')[0]), v: (a, b) => sum(tasks.filter(x => x.t.rdept === depts[a] && x.s.p.id === ps[b].id).map(x => x.w)) || NaN, fmt: f1, color: v => K.mix('var(--surf)', 'var(--acc2)', K.clamp(v / 16, 0.1, 0.85)), tip: (a, b) => `<b>${esc(depts[a])} → ${esc(ps[b].name)}</b><br>` + tasks.filter(x => x.t.rdept === depts[a] && x.s.p.id === ps[b].id).map(x => esc(x.t.task) + ': ' + f1(x.w)).join('<br>') });
+  const rec = [...group(tasks, x => RHYTHM[x.t.rh])].map(([k, xs]) => ({ label: k, value: sum(xs.map(x => x.w)) })).sort((a, b) => b.value - a.value);
+  K.hbars('demand-rec', { rows: rec, fmt: f1 });
+  const cr = ['critical', 'normal', 'low'].map(c => ({ label: c[0].toUpperCase() + c.slice(1), value: sum(tasks.filter(x => x.t.crit === c).map(x => x.w)), color: c === 'critical' ? 'var(--bad)' : c === 'normal' ? 'var(--acc2)' : 'var(--ink3)' }));
+  K.hbars('demand-crit', { rows: cr, fmt: f1 });
+};
+R.cont = () => {
+  const ss = people().map(p => stats(p)), crit = ss.flatMap(s => s.reg.filter(t => t.crit === 'critical').map(t => ({ t, s })));
+  const sp = crit.filter(x => !x.t.backup && !x.t.doc);
+  document.getElementById('cont-ans').innerHTML = `<b>${sp.length} of ${crit.length} critical tasks</b> have no backup and no documentation. ${ss.filter(s => s.leaveSoon.length && s.single.length).map(s => `${esc(s.p.name)} is away w/e ${s.leaveSoon.map(i => K.fD(wkEnd(i))).join(', ')} with ${s.single.length} of them`).join('; ') || 'No booked leave touches them in the next 90 days'}.`;
+  K.bars('cont-cover', { cats: ss.map(s => s.p.name.split(' ')[0]), stacked: true, series: [{ name: 'Covered', color: 'var(--ok)', values: ss.map(s => s.reg.filter(t => t.crit === 'critical' && t.backup && t.doc).length) }, { name: 'Partly covered', color: 'var(--warn)', values: ss.map(s => s.partial.length) }, { name: 'Single point', color: 'var(--bad)', values: ss.map(s => s.single.length) }], h: 210, click: i => profile(ss[i].p.id) });
+  const lv = ss.flatMap(s => s.leaveSoon.map(i => ({ s, i }))).sort((a, b) => a.i - b.i);
+  document.getElementById('cont-leave').innerHTML = lv.length ? `<ul class="kit-dec">${lv.map(x => `<li><span class="tag ${x.s.single.length ? 'bad' : 'ok'}">${K.fD(wkEnd(x.i))}</span><button type="button" class="t" ${''}data-pid="${x.s.p.id}">${esc(x.s.p.name)}</button><span></span><span class="why">${x.s.single.length ? 'Uncovered: ' + x.s.single.map(t => esc(t.task)).join(', ') : 'All critical work covered'}</span></li>`).join('')}</ul>` : '<p class="note">No leave booked in the next 90 days.</p>';
+  document.querySelectorAll('#cont-leave [data-pid]').forEach(b => b.addEventListener('click', () => profile(b.dataset.pid)));
+  K.table('cont-tbl', { rows: crit, csv: 'critical-tasks', onRow: x => taskCard(x.t), sort: 4, cols: [{ h: 'Task', k: x => x.t.task, al: 'l' }, { h: 'Key person', k: x => x.s.p.name, al: 'l' }, { h: 'Requested by', k: x => x.t.req, al: 'l' }, { h: 'h / wk', k: x => x.t.h, f: x => f1(x.t.h) }, { h: 'Cover', k: x => (x.t.backup ? 1 : 0) + (x.t.doc ? 1 : 0), f: x => !x.t.backup && !x.t.doc ? K.tag('Single point', 'bad') : !x.t.backup || !x.t.doc ? K.tag('Partly covered', 'warn') : K.tag('Covered', 'ok') }, { h: 'Backup', k: x => x.t.backup || '–', al: 'l' }] });
+};
+R.req = () => {
+  const vis = REQS.filter(r => r.wk <= S.cut && people().some(p => p.id === r.person));
+  const pend = vis.filter(r => !S.reqs[r.id]);
+  document.getElementById('req-ans').innerHTML = pend.length ? `<b>${pend.length} request${pend.length === 1 ? '' : 's'} waiting.</b> ${pend.filter(r => { const s = stats(P(r.person)); return (s.curW + r.h * WEIGHT[r.crit]) / s.usable > 1.1; }).length} would take the key person above 1.1 unless something else moves.` : '<b>No requests waiting.</b>';
+  K.table('req-list', { rows: vis, csv: 'requests', onRow: reqCard, cols: [{ h: 'Request', k: 'task', al: 'l' }, { h: 'From', k: 'req', al: 'l' }, { h: 'To', k: r => pname(r.person), al: 'l' }, { h: 'Received', k: 'wk', f: r => K.fD(wkEnd(r.wk)) }, { h: 'h / wk', k: 'h', f: r => f1(r.h) }, { h: 'Load now → after', k: r => { const s = stats(P(r.person)); return (s.curW + r.h * WEIGHT[r.crit]) / s.usable; }, f: r => { const s = stats(P(r.person)), a = (s.curW + (S.reqs[r.id] === 'accepted' ? 0 : r.h * WEIGHT[r.crit])) / s.usable; return `${f2(S.reqs[r.id] === 'accepted' ? (s.curW - r.h * WEIGHT[r.crit]) / s.usable : s.curRatio)} → ${rTag(a)}`; } }, { h: 'Decision', k: r => S.reqs[r.id] || 'waiting', f: r => S.reqs[r.id] ? K.tag(S.reqs[r.id], S.reqs[r.id] === 'accepted' ? 'ok' : '') : K.tag('waiting', 'warn') }] });
+  const ms = months([Math.max(0, S.cut - 25), S.cut + 1]);
+  K.bars('req-hist', { cats: ms.map(m => m.label), series: [{ name: 'Requests received', color: 'var(--acc2)', values: ms.map(m => REQS.filter(r => m.is.includes(r.wk) && r.wk <= S.cut).length + (m.is.some(i => i < 47) ? Math.round(1 + 2 * K.rng(m.k)()) : 0)) }], h: 180 });
+};
+R.trend = () => {
+  const ms = months(range());
+  const row = m => { const ws = m.is.map(teamWeek); return { m, ratio: mean(ws.map(w => w.ratio)), ot: mean(ws.map(w => w.ot)), slip: mean(ws.map(w => w.slip)), away: sum(ws.map(w => w.away)), raw: mean(ws.map(w => w.raw)), usable: mean(ws.map(w => w.usable)) }; };
+  const rows = ms.map(row);
+  { const hi = rows.slice().sort((a, b) => b.ratio - a.ratio)[0]; const c = document.querySelector('#pg-trend .kit-ph'); let a = document.getElementById('tr-ans'); if (!a) { a = document.createElement('p'); a.className = 'kit-ans'; a.id = 'tr-ans'; c.after(a); } a.innerHTML = `<b>${hi.m.label} was the heaviest month</b> at a load ratio of ${f2(hi.ratio)}, with ${f1(hi.ot)} h overtime and ${f1(hi.slip)} h slipped a week across the team. Leave weeks in the period: ${sum(rows.map(r => r.away))}.`; }
+  K.line('tr-load', { cats: ms.map(m => m.label), series: [{ name: 'Team load ratio', color: 'var(--acc2)', values: rows.map(r => r.ratio) }].concat(people().length > 1 ? people().map((p, j) => ({ name: p.name.split(' ')[0], color: `var(--s${j + 2})`, values: ms.map(m => mean(m.is.map(i => WK[p.id][i].ratio))), width: 1.2, dash: false })) : []), bands: [{ from: 1.1, to: 9, color: 'var(--badbg)' }], fmt: f2, min: 0.4, max: 1.8 });
+  K.bars('tr-ot', { cats: ms.map(m => m.label), stacked: true, series: [{ name: 'Overtime', color: 'var(--acc2)', values: rows.map(r => r.ot) }, { name: 'Slipped', color: 'var(--warn)', values: rows.map(r => r.slip) }], fmt: f1 });
+  K.table('tr-tbl', { rows, csv: 'by-month', cols: [{ h: 'Month', k: r => r.m.k, f: r => r.m.label, al: 'l', x: r => r.m.label }, { h: 'Load ratio', k: 'ratio', f: r => rTag(r.ratio), x: r => f2(r.ratio) }, { h: 'Raw demand h / wk', k: 'raw', f: r => f1(r.raw) }, { h: 'Usable h / wk', k: 'usable', f: r => f1(r.usable) }, { h: 'Overtime h / wk', k: 'ot', f: r => f1(r.ot) }, { h: 'Slipped h / wk', k: 'slip', f: r => f1(r.slip) }, { h: 'Leave weeks', k: 'away' }] });
+};
+function moves() {
+  return people().flatMap(p => { const s = stats(p); if (s.curRatio <= 1.0) return [];
+    return s.reg.filter(t => t.crit === 'low' || t.backup).map(t => ({ p, s, t, w: t.h * WEIGHT[t.crit], how: t.crit === 'low' ? 'Defer' : 'Move to ' + t.backup, after: (s.curW - t.h * WEIGHT[t.crit]) / s.usable })); }).sort((a, b) => b.s.curRatio - a.s.curRatio || b.w - a.w);
+}
+R.move = () => {
+  const mv = moves();
+  document.getElementById('move-ans').innerHTML = mv.length ? `<b>${mv.length} changes</b> are available to the overloaded key people. The single biggest: ${mv[0].how.startsWith('Defer') ? 'defer' : 'move'} "${esc(mv[0].t.task)}"${mv[0].how.startsWith('Defer') ? '' : ' to the ' + esc(mv[0].t.backup)}, which frees ${f1(mv[0].w)} weighted hours for ${esc(mv[0].p.name)}.` : '<b>Nobody above 1.0 in this selection.</b>';
+  K.table('move-tbl', { rows: mv, csv: 'moves', onRow: x => profile(x.p.id), cols: [{ h: 'Key person', k: x => x.p.name, al: 'l' }, { h: 'Load now', k: x => x.s.curRatio, f: x => rTag(x.s.curRatio) }, { h: 'Change', k: 'how', al: 'l' }, { h: 'Task', k: x => x.t.task, al: 'l' }, { h: 'Frees (weighted h)', k: 'w', f: x => f1(x.w) }, { h: 'Load after this change', k: 'after', f: x => rTag(x.after) }] });
+};
+R['q-over'] = () => {
+  const ss = people().map(p => stats(p)).sort((a, b) => b.over - a.over);
+  document.getElementById('qover-ans').innerHTML = `<b>${ss.filter(s => s.over >= 8).map(s => esc(s.p.name)).join(', ') || 'Nobody'}</b> ${ss.filter(s => s.over >= 8).length === 1 ? 'has' : 'have'} been above 1.1 in at least 8 of the last 13 working weeks. ${Math.max(...ss.map(s => s.streak)) ? `Longest current run: ${esc(ss.slice().sort((a, b) => b.streak - a.streak)[0].p.name)}, ${Math.max(...ss.map(s => s.streak))} weeks in a row.` : 'The latest week was a lighter one for everyone, so no run is open now; the count, not the last week, is what matters.'}`;
+  K.hbars('qover-chart', { rows: ss.map(s => ({ label: s.p.name, value: s.over, color: s.over >= 8 ? 'var(--bad)' : s.over >= 4 ? 'var(--warn)' : 'var(--ok)', click: () => profile(s.p.id) })), max: 13, fmt: v => v + ' of 13', refs: [{ v: 8, label: 'structural', color: 'var(--bad)' }] });
+  K.table('qover-tbl', { rows: ss, onRow: s => profile(s.p.id), cols: [{ h: 'Key person', k: s => s.p.name, al: 'l' }, { h: 'Weeks > 1.1', k: 'over' }, { h: 'Current run', k: 'streak' }, { h: 'Load now', k: 'curRatio', f: s => rTag(s.curRatio) }, { h: 'Overtime h / wk', k: 'ot', f: s => f1(s.ot) }] });
+};
+R['q-away'] = () => {
+  const ps = people(), pick = K.params().pid || ps[0].id;
+  document.getElementById('qaway-pick').innerHTML = ps.map(p => `<button type="button" class="btn" ${K.goAttr('q-away', { pid: p.id })} aria-pressed="${p.id === pick}">${esc(p.name)}</button>`).join('');
+  const s = stats(P(pick)), stop = s.reg.filter(t => !t.backup).sort((a, b) => (b.crit === 'critical') - (a.crit === 'critical') || b.h - a.h);
+  document.getElementById('qaway-ans').innerHTML = `If <b>${esc(P(pick).name)}</b> is away for a week, <b>${stop.filter(t => t.crit === 'critical').length} critical tasks</b> (${f1(sum(stop.filter(t => t.crit === 'critical').map(t => t.h)))} h) have nobody to do them, ${stop.filter(t => t.crit === 'critical' && !t.doc).length} of them with no written procedure either.`;
+  K.table('qaway-tbl', { rows: stop, onRow: taskCard, cols: [{ h: 'Task that stops', k: 'task', al: 'l' }, { h: 'Who waits', k: 'req', al: 'l' }, { h: 'Criticality', k: 'crit' }, { h: 'h / wk', k: 'h', f: t => f1(t.h) }, { h: 'Documented', k: t => t.doc ? 'Yes' : 'No' }] });
+};
+R['q-accept'] = () => {
+  const pend = REQS.filter(r => r.wk <= S.cut && !S.reqs[r.id] && people().some(p => p.id === r.person));
+  const rows = pend.map(r => { const s = stats(P(r.person)); return { r, now: s.curRatio, after: (s.curW + r.h * WEIGHT[r.crit]) / s.usable }; });
+  document.getElementById('qacc-ans').innerHTML = rows.length ? `<b>${rows.filter(x => x.after <= 1.1).length} of ${rows.length}</b> waiting requests fit without moving anything. The rest need a deferral or a move first; click one to see which.` : '<b>No requests waiting.</b>';
+  K.hbars('qacc-chart', { rows: rows.map(x => ({ label: x.r.task, value: x.after, marker: x.now, color: bandColor(x.after), click: () => reqCard(x.r), tip: `<b>${esc(x.r.task)}</b><br>${esc(pname(x.r.person))}: ${f2(x.now)} → ${f2(x.after)}` })), fmt: f2, max: 2, refs: [{ v: 1.1, label: '1.1', color: 'var(--bad)' }], lw: 220 });
+};
+R['q-hire'] = () => {
+  const rows = people().map(p => { const s = stats(p); const excess = Math.max(0, s.curW - s.usable); return { s, excess, score: excess * 1.0 + s.single.length * 3 + s.over * 0.5 }; }).sort((a, b) => b.score - a.score);
+  document.getElementById('qhire-ans').innerHTML = `<b>${esc(rows[0].s.p.role)}</b> (${esc(rows[0].s.p.name)}) is the strongest case: ${f1(rows[0].excess)} weighted hours a week above usable time and ${rows[0].s.single.length} single-point critical tasks. A trained backup for the documented work closes most of the risk; a hire is justified when the excess stays above about half a role.`;
+  K.table('qhire-tbl', { rows, onRow: x => profile(x.s.p.id), cols: [{ h: 'Role', k: x => x.s.p.role, al: 'l' }, { h: 'Key person', k: x => x.s.p.name, al: 'l' }, { h: 'Excess weighted h / wk', k: 'excess', f: x => f1(x.excess) }, { h: 'Share of a role', k: x => x.excess / x.s.usable, f: x => fP(x.excess / x.s.usable) }, { h: 'Single points', k: x => x.s.single.length }, { h: 'Weeks > 1.1', k: x => x.s.over }, { h: 'Recommendation', k: 'score', al: 'l', f: x => x.excess / x.s.usable > 0.5 ? K.tag('Hire', 'bad') : x.s.single.length ? K.tag('Backup and documentation', 'warn') : x.excess > 0 ? K.tag('Defer or move work', 'warn') : K.tag('No action', 'ok') }] });
+};
+R['q-ot'] = () => {
+  const rows = people().map(p => { const s = stats(p, [S.cut - 25, S.cut]); const ws = s.work; const peakWeeks = ws.filter(w => K.addDays(wkEnd(w.i), 7).getMonth() !== wkEnd(w.i).getMonth()); const non = ws.filter(w => !peakWeeks.includes(w));
+    return { s, peak: mean(peakWeeks.map(w => w.ot)), base: mean(non.map(w => w.ot)), share: non.filter(w => w.ot > 1).length / Math.max(1, non.length) }; });
+  { const st = rows.filter(r => r.share >= 0.5); document.getElementById('qot-ans').innerHTML = st.length ? `<b>Structural for ${st.map(r => esc(r.s.p.name)).join(', ')}:</b> overtime in more than half of the ordinary weeks, not only at month end. For the others it is a peak that a month-end plan can absorb.` : `<b>A peak, not structural, for everyone in this selection:</b> overtime clusters in month-end weeks (${f1(mean(rows.map(r => r.peak)))} h against ${f1(mean(rows.map(r => r.base)))} h in an ordinary week). Plan month-end cover rather than a permanent change.`; }
+  K.bars('qot-chart', { cats: rows.map(r => r.s.p.name.split(' ')[0]), series: [{ name: 'Ordinary weeks', color: 'var(--acc2)', values: rows.map(r => r.base) }, { name: 'Month-end weeks', color: 'var(--warn)', values: rows.map(r => r.peak) }], fmt: f1, h: 210, click: i => profile(rows[i].s.p.id) });
+  K.table('qot-tbl', { rows, onRow: r => profile(r.s.p.id), cols: [{ h: 'Key person', k: r => r.s.p.name, al: 'l' }, { h: 'Overtime, ordinary week', k: 'base', f: r => f1(r.base) }, { h: 'Overtime, month-end week', k: 'peak', f: r => f1(r.peak) }, { h: 'Ordinary weeks with overtime', k: 'share', f: r => fP(r.share) }, { h: 'Reading', k: 'share', al: 'l', f: r => r.share >= 0.5 ? K.tag('Structural', 'bad') : K.tag('Peak', 'warn') }] });
+};
+R['q-who'] = () => {
+  const tasks = people().flatMap(p => stats(p).reg.map(t => ({ t, w: t.h * WEIGHT[t.crit] })));
+  const by = [...group(tasks, x => x.t.rdept)].map(([d, xs]) => ({ label: d, value: sum(xs.map(x => x.w)) })).sort((a, b) => b.value - a.value), tot = sum(by.map(b => b.value));
+  document.getElementById('qwho-ans').innerHTML = `<b>${esc(by[0].label)}</b> takes ${fP(by[0].value / tot)} of key-person time, then ${esc(by[1].label)} with ${fP(by[1].value / tot)}.`;
+  K.hbars('qwho-chart', { rows: by.map(b => Object.assign(b, { tip: `<b>${esc(b.label)}</b><br>${f1(b.value)} weighted h a week · ${fP(b.value / tot)}` })), fmt: f1 });
+};
+R['q-health'] = () => {
+  const ss = people().map(p => stats(p)).sort((a, b) => b.sinceNormal - a.sinceNormal);
+  document.getElementById('qh-ans').innerHTML = `<b>${esc(ss[0].p.name)}</b> has not had a week at or below a 1.0 load for ${ss[0].sinceNormal} weeks. Sustained overtime is the cost the load ratio is meant to expose: raise it in the next one-to-one.`;
+  K.table('qh-tbl', { rows: ss, onRow: s => profile(s.p.id), cols: [{ h: 'Key person', k: s => s.p.name, al: 'l' }, { h: 'Weeks since a normal week', k: 'sinceNormal' }, { h: 'Overtime h / wk', k: 'ot', f: s => f1(s.ot) }, { h: 'Next leave', k: s => s.leaveSoon[0] || 999, f: s => s.leaveSoon.length ? K.fD(wkEnd(s.leaveSoon[0])) : 'None booked' }] });
+};
+R.defs = () => {};
+
+/* ---------------- filters, search, refresh ---------------- */
+function bar() {
+  document.getElementById('fPeriod').innerHTML = K.seg('Period', PERIODS, S.period);
+  const depts = uniq(PEOPLE.map(p => p.dept));
+  document.getElementById('fDept').innerHTML = '<option value="">All departments</option>' + depts.map(d => `<option${d === S.dept ? ' selected' : ''}>${esc(d)}</option>`).join('');
+  document.getElementById('fPerson').innerHTML = '<option value="">All key people</option>' + PEOPLE.filter(p => !S.dept || p.dept === S.dept).map(p => `<option value="${p.id}"${p.id === S.person ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+  document.getElementById('asof').textContent = K.fDY(wkEnd(S.cut));
+  document.getElementById('lastref').textContent = 'Last refresh ' + (S.refreshed || '12 Dec 2026, 07:30');
+}
+document.getElementById('fPeriod').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (!b) return; S.period = +b.dataset.v; save(); bar(); K.rerender(); });
+document.getElementById('fDept').addEventListener('change', e => { S.dept = e.target.value; if (S.person && P(S.person).dept !== S.dept && S.dept) S.person = ''; save(); bar(); K.rerender(); });
+document.getElementById('fPerson').addEventListener('change', e => { S.person = e.target.value; save(); bar(); K.rerender(); });
+document.getElementById('fClear').addEventListener('click', () => { S.period = 13; S.dept = ''; S.person = ''; save(); bar(); K.rerender(); });
+document.getElementById('refresh').addEventListener('click', e => {
+  const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); b.textContent = 'Refreshing…';
+  setTimeout(() => {
+    if (S.cut < NW - 5) { S.cut++; } const d = new Date(); S.refreshed = K.fD(d) + ' ' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    WK = weekly(); save(); bar(); K.rerender(); b.removeAttribute('aria-busy'); b.textContent = S.cut >= NW - 5 ? 'Up to date' : 'Refresh data';
+  }, 700);
+});
+K.search({ box: 'findBox', button: 'findBtn', index: () => [].concat(
+  PEOPLE.map(p => ({ type: 'person', typeLabel: 'Key person', label: p.name, sub: p.role + ' · ' + p.dept, act: () => profile(p.id) })),
+  PEOPLE.flatMap(p => register(p.id)).map(t => ({ type: 'task', typeLabel: 'Task', label: t.task, sub: pname(t.person) + ' · for ' + t.req, keys: t.rdept, act: () => taskCard(t) })),
+  uniq(TASKS.map(t => t.req)).map(d => ({ type: 'dep', typeLabel: 'Dependent', label: d, sub: TASKS.filter(t => t.req === d).length + ' tasks across ' + uniq(TASKS.filter(t => t.req === d).map(t => t.person)).length + ' key people', act: () => { const ts = PEOPLE.flatMap(p => register(p.id)).filter(t => t.req === d); const el = K.drill(d, '<div class="box"><div id="sd"></div></div>'); K.table(el.querySelector('#sd'), { rows: ts, onRow: taskCard, cols: [{ h: 'Task', k: 'task', al: 'l' }, { h: 'Key person', k: t => pname(t.person), al: 'l' }, { h: 'h / wk', k: 'h', f: t => f1(t.h) }, { h: 'Criticality', k: 'crit' }] }); } })),
+  REQS.filter(r => r.wk <= S.cut).map(r => ({ type: 'req', typeLabel: 'Request', label: r.task, sub: r.req + ' → ' + pname(r.person), act: () => reqCard(r) }))) });
+
+bar();
+K.router({ first: 'ov', render: (id) => { const c = document.getElementById('ctx-' + id); if (c) c.textContent = ctx(); (R[id] || (() => {}))(); } });
+})();
 </script>
+
 </body></html>
