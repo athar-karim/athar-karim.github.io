@@ -9,7 +9,7 @@ CV (PDF): https://athar-karim.github.io/Athar-Karim-CV.pdf
 
 ## What the demos show
 
-- Each live demo opens its first screen live; its further views are shown blurred.
+- Every live demo is fully open: all views and controls run on synthetic data.
 - The live screen recalculates in the browser when its inputs change, so the logic is open to inspection.
 - Each page explains its method step by step: the inputs, the rules, and how to read the result.
 - The scope of each system is end to end. One person did the problem framing, the analytical design, the data model, the calculations, the interface and the validation.
