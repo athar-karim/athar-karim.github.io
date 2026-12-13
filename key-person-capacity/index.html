@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Key-person capacity check · workload demo by Athar Karim</title>
+<meta name="description" content="Demo on synthetic data: how many teams one expert can carry. Usable hours, criticality-weighted demand, a load ratio and the critical work with no backup, computed in your browser.">
+<link rel="canonical" href="https://athar-karim.github.io/key-person-capacity/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athar Karim">
+<meta property="og:title" content="Key-person capacity check · workload demo by Athar Karim">
+<meta property="og:description" content="Demo on synthetic data: how many teams one expert can carry. Usable hours, criticality-weighted demand, a load ratio and the critical work with no backup, computed in your browser.">
+<meta property="og:url" content="https://athar-karim.github.io/key-person-capacity/">
+<meta property="og:image" content="https://athar-karim.github.io/img/key-person-capacity.png">
+<meta property="og:image:alt" content="First screen of the Key-person capacity check demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Key-person capacity check · workload demo by Athar Karim">
+<meta name="twitter:description" content="Demo on synthetic data: how many teams one expert can carry. Usable hours, criticality-weighted demand, a load ratio and the critical work with no backup, computed in your browser.">
+<meta name="twitter:image" content="https://athar-karim.github.io/img/key-person-capacity.png">
+<meta name="author" content="Athar Karim">
+<link rel="icon" type="image/png" href="../img/avatar.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Key-person capacity check", "headline": "Key-person capacity check", "description": "Demo on synthetic data: how many teams one expert can carry. Usable hours, criticality-weighted demand, a load ratio and the critical work with no backup, computed in your browser.", "url": "https://athar-karim.github.io/key-person-capacity/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Athar Karim", "@id": "https://athar-karim.github.io/#athar-karim", "url": "https://athar-karim.github.io/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--code:"JetBrains Mono",ui-monospace,Consolas,monospace;--r:18px;--r2:10px;--pill:999px;--hw:800;--ht:-.025em}
+:root{--page:#f4f5f9;--surf:#ffffff;--surf2:#f9fafc;--ink:#131722;--ink2:#4b5266;--ink3:#868da0;--rule:#e6e8ef;--rule2:#eef0f5;--acc:#1e222b;--acchover:#363b47;--accbg:#eceef3;--accbg2:#dde0e8;--acc2:#0e9f8a;--acc2bg:#e0f5f1;--ok:#0e8a6c;--okbg:#e1f4ee;--warn:#b7791f;--warnbg:#fbf0d9;--bad:#d1344b;--badbg:#fbe5e9;--info:#0284c7;--onacc:#ffffff;--s1:#0e9f8a;--s2:#1e222b;--s3:#8c93a6;--s4:#7ad3c6;--s5:#b7791f;--s6:#0284c7;--s7:#c5c9d4;--shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--acc:#eef0f6;--acchover:#ffffff;--accbg:#262a38;--accbg2:#343a4b;--acc2:#4fd6c0;--acc2bg:#12332e;--ok:#4fd6a8;--okbg:#0f3328;--warn:#f0c15a;--warnbg:#3a2e10;--bad:#ff7a8c;--badbg:#4a1622;--info:#5cc0f5;--onacc:#0e1016;--s1:#4fd6c0;--s2:#eef0f6;--s3:#8a91a6;--s4:#2a8f80;--s5:#f0c15a;--s6:#5cc0f5;--s7:#4a5063;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--acc:#eef0f6;--acchover:#ffffff;--accbg:#262a38;--accbg2:#343a4b;--acc2:#4fd6c0;--acc2bg:#12332e;--ok:#4fd6a8;--okbg:#0f3328;--warn:#f0c15a;--warnbg:#3a2e10;--bad:#ff7a8c;--badbg:#4a1622;--info:#5cc0f5;--onacc:#0e1016;--s1:#4fd6c0;--s2:#eef0f6;--s3:#8a91a6;--s4:#2a8f80;--s5:#f0c15a;--s6:#5cc0f5;--s7:#4a5063;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 14.5px/1.5 var(--sans);overflow-x:hidden}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{padding:0 24px}
+table,.m,.kpi b{font-variant-numeric:tabular-nums}
+.hd{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start;justify-content:space-between;padding-top:20px;padding-bottom:10px}
+.hd h1{font-size:30px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.1;margin:0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:0;color:var(--acc);background:var(--accbg);border-radius:var(--pill);padding:2px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.sub{color:var(--ink2);font-size:13.5px;margin:6px 0 0;max-width:900px}
+.hr{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.back{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--rule);background:transparent;border-radius:var(--r2);padding:5px 12px;white-space:nowrap;cursor:pointer}
+.back:hover{border-color:var(--acc)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:var(--r2);overflow:hidden;background:var(--surf);max-width:100%}
+.seg button{border:0;background:none;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--ink2);border-left:1px solid var(--rule);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accbg);color:var(--acc);font-weight:700}
+.lbl{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:40;background:var(--page);border-bottom:1px solid var(--rule);padding-top:8px;padding-bottom:8px}
+.tabs button{border:0;background:none;font-size:13.5px;font-weight:600;color:var(--ink2);padding:6px 13px;border-radius:var(--r2);cursor:pointer;white-space:nowrap}
+.tabs button:hover{background:var(--accbg)}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--onacc)}
+main{padding-top:12px;padding-bottom:24px}
+.pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+h2{font-size:22px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.15;margin:0 0 6px}
+h3{font-size:17px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.2;margin:0 0 8px;color:var(--ink)}
+h4{font-size:13.5px;font-weight:700;margin:12px 0 6px}
+.lead{color:var(--ink2);margin:0 0 10px;max-width:980px;font-size:13.5px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px}
+.box{background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.lay{display:grid;grid-template-columns:310px minmax(0,1fr);gap:12px;align-items:start}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.kpi{background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:11px 15px;min-width:0}
+.kpi span{display:block;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.kpi b{display:block;font-size:26px;font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.15;margin:2px 0 1px;overflow-wrap:anywhere}
+.kpi i{font-style:normal;font-size:12.5px;color:var(--ink2)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tw.sc{max-height:calc(100vh - 300px);min-height:260px;overflow-y:auto}
+.tw.sc thead th{position:sticky;top:0;background:var(--surf);z-index:2}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-top:1px solid var(--rule);text-align:right;vertical-align:middle;white-space:nowrap}
+th{font-size:11.5px;font-weight:600;color:var(--ink3);border-top:0;border-bottom:1px solid var(--rule)}
+tbody tr:first-child td{border-top:0}
+th:first-child,td:first-child{text-align:left}
+td.l,th.l{text-align:left}
+td.c,th.c{text-align:center}
+td.wr{white-space:normal;min-width:200px;text-align:left}
+tr.tot td{font-weight:700}
+tr.grp td{background:var(--surf2);font-weight:700;text-align:left}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--surf2)}
+tr.row.on td{background:var(--accbg)}
+tr.det>td{background:var(--surf2);white-space:normal;text-align:left;padding:12px 14px}
+tr.det table{background:var(--surf);border-radius:var(--r2)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:var(--pill);padding:1px 9px;color:var(--ink2);background:var(--accbg);white-space:nowrap}
+.tag.t{color:var(--acc2);background:var(--acc2bg)}
+.tag.ok{color:var(--ok);background:var(--okbg)}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.tag.bad{color:var(--bad);background:var(--badbg)}
+.tag.a{color:var(--onacc);background:var(--acc)}
+.note{font-size:13px;color:var(--ink3);margin:8px 0 0}
+.call{font-size:13px;color:var(--ink);background:var(--accbg);border-left:4px solid var(--acc);border-radius:var(--r2);padding:7px 12px;margin:0}
+.warnb{font-size:13px;color:var(--ink);background:var(--warnbg);border-left:4px solid var(--warn);border-radius:var(--r2);padding:7px 12px;margin:8px 0 0}
+.btn{border:1px solid var(--rule);background:transparent;border-radius:var(--r2);padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--acc)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.p:hover{background:var(--acchover);border-color:var(--acchover)}
+.num,.txt{border:1px solid var(--rule);background:var(--surf);border-radius:var(--r2);padding:4px 8px;font-size:13px;min-width:0}
+.num{width:74px;text-align:right}
+.num:focus,.txt:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+.sbox{position:relative;display:flex;align-items:center;flex:1 1 220px;max-width:340px;min-width:0}
+.sbox svg{position:absolute;left:11px;width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.sbox input{width:100%;font-size:13.5px;padding:6px 12px 6px 35px;border:2.5px solid var(--acc);border-radius:var(--r2);background:var(--surf2);color:var(--ink)}
+.sbox input::placeholder{color:var(--ink3);font-style:italic;opacity:1}
+.sbox input:focus{outline:none;box-shadow:0 0 0 3px var(--accbg)}
+.pick{position:relative}
+.pick>button{border:1px solid var(--rule);background:var(--surf);border-radius:var(--r2);padding:5px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.pick>button[aria-expanded="true"]{border-color:var(--acc)}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:60;background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;width:280px;max-width:calc(100vw - 32px)}
+.pop .sbox{max-width:none;margin-bottom:8px}
+.pop .pl{max-height:250px;overflow:auto}
+.pop label{display:flex;gap:8px;align-items:center;padding:3px 2px;font-size:13px;cursor:pointer}
+.pop input[type=checkbox]{accent-color:var(--acc)}
+.pop .pa{display:flex;gap:8px;margin-bottom:8px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:0 8px;align-items:center;padding:3px 0}
+.sl label{font-size:13px;color:var(--ink2);grid-column:1;display:flex;gap:6px;align-items:center;min-width:0}
+.sl label i{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.sl output{font-size:13px;font-weight:700;text-align:right;grid-column:2;grid-row:1 / span 2;font-variant-numeric:tabular-nums}
+.sl input[type=range]{grid-column:1;width:100%;accent-color:var(--acc);margin:0;height:18px}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;color:var(--ink2);padding:3px 0}
+.bar{display:flex;height:10px;min-width:120px;background:var(--rule2);overflow:hidden}
+.bar i{display:block;height:100%}
+.about p{margin:0 0 10px;color:var(--ink2);max-width:1000px}
+.about p b{color:var(--ink)}
+.about dl{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:8px 16px;margin:8px 0 0;font-size:13.5px;max-width:1100px}
+.about dt{font-weight:700}
+.about dd{margin:0;color:var(--ink2)}
+footer{color:var(--ink3);font-size:13px;padding-top:12px;padding-bottom:26px;border-top:1px solid var(--rule)}
+@media (max-width:900px){
+  .lay{grid-template-columns:minmax(0,1fr)}
+  .tw.sc{max-height:none}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .hd h1{font-size:24px}
+  h2{font-size:20px}
+  .kpi b{font-size:22px}
+  .about dl{grid-template-columns:minmax(0,1fr)}
+  .sbox{max-width:none}
+}
+.legend{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12.5px;color:var(--ink2);margin:8px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.mv{font-weight:700;font-size:12.5px}
+.mv.up{color:var(--ok)}
+.mv.dn{color:var(--bad)}
+.mv.eq{color:var(--ink3);font-weight:500}
+td.ti{white-space:normal;min-width:130px;text-align:left}
+td.wp{white-space:normal;min-width:84px}
+#tbl th,#tbl td{padding:6px 6px}
+td.ti small{display:block;color:var(--ink3);font-size:12px}
+.fx{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.fx p{margin:0;font-size:13px;color:var(--ink2)}
+.fx p b{color:var(--ink)}
+td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
+#cap .num{width:64px}
+</style>
+</head><body>
+<header class="wrap hd">
+  <div>
+    <h1>Key-person capacity check <span class="badge">Demo · synthetic data</span></h1>
+    <p class="sub">An invented company whose only data analyst serves nine people across finance, HR, sales and leadership. The check turns "too much work" into hours: usable time, demand weighted by how critical each task is, a load ratio, and the critical work nobody else can do. Change a setting, defer a task or add a backup, and watch the numbers move.</p>
+  </div>
+  <div class="hr">
+    <div class="seg" role="group" aria-label="Colour theme" id="thm"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
+    <a class="back" href="#about" id="abl">About this demo</a>
+    <a class="back" href="../">Back to the portfolio</a>
+  </div>
+</header>
+<nav class="tabs wrap" aria-label="Views">
+  <button type="button" data-tab="load">Load and register</button>
+  <button type="button" data-tab="people">By dependent</button>
+  <button type="button" data-tab="checks">Checks</button>
+  <button type="button" data-tab="about">About</button>
+</nav>
+<main class="wrap">
+  <div class="pane" data-pane="load">
+    <div class="kpis" id="kpis"></div>
+    <p class="call" id="verdict"></p>
+    <div class="lay">
+      <aside class="box">
+        <h3>Usable hours</h3>
+        <div id="hrs"></div>
+        <h3 style="margin-top:14px">Criticality weights</h3>
+        <div id="wts"></div>
+        <p class="note">Critical work carries a buffer for rework; low-criticality work counts for less. The method leaves the weights to each company.</p>
+        <h3 style="margin-top:14px">Try a fix</h3>
+        <div class="ctl" style="flex-direction:column;align-items:stretch">
+          <button type="button" class="btn" id="fxDefer">Defer all low-criticality tasks</button>
+          <button type="button" class="btn" id="fxBackup">Document and back up every critical task</button>
+          <button type="button" class="btn" id="reset">Reset everything</button>
+        </div>
+      </aside>
+      <div class="box">
+        <h3>Workload register</h3>
+        <div class="legend"><span><span class="tag bad">Single point</span> critical, no backup and not documented</span><span><span class="tag warn">Partly covered</span> critical with a backup or documentation, not both</span></div>
+        <div class="tw sc" id="reg"></div>
+        <p class="note">Untick "In plan" to defer a task. Tick "Backup" or "Documented" to see the single-point risk fall. Weekly hours for occasional work are averaged over the month.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="people" hidden>
+    <p class="lead">How much of the analyst's weighted week each person takes. The sustainable number of dependents is usable hours divided by the average weighted demand per dependent.</p>
+    <div class="cols">
+      <div class="box"><h3>Weighted hours by dependent</h3><div id="bars"></div><p class="note" id="barsNote"></p></div>
+      <div class="box"><h3>By department</h3><div class="tw" id="dept"></div></div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="checks" hidden>
+    <p class="lead">The checks the method asks for before the numbers go to leadership, run on the current settings.</p>
+    <div class="cols">
+      <div class="box"><h3>Before trusting the load ratio</h3><div class="tw" id="chk"></div></div>
+      <div class="box"><h3>Where the gap is being paid for</h3><div class="tw" id="gap"></div><p class="note">Raw demand above usable hours is covered either by overtime or by work that slips or loses quality. Overtime that roughly matches the gap confirms the estimate; a large unexplained remainder means work is quietly being dropped.</p></div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="about" hidden>
+    <div class="box about" id="about">
+      <h2>About this demo</h2>
+      <p><b>The problem.</b> Some experts are the only person who can do work that many others depend on. They cover the gap with overtime until quality, deadlines or health give way, and "I'm overloaded" rarely persuades anyone. This check puts the same point in hours.</p>
+      <dl>
+        <dt>Usable hours</dt><dd>(Contracted hours − meetings − administration) × focus factor. The focus factor allows for interruptions and context switching; 0.8 is a common starting point.</dd>
+        <dt>Weighted demand</dt><dd>The sum of each task's weekly hours × its criticality weight.</dd>
+        <dt>Load ratio</dt><dd>Weighted demand ÷ usable hours. Below 0.9 there is room for new work; 0.9 to 1.1 is full; above 1.1 overtime is structural, not occasional.</dd>
+        <dt>Sustainable dependents</dt><dd>Usable hours ÷ average weighted hours per dependent, rounded down. Each dependent beyond it adds overtime.</dd>
+        <dt>Single-point risk</dt><dd>Critical tasks with no backup person and no documentation: a business-continuity risk whatever the load ratio.</dd>
+        <dt>What to do above 1.1</dt><dd>Defer or drop low-criticality work, automate repeated tasks, document and hand critical tasks to a backup, and use the numbers in a hiring or backup request.</dd>
+        <dt>Pitfalls</dt><dd>Counting only project work and forgetting day-to-day reporting; reading a high load ratio as efficiency (it is a risk measure); leaving health out of the conversation.</dd>
+        <dt>Origin</dt><dd>Athar Karim's own framework, first written up in 2024 as a capacity note and workload tracker. This page was built with an AI coding assistant from his method. All names, tasks and hours are invented.</dd>
+      </dl>
+    </div>
+  </div>
+</main>
+<footer class="wrap">All data on this page is synthetic. <a href="../">Back to the portfolio</a></footer>
+<script>
+const KEY = 'key-person-capacity-demo-v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const f1 = v => isFinite(v) ? v.toFixed(1) : '–';
+const f2 = v => isFinite(v) ? v.toFixed(2) : '–';
+const sum = a => a.reduce((t, v) => t + v, 0);
+
+// Synthetic register: [task, requester, department, weekly hours, criticality, backup, documented]
+const TASKS0 = [
+  ['Monthly revenue flash', 'FP&A lead', 'Finance', 4, 'critical', false, true],
+  ['Daily cash position report', 'Finance controller', 'Finance', 3, 'critical', false, false],
+  ['Billing reconciliation', 'Revenue ops lead', 'Finance', 5, 'critical', false, false],
+  ['Forecast model refresh', 'FP&A lead', 'Finance', 3, 'critical', true, true],
+  ['Board pack figures', 'Finance chief office', 'Leadership', 2.5, 'critical', false, false],
+  ['Payroll variance check', 'Payroll lead', 'HR', 2, 'critical', false, true],
+  ['Commission calculation', 'Sales ops manager', 'Sales', 3, 'critical', false, false],
+  ['Headcount dashboard', 'HR head', 'HR', 2, 'normal', false, true],
+  ['Recruitment tracker refresh', 'Recruitment lead', 'HR', 2.5, 'normal', true, true],
+  ['Attrition analysis (quarterly)', 'HR head', 'HR', 1.5, 'normal', false, false],
+  ['Pipeline report', 'Sales ops manager', 'Sales', 2, 'normal', false, true],
+  ['Ad-hoc leadership requests', 'Finance chief office', 'Leadership', 3, 'normal', false, false],
+  ['Client master-data clean-up', 'Revenue ops lead', 'Finance', 2, 'normal', false, false],
+  ['Benefits cost model', 'Benefits lead', 'HR', 1, 'low', false, false],
+  ['Report automation backlog', 'FP&A lead', 'Finance', 1.5, 'low', false, false],
+  ['Pricing what-ifs', 'Sales ops manager', 'Sales', 1, 'low', false, false]
+].map(r => ({ task: r[0], req: r[1], dept: r[2], h: r[3], crit: r[4], backup: r[5], doc: r[6], on: true }));
+const SET0 = { contracted: 45, meetings: 6, admin: 4, focus: 0.8, overtime: 5, wc: 1.2, wn: 1.0, wl: 0.8 };
+const HRS = [['contracted', 'Contracted hours a week', 35, 50, 1], ['meetings', 'Meetings', 0, 15, 0.5], ['admin', 'Administration', 0, 10, 0.5], ['focus', 'Focus factor', 0.5, 1, 0.05], ['overtime', 'Overtime actually worked', 0, 20, 0.5]];
+const WTS = [['wc', 'Critical', 0.8, 2, 0.05], ['wn', 'Normal', 0.5, 1.5, 0.05], ['wl', 'Low', 0.2, 1.2, 0.05]];
+
+let S, T, THEME = 'auto';
+function load() {
+  S = Object.assign({}, SET0); T = TASKS0.map(t => Object.assign({}, t));
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (o.theme === 'light' || o.theme === 'dark') THEME = o.theme;
+    if (o.S) for (const k in SET0) if (typeof o.S[k] === 'number') S[k] = o.S[k];
+    if (Array.isArray(o.T) && o.T.length === T.length) o.T.forEach((x, i) => { T[i].on = !!x[0]; T[i].backup = !!x[1]; T[i].doc = !!x[2]; });
+  } catch (e) {}
+}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify({ theme: THEME, S, T: T.map(t => [t.on, t.backup, t.doc]) })); } catch (e) {} }
+function applyTheme() {
+  const r = document.documentElement;
+  if (THEME === 'light' || THEME === 'dark') r.setAttribute('data-theme', THEME); else r.removeAttribute('data-theme');
+  document.querySelectorAll('#thm button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === THEME)));
+}
+const W = c => c === 'critical' ? S.wc : c === 'normal' ? S.wn : S.wl;
+const risk = t => t.crit !== 'critical' ? '' : (!t.backup && !t.doc) ? 'bad' : (!t.backup || !t.doc) ? 'warn' : '';
+
+function calc() {
+  const live = T.filter(t => t.on);
+  const usable = Math.max(0, (S.contracted - S.meetings - S.admin) * S.focus);
+  const raw = sum(live.map(t => t.h));
+  const weighted = sum(live.map(t => t.h * W(t.crit)));
+  const ratio = usable > 0 ? weighted / usable : Infinity;
+  const deps = [...new Set(live.map(t => t.req))];
+  const perDep = deps.length ? weighted / deps.length : 0;
+  const maxDeps = perDep > 0 ? Math.floor(usable / perDep) : Infinity;
+  const single = live.filter(t => risk(t) === 'bad');
+  const partial = live.filter(t => risk(t) === 'warn');
+  return { live, usable, raw, weighted, ratio, deps, perDep, maxDeps, single, partial };
+}
+function band(r) {
+  if (r < 0.9) return ['ok', 'Room for new work'];
+  if (r <= 1.1) return ['warn', 'Full'];
+  return ['bad', 'Overtime is structural'];
+}
+function sliders(el, defs) {
+  $(el).innerHTML = defs.map(d => `<div class="sl"><label for="s_${d[0]}">${esc(d[1])}</label><output id="o_${d[0]}"></output><input type="range" id="s_${d[0]}" data-k="${d[0]}" min="${d[2]}" max="${d[3]}" step="${d[4]}" value="${S[d[0]]}"></div>`).join('');
+}
+function render() {
+  const c = calc(), b = band(c.ratio);
+  HRS.concat(WTS).forEach(d => { $('o_' + d[0]).textContent = d[4] < 1 ? (+S[d[0]]).toFixed(d[4] < 0.1 ? 2 : 1) : S[d[0]]; $('s_' + d[0]).value = S[d[0]]; });
+  $('kpis').innerHTML = [
+    ['Usable hours a week', f1(c.usable), `(${S.contracted} − ${S.meetings} − ${S.admin}) × ${S.focus.toFixed(2)}`],
+    ['Weighted demand', f1(c.weighted), `${f1(c.raw)} raw hours in ${c.live.length} tasks`],
+    ['Load ratio', `<span class="tag ${b[0]}" style="font-size:22px;padding:2px 12px">${f2(c.ratio)}</span>`, b[1]],
+    ['Sustainable dependents', isFinite(c.maxDeps) ? c.maxDeps : '–', `${c.deps.length} served now, ${f1(c.perDep)} weighted h each`],
+    ['Single-point critical tasks', c.single.length, `${c.partial.length} more partly covered`]
+  ].map(k => `<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b><i>${esc(k[2])}</i></div>`).join('');
+  const over = c.weighted - c.usable;
+  $('verdict').innerHTML = c.ratio > 1.1
+    ? `<b>${f1(over)} weighted hours a week more than the analyst can give.</b> At this demand the role can carry ${c.maxDeps} dependents; it serves ${c.deps.length}. ${c.single.length} critical task${c.single.length === 1 ? ' has' : 's have'} no backup and no documentation.`
+    : c.ratio >= 0.9
+      ? `<b>Full.</b> Any new request needs something else deferred first. ${c.single.length} critical task${c.single.length === 1 ? '' : 's'} still depend on one person.`
+      : `<b>Room for about ${f1(-over)} weighted hours of new work.</b> ${c.single.length ? `Still fix the ${c.single.length} single-point task${c.single.length === 1 ? '' : 's'} before adding more.` : 'Every critical task has cover.'}`;
+  const crit = { critical: 'Critical', normal: 'Normal', low: 'Low' };
+  $('reg').innerHTML = `<table><thead><tr><th style="text-align:left">Task</th><th style="text-align:left">Requested by</th><th>Criticality</th><th>Hours / wk</th><th>Weighted</th><th>In plan</th><th>Backup</th><th>Documented</th></tr></thead><tbody>` +
+    T.map((t, i) => { const r = risk(t); return `<tr class="row" style="${t.on ? '' : 'opacity:.45'}"><td style="text-align:left;white-space:normal">${esc(t.task)} ${r && t.on ? `<span class="tag ${r}">${r === 'bad' ? 'Single point' : 'Partly covered'}</span>` : ''}</td><td style="text-align:left">${esc(t.req)}<br><span class="note" style="margin:0">${esc(t.dept)}</span></td><td>${crit[t.crit]}</td><td>${f1(t.h)}</td><td>${t.on ? f1(t.h * W(t.crit)) : '–'}</td>` +
+      ['on', 'backup', 'doc'].map(k => `<td><input type="checkbox" data-i="${i}" data-k="${k}" ${t[k] ? 'checked' : ''} aria-label="${k} for ${esc(t.task)}"></td>`).join('') + `</tr>`; }).join('') +
+    `<tr class="tot"><td style="text-align:left">Total in plan</td><td></td><td></td><td>${f1(c.raw)}</td><td>${f1(c.weighted)}</td><td colspan="3"></td></tr></tbody></table>`;
+  // by dependent
+  const byReq = c.deps.map(d => { const ts = c.live.filter(t => t.req === d); return { d, dept: ts[0].dept, w: sum(ts.map(t => t.h * W(t.crit))), n: ts.length }; }).sort((a, z) => z.w - a.w);
+  const mx = Math.max(c.perDep, ...byReq.map(x => x.w), 0.1);
+  $('bars').innerHTML = byReq.map(x => `<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13px;padding:3px 0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.d)}</span><span style="position:relative;height:14px;background:var(--rule2);border-radius:4px"><span style="position:absolute;inset:0 auto 0 0;width:${x.w / mx * 100}%;background:var(--acc2);border-radius:4px"></span><span title="Average" style="position:absolute;top:-3px;bottom:-3px;left:${c.perDep / mx * 100}%;width:2px;background:var(--ink)"></span></span><b style="text-align:right">${f1(x.w)}</b></div>`).join('');
+  $('barsNote').textContent = `The dark line is the average, ${f1(c.perDep)} weighted hours per dependent. ${f1(c.usable)} usable hours ÷ ${f1(c.perDep)} = ${isFinite(c.maxDeps) ? c.maxDeps : '–'} sustainable dependents; ${c.deps.length} are served now.`;
+  const depts = [...new Set(c.live.map(t => t.dept))].map(d => { const ts = c.live.filter(t => t.dept === d); return [d, ts.length, sum(ts.map(t => t.h)), sum(ts.map(t => t.h * W(t.crit))), ts.filter(t => risk(t) === 'bad').length]; }).sort((a, z) => z[3] - a[3]);
+  $('dept').innerHTML = `<table><thead><tr><th style="text-align:left">Department</th><th>Tasks</th><th>Raw h</th><th>Weighted h</th><th>Share</th><th>Single points</th></tr></thead><tbody>` + depts.map(r => `<tr><td style="text-align:left">${esc(r[0])}</td><td>${r[1]}</td><td>${f1(r[2])}</td><td>${f1(r[3])}</td><td>${(r[3] / c.weighted * 100).toFixed(0)}%</td><td>${r[4] ? `<span class="tag bad">${r[4]}</span>` : '0'}</td></tr>`).join('') + `</tbody></table>`;
+  // checks
+  const worked = S.contracted - S.meetings - S.admin + S.overtime;
+  const dev = worked ? Math.abs(c.raw - worked) / worked : 1;
+  const chk = [
+    ['Task hours match hours actually worked (within 10%)', dev <= 0.1, `${f1(c.raw)} task hours against ${f1(worked)} worked on tasks (contracted − meetings − admin + overtime): ${(dev * 100).toFixed(0)}% apart`],
+    ['Every task has a criticality and a requester', T.every(t => t.crit && t.req), `${T.length} of ${T.length} tasks complete`],
+    ['Day-to-day reporting is in the register, not only projects', T.some(t => /daily|monthly|report|refresh/i.test(t.task) && t.on), 'Recurring reports are listed alongside project work'],
+    ['Hours reviewed by the manager', null, 'Outside the data: the register must be reviewed with the manager so the hours are not only the analyst’s own estimate']
+  ];
+  $('chk').innerHTML = `<table><tbody>` + chk.map(r => `<tr><td style="text-align:left;white-space:normal"><b>${esc(r[0])}</b><br><span class="note" style="margin:0">${esc(r[2])}</span></td><td>${r[1] === null ? '<span class="tag">Manual</span>' : r[1] ? '<span class="tag ok">Pass</span>' : '<span class="tag bad">Check</span>'}</td></tr>`).join('') + `</tbody></table>`;
+  const gapRaw = Math.max(0, c.raw - c.usable), byOT = Math.min(gapRaw, S.overtime), rest = gapRaw - byOT;
+  $('gap').innerHTML = `<table><tbody><tr><td style="text-align:left">Raw demand</td><td>${f1(c.raw)}</td></tr><tr><td style="text-align:left">Usable hours</td><td>${f1(c.usable)}</td></tr><tr class="tot"><td style="text-align:left">Gap</td><td>${f1(gapRaw)}</td></tr><tr><td style="text-align:left">Covered by overtime</td><td>${f1(byOT)}</td></tr><tr><td style="text-align:left">Covered by slipped work or lower quality</td><td>${rest > 0.05 ? `<span class="tag warn">${f1(rest)}</span>` : '0.0'}</td></tr></tbody></table>`;
+  persist();
+}
+function tab(name) {
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  document.querySelectorAll('.pane').forEach(p => p.hidden = p.dataset.pane !== name);
+}
+load(); applyTheme();
+sliders('hrs', HRS); sliders('wts', WTS);
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (e.target.type === 'range' && k) { S[k] = +e.target.value; render(); } });
+document.addEventListener('change', e => { const t = e.target; if (t.type === 'checkbox' && t.dataset.i) { T[+t.dataset.i][t.dataset.k] = t.checked; render(); } });
+$('thm').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { THEME = b.dataset.th; applyTheme(); persist(); } });
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
+$('abl').addEventListener('click', e => { e.preventDefault(); tab('about'); window.scrollTo(0, 0); });
+$('fxDefer').addEventListener('click', () => { T.forEach(t => { if (t.crit === 'low') t.on = false; }); render(); });
+$('fxBackup').addEventListener('click', () => { T.forEach(t => { if (t.crit === 'critical') { t.backup = true; t.doc = true; } }); render(); });
+$('reset').addEventListener('click', () => { S = Object.assign({}, SET0); T = TASKS0.map(t => Object.assign({}, t)); render(); });
+tab(location.hash === '#about' ? 'about' : 'load');
+render();
+</script>
+<!--teaser:start--><style>.tz-hide{display:none!important}
+.tz-rel{position:relative!important}
+.tz-lock{isolation:isolate;min-height:380px}
+.tz-lock>:not(.tz-veil):not(.tz-pin){pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important}
+.tz-veil{position:absolute;inset:0;z-index:40;pointer-events:auto;background:rgba(244,245,249,.88)}
+.tz-pin{position:sticky;height:0;z-index:41;top:16px}
+.tz-pin>.tz-card{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(440px,calc(100% - 24px))}
+.tz-above{position:relative;z-index:42}
+.tz-card{box-sizing:border-box;border:0;border-radius:18px;padding:18px 20px 16px;background:#ffffff;color:#131722;
+ box-shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;text-align:left;animation:tz-in .15s ease-out 1}
+.tz-card.tz-dark{background:#1c202b;color:#eef0f6;box-shadow:0 0 0 1px #262a38,0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+@keyframes tz-in{from{opacity:0}to{opacity:1}}
+.tz-card h2{margin:0 0 6px;font-size:17px;line-height:1.2;font-weight:800;letter-spacing:-.025em;color:inherit}
+.tz-card p{margin:0 0 8px;color:#4b5266}
+.tz-card.tz-dark p{color:#a9afc2}
+.tz-card p.tz-credit{font-size:12.5px;margin:10px 0 12px}
+.tz-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.tz-chip{font-size:11.5px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:#eceef3;color:#131722}
+.tz-card.tz-dark .tz-chip{background:#262a38;color:#eef0f6}
+.tz-more{font-size:11.5px;font-weight:600;line-height:1;padding:5px 2px;color:#4b5266}
+.tz-card.tz-dark .tz-more{color:#a9afc2}
+.tz-card button{font:600 13.5px/1.2 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;
+ background:#1e222b;color:#ffffff}
+.tz-card button:hover{background:#363b47}
+.tz-card.tz-dark button{background:#eef0f6;color:#0e1016}
+.tz-card.tz-dark button:hover{background:#ffffff}
+.tz-card button:focus-visible{outline:2px solid #0e9f8a;outline-offset:2px}</style><script>(function(){
+var C={"nav": "nav.tabs button", "content": "body > main"}, CREDIT="This is not the complete version; more of my ideas are still to come. If you use it at your workplace, please credit Athar Karim with a link to github.com/athar-karim.";
+var ACT=C.active||'[aria-current="page"],[aria-selected="true"],.on,.active';
+function all(s){return s?Array.prototype.slice.call(document.querySelectorAll(s)):[];}
+function vis(e){return !!(e&&e.getClientRects().length);}
+function kids(e,c){return Array.prototype.slice.call(e.children).filter(function(k){return k.classList.contains(c);});}
+function label(e){var t='';for(var i=0;i<e.childNodes.length;i++){var n=e.childNodes[i];if(n.nodeType===3)t+=n.textContent;}
+ t=t.replace(/\s+/g,' ').trim();return t||e.textContent.replace(/\s+/g,' ').trim();}
+function names(){if(C.names)return C.names;var shown={},out=[];all(C.nav).slice(1).forEach(function(e){var t=label(e);
+ if(t&&!shown[t]){shown[t]=1;out.push(t);}});return out;}
+function targets(){
+ if(C.pages){var f=document.getElementById(C.first);if(vis(f))return [];
+  return all(C.pages).filter(function(p){return p.id!==C.first&&vis(p);});}
+ var it=all(C.nav);if(!it.length||it[0].matches(ACT))return [];
+ if(!it.some(function(e){return e.matches(ACT);}))return [];
+ return all(C.content);}
+function bg(){var e=document.body;while(e){var m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+ if(m&&(m.length<4||+m[3]>0.5))return [+m[0],+m[1],+m[2]];e=e.parentElement;}
+ return getComputedStyle(document.documentElement).colorScheme==='dark'?[14,16,22]:[244,245,249];}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function card(sn,onBack){var n=sn||names(),k=sn?sn.length:(C.count||n.length),d=el('div','tz-card');d.setAttribute('role','note');
+ d.appendChild(el('h2','','The full version'));
+ d.appendChild(el('p','tz-msg','This demo opens its first screen. The working version has '+k+' more view'+(k===1?'':'s')+':'));
+ var ch=el('div','tz-chips');n.slice(0,5).forEach(function(x){ch.appendChild(el('span','tz-chip',x));});
+ if(k>5)ch.appendChild(el('span','tz-more','and '+(k-5)+' more'));d.appendChild(ch);
+ d.appendChild(el('p','tz-credit',CREDIT));var b=el('button','','Back to the first screen');b.type='button';
+ b.addEventListener('click',onBack);d.appendChild(b);return d;}
+// height of the page's own sticky or fixed header bars, so the card sits just below them
+function offset(skip){var top=0,w=innerWidth,h=innerHeight;
+ var tw=document.createTreeWalker(document.body,1,{acceptNode:function(n){
+  if(n.tagName==='svg'||n.tagName==='TABLE'||n.tagName==='SCRIPT'||skip.indexOf(n)>=0||/\btz-/.test(n.className))return 2;return 1;}});
+ for(var n=tw.nextNode();n;n=tw.nextNode()){var cs=getComputedStyle(n),p=cs.position;if(p!=='sticky'&&p!=='fixed')continue;
+  var r=n.getBoundingClientRect();if(!r.height||r.width<w*0.4||r.height>h*0.6)continue;
+  if(p==='sticky'){var t=parseFloat(cs.top);if(!isNaN(t))top=Math.max(top,t+r.height);}
+  else if(r.top<=8&&cs.bottom==='auto')top=Math.max(top,r.bottom);}
+ return Math.round(top)+16;}
+var cur=[],pend=0,OFF=16,mo=null,statics=[],spin=null;
+function back(){var b=C.back?document.querySelector(C.back):all(C.nav)[0];if(b)b.click();
+ window.scrollTo(0,0);setTimeout(check,0);setTimeout(check,150);}
+function veil(t){if(getComputedStyle(t).position==='static')t.classList.add('tz-rel');t.classList.add('tz-lock');
+ if(!kids(t,'tz-veil').length)t.insertBefore(el('div','tz-veil'),t.firstChild);
+ Array.prototype.forEach.call(t.children,function(k){if(!/\btz-(veil|pin)\b/.test(k.className)&&!k.hasAttribute('inert')){
+  k.setAttribute('inert','');k.setAttribute('data-tz-inert','');}});}
+function lock(t){veil(t);var p=kids(t,'tz-pin')[0];
+ if(!p){p=el('div','tz-pin');p.appendChild(card(null,back));t.insertBefore(p,t.firstChild);}p.style.top=OFF+'px';}
+function release(t){t.classList.remove('tz-lock','tz-rel');kids(t,'tz-veil').concat(kids(t,'tz-pin')).forEach(function(x){x.remove();});
+ Array.prototype.forEach.call(t.querySelectorAll('[data-tz-inert]'),function(k){k.removeAttribute('inert');k.removeAttribute('data-tz-inert');});}
+function paint(){var c=bg(),d=(0.299*c[0]+0.587*c[1]+0.114*c[2])<110,v='rgba('+c.join(',')+',.88)';
+ all('.tz-card').forEach(function(x){x.classList.toggle('tz-dark',d);});all('.tz-veil').forEach(function(x){x.style.background=v;});}
+function check(){pend=0;var t=targets();
+ cur.forEach(function(e){if(t.indexOf(e)<0)release(e);});
+ if(t.some(function(e){return cur.indexOf(e)<0;}))OFF=offset(t);
+ t.forEach(function(e){lock(e);if(cur.indexOf(e)<0&&mo)mo.observe(e,{childList:true});});
+ statics.forEach(veil);
+ all((C.hide||[]).join(',')).forEach(function(e){e.classList.toggle('tz-hide',t.length>0);});
+ cur=t;paint();}
+function soon(){if(!pend){pend=1;setTimeout(check,30);}}
+function setup(){
+ mo=new MutationObserver(function(){soon();});
+ if(C.static){statics=C.static.map(function(s){return document.querySelector(s);}).filter(Boolean);
+  if(statics.length){var first=statics[0],last=statics[statics.length-1];
+   spin=el('div','tz-pin');spin.appendChild(card(C.static_names,function(){window.scrollTo(0,0);}));
+   first.parentNode.insertBefore(spin,first);
+   for(var a=last.nextElementSibling;a;a=a.nextElementSibling)a.classList.add('tz-above');
+   spin.style.top=offset(statics)+'px';statics.forEach(function(s){mo.observe(s,{childList:true});});}}
+ check();
+ document.addEventListener('click',function(){soon();setTimeout(check,200);},true);
+ document.addEventListener('keyup',soon,true);
+ window.addEventListener('hashchange',soon);window.addEventListener('popstate',soon);
+ window.addEventListener('resize',function(){OFF=offset(cur);cur.forEach(lock);if(spin)spin.style.top=offset(statics)+'px';});
+ mo.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme','style']});
+ mo.observe(document.body,{attributes:true,attributeFilter:['class','data-theme','style']});
+ (C.pages?all(C.pages):all(C.nav)).forEach(function(e){
+  mo.observe(e,{attributes:true,attributeFilter:['class','hidden','style','aria-current','aria-selected']});});
+ if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(setup,0);});
+else setTimeout(setup,0);
+})();</script><!--teaser:end-->
+</body></html>
