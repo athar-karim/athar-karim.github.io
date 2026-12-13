@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>C-STEAM task delegation kit · management demo by Athar Karim</title>
-<meta name="description" content="Demo on synthetic data: check every delegated task for the six things the person doing it needs (Compensation, Support, Tools and Time, Expectations, Autonomy, Motivation), compare the time split by level with its target, and score both assigner and executor.">
+<title>C-STEAM task delegation kit · delegation dashboard by Athar Karim</title>
+<meta name="description" content="Demo on synthetic data: a year of delegated tasks checked against the six things the person doing the work needs (Compensation, Support, Tools and Time, Expectations, Autonomy, Motivation). Shows whether late work is the doer&#x27;s fault or the hand-over&#x27;s, the cost of each missing element, senior time against target, scorecards for both sides and a pre-start check.">
 <link rel="canonical" href="https://athar-karim.github.io/c-steam-delegation/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athar Karim">
-<meta property="og:title" content="C-STEAM task delegation kit · management demo by Athar Karim">
-<meta property="og:description" content="Demo on synthetic data: check every delegated task for the six things the person doing it needs (Compensation, Support, Tools and Time, Expectations, Autonomy, Motivation), compare the time split by level with its target, and score both assigner and executor.">
+<meta property="og:title" content="C-STEAM task delegation kit · delegation dashboard by Athar Karim">
+<meta property="og:description" content="Demo on synthetic data: a year of delegated tasks checked against the six things the person doing the work needs (Compensation, Support, Tools and Time, Expectations, Autonomy, Motivation). Shows whether late work is the doer&#x27;s fault or the hand-over&#x27;s, the cost of each missing element, senior time against target, scorecards for both sides and a pre-start check.">
 <meta property="og:url" content="https://athar-karim.github.io/c-steam-delegation/">
 <meta property="og:image" content="https://athar-karim.github.io/img/c-steam-delegation.png">
 <meta property="og:image:alt" content="First screen of the C-STEAM task delegation kit demo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="C-STEAM task delegation kit · management demo by Athar Karim">
-<meta name="twitter:description" content="Demo on synthetic data: check every delegated task for the six things the person doing it needs (Compensation, Support, Tools and Time, Expectations, Autonomy, Motivation), compare the time split by level with its target, and score both assigner and executor.">
+<meta name="twitter:title" content="C-STEAM task delegation kit · delegation dashboard by Athar Karim">
+<meta name="twitter:description" content="Demo on synthetic data: a year of delegated tasks checked against the six things the person doing the work needs (Compensation, Support, Tools and Time, Expectations, Autonomy, Motivation). Shows whether late work is the doer&#x27;s fault or the hand-over&#x27;s, the cost of each missing element, senior time against target, scorecards for both sides and a pre-start check.">
 <meta name="twitter:image" content="https://athar-karim.github.io/img/c-steam-delegation.png">
 <meta name="author" content="Athar Karim">
 <link rel="icon" type="image/png" href="../img/avatar.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "C-STEAM task delegation kit", "headline": "C-STEAM task delegation kit", "description": "Demo on synthetic data: check every delegated task for the six things the person doing it needs (Compensation, Support, Tools and Time, Expectations, Autonomy, Motivation), compare the time split by level with its target, and score both assigner and executor.", "url": "https://athar-karim.github.io/c-steam-delegation/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Athar Karim", "@id": "https://athar-karim.github.io/#athar-karim", "url": "https://athar-karim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "C-STEAM task delegation kit", "headline": "C-STEAM task delegation kit", "description": "Demo on synthetic data: a year of delegated tasks checked against the six things the person doing the work needs (Compensation, Support, Tools and Time, Expectations, Autonomy, Motivation). Shows whether late work is the doer's fault or the hand-over's, the cost of each missing element, senior time against target, scorecards for both sides and a pre-start check.", "url": "https://athar-karim.github.io/c-steam-delegation/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Athar Karim", "@id": "https://athar-karim.github.io/#athar-karim", "url": "https://athar-karim.github.io/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -156,172 +156,394 @@ td.ti small{display:block;color:var(--ink3);font-size:12px}
 td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
 #cap .num{width:64px}
 </style>
+<link rel="stylesheet" href="../kit/kit.css">
 </head><body>
-<header class="wrap hd">
-  <div>
-    <h1>C-STEAM task delegation kit <span class="badge">Demo · synthetic data</span></h1>
-    <p class="sub">An invented finance and HR team with ten delegated tasks. Before work starts, the person assigning each task confirms six things the person doing it needs: Compensation, Support, Tools and Time, Expectations, Autonomy and Motivation. Then both sides are scored. Tick or untick an element and watch readiness, the time split and the KPIs move.</p>
-  </div>
-  <div class="hr">
-    <div class="seg" role="group" aria-label="Colour theme" id="thm"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
-    <a class="back" href="#about" id="abl">About this demo</a>
-    <a class="back" href="../">Back to the portfolio</a>
-  </div>
-</header>
-<nav class="tabs wrap" aria-label="Views">
-  <button type="button" data-tab="hand">Hand-over check</button>
-  <button type="button" data-tab="split">Time split by level</button>
-  <button type="button" data-tab="kpi">Assigner and executor KPIs</button>
-  <button type="button" data-tab="about">About</button>
-</nav>
-<main class="wrap">
-  <div class="pane" data-pane="hand">
-    <div class="kpis" id="kpis"></div>
-    <p class="call" id="verdict"></p>
-    <div class="box">
-      <h3>What each hand-over is missing</h3>
-      <div class="legend" id="legend"></div>
-      <div class="tw sc" id="grid"></div>
-      <p class="note">A task is ready to start only when all six elements are in place. Missing elements are fixed before the task is accepted, not discovered when it fails.</p>
-      <div class="ctl" style="margin-top:10px"><button type="button" class="btn" id="fixAll">Complete every hand-over</button><button type="button" class="btn" id="reset">Reset everything</button></div>
+<div class="wrap">
+  <header class="kit-top">
+    <div>
+      <h1>C-STEAM delegation<span class="dot">.</span> <span class="badge">Demo · synthetic data</span></h1>
+      <div class="kit-meta"><span>Data to <b id="asof">–</b></span><button type="button" class="kit-refresh" id="refresh">Refresh data</button><span id="lastref">Last refresh –</span></div>
     </div>
+    <div class="hr">
+      <div class="seg" role="group" aria-label="Colour theme"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
+      <a class="back" href="../">Back to the portfolio</a>
+    </div>
+  </header>
+
+  <div class="kit-bar" aria-label="Filters">
+    <span id="fPeriod"></span>
+    <label class="lbl" for="fDept">Department</label><select id="fDept"></select>
+    <label class="lbl" for="fAsg">Assigned by</label><select id="fAsg"></select>
+    <label class="lbl" for="fExe">Done by</label><select id="fExe"></select>
+    <button type="button" class="kit-clear" id="fClear">Clear all filters</button>
+    <button type="button" class="kit-find" id="findBtn" aria-expanded="false" aria-controls="findBox" title="Search (shortcut: press /)">Search</button>
+  </div>
+  <div class="kit-search" id="findBox" hidden>
+    <input type="search" placeholder="Search a task, a manager, a team member or a department" aria-label="Search" autocomplete="off">
+    <div class="seg" role="group" aria-label="Show"><button type="button" data-st="" aria-pressed="true">All</button><button type="button" data-st="task" aria-pressed="false">Tasks</button><button type="button" data-st="person" aria-pressed="false">People</button></div>
+    <div class="kit-sres"></div>
   </div>
 
-  <div class="pane" data-pane="split" hidden>
-    <p class="lead">Each task follows one of three hand-over scenarios with a target share of total time per level: the least time from senior people and the most from junior people. Logged hours are compared with the target; more than 10 points off is flagged.</p>
-    <div class="cols">
-      <div class="box"><h3>Scenario targets</h3><div class="tw" id="scen"></div><p class="note">Starting values; the method sets them per company.</p></div>
-      <div class="box"><h3>What a senior overrun usually means</h3><p class="note" style="margin:0" id="overrun"></p></div>
-    </div>
-    <div class="box"><h3>Logged time against target</h3><div class="tw sc" id="split"></div></div>
-  </div>
+  <nav class="kit-spine" aria-label="Views">
+    <button type="button" data-go="ov">Overview</button>
+    <button type="button" data-go="elem">The six elements</button>
+    <button type="button" data-go="split">Time split</button>
+    <button type="button" data-go="asg">Assigners</button>
+    <button type="button" data-go="exe">Executors</button>
+    <button type="button" data-go="log">Task log</button>
+  </nav>
+  <div class="kit-util"><button type="button" data-go="check">Pre-start check</button><button type="button" data-go="defs">Definitions and method</button></div>
+  <button type="button" class="kit-home" data-go="ov" hidden>← Back to the overview</button>
 
-  <div class="pane" data-pane="kpi" hidden>
-    <p class="lead">Both sides get KPIs. The assigner is measured on the hand-over (brief clarity rated by the executor, resources on time, check-ins, feedback speed); the executor on delivery (on time, quality rated by the assigner, initiative).</p>
-    <div class="cols">
-      <div class="box"><h3>Assigners</h3><div class="tw" id="ka"></div></div>
-      <div class="box"><h3>Executors</h3><div class="tw" id="ke"></div></div>
+  <main>
+  <section class="kit-page" id="pg-ov">
+    <div class="kit-ph"><span class="ctx" id="ctx-ov"></span>
+      <details class="kit-q"><summary>Questions</summary><div class="kit-qm">
+        <div><span>For leadership</span>
+          <button type="button" data-go="q-blame">Is late work the doer's fault or the hand-over's?</button>
+          <button type="button" data-go="q-pay">Has the kit made a difference?</button>
+          <button type="button" data-go="q-mgr">Which managers hand over well?</button>
+          <button type="button" data-go="q-senior">Are senior people doing junior work?</button></div>
+        <div><span>For managers</span>
+          <button type="button" data-go="q-miss">Which element do we miss most, and what does it cost?</button>
+          <button type="button" data-go="q-support">Who needs more support?</button>
+          <button type="button" data-go="q-fb">Where does feedback stall?</button>
+          <button type="button" data-go="check">Is this task ready to hand over?</button></div>
+      </div></details>
     </div>
-    <p class="note">Targets: brief rated 4 or 5 on 90% of tasks; resources complete before start on 95%; at least one check-in a week; feedback within 3 working days; 95% on time; quality rated 4 or 5 on 90%; at least one improvement a quarter.</p>
-  </div>
+    <p class="kit-ans" id="ov-ans"></p>
+    <div class="kpis" id="ov-kpis"></div>
+    <div class="g21">
+      <div class="box"><div class="chead"><h3>On-time delivery by hand-over completeness</h3><button type="button" class="more" data-go="q-blame">Whose fault? →</button></div><div id="ov-pay"></div><p class="note">Share of tasks delivered by the agreed date, by how many of the six elements were in place when the task started. Click a bar for the tasks.</p></div>
+      <div class="box"><div class="chead"><h3>Needs a decision</h3><button type="button" class="more" data-go="log">Task log →</button></div><ul class="kit-dec" id="ov-dec"></ul></div>
+    </div>
+    <div class="g2">
+      <div class="box"><div class="chead"><h3>Which element is missing, and what it costs</h3><button type="button" class="more" data-go="elem">All →</button></div><div id="ov-miss"></div><p class="note">Share of hand-overs that started without the element. Hover for the on-time rate with and without it; click for the tasks.</p></div>
+      <div class="box"><div class="chead"><h3>Hand-overs and delivery by month</h3><button type="button" class="more" data-go="q-pay">Has the kit helped? →</button></div><div id="ov-trend"></div></div>
+    </div>
+    <div class="box"><div class="chead"><h3>Where each assigner's hand-overs fall short</h3><button type="button" class="more" data-go="asg">Assigners →</button></div><div id="ov-heat"></div><p class="note">Share of each assigner's tasks that started without the element. Click a cell for those tasks.</p></div>
+  </section>
 
-  <div class="pane" data-pane="about" hidden>
-    <div class="box about" id="about">
-      <h2>About this demo</h2>
-      <p><b>The problem.</b> When delegated work fails, the person who did it usually takes the blame, even when the task was handed over without the knowledge, tools or time it needed. C-STEAM makes the hand-over itself measurable.</p>
-      <dl>
-        <dt>C · Compensation</dt><dd>Pay that matches the effort; overtime or a bonus when the task goes beyond the normal role. Test: the executor can say how extra effort is paid.</dd>
-        <dt>S · Support</dt><dd>Check-ins, a named person to ask, access to expertise. Test: a check-in date exists before work starts.</dd>
-        <dt>T · Tools and Time</dt><dd>Software, data access and rights; a realistic deadline; the assigner's own time for questions. Test: access works on day one; the deadline was agreed, not announced.</dd>
-        <dt>E · Expectations</dt><dd>Goal, deliverable, quality bar and deadline, written down. Test: a one-paragraph brief exists.</dd>
-        <dt>A · Autonomy</dt><dd>Clear boundaries and freedom inside them. Test: the executor knows which decisions are theirs.</dd>
-        <dt>M · Motivation</dt><dd>Why the task matters, how it fits the person's growth, recognition when done. Test: the executor can explain why the task matters.</dd>
-        <dt>Three scenarios</dt><dd>Manager to analyst (about 30/70); manager to supervisor to junior (about 20/30/50); stakeholder to the only specialist who knows how (10–20 / 80–90), where the stakeholder's share goes to expectations, review and removing obstacles.</dd>
-        <dt>Origin</dt><dd>Athar Karim's own framework, developed in 2024 from an earlier four-part model (Knowledge, Tools, Time, Money) into C-STEAM. This page was built with an AI coding assistant from his method. All roles, tasks and numbers are invented.</dd>
-      </dl>
-    </div>
-  </div>
-</main>
+  <section class="kit-page" id="pg-elem" hidden><div class="kit-ph"><h2>The six elements</h2><span class="ctx" id="ctx-elem"></span></div><p class="kit-ans" id="elem-ans"></p>
+    <div class="g2"><div class="box"><h3>On time with and without each element</h3><div id="elem-pair"></div></div><div class="box"><h3>Rework rounds with and without each element</h3><div id="elem-rw"></div></div></div>
+    <div class="box"><h3>Element by element</h3><div id="elem-tbl"></div></div></section>
+  <section class="kit-page" id="pg-split" hidden><div class="kit-ph"><h2>Time split by level</h2><span class="ctx" id="ctx-split"></span></div><p class="kit-ans" id="split-ans"></p>
+    <div class="g2"><div class="box"><h3>Senior share against target, by scenario</h3><div id="split-sc"></div></div><div class="box"><h3>Senior overrun by assigner</h3><div id="split-asg"></div></div></div>
+    <div class="box"><h3>Tasks more than 10 points over target</h3><div id="split-tbl"></div></div></section>
+  <section class="kit-page" id="pg-asg" hidden><div class="kit-ph"><h2>Assigners</h2><span class="ctx" id="ctx-asg"></span></div><p class="kit-ans" id="asg-ans"></p><div class="box"><div id="asg-tbl"></div></div></section>
+  <section class="kit-page" id="pg-exe" hidden><div class="kit-ph"><h2>Executors</h2><span class="ctx" id="ctx-exe"></span></div><p class="kit-ans" id="exe-ans"></p><div class="box"><div id="exe-tbl"></div><p class="note">"Fair on-time" counts only tasks that started with a complete hand-over: the executor's record on work that was set up properly.</p></div></section>
+  <section class="kit-page" id="pg-log" hidden><div class="kit-ph"><h2>Task log</h2><span class="ctx" id="ctx-log"></span></div><div class="box"><div class="ctl" id="log-f"></div><div id="log-tbl"></div></div></section>
+  <section class="kit-page" id="pg-check" hidden><div class="kit-ph"><h2>Pre-start check</h2></div><p class="kit-ans" id="chk-ans"></p>
+    <div class="g2"><div class="box"><h3>The task</h3><div id="chk-form"></div></div><div class="box"><h3>Before it is accepted</h3><div id="chk-list"></div></div></div>
+    <div class="box"><h3>What history says</h3><div id="chk-hist"></div></div></section>
+  <section class="kit-page" id="pg-q-blame" hidden><div class="kit-ph"><h2>Is late work the doer's fault or the hand-over's?</h2><span class="ctx" id="ctx-q-blame"></span></div><p class="kit-ans" id="qb-ans"></p><div class="g2"><div class="box"><h3>Late tasks by hand-over at start</h3><div id="qb-chart"></div></div><div class="box"><h3>Executors: raw on-time against fair on-time</h3><div id="qb-exe"></div></div></div></section>
+  <section class="kit-page" id="pg-q-pay" hidden><div class="kit-ph"><h2>Has the kit made a difference?</h2><span class="ctx" id="ctx-q-pay"></span></div><p class="kit-ans" id="qp-ans"></p><div class="box"><div id="qp-tbl"></div></div></section>
+  <section class="kit-page" id="pg-q-mgr" hidden><div class="kit-ph"><h2>Which managers hand over well?</h2><span class="ctx" id="ctx-q-mgr"></span></div><p class="kit-ans" id="qm-ans"></p><div class="box"><div id="qm-chart"></div></div></section>
+  <section class="kit-page" id="pg-q-senior" hidden><div class="kit-ph"><h2>Are senior people doing junior work?</h2><span class="ctx" id="ctx-q-senior"></span></div><p class="kit-ans" id="qs-ans"></p><div class="box"><div id="qs-chart"></div></div></section>
+  <section class="kit-page" id="pg-q-miss" hidden><div class="kit-ph"><h2>Which element do we miss most, and what does it cost?</h2><span class="ctx" id="ctx-q-miss"></span></div><p class="kit-ans" id="qx-ans"></p><div class="box"><div id="qx-chart"></div></div></section>
+  <section class="kit-page" id="pg-q-support" hidden><div class="kit-ph"><h2>Who needs more support?</h2><span class="ctx" id="ctx-q-support"></span></div><p class="kit-ans" id="qsu-ans"></p><div class="box"><div id="qsu-tbl"></div></div></section>
+  <section class="kit-page" id="pg-q-fb" hidden><div class="kit-ph"><h2>Where does feedback stall?</h2><span class="ctx" id="ctx-q-fb"></span></div><p class="kit-ans" id="qf-ans"></p><div class="box"><div id="qf-chart"></div></div></section>
+  <section class="kit-page" id="pg-defs" hidden><div class="kit-ph"><h2>Definitions and method</h2></div>
+    <div class="box about"><dl class="kit-def">
+      <dt>The problem</dt><dd>When delegated work fails, the person who did it usually takes the blame, even when the task was handed over without the knowledge, tools or time it needed. C-STEAM makes the hand-over itself measurable.</dd>
+      <dt>C · Compensation</dt><dd>Pay that matches the effort; overtime or a bonus when the task goes beyond the role. Test: the executor can say how extra effort is paid.</dd>
+      <dt>S · Support</dt><dd>Check-ins, a named person to ask, access to expertise. Test: a check-in date exists before work starts.</dd>
+      <dt>T · Tools and Time</dt><dd>Software, data access and rights; a realistic, agreed deadline; the assigner's own time for questions. Test: access works on day one.</dd>
+      <dt>E · Expectations</dt><dd>Goal, deliverable, quality bar and deadline in writing. Test: a one-paragraph brief exists.</dd>
+      <dt>A · Autonomy</dt><dd>Clear boundaries and freedom inside them. Test: the executor knows which decisions are theirs.</dd>
+      <dt>M · Motivation</dt><dd>Why the task matters and how it fits the person's growth. Test: the executor can explain why it matters.</dd>
+      <dt>Scenarios and target split</dt><dd>1 Manager → analyst: senior 30%. 2 Manager → supervisor → junior: senior 20%, supervisor 30%. 3 Stakeholder → specialist: senior 15% (10–20%). More than 10 points over target is flagged.</dd>
+      <dt>Assigner KPIs</dt><dd>Brief rated 4–5 by the executor on 90% of tasks; resources complete before start on 95%; at least one check-in a week; feedback within 3 working days.</dd>
+      <dt>Executor KPIs</dt><dd>On time on 95%; quality rated 4–5 by the assigner on 90%; at least one improvement a quarter. "Fair on-time" counts only tasks that started with a complete hand-over.</dd>
+      <dt>Prediction in the pre-start check</dt><dd>The on-time rate of past tasks with the same missing elements (or the same number missing, when too few match), with the count it rests on. It is history, not a model.</dd>
+      <dt>Data</dt><dd>Invented people and about three hundred invented tasks over a year. The kit is introduced in the middle of the year. "Refresh data" moves the data forward one week.</dd>
+      <dt>Origin</dt><dd>Athar Karim's own framework, developed in 2024 from an earlier four-part model (Knowledge, Tools, Time, Money). This page was built with an AI coding assistant from his method.</dd>
+    </dl></div></section>
+  </main>
+</div>
 <footer class="wrap">All data on this page is synthetic. <a href="../">Back to the portfolio</a></footer>
+<script src="../kit/kit.js"></script>
 <script>
-const KEY = 'c-steam-delegation-demo-v1';
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const sum = a => a.reduce((t, v) => t + v, 0);
-const pct = v => isFinite(v) ? Math.round(v * 100) + '%' : '–';
-const EL = [['C', 'Compensation'], ['S', 'Support'], ['T', 'Tools and Time'], ['E', 'Expectations'], ['A', 'Autonomy'], ['M', 'Motivation']];
-const SCEN = {
-  1: { name: 'Manager → analyst', levels: ['Manager', 'Analyst'], target: [0.30, 0.70] },
-  2: { name: 'Manager → supervisor → junior', levels: ['Manager', 'Supervisor', 'Junior'], target: [0.20, 0.30, 0.50] },
-  3: { name: 'Stakeholder → specialist', levels: ['Stakeholder', 'Specialist'], target: [0.15, 0.85] }
-};
-// [task, scenario, assigner, executor, elements CSTEAM, hours by level, brief rating, quality rating, on time, feedback days, check-ins a week, resources before start, improvements]
-const TASKS0 = [
-  ['Monthly commission calculation', 1, 'Finance manager', 'Analyst A', '110100', [17, 23], 3, 4, false, 5, 0.5, false, 0],
-  ['Quarterly forecast refresh', 1, 'Finance manager', 'Analyst A', '111111', [9, 27], 5, 5, true, 2, 1, true, 1],
-  ['Vendor invoice audit', 1, 'Finance manager', 'Analyst B', '101111', [7, 21], 4, 4, true, 3, 1, true, 0],
-  ['Annual pay review workbook', 2, 'HR manager', 'Supervisor', '111111', [8, 12, 20], 5, 5, true, 2, 1, true, 1],
-  ['New-joiner survey analysis', 2, 'HR manager', 'Supervisor', '011101', [6, 9, 15], 4, 4, true, 4, 1, true, 0],
-  ['Leave balance clean-up', 2, 'HR manager', 'Supervisor', '011011', [3, 10, 7], 3, 3, false, 6, 0.5, false, 0],
-  ['Billing system migration check', 3, 'Sales director', 'Specialist', '111111', [6, 34], 5, 5, true, 1, 1, true, 2],
-  ['Price list rebuild', 3, 'Sales director', 'Specialist', '010110', [10, 22], 2, 3, false, 7, 0, false, 0],
-  ['Month-end accrual pack', 1, 'Finance manager', 'Analyst B', '111011', [8, 22], 4, 5, true, 2, 1, true, 1],
-  ['Benefits cost refresh', 2, 'HR manager', 'Supervisor', '111110', [5, 8, 14], 4, 4, true, 3, 1, true, 0]
-].map(r => ({ task: r[0], sc: r[1], asg: r[2], exe: r[3], el: r[4].split('').map(x => x === '1'), hrs: r[5], brief: r[6], qual: r[7], ontime: r[8], fb: r[9], ci: r[10], res: r[11], imp: r[12] }));
+(function () {
+'use strict';
+const { esc, sum, mean, median, f1, f2, fN, fP, group, uniq } = K;
+const KEY = 'cst-dash-v2';
+K.theme(KEY);
 
-let T, THEME = 'auto';
-function load() {
-  T = TASKS0.map(t => Object.assign({}, t, { el: t.el.slice() }));
-  try {
-    const o = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if (o.theme === 'light' || o.theme === 'dark') THEME = o.theme;
-    if (Array.isArray(o.el) && o.el.length === T.length) o.el.forEach((e, i) => { if (Array.isArray(e) && e.length === 6) T[i].el = e.map(Boolean); });
-  } catch (e) {}
+/* ---------------- people and synthetic tasks ---------------- */
+const EL = [['C', 'Compensation'], ['S', 'Support'], ['T', 'Tools and Time'], ['E', 'Expectations'], ['A', 'Autonomy'], ['M', 'Motivation']];
+const SC = { 1: { name: 'Manager → analyst', target: 0.30, levels: ['Manager', 'Analyst'] }, 2: { name: 'Manager → supervisor → junior', target: 0.20, levels: ['Manager', 'Supervisor', 'Junior'] }, 3: { name: 'Stakeholder → specialist', target: 0.15, levels: ['Stakeholder', 'Specialist'] } };
+const PEOPLE = {
+  rania: { name: 'Rania Aziz', role: 'Finance manager', dept: 'Finance', kind: 'asg', miss: [0.15, 0.2, 0.15, 0.25, 0.45, 0.4] },
+  hannah: { name: 'Hannah Brooks', role: 'HR manager', dept: 'HR', kind: 'asg', miss: [0.1, 0.12, 0.12, 0.1, 0.15, 0.18] },
+  marco: { name: 'Marco Bellini', role: 'Sales director', dept: 'Sales', kind: 'asg', miss: [0.35, 0.3, 0.55, 0.6, 0.2, 0.3] },
+  priya: { name: 'Priya Nair', role: 'Operations head', dept: 'Operations', kind: 'asg', miss: [0.2, 0.5, 0.3, 0.3, 0.25, 0.35] },
+  chen: { name: 'Chen Wei', role: 'Finance supervisor', dept: 'Finance', kind: 'sup' },
+  amara: { name: 'Amara Obi', role: 'HR supervisor', dept: 'HR', kind: 'sup' },
+  jonas: { name: 'Jonas Berg', role: 'Finance analyst', dept: 'Finance', kind: 'exe', skill: 0.92 },
+  sofia: { name: 'Sofia Marin', role: 'Finance analyst', dept: 'Finance', kind: 'exe', skill: 0.85 },
+  yusuf: { name: 'Yusuf Kaya', role: 'HR analyst', dept: 'HR', kind: 'exe', skill: 0.9 },
+  tomas: { name: 'Tomas Ruiz', role: 'Junior accountant', dept: 'Finance', kind: 'exe', skill: 0.8 },
+  lea: { name: 'Lea Novak', role: 'HR assistant', dept: 'HR', kind: 'exe', skill: 0.84 },
+  elif: { name: 'Elif Demir', role: 'Systems specialist', dept: 'Operations', kind: 'exe', skill: 0.93 },
+  noah: { name: 'Noah Grant', role: 'Pricing specialist', dept: 'Sales', kind: 'exe', skill: 0.9 }
+};
+const ROUTES = [ // assigner, scenario, supervisor, executor, weight
+  ['rania', 1, '', 'jonas', 3], ['rania', 1, '', 'sofia', 3], ['rania', 2, 'chen', 'tomas', 3],
+  ['hannah', 1, '', 'yusuf', 3], ['hannah', 2, 'amara', 'lea', 3],
+  ['marco', 3, '', 'noah', 3], ['marco', 3, '', 'elif', 1], ['priya', 3, '', 'elif', 3], ['priya', 1, '', 'sofia', 1]
+];
+const TYPES = { Finance: ['Commission calculation', 'Accrual schedule', 'Vendor reconciliation', 'Variance commentary', 'Cash forecast update', 'Audit sample pack', 'Cost centre clean-up', 'Budget template'], HR: ['Pay review workbook', 'Survey analysis', 'Leave balance clean-up', 'Policy update draft', 'Onboarding pack', 'Headcount report', 'Benefits cost refresh'], Sales: ['Price list rebuild', 'Discount analysis', 'Quote template', 'Territory model', 'Win-loss review'], Operations: ['System migration check', 'Workflow redesign', 'Access review', 'Vendor scorecard', 'Process map'] };
+const NW = 60, START = new Date(2025, 11, 15), KIT_WEEK = 26; // week 0 starts Mon 15 Dec 2025
+const wkStart = i => K.addDays(START, i * 7);
+const TASKS = (() => {
+  const r = K.rng(20261213), out = []; let n = 0;
+  const pool = ROUTES.flatMap(x => Array(x[4]).fill(x));
+  for (let w = 0; w < NW; w++) {
+    const k = 4 + Math.floor(r() * 4);
+    for (let j = 0; j < k; j++) {
+      const [ai, sc, sup, ei] = K.pick(r, pool), A = PEOPLE[ai], E = PEOPLE[ei];
+      const after = w >= KIT_WEEK, imp = after ? 0.45 : 1;
+      const el = A.miss.map(m => r() > m * imp);
+      const missing = el.filter(v => !v).length, mE = !el[3], mT = !el[2], mA = !el[4], mS = !el[1];
+      const size = Math.round(8 + r() * 40), dur = Math.max(3, Math.round(size / 4 + r() * 6));
+      const start = K.addDays(wkStart(w), Math.floor(r() * 5));
+      const due = K.addDays(start, dur);
+      const pOn = K.clamp(E.skill - 0.09 * missing - (mE ? 0.12 : 0) - (mT ? 0.1 : 0) - (mS ? 0.04 : 0), 0.08, 0.98);
+      const ontime = r() < pOn;
+      const late = ontime ? -Math.floor(r() * 2) : 1 + Math.floor(r() * (3 + missing * 2));
+      const done = K.addDays(due, late);
+      const tgt = SC[sc].target, over = (mE ? 0.08 : 0) + (mT ? 0.06 : 0) + (mA ? 0.04 : 0) + (r() - 0.5) * 0.08;
+      const senior = K.clamp(tgt + over, 0.05, 0.7);
+      const hrs = sc === 2 ? [senior, 0.30 + (r() - 0.5) * 0.06] : [senior];
+      hrs.push(1 - sum(hrs));
+      const brief = K.clamp(Math.round(4.6 - (mE ? 1.6 : 0) - (mA ? 0.6 : 0) - (mS ? 0.4 : 0) + (r() - 0.5) * 1.2), 1, 5);
+      const qual = K.clamp(Math.round(4.5 * E.skill / 0.9 - (mE ? 0.9 : 0) - (mT ? 0.4 : 0) + (r() - 0.5) * 1.1), 1, 5);
+      const rework = Math.max(0, Math.round((mE ? 1.1 : 0) + (mA ? 0.4 : 0) + r() * 0.9 - 0.4));
+      const fb = Math.max(0, Math.round((ai === 'marco' ? 5 : ai === 'priya' ? 4 : ai === 'rania' ? 2.5 : 2) + (r() - 0.4) * 3 - (after ? 0.8 : 0)));
+      const ci = K.clamp((el[1] ? 1 + r() * 0.6 : r() * 0.6), 0, 2);
+      out.push({ id: 'T-' + String(++n).padStart(4, '0'), w, ai, sc, sup, ei, dept: A.dept === 'Sales' || A.dept === 'Operations' ? A.dept : A.dept, type: K.pick(r, TYPES[A.dept]), size, start, due, done, ontime: done <= due, late: Math.max(0, K.days(due, done)), el, missing, hrs, senior: hrs[0], over: hrs[0] - tgt, brief, qual, rework, fb, ci, res: el[2] && r() > 0.05, imp: r() < 0.08 + (el[4] ? 0.08 : 0) + (el[5] ? 0.06 : 0) ? 1 : 0 });
+    }
+  }
+  return out;
+})();
+
+let S = { cut: 51, period: 6, dept: '', asg: '', exe: '', refreshed: null, chk: null };
+try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && o.v === 2) S = Object.assign(S, o.S); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 2, S })); } catch (e) {} };
+const cutDate = () => K.addDays(wkStart(S.cut), 4);
+const PERIODS = [[3, 'Last 3 months'], [6, 'Last 6 months'], [12, 'Last 12 months']];
+const fromDate = () => K.addDays(cutDate(), -Math.round(S.period * 30.4));
+const pn = id => PEOPLE[id] ? PEOPLE[id].name : id;
+const sel = t => (!S.dept || t.dept === S.dept) && (!S.asg || t.ai === S.asg) && (!S.exe || t.ei === S.exe);
+const finished = () => TASKS.filter(t => t.done <= cutDate() && t.done > fromDate() && sel(t));
+const openTasks = () => TASKS.filter(t => t.start <= cutDate() && t.done > cutDate() && sel(t));
+const complete = t => t.missing === 0;
+const rate = (ts, f) => ts.length ? ts.filter(f).length / ts.length : NaN;
+const onRate = ts => rate(ts, t => t.ontime);
+function ctx() { return `${K.fD(fromDate())} – ${K.fD(cutDate())} · ${S.dept || 'all departments'} · ${S.asg ? pn(S.asg) : 'all assigners'} · ${S.exe ? pn(S.exe) : 'all executors'}`; }
+const elTags = t => EL.map((e, k) => `<span class="tag ${t.el[k] ? 'ok' : 'bad'}" data-tip="${esc(e[1])}: ${t.el[k] ? 'in place' : 'missing'} at start">${e[0]}</span>`).join(' ');
+
+/* ---------------- drill-downs ---------------- */
+function taskCard(t) {
+  const lv = SC[t.sc].levels;
+  const el = K.drill(`${t.id} · ${t.type}`, `
+    <div class="kpis">${K.kpi('Assigned by', esc(pn(t.ai)), esc(PEOPLE[t.ai].role))}${K.kpi('Done by', esc(pn(t.ei)), t.sup ? 'via ' + esc(pn(t.sup)) : esc(PEOPLE[t.ei].role))}${K.kpi('Delivered', t.done > cutDate() ? 'Open' : t.ontime ? 'On time' : t.late + ' days late', `due ${K.fD(t.due)}`, { cls: t.done > cutDate() ? '' : t.ontime ? 'ok' : 'bad' })}${K.kpi('Hand-over at start', (6 - t.missing) + ' of 6', t.missing ? 'missing: ' + EL.filter((e, k) => !t.el[k]).map(e => e[1]).join(', ') : 'complete')}</div>
+    <div class="box"><h3>C-STEAM sheet at hand-over</h3>${EL.map((e, k) => `<div class="kit-chk"><span class="tag ${t.el[k] ? 'ok' : 'bad'}">${e[0]}</span><div><b>${esc(e[1])}: ${t.el[k] ? 'provided' : 'missing'}</b><span>${esc(['How extra effort is paid was agreed', 'A check-in date and a named person to ask', 'Access, data and an agreed deadline', 'A one-paragraph written brief', 'Which decisions are the executor’s', 'Why the task matters'][k])}</span></div></div>`).join('')}</div>
+    <div class="box"><h3>Time split against target (scenario ${t.sc})</h3><div id="tc-split"></div></div>
+    <div class="box"><h3>Scores</h3><div class="kit-steps"><div><b>${t.brief} / 5</b><span>brief clarity, rated by ${esc(pn(t.ei).split(' ')[0])}</span></div><div><b>${t.qual} / 5</b><span>quality, rated by ${esc(pn(t.ai).split(' ')[0])}</span></div><div><b>${t.rework}</b><span>rework round${t.rework === 1 ? '' : 's'}</span></div><div><b>${t.fb} d</b><span>from hand-in to feedback</span></div><div><b>${f1(t.ci)}</b><span>check-ins a week</span></div><div><b>${t.size} h</b><span>total effort</span></div></div></div>
+    <div class="box"><h3>Reading</h3><p style="margin:0">${!t.ontime && t.missing ? `Late, and the hand-over was incomplete (${EL.filter((e, k) => !t.el[k]).map(e => e[1]).join(', ')}). Review the assigner's side before the executor's.` : !t.ontime ? 'Late with a complete hand-over: a fair question for the executor.' : t.missing ? 'Delivered on time despite an incomplete hand-over; the gap still cost ' + (t.over > 0.1 ? 'senior time.' : 'rework or clarity.') : 'Complete hand-over, delivered on time.'}</p></div>`);
+  K.hbars(el.querySelector('#tc-split'), { rows: t.hrs.map((h, j) => ({ label: lv[j], value: h, color: j === 0 ? (t.over > 0.1 ? 'var(--bad)' : 'var(--acc2)') : 'var(--s3)', marker: j === 0 ? SC[t.sc].target : undefined, tip: `<b>${lv[j]}</b><br>${fP(h)} of ${t.size} h = ${f1(h * t.size)} h` + (j === 0 ? `<br>Target ${fP(SC[t.sc].target)}` : '') })), fmt: v => fP(v), max: 1 });
 }
-function persist() { try { localStorage.setItem(KEY, JSON.stringify({ theme: THEME, el: T.map(t => t.el) })); } catch (e) {} }
-function applyTheme() {
-  const r = document.documentElement;
-  if (THEME === 'light' || THEME === 'dark') r.setAttribute('data-theme', THEME); else r.removeAttribute('data-theme');
-  document.querySelectorAll('#thm button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === THEME)));
+function taskList(title, ts, note) {
+  const el = K.drill(title, `${note ? `<p class="kit-ans" style="margin:0">${note}</p>` : ''}<div class="kpis">${K.kpi('Tasks', ts.length, '')}${K.kpi('On time', fP(onRate(ts)), '')}${K.kpi('Avg rework', f1(mean(ts.map(t => t.rework))), 'rounds')}${K.kpi('Senior over target', fP(rate(ts, t => t.over > 0.1)), 'of tasks')}</div><div class="box"><div id="tl"></div></div>`);
+  K.table(el.querySelector('#tl'), { rows: ts, sort: 0, desc: true, max: 40, csv: 'tasks', onRow: taskCard, cols: LOGCOLS });
 }
-const ready = t => t.el.every(Boolean);
-const readiness = t => sum(t.el.map(Number)) / 6;
-// A complete hand-over moves the senior overrun back toward target: the share above target is halved for each element added since the original record
-function hoursNow(t, i) {
-  const base = TASKS0[i], tgt = SCEN[t.sc].target, tot = sum(base.hrs);
-  const added = t.el.filter((v, k) => v && !base.el[k]).length, removed = t.el.filter((v, k) => !v && base.el[k]).length;
-  const s0 = base.hrs[0] / tot, gap = s0 - tgt[0];
-  let s = tgt[0] + gap * Math.pow(0.5, added) + removed * 0.04;
-  s = Math.min(0.9, Math.max(0.02, s));
-  const rest = base.hrs.slice(1), rt = sum(rest);
-  return [s * tot].concat(rest.map(h => (1 - s) * tot * h / rt));
+const LOGCOLS = [
+  { h: 'Task', k: 'id', al: 'l', f: t => `<b>${esc(t.id)}</b> ${esc(t.type)}` , x: t => t.id + ' ' + t.type },
+  { h: 'Assigned by', k: t => pn(t.ai), al: 'l' }, { h: 'Done by', k: t => pn(t.ei), al: 'l' },
+  { h: 'Started', k: t => +t.start, f: t => K.fD(t.start), x: t => K.fDY(t.start) },
+  { h: 'Hand-over', k: t => 6 - t.missing, f: elTags, x: t => (6 - t.missing) + '/6' },
+  { h: 'Delivery', k: t => t.done > cutDate() ? -1 : t.late, f: t => t.done > cutDate() ? K.tag('open') : t.ontime ? K.tag('on time', 'ok') : K.tag(t.late + ' d late', 'bad'), x: t => t.done > cutDate() ? 'open' : t.late },
+  { h: 'Senior share', k: 'senior', f: t => `${fP(t.senior)} ${t.over > 0.1 ? K.tag('+' + Math.round(t.over * 100), 'bad') : ''}`, x: t => fP(t.senior) }
+];
+function personCard(id) {
+  const P = PEOPLE[id], isA = P.kind === 'asg';
+  const ts = TASKS.filter(t => (isA ? t.ai === id : t.ei === id || t.sup === id) && t.done <= cutDate() && t.done > K.addDays(cutDate(), -365));
+  const ms = months();
+  const el = K.drill(`${P.name} · ${P.role}`, `<div class="kpis">${isA
+    ? K.kpi('Hand-overs complete', fP(rate(ts, complete)), 'at start') + K.kpi('Brief rated 4–5', fP(rate(ts, t => t.brief >= 4)), 'target 90%') + K.kpi('Feedback', f1(mean(ts.map(t => t.fb))) + ' d', 'target 3 days') + K.kpi('Senior over target', fP(rate(ts, t => t.over > 0.1)), 'of tasks')
+    : K.kpi('On time', fP(onRate(ts)), 'all tasks') + K.kpi('Fair on-time', fP(onRate(ts.filter(complete))), 'complete hand-overs only') + K.kpi('Quality 4–5', fP(rate(ts, t => t.qual >= 4)), 'target 90%') + K.kpi('Improvements', sum(ts.map(t => t.imp)), 'last 12 months')}</div>
+    <div class="box"><h3>By month</h3><div id="pc-line"></div></div>
+    <div class="box"><h3>${isA ? 'Most-missed elements' : 'Elements missing from tasks handed to ' + esc(P.name.split(' ')[0])}</h3><div id="pc-el"></div></div>
+    <div class="box"><h3>Tasks</h3><div id="pc-tbl"></div></div>`);
+  K.line(el.querySelector('#pc-line'), { cats: ms.map(m => m.label), series: [{ name: 'Complete hand-overs', color: 'var(--acc2)', values: ms.map(m => rate(ts.filter(t => K.mkey(t.done) === m.k), complete)) }, { name: 'On time', color: 'var(--s2)', values: ms.map(m => onRate(ts.filter(t => K.mkey(t.done) === m.k))) }], fmt: v => fP(v), min: 0, max: 1, h: 180 });
+  K.hbars(el.querySelector('#pc-el'), { rows: EL.map((e, k) => ({ label: e[1], value: rate(ts, t => !t.el[k]), color: 'var(--bad)', click: () => taskList(`${P.name}: ${e[1]} missing`, ts.filter(t => !t.el[k])) })).sort((a, b) => b.value - a.value), fmt: v => fP(v), max: 1 });
+  K.table(el.querySelector('#pc-tbl'), { rows: ts, sort: 3, desc: true, max: 15, onRow: taskCard, cols: LOGCOLS });
 }
-function render() {
-  const nReady = T.filter(ready).length, avg = sum(T.map(readiness)) / T.length;
-  const miss = EL.map((e, k) => [e, T.filter(t => !t.el[k]).length]).sort((a, b) => b[1] - a[1]);
-  const late = T.filter(t => !t.ontime), lateIncomplete = late.filter(t => !ready(TASKS0[T.indexOf(t)]));
-  $('kpis').innerHTML = [
-    ['Ready to start', `${nReady} of ${T.length}`, 'all six elements in place'],
-    ['Average readiness', pct(avg), 'share of elements provided'],
-    ['Most-missed element', miss[0][1] ? miss[0][0][1] : 'None', miss[0][1] ? `missing on ${miss[0][1]} task${miss[0][1] === 1 ? '' : 's'}` : 'every hand-over complete'],
-    ['Late tasks with an incomplete hand-over', `${lateIncomplete.length} of ${late.length}`, 'in the original record']
-  ].map(k => `<div class="kpi"><span>${k[0]}</span><b>${esc(k[1])}</b><i>${esc(k[2])}</i></div>`).join('');
-  $('verdict').innerHTML = `<b>${lateIncomplete.length} of the ${late.length} late tasks started with an incomplete hand-over.</b> Before judging the person who did the work, check what the person assigning it left out. ${nReady < T.length ? `${T.length - nReady} task${T.length - nReady === 1 ? ' is' : 's are'} still not ready to start.` : 'Every task is now ready to start.'}`;
-  $('legend').innerHTML = EL.map(e => `<span><b>${e[0]}</b> ${esc(e[1])}</span>`).join('');
-  $('grid').innerHTML = `<table><thead><tr><th style="text-align:left">Task</th><th style="text-align:left">Assigner → executor</th>${EL.map(e => `<th title="${esc(e[1])}">${e[0]}</th>`).join('')}<th>Readiness</th><th style="text-align:left">Missing</th></tr></thead><tbody>` +
-    T.map((t, i) => `<tr class="row"><td style="text-align:left;white-space:normal">${esc(t.task)}<br><span class="note" style="margin:0">Scenario ${t.sc}</span></td><td style="text-align:left">${esc(t.asg)} → ${esc(t.exe)}</td>` +
-      t.el.map((v, k) => `<td><input type="checkbox" data-i="${i}" data-k="${k}" ${v ? 'checked' : ''} aria-label="${esc(EL[k][1])} for ${esc(t.task)}"></td>`).join('') +
-      `<td><span class="tag ${ready(t) ? 'ok' : readiness(t) >= 0.67 ? 'warn' : 'bad'}">${pct(readiness(t))}</span></td><td style="text-align:left;white-space:normal">${esc(EL.filter((e, k) => !t.el[k]).map(e => e[1]).join(', ')) || '–'}</td></tr>`).join('') + `</tbody></table>`;
-  // scenarios
-  $('scen').innerHTML = `<table><thead><tr><th style="text-align:left">Scenario</th><th style="text-align:left">Target split</th><th>Tasks</th></tr></thead><tbody>` + Object.keys(SCEN).map(k => `<tr><td style="text-align:left">${k}. ${esc(SCEN[k].name)}</td><td style="text-align:left">${SCEN[k].levels.map((l, j) => `${esc(l)} ${pct(SCEN[k].target[j])}`).join(' · ')}</td><td>${T.filter(t => t.sc == k).length}</td></tr>`).join('') + `</tbody></table>`;
-  const rows = T.map((t, i) => { const h = hoursNow(t, i), tot = sum(h), s0 = h[0] / tot, v = s0 - SCEN[t.sc].target[0]; return { t, h, tot, s0, v }; });
-  $('split').innerHTML = `<table><thead><tr><th style="text-align:left">Task</th><th>Total h</th><th style="text-align:left">Logged split</th><th>Senior share</th><th>Target</th><th>Variance</th></tr></thead><tbody>` +
-    rows.map(r => `<tr><td style="text-align:left;white-space:normal">${esc(r.t.task)}</td><td>${Math.round(r.tot)}</td><td style="text-align:left">${SCEN[r.t.sc].levels.map((l, j) => `${esc(l)} ${pct(r.h[j] / r.tot)}`).join(' · ')}</td><td>${pct(r.s0)}</td><td>${pct(SCEN[r.t.sc].target[0])}</td><td>${Math.abs(r.v) > 0.10 ? `<span class="tag bad">${r.v > 0 ? '+' : ''}${Math.round(r.v * 100)} pts</span>` : `<span class="tag ok">${r.v > 0 ? '+' : ''}${Math.round(r.v * 100)} pts</span>`}</td></tr>`).join('') + `</tbody></table>`;
-  const c = rows[0];
-  $('overrun').innerHTML = `The commission calculation took ${Math.round(c.tot)} hours; the manager logged ${Math.round(c.h[0])} (${pct(c.s0)}) against a ${pct(SCEN[1].target[0])} target. When the senior share runs high, the brief or the tools were usually incomplete and the manager ended up doing the analyst's work. Complete a task's hand-over on the first tab and its senior share moves back toward the target here (an illustrative assumption of this demo, not a measured effect).`;
-  // KPIs
-  const by = (key, list) => [...new Set(T.map(t => t[key]))].map(p => [p, T.filter(t => t[key] === p)]);
+function months() { const out = [], a = K.mkey(fromDate()), b = K.mkey(cutDate()); for (let k = a; k <= b; k++) out.push({ k, label: K.fM(K.mfrom(k)) }); return out; }
+
+/* ---------------- decisions ---------------- */
+function decisions() {
+  const out = [];
+  openTasks().filter(t => t.missing).forEach(t => { const pr = predict(t.el); out.push({ sev: 2 + t.missing / 3 + (cutDate() - t.start < 8 * K.day ? 0.5 : 0), title: `${t.id} ${t.type}: started without ${EL.filter((e, k) => !t.el[k]).map(e => e[1]).join(', ')}`, why: `${pn(t.ai)} → ${pn(t.ei)}, due ${K.fD(t.due)}. Similar hand-overs were on time ${fP(pr.rate)} of the time.`, act: () => taskCard(t) }); });
+  const fin = finished();
+  Object.keys(PEOPLE).filter(id => PEOPLE[id].kind === 'asg' && (!S.asg || S.asg === id)).forEach(id => { const ts = fin.filter(t => t.ai === id); if (ts.length < 5) return; const b = rate(ts, t => t.brief >= 4), fb = mean(ts.map(t => t.fb));
+    if (b < 0.75 || fb > 3.5) out.push({ sev: 2.4, title: `${pn(id)}: hand-overs below target`, why: `Briefs rated 4–5 on ${fP(b)} (target 90%); feedback after ${f1(fb)} days (target 3).`, act: () => personCard(id) }); });
+  Object.keys(PEOPLE).filter(id => PEOPLE[id].kind === 'exe' && (!S.exe || S.exe === id)).forEach(id => { const ts = fin.filter(t => t.ei === id); if (ts.length < 6) return; const raw = onRate(ts), fair = onRate(ts.filter(complete));
+    if (fair - raw > 0.12) out.push({ sev: 1.9, title: `${pn(id)}: late record mostly from incomplete hand-overs`, why: `On time ${fP(raw)} overall, ${fP(fair)} when the hand-over was complete. Do not judge on the raw figure.`, act: () => personCard(id) }); });
+  return out.sort((a, b) => b.sev - a.sev);
+}
+
+/* ---------------- prediction from history ---------------- */
+function predict(el) {
+  const hist = TASKS.filter(t => t.done <= cutDate());
+  const same = hist.filter(t => t.el.every((v, k) => v === el[k]));
+  if (same.length >= 8) return { rate: onRate(same), n: same.length, how: 'the same elements missing' };
+  const m = el.filter(v => !v).length, near = hist.filter(t => t.missing === m);
+  return { rate: onRate(near), n: near.length, how: `${m} element${m === 1 ? '' : 's'} missing` };
+}
+
+/* ---------------- pages ---------------- */
+const R = {};
+R.ov = () => {
+  const ts = finished(), late = ts.filter(t => !t.ontime), lateInc = late.filter(t => t.missing);
+  const byN = [0, 1, 2, 3].map(n => ts.filter(t => (n === 3 ? t.missing >= 3 : t.missing === n)));
+  document.getElementById('ov-ans').innerHTML = `<b>${fP(lateInc.length / Math.max(1, late.length))} of late tasks started with an incomplete hand-over.</b> Tasks handed over complete were on time ${fP(onRate(byN[0]))} of the time; with two or more elements missing, ${fP(onRate(ts.filter(t => t.missing >= 2)))}. Before judging the person who did the work, check what the person assigning it left out.`;
+  const open = openTasks();
+  document.getElementById('ov-kpis').innerHTML =
+    K.kpi('Complete hand-overs', fP(rate(ts, complete)), 'all six elements at start', { go: 'elem' }) +
+    K.kpi('On time', fP(onRate(ts)), `${ts.length} tasks finished`, { go: 'log' }) +
+    K.kpi('Late with incomplete hand-over', fP(lateInc.length / Math.max(1, late.length)), `${lateInc.length} of ${late.length} late tasks`, { go: 'q-blame', cls: 'bad' }) +
+    K.kpi('Senior time over target', fP(rate(ts, t => t.over > 0.1)), 'tasks 10+ points over', { go: 'split' }) +
+    K.kpi('Brief rated 4–5', fP(rate(ts, t => t.brief >= 4)), 'target 90%', { go: 'asg', cls: rate(ts, t => t.brief >= 4) < 0.9 ? 'warn' : 'ok' }) +
+    K.kpi('Open now', open.length, `${open.filter(t => t.missing).length} started incomplete`, { go: 'log' });
+  K.bars('ov-pay', { cats: ['All 6', '5 of 6', '4 of 6', '3 or fewer'], series: [{ name: 'On time', color: 'var(--acc2)', values: byN.map(onRate) }], fmt: v => fP(v), max: 1, h: 220,
+    tip: i => `<b>${['All 6', '5 of 6', '4 of 6', '3 or fewer'][i]} elements at start</b><br>On time ${fP(onRate(byN[i]))} of ${byN[i].length} tasks<br>Average rework ${f1(mean(byN[i].map(t => t.rework)))} rounds`,
+    click: i => taskList(`${['All 6', '5 of 6', '4 of 6', '3 or fewer'][i]} elements at start`, byN[i]) });
+  const decAll = decisions(), dec = decAll.slice(0, 5), D = document.getElementById('ov-dec');
+  D.previousElementSibling.querySelector('h3').textContent = `Needs a decision (${decAll.length})`;
+  D.innerHTML = dec.length ? dec.map((d, i) => `<li><span class="tag ${d.sev >= 2.5 ? 'bad' : 'warn'}">${d.sev >= 2.5 ? 'Now' : 'Soon'}</span><button type="button" class="t" data-i="${i}">${esc(d.title)}</button><span>→</span><span class="why">${esc(d.why)}</span></li>`).join('') : '<li><span></span><span>Nothing needs a decision for this selection.</span></li>';
+  D.querySelectorAll('button.t').forEach(b => b.addEventListener('click', () => dec[+b.dataset.i].act()));
+  const miss = EL.map((e, k) => { const m = ts.filter(t => !t.el[k]), p = ts.filter(t => t.el[k]); return { e, k, share: m.length / Math.max(1, ts.length), on: onRate(m), off: onRate(p), m }; }).sort((a, b) => b.share - a.share);
+  K.hbars('ov-miss', { rows: miss.map(x => ({ label: x.e[1], value: x.share, color: 'var(--bad)', tip: `<b>${esc(x.e[1])}</b> missing on ${fP(x.share)} of hand-overs<br>On time when missing: ${fP(x.on)}<br>On time when in place: ${fP(x.off)}<br>Cost: ${Math.round((x.off - x.on) * 100)} points`, click: () => taskList(`${x.e[1]} missing at start`, x.m, `On time ${fP(x.on)} when missing against ${fP(x.off)} when in place.`) })), fmt: v => fP(v), max: Math.min(1, Math.max(0.5, ...miss.map(x => x.share)) + 0.05), lw: 130 });
+  const ms = months();
+  K.line('ov-trend', { cats: ms.map(m => m.label), series: [{ name: 'Complete hand-overs', color: 'var(--acc2)', values: ms.map(m => rate(ts.filter(t => K.mkey(t.done) === m.k), complete)), area: true }, { name: 'On time', color: 'var(--s2)', values: ms.map(m => onRate(ts.filter(t => K.mkey(t.done) === m.k))) }], fmt: v => fP(v), min: 0, max: 1, h: 220, refs: ms.some(m => m.k === K.mkey(wkStart(KIT_WEEK))) ? [] : [],
+    tip: i => { const x = ts.filter(t => K.mkey(t.done) === ms[i].k); return `<b>${ms[i].label}</b>${ms[i].k >= K.mkey(wkStart(KIT_WEEK)) ? ' · kit in use' : ''}<br>Complete hand-overs ${fP(rate(x, complete))}<br>On time ${fP(onRate(x))}<br>${x.length} tasks`; }, click: i => taskList(`Finished in ${ms[i].label}`, ts.filter(t => K.mkey(t.done) === ms[i].k)) });
+  const asg = Object.keys(PEOPLE).filter(id => PEOPLE[id].kind === 'asg' && ts.some(t => t.ai === id));
+  K.heat('ov-heat', { rows: asg.map(pn), cols: EL.map(e => e[1]), v: (a, b) => rate(ts.filter(t => t.ai === asg[a]), t => !t.el[b]), fmt: v => fP(v), color: v => K.mix('var(--surf)', 'var(--bad)', K.clamp(v * 1.4, 0.05, 0.75)),
+    tip: (a, b) => { const x = ts.filter(t => t.ai === asg[a]); return `<b>${esc(pn(asg[a]))}</b> · ${esc(EL[b][1])}<br>Missing on ${x.filter(t => !t.el[b]).length} of ${x.length} tasks`; }, click: (a, b) => taskList(`${pn(asg[a])}: ${EL[b][1]} missing`, ts.filter(t => t.ai === asg[a] && !t.el[b])) });
+};
+R.elem = () => {
+  const ts = finished(), rows = EL.map((e, k) => { const m = ts.filter(t => !t.el[k]), p = ts.filter(t => t.el[k]); return { e, k, share: m.length / Math.max(1, ts.length), on: onRate(m), off: onRate(p), rw: mean(m.map(t => t.rework)), rwp: mean(p.map(t => t.rework)), br: mean(m.map(t => t.brief)), n: m.length }; });
+  const worst = rows.filter(r => r.n >= 15).sort((a, b) => (b.off - b.on) - (a.off - a.on))[0] || rows[0];
+  document.getElementById('elem-ans').innerHTML = `<b>${esc(worst.e[1])} costs the most</b> among elements missing on at least 15 tasks: on time ${fP(worst.on)} when missing against ${fP(worst.off)} when in place, and ${f1(worst.rw)} rework rounds against ${f1(worst.rwp)}.`;
+  K.bars('elem-pair', { cats: EL.map(e => e[0]), series: [{ name: 'In place', color: 'var(--acc2)', values: rows.map(r => r.off) }, { name: 'Missing', color: 'var(--bad)', values: rows.map(r => r.on) }], fmt: v => fP(v), max: 1, tip: (i, j) => `<b>${esc(EL[i][1])}</b><br>${j ? 'Missing' : 'In place'}: on time ${fP(j ? rows[i].on : rows[i].off)}`, click: (i, j) => taskList(`${EL[i][1]} ${j ? 'missing' : 'in place'}`, ts.filter(t => j ? !t.el[i] : t.el[i])) });
+  K.bars('elem-rw', { cats: EL.map(e => e[0]), series: [{ name: 'In place', color: 'var(--acc2)', values: rows.map(r => r.rwp) }, { name: 'Missing', color: 'var(--bad)', values: rows.map(r => r.rw) }], fmt: f1 });
+  K.table('elem-tbl', { rows, onRow: r => taskList(`${r.e[1]} missing`, ts.filter(t => !t.el[r.k])), cols: [{ h: 'Element', k: r => r.e[1], al: 'l' }, { h: 'Missing on', k: 'share', f: r => fP(r.share) }, { h: 'On time if missing', k: 'on', f: r => fP(r.on) }, { h: 'On time if in place', k: 'off', f: r => fP(r.off) }, { h: 'Cost (points)', k: r => r.off - r.on, f: r => Math.round((r.off - r.on) * 100) }, { h: 'Brief rating if missing', k: 'br', f: r => f1(r.br) }] });
+};
+R.split = () => {
+  const ts = finished();
+  document.getElementById('split-ans').innerHTML = `<b>${fP(rate(ts, t => t.over > 0.1))} of tasks</b> took more than 10 points of senior time above target. When Expectations or Tools and Time were missing, it was ${fP(rate(ts.filter(t => !t.el[3] || !t.el[2]), t => t.over > 0.1))}; when both were in place, ${fP(rate(ts.filter(t => t.el[3] && t.el[2]), t => t.over > 0.1))}.`;
+  K.bars('split-sc', { cats: [1, 2, 3].map(s => SC[s].name), series: [{ name: 'Actual senior share', color: 'var(--acc2)', values: [1, 2, 3].map(s => mean(ts.filter(t => t.sc === s).map(t => t.senior))) }, { name: 'Target', color: 'var(--s3)', values: [1, 2, 3].map(s => SC[s].target) }], fmt: v => fP(v) });
+  const asg = Object.keys(PEOPLE).filter(id => PEOPLE[id].kind === 'asg');
+  K.hbars('split-asg', { rows: asg.map(id => ({ label: pn(id), value: rate(ts.filter(t => t.ai === id), t => t.over > 0.1), color: 'var(--bad)', click: () => taskList(`${pn(id)}: senior over target`, ts.filter(t => t.ai === id && t.over > 0.1)) })).sort((a, b) => b.value - a.value), fmt: v => fP(v), max: 1 });
+  K.table('split-tbl', { rows: ts.filter(t => t.over > 0.1), sort: 6, desc: true, max: 25, csv: 'senior-overrun', onRow: taskCard, cols: LOGCOLS });
+};
+function asgRows(ts) { return Object.keys(PEOPLE).filter(id => PEOPLE[id].kind === 'asg').map(id => { const x = ts.filter(t => t.ai === id); return { id, n: x.length, comp: rate(x, complete), brief: rate(x, t => t.brief >= 4), res: rate(x, t => t.res), ci: mean(x.map(t => t.ci)), fb: mean(x.map(t => t.fb)), over: rate(x, t => t.over > 0.1), on: onRate(x) }; }).filter(r => r.n); }
+R.asg = () => {
+  const rows = asgRows(finished()), best = rows.slice().sort((a, b) => b.comp - a.comp)[0], worst = rows.slice().sort((a, b) => a.comp - b.comp)[0];
+  document.getElementById('asg-ans').innerHTML = `<b>${esc(pn(best.id))}</b> hands over completely ${fP(best.comp)} of the time and their tasks land on time ${fP(best.on)}; <b>${esc(pn(worst.id))}</b>: ${fP(worst.comp)} and ${fP(worst.on)}.`;
   const tg = (v, ok) => `<span class="tag ${ok ? 'ok' : 'bad'}">${v}</span>`;
-  $('ka').innerHTML = `<table><thead><tr><th style="text-align:left">Assigner</th><th>Tasks</th><th>Brief rated 4–5</th><th>Resources before start</th><th>Check-ins / wk</th><th>Feedback days</th><th>Hand-overs complete</th></tr></thead><tbody>` +
-    by('asg').map(([p, ts]) => { const b = ts.filter(t => t.brief >= 4).length / ts.length, r = ts.filter(t => t.res).length / ts.length, ci = sum(ts.map(t => t.ci)) / ts.length, fb = sum(ts.map(t => t.fb)) / ts.length, hc = ts.filter(ready).length / ts.length;
-      return `<tr><td style="text-align:left">${esc(p)}</td><td>${ts.length}</td><td>${tg(pct(b), b >= 0.9)}</td><td>${tg(pct(r), r >= 0.95)}</td><td>${tg(ci.toFixed(1), ci >= 1)}</td><td>${tg(fb.toFixed(1), fb <= 3)}</td><td>${pct(hc)}</td></tr>`; }).join('') + `</tbody></table>`;
-  $('ke').innerHTML = `<table><thead><tr><th style="text-align:left">Executor</th><th>Tasks</th><th>On time</th><th>Quality rated 4–5</th><th>Improvements</th></tr></thead><tbody>` +
-    by('exe').map(([p, ts]) => { const o = ts.filter(t => t.ontime).length / ts.length, q = ts.filter(t => t.qual >= 4).length / ts.length, im = sum(ts.map(t => t.imp));
-      return `<tr><td style="text-align:left">${esc(p)}</td><td>${ts.length}</td><td>${tg(pct(o), o >= 0.95)}</td><td>${tg(pct(q), q >= 0.9)}</td><td>${tg(im, im >= 1)}</td></tr>`; }).join('') + `</tbody></table>`;
-  persist();
+  K.table('asg-tbl', { rows, csv: 'assigners', onRow: r => personCard(r.id), cols: [{ h: 'Assigner', k: r => pn(r.id), al: 'l', f: r => `<b>${esc(pn(r.id))}</b><br><span class="note" style="margin:0">${esc(PEOPLE[r.id].role)}</span>` }, { h: 'Tasks', k: 'n' }, { h: 'Complete hand-overs', k: 'comp', f: r => fP(r.comp) }, { h: 'Brief rated 4–5', k: 'brief', f: r => tg(fP(r.brief), r.brief >= 0.9) }, { h: 'Resources before start', k: 'res', f: r => tg(fP(r.res), r.res >= 0.95) }, { h: 'Check-ins / wk', k: 'ci', f: r => tg(f1(r.ci), r.ci >= 1) }, { h: 'Feedback days', k: 'fb', f: r => tg(f1(r.fb), r.fb <= 3) }, { h: 'Senior over target', k: 'over', f: r => fP(r.over) }, { h: 'Their tasks on time', k: 'on', f: r => fP(r.on) }] });
+};
+function exeRows(ts) { return Object.keys(PEOPLE).filter(id => PEOPLE[id].kind === 'exe').map(id => { const x = ts.filter(t => t.ei === id); return { id, n: x.length, on: onRate(x), fair: onRate(x.filter(complete)), nfair: x.filter(complete).length, q: rate(x, t => t.qual >= 4), imp: sum(x.map(t => t.imp)), inc: rate(x, t => t.missing > 0) }; }).filter(r => r.n); }
+R.exe = () => {
+  const rows = exeRows(finished()), gap = rows.filter(r => r.nfair >= 5).sort((a, b) => (b.fair - b.on) - (a.fair - a.on))[0] || rows[0];
+  document.getElementById('exe-ans').innerHTML = `<b>${esc(pn(gap.id))}</b> looks weakest on raw on-time (${fP(gap.on)}) but delivers ${fP(gap.fair)} on time when the hand-over is complete (${gap.nfair} tasks): ${fP(gap.inc)} of their tasks arrived incomplete.`;
+  const tg = (v, ok) => `<span class="tag ${ok ? 'ok' : 'bad'}">${v}</span>`;
+  K.table('exe-tbl', { rows, csv: 'executors', onRow: r => personCard(r.id), cols: [{ h: 'Executor', k: r => pn(r.id), al: 'l', f: r => `<b>${esc(pn(r.id))}</b><br><span class="note" style="margin:0">${esc(PEOPLE[r.id].role)}</span>` }, { h: 'Tasks', k: 'n' }, { h: 'On time', k: 'on', f: r => tg(fP(r.on), r.on >= 0.95) }, { h: 'Fair on-time', k: 'fair', f: r => `${fP(r.fair)} <span class="note" style="margin:0">(${r.nfair})</span>` }, { h: 'Handed over incomplete', k: 'inc', f: r => fP(r.inc) }, { h: 'Quality 4–5', k: 'q', f: r => tg(fP(r.q), r.q >= 0.9) }, { h: 'Improvements', k: 'imp' }] });
+};
+R.log = () => {
+  const p = K.params(), f = p.f || '';
+  document.getElementById('log-f').innerHTML = K.seg('Show', [['', 'All finished'], ['late', 'Late'], ['inc', 'Incomplete hand-over'], ['open', 'Open now']], f);
+  document.querySelectorAll('#log-f [data-seg]').forEach(b => b.addEventListener('click', () => K.go('log', { f: b.dataset.v })));
+  const rows = f === 'open' ? openTasks() : finished().filter(t => f === 'late' ? !t.ontime : f === 'inc' ? t.missing : true);
+  K.table('log-tbl', { rows, sort: 3, desc: true, max: 40, csv: 'task-log', onRow: taskCard, cols: LOGCOLS });
+};
+R.check = () => {
+  const c = S.chk || (S.chk = { ai: 'rania', ei: 'jonas', sc: 1, el: [true, true, false, false, true, true], size: 24 });
+  const opt = (k, list) => list.map(id => `<option value="${id}"${c[k] === id ? ' selected' : ''}>${esc(pn(id))}</option>`).join('');
+  document.getElementById('chk-form').innerHTML = `<div class="ctl" style="flex-direction:column;align-items:stretch;gap:8px"><label class="lbl">Assigned by <select data-c="ai">${opt('ai', Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === 'asg'))}</select></label><label class="lbl">Done by <select data-c="ei">${opt('ei', Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === 'exe'))}</select></label><label class="lbl">Scenario ${K.seg('Scenario', [[1, '1 Manager → analyst'], [2, '2 Via a supervisor'], [3, '3 Stakeholder → specialist']], c.sc)}</label><label class="lbl">Total effort (hours) <input type="number" min="2" max="200" value="${c.size}" data-c="size" style="width:90px"></label></div>`;
+  document.getElementById('chk-list').innerHTML = EL.map((e, k) => `<label class="kit-chk"><input type="checkbox" data-e="${k}" ${c.el[k] ? 'checked' : ''}><div><b>${e[0]} · ${esc(e[1])}</b><span>${esc(['The executor can say how extra effort is paid', 'A check-in date exists before work starts', 'Access works on day one; the deadline was agreed, not announced', 'A one-paragraph written brief exists', 'The executor knows which decisions are theirs', 'The executor can explain why the task matters'][k])}</span></div></label>`).join('');
+  const pr = predict(c.el), full = predict([true, true, true, true, true, true]), tg = SC[c.sc].target;
+  const miss = EL.filter((e, k) => !c.el[k]).map(e => e[1]);
+  document.getElementById('chk-ans').innerHTML = miss.length ? `<b>Not ready: ${miss.join(', ')} missing.</b> Past tasks with ${pr.how} were on time ${fP(pr.rate)} of the time (${pr.n} tasks), against ${fP(full.rate)} with a complete hand-over. Fix the missing rows before the task is accepted.` : `<b>Ready to start.</b> Past tasks with a complete hand-over were on time ${fP(full.rate)} of the time (${full.n} tasks). Target split: ${SC[c.sc].levels.map((l, j) => l + ' ' + fP(c.sc === 2 ? [0.2, 0.3, 0.5][j] : j ? 1 - tg : tg)).join(', ')} of ${c.size} hours.`;
+  const hist = [0, 1, 2, 3, 4].map(n => TASKS.filter(t => t.done <= cutDate() && (n === 4 ? t.missing >= 4 : t.missing === n)));
+  K.bars('chk-hist', { cats: ['Complete', '1 missing', '2 missing', '3 missing', '4+ missing'], series: [{ name: 'On time', color: 'var(--acc2)', values: hist.map(onRate) }], fmt: v => fP(v), max: 1, h: 200, tip: i => `<b>${['Complete', '1 missing', '2 missing', '3 missing', '4+ missing'][i]}</b><br>On time ${fP(onRate(hist[i]))} of ${hist[i].length} tasks` });
+  const pg = document.getElementById('pg-check');
+  pg.querySelectorAll('[data-c]').forEach(x => x.addEventListener('change', () => { c[x.dataset.c] = x.type === 'number' ? Math.max(2, +x.value || 2) : x.value; save(); R.check(); }));
+  pg.querySelectorAll('[data-e]').forEach(x => x.addEventListener('change', () => { c.el[+x.dataset.e] = x.checked; save(); R.check(); }));
+  pg.querySelectorAll('[data-seg="Scenario"]').forEach(x => x.addEventListener('click', () => { c.sc = +x.dataset.v; save(); R.check(); }));
+};
+R['q-blame'] = () => {
+  const ts = finished(), late = ts.filter(t => !t.ontime);
+  const lateC = late.filter(complete), lateI = late.filter(t => t.missing);
+  document.getElementById('qb-ans').innerHTML = `<b>Mostly the hand-over's.</b> ${lateI.length} of ${late.length} late tasks (${fP(lateI.length / Math.max(1, late.length))}) started with at least one element missing. Only ${lateC.length} were late with a complete hand-over: those are the fair questions for the executor.`;
+  K.bars('qb-chart', { cats: ['Complete hand-over', '1 missing', '2+ missing'], series: [{ name: 'Late tasks', color: 'var(--bad)', values: [lateC.length, late.filter(t => t.missing === 1).length, late.filter(t => t.missing >= 2).length] }], click: i => taskList('Late tasks', [lateC, late.filter(t => t.missing === 1), late.filter(t => t.missing >= 2)][i]) });
+  const rows = exeRows(ts);
+  K.bars('qb-exe', { cats: rows.map(r => pn(r.id).split(' ')[0]), series: [{ name: 'Raw on-time', color: 'var(--s3)', values: rows.map(r => r.on) }, { name: 'Fair on-time', color: 'var(--acc2)', values: rows.map(r => r.fair) }], fmt: v => fP(v), max: 1, click: i => personCard(rows[i].id) });
+};
+R['q-pay'] = () => {
+  const all = TASKS.filter(t => t.done <= cutDate() && sel(t)), b = all.filter(t => t.w < KIT_WEEK), a = all.filter(t => t.w >= KIT_WEEK);
+  document.getElementById('qp-ans').innerHTML = `<b>Yes.</b> Since the kit was introduced (${K.fD(wkStart(KIT_WEEK))}), complete hand-overs rose from ${fP(rate(b, complete))} to ${fP(rate(a, complete))} and on-time delivery from ${fP(onRate(b))} to ${fP(onRate(a))}. Senior time over target fell from ${fP(rate(b, t => t.over > 0.1))} to ${fP(rate(a, t => t.over > 0.1))}.`;
+  const m = [['Complete hand-overs', complete, fP], ['On time', t => t.ontime, fP], ['Brief rated 4–5', t => t.brief >= 4, fP], ['Senior over target', t => t.over > 0.1, fP], ['Quality 4–5', t => t.qual >= 4, fP]];
+  K.table('qp-tbl', { rows: m.map(x => ({ x, b: rate(b, x[1]), a: rate(a, x[1]) })).concat([{ x: ['Rework rounds (avg)'], b: mean(b.map(t => t.rework)), a: mean(a.map(t => t.rework)), num: 1 }, { x: ['Feedback days (avg)'], b: mean(b.map(t => t.fb)), a: mean(a.map(t => t.fb)), num: 1 }]), cols: [{ h: 'Measure', k: r => r.x[0], al: 'l' }, { h: 'Before the kit', k: 'b', f: r => r.num ? f1(r.b) : fP(r.b) }, { h: 'Since the kit', k: 'a', f: r => r.num ? f1(r.a) : fP(r.a) }, { h: 'Change', k: r => r.a - r.b, f: r => r.num ? K.sgn(r.a - r.b) : K.sgn((r.a - r.b) * 100, v => Math.round(v) + ' pts') }] });
+};
+R['q-mgr'] = () => {
+  const rows = asgRows(finished()).sort((a, b) => b.comp - a.comp);
+  document.getElementById('qm-ans').innerHTML = `<b>${esc(pn(rows[0].id))}</b> leads on complete hand-overs (${fP(rows[0].comp)}); <b>${esc(pn(rows[rows.length - 1].id))}</b> trails (${fP(rows[rows.length - 1].comp)}), most often without ${esc(EL.map((e, k) => [e, rate(finished().filter(t => t.ai === rows[rows.length - 1].id), t => !t.el[k])]).sort((a, b) => b[1] - a[1])[0][0][1])}.`;
+  K.hbars('qm-chart', { rows: rows.map(r => ({ label: pn(r.id), value: r.comp, marker: r.on, click: () => personCard(r.id), tip: `<b>${esc(pn(r.id))}</b><br>Complete hand-overs ${fP(r.comp)}<br>Their tasks on time ${fP(r.on)} (tick)` })), fmt: v => fP(v), max: 1 });
+};
+R['q-senior'] = () => {
+  const rows = asgRows(finished()).sort((a, b) => b.over - a.over);
+  document.getElementById('qs-ans').innerHTML = `<b>On ${fP(rate(finished(), t => t.over > 0.1))} of tasks, yes.</b> ${esc(pn(rows[0].id))}'s tasks run over target most often (${fP(rows[0].over)}): when the brief or the tools are incomplete, the senior person ends up doing the work.`;
+  K.hbars('qs-chart', { rows: rows.map(r => ({ label: pn(r.id), value: r.over, color: 'var(--bad)', click: () => taskList(`${pn(r.id)}: senior over target`, finished().filter(t => t.ai === r.id && t.over > 0.1)) })), fmt: v => fP(v), max: 1 });
+};
+R['q-miss'] = () => { R.ov(); const ts = finished(); const rows = EL.map((e, k) => ({ e, k, share: rate(ts, t => !t.el[k]), cost: onRate(ts.filter(t => t.el[k])) - onRate(ts.filter(t => !t.el[k])) })); const top = rows.slice().sort((a, b) => b.share * b.cost - a.share * a.cost)[0];
+  document.getElementById('qx-ans').innerHTML = `<b>${esc(top.e[1])}</b>: missing on ${fP(top.share)} of hand-overs and worth ${Math.round(top.cost * 100)} points of on-time delivery when it is. Fix it first.`;
+  K.hbars('qx-chart', { rows: rows.sort((a, b) => b.share * b.cost - a.share * a.cost).map(r => ({ label: r.e[1], value: r.share * r.cost * 100, color: 'var(--bad)', tip: `<b>${esc(r.e[1])}</b><br>Missing ${fP(r.share)} × cost ${Math.round(r.cost * 100)} pts`, click: () => taskList(`${r.e[1]} missing`, ts.filter(t => !t.el[r.k])) })), fmt: v => f1(v) }); };
+R['q-support'] = () => { const ts = finished(); const rows = exeRows(ts).map(r => Object.assign(r, { ci: mean(ts.filter(t => t.ei === r.id).map(t => t.ci)), sMiss: rate(ts.filter(t => t.ei === r.id), t => !t.el[1]) })).sort((a, b) => b.sMiss - a.sMiss);
+  document.getElementById('qsu-ans').innerHTML = `<b>${esc(pn(rows[0].id))}</b> most often starts without Support (${fP(rows[0].sMiss)} of tasks) and averages ${f1(rows[0].ci)} check-ins a week (target: at least one). Name a person to ask before their next task starts.`;
+  K.table('qsu-tbl', { rows, onRow: r => personCard(r.id), cols: [{ h: 'Executor', k: r => pn(r.id), al: 'l' }, { h: 'Started without Support', k: 'sMiss', f: r => fP(r.sMiss) }, { h: 'Check-ins / wk', k: 'ci', f: r => f1(r.ci) }, { h: 'On time', k: 'on', f: r => fP(r.on) }] }); };
+R['q-fb'] = () => { const rows = asgRows(finished()).sort((a, b) => b.fb - a.fb);
+  document.getElementById('qf-ans').innerHTML = `<b>${esc(pn(rows[0].id))}</b> takes ${f1(rows[0].fb)} days to give feedback after hand-in (target 3).`;
+  K.hbars('qf-chart', { rows: rows.map(r => ({ label: pn(r.id), value: r.fb, color: r.fb > 3 ? 'var(--bad)' : 'var(--ok)', click: () => personCard(r.id) })), fmt: v => f1(v) + ' d', refs: [{ v: 3, label: 'target' }] }); };
+R.defs = () => {};
+
+/* ---------------- filters, search, refresh ---------------- */
+function bar() {
+  document.getElementById('fPeriod').innerHTML = K.seg('Period', PERIODS, S.period);
+  const ids = k => Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === k && (!S.dept || PEOPLE[i].dept === S.dept));
+  document.getElementById('fDept').innerHTML = '<option value="">All departments</option>' + ['Finance', 'HR', 'Sales', 'Operations'].map(d => `<option${d === S.dept ? ' selected' : ''}>${d}</option>`).join('');
+  document.getElementById('fAsg').innerHTML = '<option value="">Everyone</option>' + ids('asg').map(i => `<option value="${i}"${i === S.asg ? ' selected' : ''}>${esc(pn(i))}</option>`).join('');
+  document.getElementById('fExe').innerHTML = '<option value="">Everyone</option>' + Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === 'exe').map(i => `<option value="${i}"${i === S.exe ? ' selected' : ''}>${esc(pn(i))}</option>`).join('');
+  document.getElementById('asof').textContent = K.fDY(cutDate());
+  document.getElementById('lastref').textContent = 'Last refresh ' + (S.refreshed || '12 Dec 2026, 07:30');
 }
-function tab(name) {
-  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
-  document.querySelectorAll('.pane').forEach(p => p.hidden = p.dataset.pane !== name);
-}
-load(); applyTheme();
-document.addEventListener('change', e => { const t = e.target; if (t.type === 'checkbox' && t.dataset.i) { T[+t.dataset.i].el[+t.dataset.k] = t.checked; render(); } });
-$('thm').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { THEME = b.dataset.th; applyTheme(); persist(); } });
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
-$('abl').addEventListener('click', e => { e.preventDefault(); tab('about'); window.scrollTo(0, 0); });
-$('fixAll').addEventListener('click', () => { T.forEach(t => t.el = t.el.map(() => true)); render(); });
-$('reset').addEventListener('click', () => { T = TASKS0.map(t => Object.assign({}, t, { el: t.el.slice() })); render(); });
-tab(location.hash === '#about' ? 'about' : 'hand');
-render();
+document.getElementById('fPeriod').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (!b) return; S.period = +b.dataset.v; save(); bar(); K.rerender(); });
+['fDept', 'fAsg', 'fExe'].forEach(id => document.getElementById(id).addEventListener('change', e => { S[{ fDept: 'dept', fAsg: 'asg', fExe: 'exe' }[id]] = e.target.value; save(); bar(); K.rerender(); }));
+document.getElementById('fClear').addEventListener('click', () => { S.period = 6; S.dept = ''; S.asg = ''; S.exe = ''; save(); bar(); K.rerender(); });
+document.getElementById('refresh').addEventListener('click', e => {
+  const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); b.textContent = 'Refreshing…';
+  setTimeout(() => { if (S.cut < NW - 3) S.cut++; const d = new Date(); S.refreshed = K.fD(d) + ' ' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); save(); bar(); K.rerender(); b.removeAttribute('aria-busy'); b.textContent = S.cut >= NW - 3 ? 'Up to date' : 'Refresh data'; }, 700);
+});
+K.search({ box: 'findBox', button: 'findBtn', index: () => [].concat(
+  Object.keys(PEOPLE).map(id => ({ type: 'person', typeLabel: 'Person', label: pn(id), sub: PEOPLE[id].role + ' · ' + PEOPLE[id].dept, act: () => personCard(id) })),
+  TASKS.filter(t => t.start <= cutDate()).map(t => ({ type: 'task', typeLabel: 'Task', label: t.id + ' ' + t.type, sub: pn(t.ai) + ' → ' + pn(t.ei) + ' · ' + K.fD(t.start), keys: t.dept, act: () => taskCard(t) }))) });
+bar();
+K.router({ first: 'ov', render: id => { const c = document.getElementById('ctx-' + id); if (c) c.textContent = ctx(); (R[id] || (() => {}))(); } });
+})();
 </script>
+
 </body></html>
