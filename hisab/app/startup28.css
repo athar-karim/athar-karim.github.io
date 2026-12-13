@@ -1,0 +1,4 @@
+/* Never expose intermediate layouts while feature modules initialize. */
+html{background:#101612}html.hisab-starting28 body>header,html.hisab-starting28 #content,html.hisab-starting28 #nav,html.hisab-starting28 #editor,html.hisab-starting28 #toast,html.hisab-starting28 #floating22{visibility:hidden!important;pointer-events:none!important}
+#startup28{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#101612;color:#e8eee7;padding:28px;text-align:center;font-family:Roboto,"Segoe UI",system-ui,sans-serif}
+#startup28 img{width:64px;height:64px}#startup28 strong{font-size:24px;letter-spacing:-.5px}#startup28 p{max-width:300px;font-size:14px;line-height:1.5;color:#afbdaf;margin:0}#startupRetry28{min-height:44px;padding:10px 22px;border:0;border-radius:22px;background:#b2e7a0;color:#193710;font-size:14px}#startupRetry28[hidden]{display:none}
