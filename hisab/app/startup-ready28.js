@@ -11,6 +11,6 @@ if(!window.hisabStartupFailed28){
    document.documentElement.classList.remove('hisab-starting28');
    document.getElementById('startup28')?.remove();
   };
-  if(window.Android?.nativeSnapshot29)reveal28();else requestAnimationFrame(reveal28);
+  reveal28();
  }catch(e){startupFailure28();}
 }
