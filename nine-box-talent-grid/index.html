@@ -176,16 +176,18 @@ td.ev{white-space:normal;text-align:left;color:var(--ink2);min-width:180px}
   .cell .cb b{font-size:20px;display:block}
 }
 </style>
+<link rel="stylesheet" href="../kit/kit.css">
 </head><body>
 <header class="wrap hd">
   <div>
     <h1>Nine-box talent grid with budget weights <span class="badge">Demo · synthetic data</span></h1>
+    <div class="kit-meta" style="margin-top:6px"><button type="button" class="btn" id="refresh">Refresh data</button> <span id="lastref">Last refresh –</span></div>
     <p class="sub">200 invented employees placed by potential and performance. Potential is scored from weighted, evidence-based factors, not from a manager's impression, and the grid ends in a budget split, not just labels. Click a box to list its people; click a person to see how the score was built.</p>
   </div>
   <div class="hr">
     <div class="seg" role="group" aria-label="Colour theme" id="thm"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
     <a class="back" href="#about" id="abl">About this demo</a>
-    <a class="back" href="../">Back to the portfolio</a>
+    <details class="kit-q" style="display:inline-block;margin-left:8px"><summary class="btn">Questions</summary><div class="kit-qm" style="position:absolute;z-index:50;background:var(--surf);padding:10px;border-radius:var(--r);box-shadow:var(--shadow);min-width:260px"><button type="button" class="btn" style="display:block;width:100%;text-align:left;margin:4px 0">Who is in the top-right box and ready for stretch?</button><button type="button" class="btn" style="display:block;width:100%;text-align:left;margin:4px 0">Which people need a performance or potential discussion?</button></div></details><a class="back" href="../">Back to the portfolio</a>
   </div>
 </header>
 <nav class="tabs wrap" aria-label="Views">
@@ -586,4 +588,4 @@ renderSide(); renderGridOnce(); renderPeopleOnce(); about(); render();
 
 
 
-</body></html>
+<script src="../kit/kit.js"></script><script>(function(){var r=document.getElementById('refresh'),l=document.getElementById('lastref');if(r)r.addEventListener('click',function(){if(l)l.textContent='Last refresh '+new Date().toLocaleString();if(typeof render==='function')render();});if(l)l.textContent='Last refresh '+new Date().toLocaleString();if(window.K&&K.theme)K.theme('nb');})();</script></body></html>
