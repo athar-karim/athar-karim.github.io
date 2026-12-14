@@ -226,7 +226,7 @@ code,.code{font-family:var(--code);font-size:12.5px}
   <main id="fmain"></main>
   <footer class="ft">
     <div>All data on this page is synthetic: companies, people, services, codes and amounts are invented. The method is Athar Karim's own design.</div>
-    <div>This is not the complete version; more of my ideas are still to come. If you use it at your workplace, please credit Athar Karim with a link to github.com/athar-karim.</div>
+    <div>This is not the complete version; more of my ideas are still to come. If you use it at your workplace, please credit Athar Karim with a link to <a href="https://github.com/athar-karim">github.com/athar-karim</a>.</div>
     <div><a href="../">Back to the portfolio</a></div>
   </footer>
 </div>
@@ -1151,7 +1151,7 @@ const F = (() => {
       <p>A monthly report on a family of optional, operated services sold as add-ons with mixed pricing: subscriptions, usage, bundles inside a fixed fee, and services covered by a minimum. For every client and service it gives one status derived by rule from billing, sets what should have been billed against what was billed, and writes a reason wherever a client uses a service without being billed for it. It answers: what did these services earn, what moved, who started, who stopped, and is every unbilled user explained.</p>
       <p>The rules sit in settings tables (included clients, no-usage list, status exceptions, waivers, tier codes, allocation shares); the engine reads them in a fixed order, so every status and reason can be traced. The weekly review follows the owner confirmations that must close before the report is sent.</p>
       <p>The method is Athar Karim's own design. The first build was a spreadsheet engine with query refreshes and dynamic arrays; this page shows the same method on invented data: ${CL.length} clients, ${SV.length} services, ${N} months from ${F.mlong(0)} to ${F.mlong(LA)}, with planted cases (quarterly billers, tier moves, credit notes, missed billing, a missing bundle fee, a new billing code) so the checks have something to find.</p>
-      <p>This is not the complete version; more of my ideas are still to come. If you use it at your workplace, please credit Athar Karim with a link to github.com/athar-karim.</p></div>`;
+      <p>This is not the complete version; more of my ideas are still to come. If you use it at your workplace, please credit Athar Karim with a link to <a href="https://github.com/athar-karim">github.com/athar-karim</a>.</p></div>`;
     F.table($('#dr'), { main: true, rows: Object.entries(RS).map(([k, v]) => ({ k, n: v[0], kind: v[1] })), cols: [{ k: 'k', l: 'Code' }, { k: 'n', l: 'Reason', f: r => rchip(r.k), v: r => r.n }, { k: 'kind', l: 'Kind' }], onRow: r => F.go('reasons', r.k) });
   }
 

@@ -407,6 +407,7 @@ svg.k-svg{display:block;width:100%;height:auto;overflow:visible}
 const SK = (() => {
   const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const CREDIT = 'This is not the complete version; more of my ideas are still to come. If you use it at your workplace, please credit Athar Karim with a link to github.com/athar-karim.';
+  const CREDIT_HTML = 'This is not the complete version; more of my ideas are still to come. If you use it at your workplace, please credit Athar Karim with a link to <a href="https://github.com/athar-karim">github.com/athar-karim</a>.';
   const AUTH = "The method is Athar Karim's own design.";
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const $ = (s, r) => (r || document).querySelector(s);
@@ -459,7 +460,7 @@ const SK = (() => {
     main.parentNode.insertBefore(top, main);
     main.parentNode.insertBefore(ctl, main);
     main.parentNode.insertBefore(vbar, main);
-    const foot = el('footer', 'k-foot', '<span>' + esc(AUTH) + ' ' + esc(cfg.builtLine || '') + '</span><span>' + esc(CREDIT) + '</span><span>All data on this page is synthetic. <a href="../">Back to the portfolio</a></span>');
+    const foot = el('footer', 'k-foot', '<span>' + esc(AUTH) + ' ' + esc(cfg.builtLine || '') + '</span><span>' + CREDIT_HTML + '</span><span>All data on this page is synthetic. <a href="../">Back to the portfolio</a></span>');
     main.parentNode.insertBefore(foot, main.nextSibling);
     cfg.views.forEach(v => { if (!document.getElementById('v-' + v.id)) { const s = el('section', 'k-view'); s.id = 'v-' + v.id; main.appendChild(s); } else document.getElementById('v-' + v.id).classList.add('k-view'); });
     initTheme();
@@ -874,7 +875,7 @@ const SK = (() => {
   }
   function onChange(f) { hooks.push(f); }
 
-  return { init, go, show, drill, table, kpis, attn, hbars, cols, checks, findings, pane, closePane, openAsk, csvDownload, inP, prevP, pMonths, ok, setF, anyF, onChange, changed, resetSearch, esc, fmtN, fmtP, fmtK, ymAdd, ymLbl, ymShort, ymDiff, fyOf, el, $, $$, S, CREDIT, AUTH };
+  return { init, go, show, drill, table, kpis, attn, hbars, cols, checks, findings, pane, closePane, openAsk, csvDownload, inP, prevP, pMonths, ok, setF, anyF, onChange, changed, resetSearch, esc, fmtN, fmtP, fmtK, ymAdd, ymLbl, ymShort, ymDiff, fyOf, el, $, $$, S, CREDIT, CREDIT_HTML, AUTH };
 })();
 
 const D = JSON.parse(document.getElementById('bt-data').innerText);
@@ -2182,7 +2183,7 @@ const APP = (() => {
       ['Home loan recovery', 'Company-funded balance at exit + subsidy paid × (1 − 9% × (loan year − 1)).'],
       ['Fiscal year', 'October to September, named by the year it ends (FY 2027 = Oct 2026 – Sep 2027).']
     ];
-    g.innerHTML = '<div class="k-card"><h3>About this demo</h3><p class="k-note">The original toolkit was designed and built by hand in Excel and PowerPoint between 2022 and 2025, before AI tools. The method is Athar Karim\'s own design. This page re-creates its structure as designed on invented numbers: a benefit register with a change log, one cost method per benefit, a person × month × plan ledger, eligible / used / maximum for every plan, grade summaries and package scenarios, then four design models for the larger programmes.</p><p class="k-note">' + E(SK.CREDIT) + '</p><p class="k-note">Data: ' + SK.fmtN(D.emp.length) + ' current employees and ' + SK.fmtN(L.O.left.length) + ' leavers, Oct 2023 – Nov 2026 (38 months), ' + SK.fmtN(L.CLAIMS.length) + ' claims, ' + L.CARS.length + ' car plans and ' + L.LOANS.length + ' home loans, all from a seeded generator. Exceptions are planted on purpose so the checks have something to find. Money is in an invented local currency (LC).</p></div><div class="k-card"><h3>Definitions</h3><dl class="k-dl">' + DEF.map(d => '<dt>' + E(d[0]) + '</dt><dd>' + E(d[1]) + '</dd>').join('') + '</dl></div><div class="k-card"><h3>Benefit register <small>one cost method per benefit</small></h3><div id="df-reg"></div></div>';
+    g.innerHTML = '<div class="k-card"><h3>About this demo</h3><p class="k-note">The original toolkit was designed and built by hand in Excel and PowerPoint between 2022 and 2025, before AI tools. The method is Athar Karim\'s own design. This page re-creates its structure as designed on invented numbers: a benefit register with a change log, one cost method per benefit, a person × month × plan ledger, eligible / used / maximum for every plan, grade summaries and package scenarios, then four design models for the larger programmes.</p><p class="k-note">' + SK.CREDIT_HTML + '</p><p class="k-note">Data: ' + SK.fmtN(D.emp.length) + ' current employees and ' + SK.fmtN(L.O.left.length) + ' leavers, Oct 2023 – Nov 2026 (38 months), ' + SK.fmtN(L.CLAIMS.length) + ' claims, ' + L.CARS.length + ' car plans and ' + L.LOANS.length + ' home loans, all from a seeded generator. Exceptions are planted on purpose so the checks have something to find. Money is in an invented local currency (LC).</p></div><div class="k-card"><h3>Definitions</h3><dl class="k-dl">' + DEF.map(d => '<dt>' + E(d[0]) + '</dt><dd>' + E(d[1]) + '</dd>').join('') + '</dl></div><div class="k-card"><h3>Benefit register <small>one cost method per benefit</small></h3><div id="df-reg"></div></div>';
     SK.table(SK.$('#df-reg', g), { rows: P.map(pl => ({ pl, n: pl.n, cat: L.CATL[pl.cat], f: pl.freq, b: pl.basis, g: pl.grades, py: pl.pay ? 'yes' : 'no', r: pl.rule })), cols: [{ k: 'n', l: 'Benefit' }, { k: 'cat', l: 'Group' }, { k: 'f', l: 'Frequency' }, { k: 'b', l: 'Cost method' }, { k: 'g', l: 'Grades' }, { k: 'py', l: 'On payslip' }, { k: 'r', l: 'Rule', w: 1 }], onRow: x => SK.go('plan', x.pl.id) });
   }
   function render(v, arg, sec) {
