@@ -290,7 +290,7 @@ td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
     <div class="kit-ph"><h2>Definitions and method</h2></div>
     <div class="box about"><dl class="kit-def">
       <dt>The problem</dt><dd>Some experts are the only person who can do work that many others depend on. They cover the gap with overtime until quality, deadlines or health give way, and "I'm overloaded" rarely persuades anyone. This dashboard puts the same point in hours, week by week.</dd>
-      <dt>Usable hours</dt><dd>(Contracted hours − meetings − administration) × focus factor. Zero in a leave week. The focus factor allows for interruptions and context switching; 0.8 is the starting value here.</dd>
+      <dt>Usable hours</dt><dd>(Contracted hours − meetings − admin work) × focus factor. Zero in a leave week. The focus factor allows for interruptions and context switching; 0.8 is the starting value here.</dd>
       <dt>Weighted demand</dt><dd>Each task's hours × its criticality weight (critical 1.2, normal 1.0, low 0.8), so critical work carries a buffer for rework.</dd>
       <dt>Load ratio</dt><dd>Weighted demand ÷ usable hours. Below 0.9 there is room for new work; 0.9–1.1 is full; above 1.1 overtime is structural, not occasional. Periods average the working weeks only.</dd>
       <dt>Structural overload</dt><dd>Eight or more of the last thirteen working weeks above 1.1.</dd>
@@ -317,7 +317,7 @@ K.theme(KEY);
 /* ---------------- synthetic data ---------------- */
 const WEIGHT = { critical: 1.2, normal: 1.0, low: 0.8 };
 const PEOPLE = [
-  { id: 'p1', name: 'Maya Okafor', role: 'Finance data analyst', dept: 'Finance', contracted: 45, meet: 7, admin: 4 },
+  { id: 'p1', name: 'Maya Okafor', role: 'Reporting analyst', dept: 'Finance', contracted: 45, meet: 7, admin: 4 },
   { id: 'p2', name: 'Omar Haddad', role: 'Payroll specialist', dept: 'HR', contracted: 45, meet: 4, admin: 5 },
   { id: 'p3', name: 'Lena Fischer', role: 'ERP administrator', dept: 'IT', contracted: 45, meet: 8, admin: 4 },
   { id: 'p4', name: 'Tariq Nasser', role: 'Revenue operations analyst', dept: 'Finance', contracted: 45, meet: 5, admin: 4 },
@@ -339,7 +339,7 @@ const TASKS = [
   ['p1', 'Commission data extract', 'Sales ops manager', 'Sales', 'critical', 2, 'm', '', 0],
   ['p2', 'Monthly payroll run', 'HR head', 'HR', 'critical', 9, 'm', 'HR officer', 1],
   ['p2', 'Payroll variance check', 'Finance controller', 'Finance', 'critical', 2, 'm', '', 1],
-  ['p2', 'Final settlements', 'HR head', 'HR', 'critical', 3, 'w', '', 0],
+  ['p2', 'Leaver payouts', 'HR head', 'HR', 'critical', 3, 'w', '', 0],
   ['p2', 'Tax deduction filings', 'Tax lead', 'Finance', 'critical', 2, 'm', '', 0],
   ['p2', 'Benefits enrolment changes', 'Benefits lead', 'HR', 'normal', 2.5, 'w', 'HR officer', 1],
   ['p2', 'Salary certificates', 'HR head', 'HR', 'low', 2, 'w', 'HR officer', 1],
@@ -349,10 +349,10 @@ const TASKS = [
   ['p3', 'Month-end close support', 'Finance controller', 'Finance', 'critical', 3, 'm', '', 0],
   ['p3', 'ERP patching', 'IT service lead', 'IT', 'critical', 3, 'w', '', 1],
   ['p3', 'Report fixes', 'FP&A lead', 'Finance', 'normal', 3, 'w', '', 0],
-  ['p3', 'Audit evidence pulls', 'Internal audit', 'Leadership', 'critical', 2, 'q', '', 0],
-  ['p3', 'Procurement workflow change', 'Procurement head', 'Operations', 'normal', 6, 'p', '', 0, 6, 26],
+  ['p3', 'Audit evidence pulls', 'Audit committee', 'Leadership', 'critical', 2, 'q', '', 0],
+  ['p3', 'Purchasing workflow change', 'Purchasing head', 'Operations', 'normal', 6, 'p', '', 0, 6, 26],
   ['p3', 'New entity set-up', 'Finance chief office', 'Leadership', 'critical', 7, 'p', '', 0, 34, 52],
-  ['p3', 'Role clean-up', 'Internal audit', 'Leadership', 'low', 1.5, 'w', '', 0],
+  ['p3', 'Role clean-up', 'Audit committee', 'Leadership', 'low', 1.5, 'w', '', 0],
   ['p4', 'Billing reconciliation', 'Revenue ops lead', 'Finance', 'critical', 5, 'm', '', 0],
   ['p4', 'Order-to-billing check', 'Revenue ops lead', 'Finance', 'critical', 3, 'w', '', 1],
   ['p4', 'Client master-data clean-up', 'Revenue ops lead', 'Finance', 'normal', 2, 'w', '', 0],
@@ -364,21 +364,21 @@ const TASKS = [
   ['p5', 'Withholding tax statements', 'Tax lead', 'Finance', 'critical', 2, 'q', '', 0],
   ['p5', 'Tax audit responses', 'Finance chief office', 'Leadership', 'critical', 3, 'p', '', 0, 12, 24],
   ['p5', 'Transfer pricing file', 'Finance chief office', 'Leadership', 'normal', 2, 'b', '', 0],
-  ['p5', 'Vendor tax queries', 'Procurement head', 'Operations', 'low', 2, 'w', 'Accounts payable lead', 1],
+  ['p5', 'Vendor tax queries', 'Purchasing head', 'Operations', 'low', 2, 'w', 'Accounts payable lead', 1],
   ['p5', 'Payroll tax review', 'HR head', 'HR', 'normal', 1.5, 'm', '', 0],
   ['p6', 'Bank file interface', 'Finance controller', 'Finance', 'critical', 3, 'd', '', 0],
   ['p6', 'HR system integration', 'HR head', 'HR', 'critical', 3, 'w', '', 0],
   ['p6', 'CRM to billing sync', 'Revenue ops lead', 'Finance', 'critical', 3, 'w', '', 1],
   ['p6', 'Interface monitoring', 'IT service lead', 'IT', 'normal', 4, 'd', 'IT support analyst', 1],
   ['p6', 'Data warehouse loads', 'FP&A lead', 'Finance', 'normal', 3, 'w', '', 0],
-  ['p6', 'Vendor API changes', 'Procurement head', 'Operations', 'normal', 4, 'p', '', 0, 28, 44],
+  ['p6', 'Vendor API changes', 'Purchasing head', 'Operations', 'normal', 4, 'p', '', 0, 28, 44],
   ['p6', 'Security review fixes', 'IT service lead', 'IT', 'critical', 2, 'q', '', 1]
 ].map((r, i) => ({ id: 't' + (i + 1), person: r[0], task: r[1], req: r[2], rdept: r[3], crit: r[4], h: r[5], rh: r[6], backup: r[7], doc: !!r[8], from: r[9], to: r[10] }));
 const RHYTHM = { d: 'Day to day', w: 'Weekly', m: 'Month-end', q: 'Quarter-end', b: 'Budget season', p: 'Project' };
 const LEAVE = { p1: [14, 15, 31, 57], p2: [8, 27, 28, 50, 58], p3: [20, 41, 42], p4: [11, 33, 34, 56], p5: [5, 6, 38, 55, 56], p6: [24, 25, 46] }; // week indexes
 const REQS = [
   { id: 'r1', person: 'p1', task: 'Weekly sales margin pack', req: 'Sales ops manager', rdept: 'Sales', crit: 'normal', h: 3, wk: 49 },
-  { id: 'r2', person: 'p3', task: 'Second warehouse in the ERP', req: 'Procurement head', rdept: 'Operations', crit: 'critical', h: 5, wk: 50 },
+  { id: 'r2', person: 'p3', task: 'Second warehouse in the ERP', req: 'Purchasing head', rdept: 'Operations', crit: 'critical', h: 5, wk: 50 },
   { id: 'r3', person: 'p6', task: 'Expense app integration', req: 'Finance controller', rdept: 'Finance', crit: 'normal', h: 3.5, wk: 51 },
   { id: 'r4', person: 'p4', task: 'Usage-based billing pilot', req: 'Revenue ops lead', rdept: 'Finance', crit: 'critical', h: 4, wk: 51 },
   { id: 'r5', person: 'p5', task: 'E-invoicing readiness', req: 'Tax lead', rdept: 'Finance', crit: 'critical', h: 3, wk: 53 },

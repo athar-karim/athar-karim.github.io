@@ -3,7 +3,7 @@
   var LIVE=new Set(['home','plans','budgets','payables11','entries','forecast','savings','comparisons','recurring','debts','accounts']);
   var INFO={
     more:['More menu','Accounts and ledgers, salary and payslips, subscriptions, categories with tax labels, reports and tax, backup and restore, guided historical import and assistant settings live here in the Android app.'],
-    salary:['Salary & payslips','Monthly payslips built from base pay, bonus rate, allowances, holiday hours, provident fund, pension and withholding tax. Each deposit is matched to the bank entry it produced.'],
+    salary:['Salary & payslips','Monthly payslips built from base pay, bonus rate, allowances, holiday hours, retirement fund, pension and withholding tax. Each deposit is matched to the bank entry it produced.'],
     tax:['Tax review & PDF','A tax-year working copy: income and exemptions, withholding certificates, wealth reconciliation and the payable or refund, with every expense mapped to a tax heading. Exports a detailed PDF.'],
     ai:['AI assistant','Saved conversations with an offline Qwen model on the phone, or an eligible ChatGPT plan after you review exactly what context is shared. Ask "can I afford this next month?" or tell it to add entries; Hisab validates, saves and offers Undo.'],
     capture:['Quick Capture','Speak an expense offline (English speech recognised on the phone), or photograph a receipt and read it with on-device OCR. Every draft is reviewed before it is saved.'],
