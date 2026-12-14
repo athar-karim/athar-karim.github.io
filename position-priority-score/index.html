@@ -156,29 +156,14 @@ td.ti small{display:block;color:var(--ink3);font-size:12px}
 td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
 #cap .num{width:64px}
 </style>
-<link rel="stylesheet" href="../kit/kit.css">
 </head><body>
 <header class="wrap hd">
   <div>
     <h1>Position priority score <span class="badge">Demo · synthetic data</span></h1>
     <p class="sub">An invented company with 58 open positions and more work than its recruiters can do well at once. Every position gets one score from seven factors; the ranking, the reasons and the weekly focus list are computed in your browser. Move a weight and watch the list change.</p>
-    <div class="kit-meta" style="margin-top:6px"><button type="button" class="btn" id="refresh">Refresh data</button> <span id="lastref">Last refresh –</span></div>
   </div>
   <div class="hr">
     <div class="seg" role="group" aria-label="Colour theme" id="thm"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
-    <details class="kit-q" style="display:inline-block">
-      <summary class="btn">Questions</summary>
-      <div class="kit-qm" style="position:absolute;z-index:50;background:var(--surf);padding:10px;border-radius:var(--r);box-shadow:var(--shadow);min-width:280px">
-        <div><span>For leadership</span>
-          <button type="button" class="btn" style="display:block;width:100%;text-align:left;margin:4px 0" data-tip="Positions that will have the biggest impact if filled this quarter">Which positions should we prioritise this week?</button>
-          <button type="button" class="btn" style="display:block;width:100%;text-align:left;margin:4px 0" data-tip="How sensitive is the ranking to weight changes">What happens if we change the weights?</button>
-        </div>
-        <div style="margin-top:8px"><span>For the recruiting team</span>
-          <button type="button" class="btn" style="display:block;width:100%;text-align:left;margin:4px 0">Why is this position ranked so high?</button>
-          <button type="button" class="btn" style="display:block;width:100%;text-align:left;margin:4px 0">Which positions are tied and need a tie-breaker?</button>
-        </div>
-      </div>
-    </details>
     <a class="back" href="#about" id="abl">About this demo</a>
     <a class="back" href="../">Back to the portfolio</a>
   </div>
@@ -572,16 +557,7 @@ document.addEventListener('change', e => { if (e.target.dataset && e.target.data
 $('reset').addEventListener('click', () => { const tab = S.tab; S = DEF(); S.tab = tab; save(); $('q').value = ''; PK.sync(); render(); });
 S.tab = initTabs(S.tab, t => { S.tab = t; save(); });
 renderSide(); renderFilters(); about(); render();
-
-// Kit enhancements
-document.getElementById('refresh').addEventListener('click', () => {
-  document.getElementById('lastref').textContent = 'Last refresh ' + new Date().toLocaleString();
-  render();
-});
-document.getElementById('lastref').textContent = 'Last refresh ' + new Date().toLocaleString();
-if (window.K) K.theme('pps');
 </script>
-<script src="../kit/kit.js"></script>
 
 
 

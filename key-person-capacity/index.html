@@ -162,7 +162,7 @@ td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
   <header class="kit-top">
     <div>
       <h1>Key-person capacity<span class="dot">.</span> <span class="badge">Demo · synthetic data</span></h1>
-      <div class="kit-meta"><span>Data to <b id="asof">–</b></span><button type="button" class="kit-refresh" id="refresh">Refresh data</button><span id="lastref">Last refresh –</span></div>
+      <div class="kit-meta"><span>Data to <b id="asof">–</b></span></div>
     </div>
     <div class="hr">
       <div class="seg" role="group" aria-label="Colour theme"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
@@ -299,7 +299,7 @@ td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
       <dt>Single-point risk</dt><dd>A critical task with no backup person and no documentation. Partly covered: one of the two.</dd>
       <dt>Request test</dt><dd>A new request is accepted only if the key person's load ratio stays at or below 1.1 with it, or if something of equal weight is deferred or moved at the same time.</dd>
       <dt>Checks before trusting it</dt><dd>Task hours add up to the hours actually worked within 10%; every task has a criticality and a requester; the register is reviewed with the manager so the hours are not only the person's own estimate.</dd>
-      <dt>Data</dt><dd>Six invented key people, their task registers and fifty-two weeks of invented time logs, with leave, month-end and budget-season peaks and new requests. "Refresh data" moves the data forward one week.</dd>
+      <dt>Data</dt><dd>Six invented key people, their task registers and fifty-two weeks of invented time logs, with leave, month-end and budget-season peaks and new requests.</dd>
       <dt>Origin</dt><dd>Athar Karim's own framework, first written in 2024 as a capacity note and workload tracker. This page was built with an AI coding assistant from his method.</dd>
     </dl></div>
   </section>
@@ -389,8 +389,9 @@ const NW = 60, START = new Date(2025, 11, 19); // week 0 ends Fri 19 Dec 2025; w
 const wkEnd = i => K.addDays(START, i * 7);
 const FOCUS = 0.8;
 
-let S = { cut: 51, period: 13, dept: '', person: '', task: {}, reqs: {}, refreshed: null };
+let S = { cut: 51, period: 13, dept: '', person: '', task: {}, reqs: {} };
 try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && o.v === 2) S = Object.assign(S, o.S); } catch (e) {}
+S.cut = 51; delete S.refreshed;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 2, S })); } catch (e) {} };
 
 // effective register (with what-if and accepted requests)
@@ -698,26 +699,18 @@ R['q-health'] = () => {
 };
 R.defs = () => {};
 
-/* ---------------- filters, search, refresh ---------------- */
+/* ---------------- filters and search ---------------- */
 function bar() {
   document.getElementById('fPeriod').innerHTML = K.seg('Period', PERIODS, S.period);
   const depts = uniq(PEOPLE.map(p => p.dept));
   document.getElementById('fDept').innerHTML = '<option value="">All departments</option>' + depts.map(d => `<option${d === S.dept ? ' selected' : ''}>${esc(d)}</option>`).join('');
   document.getElementById('fPerson').innerHTML = '<option value="">All key people</option>' + PEOPLE.filter(p => !S.dept || p.dept === S.dept).map(p => `<option value="${p.id}"${p.id === S.person ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
   document.getElementById('asof').textContent = K.fDY(wkEnd(S.cut));
-  document.getElementById('lastref').textContent = 'Last refresh ' + (S.refreshed || '12 Dec 2026, 07:30');
 }
 document.getElementById('fPeriod').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (!b) return; S.period = +b.dataset.v; save(); bar(); K.rerender(); });
 document.getElementById('fDept').addEventListener('change', e => { S.dept = e.target.value; if (S.person && P(S.person).dept !== S.dept && S.dept) S.person = ''; save(); bar(); K.rerender(); });
 document.getElementById('fPerson').addEventListener('change', e => { S.person = e.target.value; save(); bar(); K.rerender(); });
 document.getElementById('fClear').addEventListener('click', () => { S.period = 13; S.dept = ''; S.person = ''; save(); bar(); K.rerender(); });
-document.getElementById('refresh').addEventListener('click', e => {
-  const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); b.textContent = 'Refreshing…';
-  setTimeout(() => {
-    if (S.cut < NW - 5) { S.cut++; } const d = new Date(); S.refreshed = K.fD(d) + ' ' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-    WK = weekly(); save(); bar(); K.rerender(); b.removeAttribute('aria-busy'); b.textContent = S.cut >= NW - 5 ? 'Up to date' : 'Refresh data';
-  }, 700);
-});
 K.search({ box: 'findBox', button: 'findBtn', index: () => [].concat(
   PEOPLE.map(p => ({ type: 'person', typeLabel: 'Key person', label: p.name, sub: p.role + ' · ' + p.dept, act: () => profile(p.id) })),
   PEOPLE.flatMap(p => register(p.id)).map(t => ({ type: 'task', typeLabel: 'Task', label: t.task, sub: pname(t.person) + ' · for ' + t.req, keys: t.rdept, act: () => taskCard(t) })),

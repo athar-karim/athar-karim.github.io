@@ -162,7 +162,7 @@ td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
   <header class="kit-top">
     <div>
       <h1>Decision split<span class="dot">.</span> <span class="badge">Demo · synthetic data</span></h1>
-      <div class="kit-meta"><span>Data to <b id="asof">–</b></span><button type="button" class="kit-refresh" id="refresh">Refresh data</button><span id="lastref">Last refresh –</span></div>
+      <div class="kit-meta"><span>Data to <b id="asof">–</b></span></div>
     </div>
     <div class="hr">
       <div class="seg" role="group" aria-label="Colour theme"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
@@ -266,7 +266,7 @@ td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
       <dt>Hidden call</dt><dd>A box 3 or 4 item the analyst settled without raising it. Upward challenge: leadership questioned it after the report went up.</dd>
       <dt>Raised fact</dt><dd>A box 1 or 2 item sent to the manager. Each costs about half an hour of the manager's time and a day of waiting.</dd>
       <dt>Rework round</dt><dd>The report goes back to the analyst for a change after hand-in. Sign-off days run from hand-in to the manager's sign-off.</dd>
-      <dt>Data</dt><dd>Three invented analysts, three managers and about forty invented reports over a year, with the split introduced in June. "This budget" is a live model on invented figures. "Refresh data" moves the data forward one week.</dd>
+      <dt>Data</dt><dd>Three invented analysts, three managers and about forty invented reports over a year, with the split introduced in June. "This budget" is a live model on invented figures.</dd>
       <dt>Origin</dt><dd>Athar Karim's own framework, written in 2025 after choosing to hand over reports "95% done" rather than "perfect". This page was built with an AI coding assistant from his method.</dd>
     </dl></div></section>
   </main>
@@ -335,8 +335,9 @@ const REPORTS = (() => {
   return out;
 })();
 
-let S = { cut: 51, period: 6, ty: '', an: '', mg: '', dec: {}, q: {}, P: null, refreshed: null };
+let S = { cut: 51, period: 6, ty: '', an: '', mg: '', dec: {}, q: {}, P: null };
 try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && o.v === 2) S = Object.assign(S, o.S); } catch (e) {}
+S.cut = 51; delete S.refreshed;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 2, S })); } catch (e) {} };
 const cutDate = () => wkEnd(S.cut);
 const PERIODS = [[3, 'Last 3 months'], [6, 'Last 6 months'], [12, 'Last 12 months']];
@@ -557,22 +558,17 @@ R['q-done'] = () => {
 R['q-who'] = () => { const a = anRows(handed()).sort((x, y) => y.right - x.right); document.getElementById('qwh-ans').innerHTML = `<b>${esc(pn(a[0].id))}</b>: ${fP(a[0].right)} of items to the right owner first time, against ${fP(a[a.length - 1].right)} for ${esc(pn(a[a.length - 1].id))}.`; K.hbars('qwh-chart', { rows: a.map(r => ({ label: pn(r.id), value: r.right, click: () => personCard(r.id) })), fmt: v => fP(v), max: 1 }); };
 R.defs = () => {};
 
-/* ---------------- filters, search, refresh ---------------- */
+/* ---------------- filters and search ---------------- */
 function bar() {
   document.getElementById('fPeriod').innerHTML = K.seg('Period', PERIODS, S.period);
   document.getElementById('fType').innerHTML = '<option value="">All types</option>' + Object.entries(TYPES).map(([k, v]) => `<option value="${k}"${k === S.ty ? ' selected' : ''}>${v}</option>`).join('');
   const opt = (kind, cur) => '<option value="">Everyone</option>' + Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === kind).map(i => `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(pn(i))}</option>`).join('');
   document.getElementById('fAn').innerHTML = opt('an', S.an); document.getElementById('fMg').innerHTML = opt('mg', S.mg);
   document.getElementById('asof').textContent = K.fDY(cutDate());
-  document.getElementById('lastref').textContent = 'Last refresh ' + (S.refreshed || '12 Dec 2026, 07:30');
 }
 document.getElementById('fPeriod').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (!b) return; S.period = +b.dataset.v; save(); bar(); K.rerender(); });
 [['fType', 'ty'], ['fAn', 'an'], ['fMg', 'mg']].forEach(([id, k]) => document.getElementById(id).addEventListener('change', e => { S[k] = e.target.value; save(); bar(); K.rerender(); }));
 document.getElementById('fClear').addEventListener('click', () => { S.period = 6; S.ty = ''; S.an = ''; S.mg = ''; save(); bar(); K.rerender(); });
-document.getElementById('refresh').addEventListener('click', e => {
-  const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); b.textContent = 'Refreshing…';
-  setTimeout(() => { if (S.cut < NW - 3) S.cut++; const d = new Date(); S.refreshed = K.fD(d) + ' ' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); save(); bar(); K.rerender(); b.removeAttribute('aria-busy'); b.textContent = S.cut >= NW - 3 ? 'Up to date' : 'Refresh data'; }, 700);
-});
 K.search({ box: 'findBox', button: 'findBtn', index: () => [].concat(
   REPORTS.filter(r => r.hand <= cutDate()).map(r => ({ type: 'report', typeLabel: 'Report', label: r.id + ' ' + r.title, sub: pn(r.an) + ' → ' + pn(r.mg), act: () => reportCard(r) })),
   CAT.map(c => ({ type: 'item', typeLabel: 'Assumption', label: c.name, sub: 'Box ' + c.box + ' · ' + BOX[c.box][1], act: () => itemCard(c) })),

@@ -162,7 +162,7 @@ td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
   <header class="kit-top">
     <div>
       <h1>C-STEAM delegation<span class="dot">.</span> <span class="badge">Demo · synthetic data</span></h1>
-      <div class="kit-meta"><span>Data to <b id="asof">–</b></span><button type="button" class="kit-refresh" id="refresh">Refresh data</button><span id="lastref">Last refresh –</span></div>
+      <div class="kit-meta"><span>Data to <b id="asof">–</b></span></div>
     </div>
     <div class="hr">
       <div class="seg" role="group" aria-label="Colour theme"><button type="button" data-th="auto">System</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
@@ -256,7 +256,7 @@ td.how{white-space:normal;text-align:left;color:var(--ink2);min-width:260px}
       <dt>Assigner KPIs</dt><dd>Brief rated 4–5 by the executor on 90% of tasks; resources complete before start on 95%; at least one check-in a week; feedback within 3 working days.</dd>
       <dt>Executor KPIs</dt><dd>On time on 95%; quality rated 4–5 by the assigner on 90%; at least one improvement a quarter. "Fair on-time" counts only tasks that started with a complete hand-over.</dd>
       <dt>Prediction in the pre-start check</dt><dd>The on-time rate of past tasks with the same missing elements (or the same number missing, when too few match), with the count it rests on. It is history, not a model.</dd>
-      <dt>Data</dt><dd>Invented people and about three hundred invented tasks over a year. The kit is introduced in the middle of the year. "Refresh data" moves the data forward one week.</dd>
+      <dt>Data</dt><dd>Invented people and about three hundred invented tasks over a year. The kit is introduced in the middle of the year.</dd>
       <dt>Origin</dt><dd>Athar Karim's own framework, developed in 2024 from an earlier four-part model (Knowledge, Tools, Time, Money). This page was built with an AI coding assistant from his method.</dd>
     </dl></div></section>
   </main>
@@ -328,8 +328,9 @@ const TASKS = (() => {
   return out;
 })();
 
-let S = { cut: 51, period: 6, dept: '', asg: '', exe: '', refreshed: null, chk: null };
+let S = { cut: 51, period: 6, dept: '', asg: '', exe: '', chk: null };
 try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && o.v === 2) S = Object.assign(S, o.S); } catch (e) {}
+S.cut = 51; delete S.refreshed;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 2, S })); } catch (e) {} };
 const cutDate = () => K.addDays(wkStart(S.cut), 4);
 const PERIODS = [[3, 'Last 3 months'], [6, 'Last 6 months'], [12, 'Last 12 months']];
@@ -521,7 +522,7 @@ R['q-fb'] = () => { const rows = asgRows(finished()).sort((a, b) => b.fb - a.fb)
   K.hbars('qf-chart', { rows: rows.map(r => ({ label: pn(r.id), value: r.fb, color: r.fb > 3 ? 'var(--bad)' : 'var(--ok)', click: () => personCard(r.id) })), fmt: v => f1(v) + ' d', refs: [{ v: 3, label: 'target' }] }); };
 R.defs = () => {};
 
-/* ---------------- filters, search, refresh ---------------- */
+/* ---------------- filters and search ---------------- */
 function bar() {
   document.getElementById('fPeriod').innerHTML = K.seg('Period', PERIODS, S.period);
   const ids = k => Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === k && (!S.dept || PEOPLE[i].dept === S.dept));
@@ -529,15 +530,10 @@ function bar() {
   document.getElementById('fAsg').innerHTML = '<option value="">Everyone</option>' + ids('asg').map(i => `<option value="${i}"${i === S.asg ? ' selected' : ''}>${esc(pn(i))}</option>`).join('');
   document.getElementById('fExe').innerHTML = '<option value="">Everyone</option>' + Object.keys(PEOPLE).filter(i => PEOPLE[i].kind === 'exe').map(i => `<option value="${i}"${i === S.exe ? ' selected' : ''}>${esc(pn(i))}</option>`).join('');
   document.getElementById('asof').textContent = K.fDY(cutDate());
-  document.getElementById('lastref').textContent = 'Last refresh ' + (S.refreshed || '12 Dec 2026, 07:30');
 }
 document.getElementById('fPeriod').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (!b) return; S.period = +b.dataset.v; save(); bar(); K.rerender(); });
 ['fDept', 'fAsg', 'fExe'].forEach(id => document.getElementById(id).addEventListener('change', e => { S[{ fDept: 'dept', fAsg: 'asg', fExe: 'exe' }[id]] = e.target.value; save(); bar(); K.rerender(); }));
 document.getElementById('fClear').addEventListener('click', () => { S.period = 6; S.dept = ''; S.asg = ''; S.exe = ''; save(); bar(); K.rerender(); });
-document.getElementById('refresh').addEventListener('click', e => {
-  const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); b.textContent = 'Refreshing…';
-  setTimeout(() => { if (S.cut < NW - 3) S.cut++; const d = new Date(); S.refreshed = K.fD(d) + ' ' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); save(); bar(); K.rerender(); b.removeAttribute('aria-busy'); b.textContent = S.cut >= NW - 3 ? 'Up to date' : 'Refresh data'; }, 700);
-});
 K.search({ box: 'findBox', button: 'findBtn', index: () => [].concat(
   Object.keys(PEOPLE).map(id => ({ type: 'person', typeLabel: 'Person', label: pn(id), sub: PEOPLE[id].role + ' · ' + PEOPLE[id].dept, act: () => personCard(id) })),
   TASKS.filter(t => t.start <= cutDate()).map(t => ({ type: 'task', typeLabel: 'Task', label: t.id + ' ' + t.type, sub: pn(t.ai) + ' → ' + pn(t.ei) + ' · ' + K.fD(t.start), keys: t.dept, act: () => taskCard(t) }))) });

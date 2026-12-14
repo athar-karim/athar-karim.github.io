@@ -204,12 +204,10 @@ footer a{color:var(--pri);font-weight:600}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#eef0f6;--acc:#4fd6c0;--ink0:#eef0f6;--white:#171a23;--onacc:#0e1016;--t050:#1c202b;--t100:#262a38;--t200:#343a4b;--t300:#8a91a6;--t400:color-mix(in srgb,#eef0f6 72%,#171a23);--t500:#eef0f6;--t700:#ffffff;--t800:#eef0f6;--slate-700:#a9afc2;--grey-400:#737a90;--grey-300:#4a5063;--acc-050:#12332e;--bg:#0e1016;--line:#262a38;--line2:#1f2330;--ok:#4fd6a8;--okbg:#0f3328;--warn:#f0c15a;--warnbg:#3a2e10;--bad:#ff7a8c;--badbg:#4a1622;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--act:#4fd6c0;--fc:color-mix(in srgb,#4fd6c0 50%,#171a23);--s1:#4fd6c0;--s2:#eef0f6;--s3:#8a91a6;--s4:#2a8f80;--s5:#f0c15a;--s6:#5cc0f5;--s7:#4a5063;--tc1:color-mix(in srgb,#4fd6c0 100%,#171a23);--tc2:color-mix(in srgb,#4fd6c0 80%,#171a23);--tc3:color-mix(in srgb,#4fd6c0 60%,#171a23);--tc4:color-mix(in srgb,#4fd6c0 42%,#171a23);--tc5:color-mix(in srgb,#4fd6c0 26%,#171a23);--tc6:color-mix(in srgb,#4fd6c0 14%,#171a23);color-scheme:dark}}
 :root[data-theme="dark"]{--pri:#eef0f6;--acc:#4fd6c0;--ink0:#eef0f6;--white:#171a23;--onacc:#0e1016;--t050:#1c202b;--t100:#262a38;--t200:#343a4b;--t300:#8a91a6;--t400:color-mix(in srgb,#eef0f6 72%,#171a23);--t500:#eef0f6;--t700:#ffffff;--t800:#eef0f6;--slate-700:#a9afc2;--grey-400:#737a90;--grey-300:#4a5063;--acc-050:#12332e;--bg:#0e1016;--line:#262a38;--line2:#1f2330;--ok:#4fd6a8;--okbg:#0f3328;--warn:#f0c15a;--warnbg:#3a2e10;--bad:#ff7a8c;--badbg:#4a1622;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--act:#4fd6c0;--fc:color-mix(in srgb,#4fd6c0 50%,#171a23);--s1:#4fd6c0;--s2:#eef0f6;--s3:#8a91a6;--s4:#2a8f80;--s5:#f0c15a;--s6:#5cc0f5;--s7:#4a5063;--tc1:color-mix(in srgb,#4fd6c0 100%,#171a23);--tc2:color-mix(in srgb,#4fd6c0 80%,#171a23);--tc3:color-mix(in srgb,#4fd6c0 60%,#171a23);--tc4:color-mix(in srgb,#4fd6c0 42%,#171a23);--tc5:color-mix(in srgb,#4fd6c0 26%,#171a23);--tc6:color-mix(in srgb,#4fd6c0 14%,#171a23);color-scheme:dark}
 </style>
-<link rel="stylesheet" href="../kit/kit.css">
 </head><body>
 <header>
   <div class="wrap">
-    <div class="brand"><h1>Line-level Revenue Forecaster</h1>
-    <div class="kit-meta" style="margin-top:6px"><button type="button" class="btn" id="refresh">Refresh data</button> <span id="lastref">Last refresh –</span></div><span class="badge">Demo · synthetic data</span></div>
+    <div class="brand"><h1>Line-level Revenue Forecaster</h1><span class="badge">Demo · synthetic data</span></div>
     <nav id="nav">
       <a href="#forecast" data-v="forecast">FY27 forecast</a>
       <a href="#client" data-v="client">Client review</a>
@@ -1493,18 +1491,4 @@ function afterFits() {
 
 
 
-<script src="../kit/kit.js"></script>
-<script>
-(function(){
-  var r = document.getElementById('refresh');
-  var l = document.getElementById('lastref');
-  if (r) r.addEventListener('click', function(){
-    if (l) l.textContent = 'Last refresh ' + new Date().toLocaleString();
-    if (typeof update === 'function') update();
-    else if (typeof render === 'function') render();
-  });
-  if (l) l.textContent = 'Last refresh ' + new Date().toLocaleString();
-  if (window.K && K.theme) K.theme('fe');
-})();
-</script>
 </body></html>
