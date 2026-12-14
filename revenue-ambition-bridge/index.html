@@ -402,7 +402,7 @@ function vBridge(R) {
     g += `<text class="c-v" x="${W - Rr + 16}" y="${yc - 1}" style="fill:var(--st)">${r.st > 0 ? signMoney(r.st) + " to find" : "covered"}</text>`;
     if (!r.total) g += `<text class="c-t" x="${W - Rr + 16}" y="${yc + 15}"${r.own === "Unassigned" && r.st > 0 ? ' style="fill:var(--down)"' : ""}>${r.st > 0 ? "owner: " + esc(r.own) : ""}</text>`;
   });
-  g += `<text class="c-t" x="${x(0)}" y="${top - 14}">▮ FY26 actual*  ·  coloured bar = the teams' bottom-up plan  ·  orange = stretch to the target</text>`;
+  g += `<text class="c-t" x="${x(0)}" y="${top - 14}">▮ FY26 actual*  ·  coloured bar = the teams' bottom-up plan  ·  amber = stretch to the target</text>`;
 
   const rows = STREAMS.map((s) => {
     const own = S.owners[s.id];
@@ -412,7 +412,7 @@ function vBridge(R) {
       ["Account owners", "Sales lead", "Delivery lead", "Unassigned"].map((o) => `<option${o === own ? " selected" : ""}>${o}</option>`).join("") + `</select></td></tr>`;
   }).join("");
   return `<section class="box"><h3>How much of the target the teams' plan already covers</h3>
-    <p class="lead">Each stream is measured against its own target (FY26 × (1 + target growth)), so a small stream and a large one compare fairly. The coloured bar is the bottom-up plan the teams built client by client; the orange end is the <b>stretch</b>: the money the planning meeting still has to find, and who owns it.</p>
+    <p class="lead">Each stream is measured against its own target (FY26 × (1 + target growth)), so a small stream and a large one compare fairly. The coloured bar is the bottom-up plan the teams built client by client; the amber end is the <b>stretch</b>: the money the planning meeting still has to find, and who owns it.</p>
     <svg class="ch" viewBox="0 0 1000 ${H}" role="img" aria-label="Coverage of the FY27 target by the bottom-up plan, by stream">${g}</svg></section>
     <section class="box"><h3>Bottom-up against ambition, by stream</h3>
     <div class="tw"><table><thead><tr><th>Stream</th><th>FY25 actual</th><th>FY26 actual*</th><th>FY27 bottom-up</th><th>growth</th><th>target growth</th><th>FY27 target</th><th>stretch</th><th>owner of the stretch</th></tr></thead>
