@@ -1,7 +1,7 @@
 const taxOptions6=[['review','Needs review'],['exclude','Transfer / financing / asset movement'],['7051','Rent'],['7052','Rates / Taxes / Charges'],['7055','Vehicle Running / Maintenance'],['7056','Travelling'],['7057','Electricity'],...taxParents.filter(x=>!['7052','7055'].includes(x[0]))];
 let taxYear6=Number(isoToday().slice(0,4))+(isoToday().slice(5,7)>'06'?1:0);
 const filed6={};
-function mapping6(c){if(c?.taxReportCode)return c.taxReportCode;const name=c?.name||'';if(c?.parent==='Debt Repayments')return name==='Interest'?'7076':'review';if(c?.parent==='_Income'||/^(Opening|Asset|EasyPaisa|(?:.* )?Jazz ?Cash|Basic Savings|Saver Plus)$/i.test(name))return'review';if(name==='Rent')return'7051';if(name==='Car')return'7055';if(name==='Travel')return'7056';if(name==='Bank Charges'||name==='Bill')return'review';return c?.taxCode||taxCode(name);}
+function mapping6(c){if(c?.taxReportCode)return c.taxReportCode;const name=c?.name||'';if(c?.parent==='Debt Repayments')return name==='Interest'?'7076':'review';if(c?.parent==='_Income'||/^(Opening|Asset|Mobile wallet|Digital wallet|Savings account|Savings pot)$/i.test(name))return'review';if(name==='Rent')return'7051';if(name==='Car')return'7055';if(name==='Travel')return'7056';if(name==='Bank Charges'||name==='Bill')return'review';return c?.taxCode||taxCode(name);}
 function taxSummary6(d,year,today=isoToday()){
  if(!Number.isInteger(year)||year<2000||year>2100)throw Error('Choose a valid tax year');
  const start=(year-1)+'-07-01',end=year+'-06-30',cutoff=end<today?end:today;
