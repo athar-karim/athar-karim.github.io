@@ -1382,5 +1382,19 @@ showTab(settings.tab === 'tab-lt' ? 'tab-lt' : 'tab-cr');
 
 
 
+<script src="../kit/kit.js"></script>
+<script>
+(function(){
+  var r = document.getElementById('refresh');
+  var l = document.getElementById('lastref');
+  if (r) r.addEventListener('click', function(){
+    if (l) l.textContent = 'Last refresh ' + new Date().toLocaleString();
+    if (typeof update === 'function') update();
+    else if (typeof render === 'function') render();
+  });
+  if (l) l.textContent = 'Last refresh ' + new Date().toLocaleString();
+  if (window.K && K.theme) K.theme('cr');
+})();
+</script>
 </body>
 </html>
