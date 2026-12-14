@@ -53,7 +53,7 @@ a{color:inherit}
 h2{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.035em;margin:0}
 
 /* ---------- top bar ---------- */
-.top{display:flex;align-items:center;gap:12px;height:64px}
+.top{display:flex;align-items:center;gap:12px;height:64px;position:sticky;top:0;z-index:50;background:var(--page);box-shadow:0 0 0 100vmax var(--page);clip-path:inset(0 -100vmax -1px)}
 .top .me{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.02em;font-size:15px}
 .top .me img{width:30px;height:30px;border-radius:9px;display:block}
 .top nav{margin-left:auto;display:flex;gap:4px}
@@ -263,7 +263,7 @@ footer{margin-top:22px;padding:14px 0 30px;color:var(--ink3);font-size:13px;bord
 <div class="wrap">
   <header class="top">
     <a class="me" href="./"><img src="img/avatar.png" width="30" height="30" alt="">Athar Karim</a>
-    <nav aria-label="Sections"><a href="#the-work">Work</a><a href="#how">How I build</a><a href="Athar-Karim-CV.pdf">CV</a><a href="https://github.com/athar-karim">GitHub</a></nav>
+    <nav aria-label="Sections"><a href="#the-work">Work</a><a href="#how">How I build</a><a href="Athar-Karim-CV.pdf">CV</a><a href="https://www.linkedin.com/in/athar-karim/">LinkedIn</a><a href="https://github.com/athar-karim">GitHub</a></nav>
   </header>
 
   <main>
