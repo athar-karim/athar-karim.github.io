@@ -238,12 +238,14 @@ svg.ch .hit:hover{opacity:.8}
 .att{max-height:384px;overflow:auto}
 
 </style>
+<link rel="stylesheet" href="../kit/kit.css">
 </head>
 <body>
 <div class="app" id="app">
   <header class="top">
     <div class="titlerow">
       <h1>Revenue Flash<span class="dot">.</span></h1>
+    <div class="kit-meta" style="margin-top:6px"><button type="button" class="btn" id="refresh">Refresh data</button> <span id="lastref">Last refresh –</span></div>
       <span class="demo-badge">Demo · synthetic data</span>
       <a class="demo-back" href="../">Back to the portfolio</a>
       <a class="demo-back" href="https://github.com/athar-karim/revenue-flash-dashboard">Source on GitHub</a>
@@ -1148,7 +1150,21 @@ function vSlides() {
   return bar + (S.basis === 'prop' ? '<div class="note"><b>Proposed basis, run in parallel.</b> Net on this basis equals today\'s flash total for the actual month' + (Math.abs(aggCur().check) < 0.5 ? '' : ' once the check line is cleared') + '. Forecast, plan and last year on this basis are derived and labelled as such.</div>' : '') +
     '<div class="slidewrap"><div class="thumbs">' + sl.map((x, i) => '<button class="' + (i === S.slide ? 'on' : '') + '" ' + A(() => { S.slide = i; render(); }) + '>' + toSVG(x.s) + '<span>' + (i + 1) + ' · ' + esc(x.n) + '</span></button>').join('') + '</div><div class="stage">' + toSVG(sl[S.slide].s) + '<p class="mini">One shape list per slide draws this screen, the downloaded deck and the printed PDF, so the export cannot drift from what is shown.</p></div></div>';
 }
-function deckHTML(sl, m) { return '<!doctype html><html><head><meta charset="utf-8"><title>Revenue flash ' + ml(m) + '</title><style>@page{size:1280px 720px;margin:0}body{margin:0;background:#888}svg{display:block;width:1280px;height:720px;margin:0 auto 12px;background:#fff;page-break-after:always;break-after:page}@media print{body{background:#fff}svg{margin:0}}</style></head><body>' + sl.map(x => toSVG(x.s)).join('') + '</body></html>'; }
+function deckHTML(sl, m) { return '<!doctype html><html><head><meta charset="utf-8"><title>Revenue flash ' + ml(m) + '</title><style>@page{size:1280px 720px;margin:0}body{margin:0;background:#888}svg{display:block;width:1280px;height:720px;margin:0 auto 12px;background:#fff;page-break-after:always;break-after:page}@media print{body{background:#fff}svg{margin:0}}</style></head><body>' + sl.map(x => toSVG(x.s)).join('') + '<script src="../kit/kit.js"></script>
+<script>
+(function(){
+  var r = document.getElementById('refresh');
+  var l = document.getElementById('lastref');
+  if (r) r.addEventListener('click', function(){
+    if (l) l.textContent = 'Last refresh ' + new Date().toLocaleString();
+    if (typeof update === 'function') update();
+    else if (typeof render === 'function') render();
+  });
+  if (l) l.textContent = 'Last refresh ' + new Date().toLocaleString();
+  if (window.K && K.theme) K.theme('rf');
+})();
+</script>
+</body></html>'; }
 function downloadDeck(sl, m) { const b = new Blob([deckHTML(sl, m)], { type: 'text/html' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'revenue-flash-' + M[m] + '-' + S.basis + '.html'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 function printDeck(sl) { const w = document.createElement('div'); w.className = 'print-only'; w.id = 'printDeck'; w.innerHTML = sl.map(x => '<div class="slide-p">' + toSVG(x.s) + '</div>').join(''); $('view').appendChild(w); document.body.classList.add('print-slides-on', 'print-slides'); const done = () => { document.body.classList.remove('print-slides-on', 'print-slides'); w.remove(); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); window.print(); setTimeout(done, 1500); }
 function present(sl) {
@@ -1395,5 +1411,19 @@ window.addEventListener('hashchange', () => { const v = location.hash.slice(1); 
 
 
 
+<script src="../kit/kit.js"></script>
+<script>
+(function(){
+  var r = document.getElementById('refresh');
+  var l = document.getElementById('lastref');
+  if (r) r.addEventListener('click', function(){
+    if (l) l.textContent = 'Last refresh ' + new Date().toLocaleString();
+    if (typeof update === 'function') update();
+    else if (typeof render === 'function') render();
+  });
+  if (l) l.textContent = 'Last refresh ' + new Date().toLocaleString();
+  if (window.K && K.theme) K.theme('rf');
+})();
+</script>
 </body>
 </html>
