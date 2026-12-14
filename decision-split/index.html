@@ -286,7 +286,7 @@ const owner = b => b <= 2 ? 'analyst' : 'manager';
 
 /* ---------------- people, catalogue, reports ---------------- */
 const PEOPLE = {
-  sara: { name: 'Sara Lindqvist', role: 'FP&A analyst', kind: 'an', silent: 0.38, raise: 0.22 },
+  elin: { name: 'Elin Hartwell', role: 'FP&A analyst', kind: 'an', silent: 0.38, raise: 0.22 },
   daniel: { name: 'Daniel Osei', role: 'Business analyst', kind: 'an', silent: 0.22, raise: 0.4 },
   mina: { name: 'Mina Park', role: 'Reporting analyst', kind: 'an', silent: 0.3, raise: 0.18 },
   victor: { name: 'Victor Hale', role: 'FP&A manager', kind: 'mg', speed: 1.5 },
@@ -315,7 +315,7 @@ const REPORTS = (() => {
   [10, 23, 36, 49].forEach(w => plan.push(['F', w])); [44, 51].forEach(w => plan.push(['B', w])); [8, 30, 54].forEach(w => plan.push(['R', w])); [15, 41].forEach(w => plan.push(['H', w]));
   plan.sort((a, b) => a[1] - b[1]).forEach(([ty, wf]) => {
     const w = Math.round(wf); if (w >= NW) return;
-    const an = ty === 'V' || ty === 'P' ? (r() < 0.7 ? 'mina' : 'sara') : ty === 'R' ? 'daniel' : ty === 'H' ? 'daniel' : (r() < 0.75 ? 'sara' : 'daniel');
+    const an = ty === 'V' || ty === 'P' ? (r() < 0.7 ? 'mina' : 'elin') : ty === 'R' ? 'daniel' : ty === 'H' ? 'daniel' : (r() < 0.75 ? 'elin' : 'daniel');
     const mg = ty === 'R' ? 'grace' : ty === 'P' || ty === 'V' ? 'leila' : ty === 'F' && r() < 0.4 ? 'grace' : 'victor';
     const after = w >= SPLIT_WK, A = PEOPLE[an];
     const pool = CAT.filter(c => c.types.includes(ty));
@@ -431,8 +431,8 @@ const bbox = x => x.kind === 'tech' ? 1 : bq(x).some(Boolean) ? (x.kind === 'msg
 const params = () => { const P = {}; BI.forEach(x => { if (x.param) P[x.param] = S.P && typeof S.P[x.param] === 'number' ? S.P[x.param] : x.val; }); return P; };
 function budget(p) {
   const v = k => { const x = BI.find(y => y.param === k); return bbox(x) === 3 ? p[k] : x.val; };
-  const existing = BASE * (1 - BIGSHARE * (1 - v('big')));
-  return existing * (1 + v('growth')) * (1 + v('price')) * (1 - v('churn')) + v('newc') * AVGNEW;
+  const current = BASE * (1 - BIGSHARE * (1 - v('big')));
+  return current * (1 + v('growth')) * (1 + v('price')) * (1 - v('churn')) + v('newc') * AVGNEW;
 }
 function tornado(elId) {
   const P = params(), base = budget(P);

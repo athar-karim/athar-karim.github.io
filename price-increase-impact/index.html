@@ -112,8 +112,8 @@ svg.ch{display:block;width:100%;height:auto;overflow:visible}
 .p-done{color:var(--up);background:var(--upbg)} .p-sent{color:var(--s2);background:color-mix(in srgb,var(--s2) 14%,transparent)}
 .p-wait{color:var(--fc);background:var(--fcbg)} .p-miss,.p-ref{color:var(--down);background:var(--downbg)} .p-none{color:var(--ink3);background:var(--actbg)}
 td.no-f{color:var(--down);font-weight:700}
-.bat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.bat .box h3{display:flex;justify-content:space-between;gap:8px}
+.actcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.actcards .box h3{display:flex;justify-content:space-between;gap:8px}
 .meter{height:8px;border-radius:99px;background:var(--shade);overflow:hidden;display:flex;margin:8px 0 6px}
 .meter i{display:block;height:100%}
 .kv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12.5px;color:var(--ink2)} .kv b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
@@ -388,7 +388,7 @@ function vList() {
   const body = rs.map((r, i) => `<tr><td class="muted">${i + 1}</td><td style="text-align:left">${esc(r.c.owner)}</td><td style="text-align:left"><b>${esc(r.c.name)}</b></td><td style="text-align:left">${r.c.type}</td>
     <td style="text-align:left"><select data-dec="${r.c.id}" class="${r.c.decision === "Not on list" ? "none" : ""}" aria-label="Next-year decision for ${esc(r.c.name)}">${(r.c.decision === "Not on list" ? ["Not on list"] : []).concat(["Yes", "No", "Not decided"]).map((o) => `<option${o === r.c.decision ? " selected" : ""}>${o}</option>`).join("")}</select></td>
     <td>${!r.c.applicable ? "none" : r.c.index ? "index" : r.c.cap == null ? "no cap" : pct1(r.c.cap)}</td><td>${r.on ? pct1(r.u) : "–"}</td><td>${money(r.m4)}</td><td>${money(r.impact)}</td>
-    <td class="${!r.on && r.fc ? "no-f" : ""}">${money(r.fc)}</td><td class="${r.net < 0 ? "dn" : "up"}">${signMoney(r.net)}</td><td style="text-align:left;white-space:normal;min-width:220px" class="muted">${esc(r.c.waiver || (r.c.type === "minimum only" && r.c.applicable ? "Minimum-only: the increase applies to the minimum fee" : ""))}</td></tr>`).join("");
+    <td class="${!r.on && r.fc ? "no-f" : ""}">${money(r.fc)}</td><td class="${r.net < 0 ? "dn" : "up"}">${signMoney(r.net)}</td><td style="text-align:left;white-space:normal;min-width:220px" class="muted">${esc(r.c.waiver || (r.c.type === "minimum only" && r.c.applicable ? "Minimum-only: the increase applies to the minimum charge" : ""))}</td></tr>`).join("");
   return `<section class="box"><h3>Price-increase list</h3>
     <p class="lead">Built from the contract clauses, not from habit. Increase used = the lower of the selected percent and the cap; no cap uses the percent; an index-linked clause uses the index. Change a decision and every view follows.
     <span class="seg tabs2"><button type="button" data-ls="in" aria-pressed="${S.listScope === "in"}">In scope or in the forecast</button><button type="button" data-ls="all" aria-pressed="${S.listScope === "all"}">All clients</button></span></p>
@@ -443,7 +443,7 @@ function vCamp() {
       <td style="text-align:left">${c.sent ? `Price Increase Letter - ${esc(c.name)}` : '<span class="muted">not sent</span>'}</td><td style="text-align:left">${c.status === "Automatic reply" ? "Automatic reply" : c.status === "Reply received" || c.status === "Refused" || c.replyFiled ? "RE" : c.status === "Done" ? '<span class="dn">missing</span>' : ""}</td>
       <td style="text-align:left">${pill(c)}</td><td style="text-align:left">${act}</td></tr>`;
   }).join("");
-  return `<div class="bat">${cards}</div><section class="box"><h3>Activity list FY27</h3>
+  return `<div class="actcards">${cards}</div><section class="box"><h3>Activity list FY27</h3>
     <p class="lead">One letter per client, titled "Price Increase Letter - [client]" and filed with its replies. Batches go out by notice deadline, largest impact first. A refusal goes back into the list as a waiver, and the forecast step for that client changes with it.</p>
     <div class="tw"><table><thead><tr><th>Sr</th><th style="text-align:left">Client</th><th style="text-align:left">Batch</th><th>This year</th><th>Last year</th><th style="text-align:left">Owner</th><th style="text-align:left">Letter</th><th style="text-align:left">Reply filed</th><th style="text-align:left">Status</th><th style="text-align:left"></th></tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
