@@ -18,7 +18,7 @@
     .concat(cats.map(function(c,i){return{id:'demo-cat-'+i,name:c[0],parent:groups[c[1]],archived:false}}));
 
   var accounts=[
-    {id:'scb',name:'Meridian Bank',opening:'185000',openingVerified30:true,reconciled:true},
+    {id:'main-bank',name:'Main bank account',opening:'185000',openingVerified30:true,reconciled:true},
     {id:'cash',name:'Cash',opening:'12000',openingVerified30:true},
     {id:'wallet',name:'Mobile Wallet',opening:'3500',openingVerified30:true},
     {id:'savings',name:'Savings Pot',opening:'150000',openingVerified30:true}
@@ -27,11 +27,11 @@
   var entries=[], salary=[];
   function actual(date,category,amount,account,remarks,extra){
     if(date>today)return;
-    var r={id:id('a'),date:date,month:date.slice(0,7),budgetMonth:date.slice(0,7),expectedMonth:date.slice(0,7),account:account||'scb',category:category,amount:amt(amount),kind:amount<0?'expense':'income',status:'actual',remarks:remarks||'',planCertainty:'confirmed'};
+    var r={id:id('a'),date:date,month:date.slice(0,7),budgetMonth:date.slice(0,7),expectedMonth:date.slice(0,7),account:account||'main-bank',category:category,amount:amt(amount),kind:amount<0?'expense':'income',status:'actual',remarks:remarks||'',planCertainty:'confirmed'};
     for(var k in extra||{})r[k]=extra[k];entries.push(r);return r;
   }
   function plan(month,date,category,amount,account,remarks,certainty,extra){
-    var r={id:id('p'),date:date||'',month:month||'',budgetMonth:month||'',expectedMonth:month||'',account:account||'scb',category:category,amount:amt(amount),kind:amount<0?'expense':'income',status:'planned',remarks:remarks||'',planCertainty:certainty||'confirmed'};
+    var r={id:id('p'),date:date||'',month:month||'',budgetMonth:month||'',expectedMonth:month||'',account:account||'main-bank',category:category,amount:amt(amount),kind:amount<0?'expense':'income',status:'planned',remarks:remarks||'',planCertainty:certainty||'confirmed'};
     for(var k in extra||{})r[k]=extra[k];entries.push(r);return r;
   }
   function transfer(date,from,to,amount,remarks){
@@ -39,11 +39,11 @@
     entries.push({id:id('t'),date:date,month:date.slice(0,7),budgetMonth:date.slice(0,7),expectedMonth:date.slice(0,7),account:from,toAccount:to,category:'Transfer',amount:amt(-amount),kind:'transfer',status:'actual',remarks:remarks||'',planCertainty:'confirmed'});
   }
 
-  var comp={basic:'250000',bonusRate:'10',dollar:'0',holidayHours:'0',hoursPerDay:'9',daysPerMonth:'30',tax:'18500',pfRate:'6.67',eobi:'370',pfLoan:'0'};
-  var gross=275000, pf=16675, deductions=pf+370, net=gross-deductions-18500;
+  var comp={basic:'200000',bonusRate:'10',extraPay:'0',holidayHours:'0',hoursPerDay:'9',daysPerMonth:'30',tax:'15000',pfRate:'5',socialSec:'500',pfLoan:'0'};
+  var gross=220000, pf=10000, deductions=pf+500, net=gross-deductions-15000;
   var debts=[
-    {id:'demo-car',name:'Car loan',balance:'480000',asOf:day(-6,1),account:'scb',linkCategory:'Car loan',linkedFrom:day(-6,1),needsReview:false},
-    {id:'demo-family',name:'Family loan',balance:'90000',asOf:day(-6,1),account:'scb',linkCategory:'Family loan',linkedFrom:day(-6,1),needsReview:false}
+    {id:'demo-car',name:'Car loan',balance:'480000',asOf:day(-6,1),account:'main-bank',linkCategory:'Car loan',linkedFrom:day(-6,1),needsReview:false},
+    {id:'demo-family',name:'Family loan',balance:'90000',asOf:day(-6,1),account:'main-bank',linkCategory:'Family loan',linkedFrom:day(-6,1),needsReview:false}
   ];
 
   for(var m=-6;m<=0;m++){
@@ -51,37 +51,37 @@
     var pay=day(m,1);
     if(pay<=today){
       var sid='demo-salary-'+M;
-      salary.push({id:sid,month:M,gross:String(gross),deductions:String(deductions),tax:'18500',pfLoan:'0',net:String(net),components:comp,payDate:pay,account:'scb',note:'Monthly payslip',payrollId:sid});
-      entries.push({id:sid+'-deposit',payrollId:sid,category:'Salary',amount:String(net),kind:'income',status:'actual',account:'scb',date:pay,month:M,budgetMonth:M,expectedMonth:M,remarks:'Salary '+M});
+      salary.push({id:sid,month:M,gross:String(gross),deductions:String(deductions),tax:'15000',pfLoan:'0',net:String(net),components:comp,payDate:pay,account:'main-bank',note:'Monthly payslip',payrollId:sid});
+      entries.push({id:sid+'-deposit',payrollId:sid,category:'Salary',amount:String(net),kind:'income',status:'actual',account:'main-bank',date:pay,month:M,budgetMonth:M,expectedMonth:M,remarks:'Salary '+M});
     }
-    actual(day(m,3),'Rent',-55000,'scb','Apartment rent');
-    actual(day(m,8),'Internet',-4800,'scb','Fibre 50 Mbps');
-    actual(day(m,12),'Utilities',-(7800+Math.round(rnd()*4200)),'scb','Electricity bill');
+    actual(day(m,3),'Rent',-55000,'main-bank','Apartment rent');
+    actual(day(m,8),'Internet',-4800,'main-bank','Fibre 50 Mbps');
+    actual(day(m,12),'Utilities',-(7800+Math.round(rnd()*4200)),'main-bank','Electricity bill');
     actual(day(m,14),'Utilities',-(1600+Math.round(rnd()*900)),'wallet','Gas bill');
-    actual(day(m,15),'Subscriptions',-1450,'scb','Music + video streaming');
-    actual(day(m,10),'Schooling',-16500,'scb','Tuition fee');
-    actual(day(m,6),'Car loan',-28000,'scb','Monthly instalment',{debtId:'demo-car',principalAmount:'23500'});
-    if(m>=-4)actual(day(m,20),'Family loan',-15000,'scb','Repayment',{debtId:'demo-family'});
-    transfer(day(m,2),'scb','savings',25000,'Monthly saving');
-    transfer(day(m,2),'scb','wallet',8000,'Wallet top-up');
-    transfer(day(m,4),'scb','cash',30000,'ATM withdrawal');
-    [2,9,16,23].forEach(function(dd,i){actual(day(m,dd),'Grocery',-(6500+Math.round(rnd()*4500)),i===1?'cash':'scb',['Weekly shop','Fresh produce','Monthly stock-up','Weekly shop'][i],i===2?{receiptNumber:'INV-'+(48210+m*7+i),captureSource:'receipt'}:{});});
+    actual(day(m,15),'Subscriptions',-1450,'main-bank','Music + video streaming');
+    actual(day(m,10),'Schooling',-16500,'main-bank','Tuition fee');
+    actual(day(m,6),'Car loan',-28000,'main-bank','Monthly instalment',{debtId:'demo-car',principalAmount:'23500'});
+    if(m>=-4)actual(day(m,20),'Family loan',-15000,'main-bank','Repayment',{debtId:'demo-family'});
+    transfer(day(m,2),'main-bank','savings',25000,'Monthly saving');
+    transfer(day(m,2),'main-bank','wallet',8000,'Wallet top-up');
+    transfer(day(m,4),'main-bank','cash',30000,'ATM withdrawal');
+    [2,9,16,23].forEach(function(dd,i){actual(day(m,dd),'Grocery',-(6500+Math.round(rnd()*4500)),i===1?'cash':'main-bank',['Weekly shop','Fresh produce','Monthly stock-up','Weekly shop'][i],i===2?{receiptNumber:'INV-'+(48210+m*7+i),captureSource:'receipt'}:{});});
     [5,13,21,28].forEach(function(dd){actual(day(m,dd),'Fuel',-(3200+Math.round(rnd()*1600)),'cash','Fuel');});
     actual(day(m,11),'Dining Out',-(2800+Math.round(rnd()*3500)),'wallet','Dinner out',{captureSource:'voice'});
-    actual(day(m,25),'Dining Out',-(1800+Math.round(rnd()*2500)),'scb','Lunch');
-    actual(day(m,18),'Outing',-(3000+Math.round(rnd()*6000)),'scb','Weekend outing');
-    actual(day(m,22),'Personal',-(2500+Math.round(rnd()*7000)),'scb','Clothing & care');
+    actual(day(m,25),'Dining Out',-(1800+Math.round(rnd()*2500)),'main-bank','Lunch');
+    actual(day(m,18),'Outing',-(3000+Math.round(rnd()*6000)),'main-bank','Weekend outing');
+    actual(day(m,22),'Personal',-(2500+Math.round(rnd()*7000)),'main-bank','Clothing & care');
     if(m%2===0)actual(day(m,17),'Medical',-(2200+Math.round(rnd()*3000)),'cash','Pharmacy');
-    if(m===-5||m===-2)actual(day(m,19),'Freelance income',45000,'scb','Dashboard consulting project');
-    if(m===-3)actual(day(m,26),'Gifts',-12000,'scb','Wedding gift');
-    if(m===-4)actual(day(m,24),'Travel',-38000,'scb','Family trip');
-    if(m===-1)actual(day(m,27),'Work expenses',-6500,'scb','Course & books',{receiptNumber:'RC-2291'});
+    if(m===-5||m===-2)actual(day(m,19),'Freelance income',45000,'main-bank','Dashboard consulting project');
+    if(m===-3)actual(day(m,26),'Gifts',-12000,'main-bank','Wedding gift');
+    if(m===-4)actual(day(m,24),'Travel',-38000,'main-bank','Family trip');
+    if(m===-1)actual(day(m,27),'Work expenses',-6500,'main-bank','Course & books',{receiptNumber:'RC-2291'});
   }
 
   var recurring=[];
   function series(category,amount,dd,remarks,account){
     var start=day(0,dd)>today?day(0,dd):day(1,dd);var end=day(11,dd);
-    var s={id:'demo-series-'+category.replace(/\W/g,''),start:start,end:end,unit:'month',interval:1,template:{category:category,amount:amt(amount),account:account||'scb',kind:'expense',remarks:remarks,planCertainty:'confirmed'},active:true};
+    var s={id:'demo-series-'+category.replace(/\W/g,''),start:start,end:end,unit:'month',interval:1,template:{category:category,amount:amt(amount),account:account||'main-bank',kind:'expense',remarks:remarks,planCertainty:'confirmed'},active:true};
     recurring.push(s);
     var d0=new Date(start+'T00:00:00');
     for(var i=0;i<12;i++){var dt=new Date(d0.getFullYear(),d0.getMonth()+i,1);var last=new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate();var ds=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(Math.min(dd,last));if(ds>end)break;
@@ -91,19 +91,19 @@
   series('Internet',-4800,8,'Fibre 50 Mbps');
   series('Subscriptions',-1450,15,'Music + video streaming');
   series('Schooling',-16500,10,'Tuition fee');
-  if(day(0,6)>today)plan(ym(0),day(0,6),'Car loan',-28000,'scb','Monthly instalment','confirmed',{debtId:'demo-car',principalAmount:'23500'});
-  plan(ym(1),day(1,6),'Car loan',-28000,'scb','Monthly instalment','confirmed',{debtId:'demo-car',principalAmount:'23500'});
-  if(day(0,20)>today)plan(ym(0),day(0,20),'Family loan',-15000,'scb','Repayment','confirmed',{debtId:'demo-family'});
-  plan(ym(1),day(1,20),'Family loan',-15000,'scb','Repayment','confirmed',{debtId:'demo-family'});
-  plan(ym(0),'','Utilities',-11000,'scb','Electricity estimate','confirmed');
-  plan(ym(1),'','Medical',-8500,'scb','Annual check-up','confirmed');
-  plan(ym(1),'','Travel',-9000,'scb','Car service','confirmed');
-  plan(ym(1),'','Gifts',-15000,'scb','Cousin\'s wedding','tentative');
-  plan(ym(0),'','Outing',-12000,'scb','Friends\' dinner at home','tentative');
-  plan(ym(2),'','Freelance income',60000,'scb','Proposal sent: KPI dashboard build','tentative');
-  plan('','','Home Upgrade',-85000,'scb','New phone','wishlist');
-  plan('','','Travel',-120000,'scb','Northern areas trip','wishlist');
-  plan(ym(1),day(1,1),'Salary',net,'scb','Expected salary','confirmed');
+  if(day(0,6)>today)plan(ym(0),day(0,6),'Car loan',-28000,'main-bank','Monthly instalment','confirmed',{debtId:'demo-car',principalAmount:'23500'});
+  plan(ym(1),day(1,6),'Car loan',-28000,'main-bank','Monthly instalment','confirmed',{debtId:'demo-car',principalAmount:'23500'});
+  if(day(0,20)>today)plan(ym(0),day(0,20),'Family loan',-15000,'main-bank','Repayment','confirmed',{debtId:'demo-family'});
+  plan(ym(1),day(1,20),'Family loan',-15000,'main-bank','Repayment','confirmed',{debtId:'demo-family'});
+  plan(ym(0),'','Utilities',-11000,'main-bank','Electricity estimate','confirmed');
+  plan(ym(1),'','Medical',-8500,'main-bank','Annual check-up','confirmed');
+  plan(ym(1),'','Travel',-9000,'main-bank','Car service','confirmed');
+  plan(ym(1),'','Gifts',-15000,'main-bank','Cousin\'s wedding','tentative');
+  plan(ym(0),'','Outing',-12000,'main-bank','Friends\' dinner at home','tentative');
+  plan(ym(2),'','Freelance income',60000,'main-bank','Proposal sent: KPI dashboard build','tentative');
+  plan('','','Home Upgrade',-85000,'main-bank','New phone','wishlist');
+  plan('','','Travel',-120000,'main-bank','Northern areas trip','wishlist');
+  plan(ym(1),day(1,1),'Salary',net,'main-bank','Expected salary','confirmed');
 
   var budgets=[['Grocery',36000],['Fuel',18000],['Dining Out',8000],['Outing',9000],['Personal',9000],['Utilities',15000],['Medical',5000]]
     .map(function(b){return{id:'demo-budget-'+b[0].replace(/\W/g,''),category:b[0],amount:String(b[1]),start:ym(-6),end:''}});
