@@ -25,8 +25,8 @@
    planning assumptions, then seven views. The first view is the bridge itself: FY26 actual -> bottom-up plan -> target,
    with the stretch split by stream and an owner for each. */
 :root{--page:#f4f5f9;--surf:#ffffff;--surf2:#f9fafc;--ink:#131722;--ink2:#4b5266;--ink3:#868da0;--rule:#e6e8ef;--rule2:#eef0f5;--act:#1e222b;--actbg:#eceef3;--fc:#b7791f;--fcbg:#fbf0d9;--up:#0e8a6c;--upbg:#e1f4ee;--down:#d1344b;--downbg:#fbe5e9;
- --s1:#0e9f8a;--s2:#0284c7;--s3:#8b5cf6;--st:#e08a1e;--base:#4b5266;--shade:#eef0f5;--shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--act:#eef0f6;--actbg:#262a38;--fc:#f0c15a;--fcbg:#3a2e10;--up:#4fd6a8;--upbg:#0f3328;--down:#ff7a8c;--downbg:#4a1622;--s1:#4fd6c0;--s2:#5cc0f5;--s3:#b49cff;--st:#f0a54a;--base:#a9afc2;--shade:#1f2330;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+ --s1:#0e9f8a;--s2:#1e222b;--s3:#7ad3c6;--st:#b7791f;--base:#4b5266;--shade:#eef0f5;--shadow:0 1px 2px rgba(19,23,34,.06),0 6px 20px rgba(19,23,34,.06);--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0e1016;--surf:#171a23;--surf2:#1c202b;--ink:#eef0f6;--ink2:#a9afc2;--ink3:#737a90;--rule:#262a38;--rule2:#1f2330;--act:#eef0f6;--actbg:#262a38;--fc:#f0c15a;--fcbg:#3a2e10;--up:#4fd6a8;--upbg:#0f3328;--down:#ff7a8c;--downbg:#4a1622;--s1:#4fd6c0;--s2:#eef0f6;--s3:#2a8f80;--st:#f0c15a;--base:#a9afc2;--shade:#1f2330;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:13.5px;line-height:1.5;margin:0}
@@ -424,7 +424,7 @@ function vBridge(R) {
 
 // 4-5. exit run rates by cohort, corrections, change between exit points
 function vRunRate(R) {
-  const E = R.exits, colors = ["#0e9f8a", "#38b2a0", "#7ad3c6", "#9aa3b5", "#0284c7", "#5cc0f5", "#a5d8f5", "#8b5cf6"];
+  const E = R.exits, colors = ["#0e9f8a", "#38b2a0", "#7ad3c6", "#9aa3b5", "#1e222b", "#4b5266", "#c5c9d4", "#6b7286"];
   const W = 1000, H = 280, top = 14, bot = 40, max = Math.max(...E.map((e) => e.total)) * 1.08, bw = 110, gap = (W - 4 * bw) / 4;
   let g = "";
   E.forEach((e, i) => {
