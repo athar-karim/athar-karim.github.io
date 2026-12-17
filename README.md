@@ -64,7 +64,6 @@ These demos have standalone public repositories with source code, README files, 
 | [order-to-billing-revenue-assurance](https://github.com/athar-karim/order-to-billing-revenue-assurance) | Order to Billing Revenue Assurance Check | [Open](https://athar-karim.github.io/order-to-billing-check/) |
 | [compensation-review-model](https://github.com/athar-karim/compensation-review-model) | Annual Pay Review Model (hand-built in Excel) | [Open](https://athar-karim.github.io/compensation-review/) |
 | [workforce-analytics-dashboard](https://github.com/athar-karim/workforce-analytics-dashboard) | Workforce and Engagement Dashboard (hand-built in Excel) | [Open](https://athar-karim.github.io/workforce-dashboard/) |
-
 | [acquisition-payback](https://github.com/athar-karim/acquisition-payback) | Acquisition Cost and Payback by Cohort | [Open](https://athar-karim.github.io/acquisition-payback/) |
 | [attrition-cost](https://github.com/athar-karim/attrition-cost) | Attrition and Replacement Cost | [Open](https://athar-karim.github.io/attrition-cost/) |
 | [benefits-toolkit](https://github.com/athar-karim/benefits-toolkit) | Benefits Design Toolkit | [Open](https://athar-karim.github.io/benefits-toolkit/) |
@@ -75,6 +74,13 @@ These demos have standalone public repositories with source code, README files, 
 | [forecast-accuracy-scorecard](https://github.com/athar-karim/forecast-accuracy-scorecard) | Forecast Accuracy Scorecard | [Open](https://athar-karim.github.io/forecast-accuracy-scorecard/) |
 | [invoice-variance-commentary](https://github.com/athar-karim/invoice-variance-commentary) | Invoice Variance Commentary | [Open](https://athar-karim.github.io/invoice-variance-commentary/) |
 | [key-person-capacity](https://github.com/athar-karim/key-person-capacity) | Key-Person Capacity Check | [Open](https://athar-karim.github.io/key-person-capacity/) |
+| [managed-services-revenue-check](https://github.com/athar-karim/managed-services-revenue-check) | Managed-Services Revenue Check | [Open](https://athar-karim.github.io/managed-services-revenue-check/) |
+| [nine-box-talent-grid](https://github.com/athar-karim/nine-box-talent-grid) | Nine-Box Talent Grid | [Open](https://athar-karim.github.io/nine-box-talent-grid/) |
+| [position-priority-score](https://github.com/athar-karim/position-priority-score) | Position Priority Score | [Open](https://athar-karim.github.io/position-priority-score/) |
+| [price-increase-impact](https://github.com/athar-karim/price-increase-impact) | Price-Increase Impact and Letter Campaign | [Open](https://athar-karim.github.io/price-increase-impact/) |
+| [problem-register](https://github.com/athar-karim/problem-register) | Problem Register | [Open](https://athar-karim.github.io/problem-register/) |
+| [revenue-ambition-bridge](https://github.com/athar-karim/revenue-ambition-bridge) | Revenue Ambition Planner | [Open](https://athar-karim.github.io/revenue-ambition-bridge/) |
+| [task-board](https://github.com/athar-karim/task-board) | Month-End Task Board | [Open](https://athar-karim.github.io/task-board/) |
 
 ## Repository Structure
 
