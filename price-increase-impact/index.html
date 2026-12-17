@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Price-increase impact and letter campaign · FP&amp;A demo by Athar Karim</title>
-<meta name="description" content="Demo of a yearly price-increase model: each client&#x27;s increase capped by its contract, valued against what the forecast already assumes, an impact ladder to choose the percent, and the notice-letter campaign run in batches against every contract&#x27;s deadline. All data is synthetic.">
+<title>Price-Increase Impact Model · FP&amp;A Demo by Athar Karim</title>
+<meta name="description" content="Demo on synthetic data: yearly price increases capped by contract, valued against the forecast, with an impact ladder and a notice-letter campaign by deadline.">
 <link rel="canonical" href="https://athar-karim.github.io/price-increase-impact/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athar Karim">
-<meta property="og:title" content="Price-increase impact and letter campaign · FP&amp;A demo by Athar Karim">
-<meta property="og:description" content="Demo of a yearly price-increase model: each client&#x27;s increase capped by its contract, valued against what the forecast already assumes, an impact ladder to choose the percent, and the notice-letter campaign run in batches against every contract&#x27;s deadline. All data is synthetic.">
+<meta property="og:title" content="Price-Increase Impact Model · FP&amp;A Demo by Athar Karim">
+<meta property="og:description" content="Demo on synthetic data: yearly price increases capped by contract, valued against the forecast, with an impact ladder and a notice-letter campaign by deadline.">
 <meta property="og:url" content="https://athar-karim.github.io/price-increase-impact/">
 <meta property="og:image" content="https://athar-karim.github.io/img/price-increase-impact.png">
 <meta property="og:image:alt" content="First screen of the Price-increase impact and letter campaign demo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Price-increase impact and letter campaign · FP&amp;A demo by Athar Karim">
-<meta name="twitter:description" content="Demo of a yearly price-increase model: each client&#x27;s increase capped by its contract, valued against what the forecast already assumes, an impact ladder to choose the percent, and the notice-letter campaign run in batches against every contract&#x27;s deadline. All data is synthetic.">
+<meta name="twitter:title" content="Price-Increase Impact Model · FP&amp;A Demo by Athar Karim">
+<meta name="twitter:description" content="Demo on synthetic data: yearly price increases capped by contract, valued against the forecast, with an impact ladder and a notice-letter campaign by deadline.">
 <meta name="twitter:image" content="https://athar-karim.github.io/img/price-increase-impact.png">
 <meta name="author" content="Athar Karim">
 <link rel="icon" type="image/png" href="../img/avatar.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Price-increase impact and letter campaign","headline":"Price-increase impact and letter campaign","description":"Demo of a yearly price-increase model: each client's increase capped by its contract, valued against what the forecast already assumes, an impact ladder to choose the percent, and the notice-letter campaign run in batches against every contract's deadline. All data is synthetic.","url":"https://athar-karim.github.io/price-increase-impact/","image":"https://athar-karim.github.io/img/price-increase-impact.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Price-Increase Impact and Letter Campaign","headline":"Price-Increase Impact and Letter Campaign","description":"Demo of a yearly price-increase model: each client's increase capped by its contract, valued against what the forecast already assumes, an impact ladder to choose the percent, and the notice-letter campaign run in batches against every contract's deadline. All data is synthetic.","url":"https://athar-karim.github.io/price-increase-impact/","image":"https://athar-karim.github.io/img/price-increase-impact.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -127,7 +127,7 @@ td.no-f{color:var(--down);font-weight:700}
 
 <div class="wrap">
   <header>
-    <h1>Price increase &middot; impact and letter campaign <span class="test">Demo · synthetic data</span></h1>
+    <h1>Price Increase &middot; Impact and Letter Campaign <span class="test">Demo · synthetic data</span></h1>
     <p class="sub" id="asof"></p>
   </header>
   <section class="kpis" id="kpis" aria-label="Headline"></section>

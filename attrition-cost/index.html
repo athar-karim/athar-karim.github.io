@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Attrition and replacement cost · people-analytics demo by Athar Karim</title>
-<meta name="description" content="Demo on synthetic data: how quickly people leave, why, how long replacing them takes and what it costs, with a raise simulator.">
+<title>Attrition Cost Model · HR Analytics Demo by Athar Karim</title>
+<meta name="description" content="People-analytics demo on synthetic data: how quickly people leave, why, how long replacing them takes and what each exit costs, with a raise simulator.">
 <link rel="canonical" href="https://athar-karim.github.io/attrition-cost/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athar Karim">
-<meta property="og:title" content="Attrition and replacement cost · people-analytics demo by Athar Karim">
-<meta property="og:description" content="Demo on synthetic data: how quickly people leave, why, how long replacing them takes and what it costs, with a raise simulator.">
+<meta property="og:title" content="Attrition Cost Model · HR Analytics Demo by Athar Karim">
+<meta property="og:description" content="People-analytics demo on synthetic data: how quickly people leave, why, how long replacing them takes and what each exit costs, with a raise simulator.">
 <meta property="og:url" content="https://athar-karim.github.io/attrition-cost/">
 <meta property="og:image" content="https://athar-karim.github.io/img/attrition-cost.png">
 <meta property="og:image:alt" content="First screen of the Attrition and replacement cost demo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Attrition and replacement cost · people-analytics demo by Athar Karim">
-<meta name="twitter:description" content="Demo on synthetic data: how quickly people leave, why, how long replacing them takes and what it costs, with a raise simulator.">
+<meta name="twitter:title" content="Attrition Cost Model · HR Analytics Demo by Athar Karim">
+<meta name="twitter:description" content="People-analytics demo on synthetic data: how quickly people leave, why, how long replacing them takes and what each exit costs, with a raise simulator.">
 <meta name="twitter:image" content="https://athar-karim.github.io/img/attrition-cost.png">
 <meta name="author" content="Athar Karim">
 <link rel="icon" type="image/png" href="../img/avatar.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Attrition and replacement cost","headline":"Attrition and replacement cost","description":"Demo on synthetic data: how quickly people leave, why, how long replacing them takes and what it costs, with a raise simulator.","url":"https://athar-karim.github.io/attrition-cost/","image":"https://athar-karim.github.io/img/attrition-cost.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Attrition and Replacement Cost","headline":"Attrition and Replacement Cost","description":"Demo on synthetic data: how quickly people leave, why, how long replacing them takes and what it costs, with a raise simulator.","url":"https://athar-karim.github.io/attrition-cost/","image":"https://athar-karim.github.io/img/attrition-cost.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -201,7 +201,7 @@ footer{color:var(--ink3);font-size:13px;padding-top:14px;padding-bottom:30px;bor
 </head><body><script src="../site-bar.js"></script>
 <header class="wrap hd">
   <div>
-    <h1>Attrition and replacement cost <span class="badge">Demo · synthetic data</span></h1>
+    <h1>Attrition and Replacement Cost <span class="badge">Demo · synthetic data</span></h1>
     <p class="sub">An invented technology company of about 1,000 people in four departments, Jan-2024 to Oct-2026. Money is in local currency (LC) with a switch to a reference currency (RC) at an invented rate. Every number below is computed in your browser from invented rows.</p>
   </div>
   <div class="hr">
@@ -870,7 +870,7 @@ function render(opts) {
 function charts() { if (!X) return; trChart(X); jlChart(X); chevron(X.M); }
 
 function about() {
-  $('about').innerHTML = `<p><b>This page re-creates, on invented numbers, an attrition-costing method first built by hand in Excel and PowerPoint in 2023. The method is Athar Karim's own design, built alone.</b> The company, its teams, people, pay, offers and cost rates are all made up by a seeded generator; ids such as L-0412 stand in for people. Nothing on this page is a finding about any real organisation, and the patterns in the invented data are not results.</p>
+  $('about').innerHTML = `<p><b>This page re-creates, on invented numbers, an attrition-costing method first designed and built by hand in Excel and PowerPoint in 2023, with no AI. The method is Athar Karim's own design.</b> The company, its teams, people, pay, offers and cost rates are all made up by a seeded generator; ids such as L-0412 stand in for people. Nothing on this page is a finding about any real organisation, and the patterns in the invented data are not results.</p>
 <p>The page shows whether people leave faster than the company hires, who leaves, why, how long a seat stays empty, and what each replacement costs, so that a raise can be weighed against the cost it would avoid.</p>
 <dl>
 <dt>Headcount and turnover</dt><dd>Monthly headcount = people on the month's snapshot − that month's leavers. Monthly turnover = leavers ÷ headcount. Method A: annual rate = sum of the monthly rates. Method B: the period's leavers ÷ the average snapshot. Method C: the run-rate scales the months so far up to twelve.</dd>

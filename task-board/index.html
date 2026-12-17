@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Month-end task board · productivity demo by Athar Karim</title>
-<meta name="description" content="Demo of a personal task board with Claude triage. All data is synthetic and stays in your browser.">
+<title>Month-End Task Board · Productivity Demo by Athar Karim</title>
+<meta name="description" content="Demo on synthetic data: a personal month-end task board where Claude splits emails and meeting notes into tasks, with board, timeline and size-map views.">
 <link rel="canonical" href="https://athar-karim.github.io/task-board/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athar Karim">
-<meta property="og:title" content="Month-end task board · productivity demo by Athar Karim">
-<meta property="og:description" content="Demo of a personal task board with Claude triage. All data is synthetic and stays in your browser.">
+<meta property="og:title" content="Month-End Task Board · Productivity Demo by Athar Karim">
+<meta property="og:description" content="Demo on synthetic data: a personal month-end task board where Claude splits emails and meeting notes into tasks, with board, timeline and size-map views.">
 <meta property="og:url" content="https://athar-karim.github.io/task-board/">
 <meta property="og:image" content="https://athar-karim.github.io/img/task-board.png">
 <meta property="og:image:alt" content="First screen of the month-end task board demo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Month-end task board · productivity demo by Athar Karim">
-<meta name="twitter:description" content="Demo of a personal task board with Claude triage. All data is synthetic and stays in your browser.">
+<meta name="twitter:title" content="Month-End Task Board · Productivity Demo by Athar Karim">
+<meta name="twitter:description" content="Demo on synthetic data: a personal month-end task board where Claude splits emails and meeting notes into tasks, with board, timeline and size-map views.">
 <meta name="twitter:image" content="https://athar-karim.github.io/img/task-board.png">
 <meta name="author" content="Athar Karim">
 <link rel="icon" type="image/png" href="../img/avatar.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Month-end task board","headline":"Month-end task board","description":"Demo of a personal task board with Claude triage. All data is synthetic and stays in your browser.","url":"https://athar-karim.github.io/task-board/","image":"https://athar-karim.github.io/img/task-board.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Month-End Task Board","headline":"Month-End Task Board","description":"Demo of a personal task board with Claude triage. All data is synthetic and stays in your browser.","url":"https://athar-karim.github.io/task-board/","image":"https://athar-karim.github.io/img/task-board.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><script src="../site-bar.js"></script>
-<title>Month-end task board</title>
+<title>Month-End Task Board</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{
@@ -2137,7 +2137,7 @@ button.primary:hover,button.accent:hover,.v-btn.p:hover{background:var(--blue-ho
 </style>
 </head><body>
 <header class="v-top" id="vTop">
-  <div class="v-brand"><span class="mk" aria-hidden="true"><svg class="vi" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></span><span class="nm">Month-end task board<span class="dot">.</span></span><span class="demo-badge" title="Every task, person and message here is invented">Demo · synthetic data</span></div>
+  <div class="v-brand"><span class="mk" aria-hidden="true"><svg class="vi" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></span><span class="nm">Month-End Task Board<span class="dot">.</span></span><span class="demo-badge" title="Every task, person and message here is invented">Demo · synthetic data</span></div>
   <nav class="v-nav" id="vNav" aria-label="Pages"></nav>
   <div class="v-tools">
     <span class="gsw v-search" id="vSearch"><svg class="vi" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5"/><path d="M13 13l4 4"/></svg><input type="search" id="q" placeholder="Search or do anything" aria-label="Search or do anything" aria-controls="gsp" autocomplete="off"><kbd aria-hidden="true">Ctrl K</kbd><div id="gsp" class="gsp" role="listbox" aria-label="Search results" hidden></div></span>
@@ -3220,7 +3220,7 @@ function renderAbout(){ const box=$("#about"); if(!box||view.page!=="about") ret
     [["You do it",840,20],["Claude prepares",840,92],["Claude",840,164],["Paste report",840,236]].map(([l,x,y])=>'<rect x="'+x+'" y="'+y+'" width="150" height="48" rx="10" fill="var(--bg)" stroke="var(--line-strong)"/><text x="'+(x+75)+'" y="'+(y+29)+'" text-anchor="middle" font-weight="600">'+l+'</text>').join("")+
     '<g stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#ar)" style="color:var(--fg)"><path d="M160 58 C190 58 190 120 218 125"/><path d="M160 138 L218 138"/><path d="M160 218 C190 218 190 156 218 151"/><path d="M390 138 L438 138"/><path d="M610 138 L658 138"/><path d="M790 125 C815 90 815 44 838 44"/><path d="M790 133 L838 116"/><path d="M790 143 L838 188"/><path d="M790 152 C815 200 815 260 838 260"/></g>'+
     '<text x="725" y="215" text-anchor="middle" font-size="11.5">results, files and history</text><text x="725" y="231" text-anchor="middle" font-size="11.5">come back to the task</text></g></svg>';
-  box.innerHTML='<div class="hero"><h2>Month-end task board</h2><p>One place for everything that lands in your Outlook, Teams and calendar — triaged by Claude, sized, planned, and done either by you or by Claude working in the background. Built as a Claude artifact on Microsoft 365.</p>'+
+  box.innerHTML='<div class="hero"><h2>Month-End Task Board</h2><p>One place for everything that lands in your Outlook, Teams and calendar — triaged by Claude, sized, planned, and done either by you or by Claude working in the background. Built as a Claude artifact on Microsoft 365.</p>'+
     '<div class="nums"><div class="num"><b>3</b><span>sources pulled in: Outlook, Teams, Calendar</span></div><div class="num"><b>1</b><span>hand-off target: Claude on your PC</span></div><div class="num"><b>5</b><span>views: Claude, Timeline, Board, List, Size map</span></div><div class="num"><b id="abOpen">'+open+'</b><span>open tasks on this board right now</span></div><div class="num"><b>30</b><span>days of done tasks on the board; older ones archived</span></div></div>'+
     '<div class="toc"><a href="#ab-flow">How it works</a><a href="#ab-feat">What it can do</a><a href="#ab-claude">Claude inside</a><a href="#ab-life">A task’s life</a><a href="#ab-rules">Safety rules</a><a href="#ab-copy">Make your own</a><a href="#ab-export">Export</a></div><button type="button" class="xbtn" id="abX">⬇ Export…</button></div>'+
     '<h3 id="ab-flow">How it works</h3><p class="lead">Messages come in, Claude turns the ones that need you into tasks, and each task is done by you, prepared by Claude, or handed to a Claude session — with everything reported back to the task.</p><div class="flow">'+flow+'</div>'+
