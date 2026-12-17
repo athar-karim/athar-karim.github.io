@@ -109,3 +109,13 @@
   });
   window.addEventListener('load', queue);
 })();
+
+/* Shared optional analytics on the public portfolio shell, not embedded app frames. */
+(function () {
+  if (window.top !== window.self || location.protocol !== 'https:' ||
+      location.hostname !== 'athar-karim.github.io') return;
+  var tracker = document.createElement('script');
+  tracker.src = '/portfolio-analytics.js';
+  tracker.defer = true;
+  document.head.appendChild(tracker);
+}());
