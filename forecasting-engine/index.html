@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Line-level revenue forecaster · FP&amp;A demo by Athar Karim</title>
-<meta name="description" content="Demo of a line-level revenue forecaster: every client and price item forecast on its own, with a back-test of each method. All data is synthetic and everything runs in your browser.">
+<title>Line-Level Revenue Forecaster · FP&amp;A Demo by Athar Karim</title>
+<meta name="description" content="Demo on synthetic data: every client and price item forecast on its own, each method back-tested, plus a worked example of choosing the right accuracy measure.">
 <link rel="canonical" href="https://athar-karim.github.io/forecasting-engine/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athar Karim">
-<meta property="og:title" content="Line-level revenue forecaster · FP&amp;A demo by Athar Karim">
-<meta property="og:description" content="Demo of a line-level revenue forecaster: every client and price item forecast on its own, with a back-test of each method. All data is synthetic and everything runs in your browser.">
+<meta property="og:title" content="Line-Level Revenue Forecaster · FP&amp;A Demo by Athar Karim">
+<meta property="og:description" content="Demo on synthetic data: every client and price item forecast on its own, each method back-tested, plus a worked example of choosing the right accuracy measure.">
 <meta property="og:url" content="https://athar-karim.github.io/forecasting-engine/">
 <meta property="og:image" content="https://athar-karim.github.io/img/forecasting-engine.png">
 <meta property="og:image:alt" content="First screen of the Line-level revenue forecaster demo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Line-level revenue forecaster · FP&amp;A demo by Athar Karim">
-<meta name="twitter:description" content="Demo of a line-level revenue forecaster: every client and price item forecast on its own, with a back-test of each method. All data is synthetic and everything runs in your browser.">
+<meta name="twitter:title" content="Line-Level Revenue Forecaster · FP&amp;A Demo by Athar Karim">
+<meta name="twitter:description" content="Demo on synthetic data: every client and price item forecast on its own, each method back-tested, plus a worked example of choosing the right accuracy measure.">
 <meta name="twitter:image" content="https://athar-karim.github.io/img/forecasting-engine.png">
 <meta name="author" content="Athar Karim">
 <link rel="icon" type="image/png" href="../img/avatar.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Line-level revenue forecaster","headline":"Line-level revenue forecaster","description":"Demo of a line-level revenue forecaster: every client and price item forecast on its own, with a back-test of each method. All data is synthetic and everything runs in your browser.","url":"https://athar-karim.github.io/forecasting-engine/","image":"https://athar-karim.github.io/img/forecasting-engine.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Line-Level Revenue Forecaster","headline":"Line-Level Revenue Forecaster","description":"Demo of a line-level revenue forecaster: every client and price item forecast on its own, with a back-test of each method. All data is synthetic and everything runs in your browser.","url":"https://athar-karim.github.io/forecasting-engine/","image":"https://athar-karim.github.io/img/forecasting-engine.png","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -187,6 +187,13 @@ table.grid tr.code td:first-child{padding-left:32px;font-weight:400;max-width:28
 .notes code{font-family:var(--font-code);font-size:12px;background:var(--white);padding:1px 5px;border-radius:4px}
 .notes ul,.notes ol{padding-left:19px;margin:0}
 .notes li::marker{color:var(--pri)}
+.dx{display:grid;gap:14px}
+.dx .panel-head{margin-bottom:0}
+.dx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 24px}
+.dx h4{margin:0;font-size:14px;color:var(--ink0)}
+.dx .notes{max-width:80ch;font-size:13.5px}
+.dx .notes p{margin:0}
+.dx-note{margin:0;color:var(--muted);font-size:12px;max-width:80ch}
 .muted{color:var(--muted)}
 .mono{font-variant-numeric:tabular-nums}
 details summary{color:var(--pri);font-weight:600}
@@ -207,7 +214,7 @@ footer a{color:var(--pri);font-weight:600}
 </head><body><script src="../site-bar.js"></script>
 <header>
   <div class="wrap">
-    <div class="brand"><h1>Line-level revenue forecaster</h1><span class="badge">Demo · synthetic data</span></div>
+    <div class="brand"><h1>Line-Level Revenue Forecaster</h1><span class="badge">Demo · synthetic data</span></div>
     <nav id="nav">
       <a href="#forecast" data-v="forecast">FY27 forecast</a>
       <a href="#client" data-v="client">Client review</a>
@@ -318,6 +325,48 @@ footer a{color:var(--pri);font-weight:600}
     <div class="grid2">
       <div><div class="chart" id="chH"></div><div class="legend"><span><i style="background:var(--fc);height:4px"></i>Forecast</span><span><i style="background:var(--grey-400)"></i>Flat at last month</span></div></div>
       <div class="tbl"><table id="tblH"></table></div>
+    </div>
+  </div>
+  <div class="panel dx" id="decision-example" aria-labelledby="dxTitle">
+    <div class="panel-head"><div><div class="eyebrow">Decision Example · Synthetic Data</div><h3 id="dxTitle">Decision Example: Why a Revenue Forecast Can Win on Detail and Lose on the Total</h3><p>The same replay, read two ways. At 8 months ahead the statistical selection has the lowest line-by-line error of the three methods, and the highest error on the monthly total.</p></div></div>
+    <div class="dx-grid">
+      <div class="notes">
+        <h4>Reproduce It in This Demo</h4>
+        <ol>
+          <li>At the top, switch the forecast method to <b>Statistical selection</b>.</li>
+          <li>Open the <b>Backtest accuracy</b> tab.</li>
+          <li>Set <b>Target months</b> to <b>FY26</b> (targets Oct-25 to Sep-26).</li>
+          <li>In <b>By horizon</b>, read the <b>8</b> months ahead row. To see the 1,735 evaluated forecasts in Section A, pick <b>8 mo ahead</b> under Sections A–D.</li>
+        </ol>
+      </div>
+      <div class="notes">
+        <h4>Three Checks Before Trusting Any Accuracy Score</h4>
+        <ol>
+          <li><b>Decision level.</b> Is the score measured on the number you will act on: a line, an account or the total?</li>
+          <li><b>Horizon.</b> Is it measured at the distance ahead you plan for? Here the line-level ranking changes between 1 and 8 months ahead.</li>
+          <li><b>Flat baseline.</b> Does it beat simply holding last month flat? At 1 month ahead the selection does not.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="tbl dx-tbl"><table>
+      <thead>
+        <tr><th rowspan="2">Months Ahead</th><th class="n" rowspan="2">Forecasts</th><th colspan="5">Line by Line (WAPE)</th><th colspan="3">Total MRR Error</th></tr>
+        <tr><th class="n">Selection</th><th class="n">Run Rate</th><th class="n">Flat</th><th class="n">Value Added vs Flat</th><th class="n">Selection Bias</th><th class="n">Run Rate</th><th class="n">Selection</th><th class="n">Flat</th></tr>
+      </thead>
+      <tbody>
+        <tr class="sel"><td>8</td><td class="n">1,735</td><td class="n"><b>8.6%</b></td><td class="n">8.7%</td><td class="n">8.9%</td><td class="n">+0.3pp</td><td class="n">−2.3%</td><td class="n"><b>10.0%</b></td><td class="n">12.5%</td><td class="n">10.7%</td></tr>
+        <tr><td>1</td><td class="n">1,925</td><td class="n">4.8%</td><td class="n"><b>4.6%</b></td><td class="n"><b>4.6%</b></td><td class="n">−0.3pp</td><td class="n">−0.4%</td><td class="n"><b>1.3%</b></td><td class="n">2.7%</td><td class="n">1.4%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="dx-note">Full rows from the By horizon table above, FY26 targets, default settings. Bold marks the lowest error in each measure. Changing the engine settings recalculates the replay, so these figures hold only for the defaults.</p>
+    <div class="notes dx-lesson">
+      <h4>What the Row Shows</h4>
+      <p>At 8 months ahead, the statistical selection wins line by line: a WAPE of 8.6%, against 8.7% for the run rate and 8.9% for holding each line flat. On the monthly total the order flips: its total MRR error is 12.5%, against 10.0% for the run rate and 10.7% for flat. At 1 month ahead it does not even win line by line: flat scores 4.6% and the selection 4.8%.</p>
+      <h4>Why the Two Measures Disagree</h4>
+      <p>They measure different populations with different aggregation rules. Line-by-line WAPE adds up the absolute misses on the client × price item lines that had a forecast at the time, so over- and under-forecasts cannot cancel. Total MRR error compares each method's total with all MRR billed that month, including items that started later, and the run-rate method's growth allowance counts only in the total. The selection also carries a −2.3% bias at this distance: its line misses lean the same way, below what was billed, so they stack up in the total instead of cancelling.</p>
+      <h4>The Decision Lesson</h4>
+      <p>Pick the error measure for the number you act on. Use line-level WAPE to decide which accounts and price items need a closer look. Use the error on total billed revenue to set and defend the budget. A lower error on one measure does not excuse bias on the other.</p>
+      <p class="muted">Every client, price item and amount in this demo is synthetic and generated for the demo; the figures above come from this page's own backtest replay, calculated in your browser.</p>
     </div>
   </div>
   <div class="toolbar"><span class="lbl">Sections A–D for forecasts made</span><span class="seg" id="aH"></span></div>
