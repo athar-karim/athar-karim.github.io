@@ -1,14 +1,34 @@
-/* Portfolio GA4. The Google tag never loads until the visitor opts in. */
+/* Portfolio analytics. The Google tag (GA4) never loads until the visitor opts in.
+   Cookieless GoatCounter and Cloudflare Web Analytics load on the live site only. */
 (function () {
   'use strict';
   if (window.top !== window.self || location.protocol !== 'https:' ||
       location.hostname !== 'athar-karim.github.io' || window.akPortfolioAnalytics) return;
   window.akPortfolioAnalytics = true;
+  /* Cookieless analytics: no cookies, no consent needed, independent of the GA4 opt-in. */
+  (function () {
+    var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+    if (local) return;
+    if (!document.querySelector('script[data-goatcounter]') && !window.goatcounter) {
+      var gc = document.createElement('script');
+      gc.async = true;
+      gc.setAttribute('data-goatcounter', 'https://athar-karim.goatcounter.com/count');
+      gc.src = 'https://gc.zgo.at/count.js';
+      document.head.appendChild(gc);
+    }
+    if (!document.querySelector('script[data-cf-beacon]')) {
+      var cf = document.createElement('script');
+      cf.type = 'module';
+      cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      cf.setAttribute('data-cf-beacon', '{"token": "5e651b4ad6024350ae4b67f65f9d0e08"}');
+      document.head.appendChild(cf);
+    }
+  }());
   var ID = 'G-CX1H0SPCW2';
   var KEY = 'ak-portfolio-analytics-v1';
   var MODES = { analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' };
   var ENABLED = { analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' };
-  var ROUTES = new Set(["/acquisition-payback/","/attrition-cost/","/benefits-toolkit/","/billing-code-and-uptake-map/","/c-steam-delegation/","/compensation-review/","/decision-split/","/executive-summary/","/forecast-accuracy-scorecard/","/forecasting-engine/","/hisab/","/","/invoice-variance-commentary/","/key-person-capacity/","/managed-services-revenue-check/","/moments/ibex-superhero-appraisal/","/nine-box-talent-grid/","/order-to-billing-check/","/position-priority-score/","/price-increase-impact/","/problem-register/","/recruitment-dashboard/","/revenue-ambition-bridge/","/revenue-flash/","/revenue-ops-case-study/","/task-board/","/workforce-dashboard/"]);
+  var ROUTES = new Set(["/acquisition-payback/","/attrition-cost/","/benefits-toolkit/","/billing-code-and-uptake-map/","/c-steam-delegation/","/compensation-review/","/decision-split/","/executive-summary/","/forecast-accuracy-scorecard/","/forecasting-engine/","/hisab/","/","/invoice-variance-commentary/","/key-person-capacity/","/managed-services-revenue-check/","/moments/ibex-superhero-appraisal/","/nine-box-talent-grid/","/order-to-billing-check/","/position-priority-score/","/price-increase-impact/","/problem-register/","/recruitment-dashboard/","/revenue-ambition-bridge/","/revenue-flash/","/revenue-ops-case-study/","/task-board/","/workforce-dashboard/","/fpa-revenue-forecasting/","/revenue-operations/","/people-analytics/","/operations-decision-systems/","/kpi-glossary/"]);
   var STORAGE_DAYS = 180;
   var choice = readChoice(), loaded = false, viewed = false;
   var pane, manage, actionAccept, actionDecline;
