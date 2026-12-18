@@ -172,3 +172,19 @@ a.row:hover .arw,.feat:hover .go{background:var(--teal);color:#fff;border-color:
 .nums{grid-template-columns:repeat(2,1fr)}.chap,.lay,.end .wrap{grid-template-columns:1fr}.marks{grid-template-columns:repeat(2,1fr)}.mst{grid-template-columns:repeat(2,1fr)}.phs.n2{grid-template-columns:1fr}.mog.two,.mog.three{grid-template-columns:1fr}.mog.four{grid-template-columns:repeat(2,1fr)}.method,.figs{grid-template-columns:1fr}}
 @media (max-width:640px){section{padding-top:44px}.wrap{padding:0 18px}.strip .mo,.strip .mo.big,.strip .mo.wide{flex-basis:80vw}.strip .mo img{height:210px}.sb{display:none}.top nav a.w{display:none}.seg{font-size:0;padding:0 4px}.seg[aria-selected="true"]{font-size:12px;min-width:66px;z-index:2}.marks{grid-template-columns:1fr}.row{grid-template-columns:72px minmax(0,1fr)}.row .arw{grid-column:2;justify-self:start;padding:4px 10px}.row .th{width:72px;height:44px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* LinkedIn Business Card (footer) */
+.lbc{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:430px;margin-top:22px;padding:16px 16px 16px 18px;border-radius:16px;border:1px solid rgba(127,227,210,.32);background:linear-gradient(135deg,#123a41 0%,#0f2f36 100%);color:var(--onDeep);text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.22);position:relative;overflow:hidden;transition:border-color .15s,transform .15s}
+.lbc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#7fe3d2}
+.lbc:hover{border-color:#7fe3d2;transform:translateY(-1px)}
+.lbc:focus-visible{outline:2px solid #7fe3d2;outline-offset:3px}
+.lbc-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lbc-kicker{display:inline-flex;align-items:center;gap:7px;font:700 11.5px/1.2 var(--sans);letter-spacing:.02em;color:#7fe3d2;margin-bottom:6px}
+.lbc-in{flex:0 0 auto;border-radius:3px}
+.lbc-name{font:800 20px/1.15 var(--sans);color:#fff;letter-spacing:-.01em}
+.lbc-role{font:600 13px/1.35 var(--sans);color:#cfe6e2}
+.lbc-url{font:500 12px/1.35 var(--mono);color:var(--onDeep2);margin-top:3px;white-space:nowrap}
+.lbc-scan{align-self:flex-start;margin-top:8px;font:700 11.5px/1 var(--sans);color:#0f2a31;background:#7fe3d2;border-radius:999px;padding:5px 9px}
+.lbc-qrbox{flex:0 0 auto;background:#fff;border-radius:10px;padding:5px;line-height:0;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.lbc-qr{display:block;width:112px;height:112px}
+@media (max-width:420px){.lbc{gap:12px;padding:14px 12px 14px 16px}.lbc-qr{width:100px;height:100px}.lbc-name{font-size:18px}.lbc-role{font-size:12.5px}.lbc-url{font-size:10.5px;letter-spacing:-.02em}}
