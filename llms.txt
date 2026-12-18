@@ -18,7 +18,7 @@ CV (PDF): https://athar-karim.github.io/Athar-Karim-CV.pdf
 ## How they were built
 
 - The four people-analytics models (compensation, benefits, attrition, workforce) were designed and built by hand in Excel and PowerPoint between 2022 and 2025, with no AI involved. They are rebuilt here as browser demos.
-- The three decision frameworks (position priority score, problem register, nine-box extension) are his own designs from the same period, turned into working tools here.
+- The six decision frameworks (Position Priority Score, Problem Register, Nine-Box Talent Grid with Budget Weights, C-STEAM Task Delegation Kit, Key-Person Capacity Check, and Decision Split for Reports) are his own designs, turned into working tools here.
 - The finance systems, the recruitment dashboard, the task board and the Hisab app are his ideas and methods. An AI coding assistant helped execute them, and he refined each one against the big picture and his own checks.
 
 ## Which System Answers Which Question
@@ -91,3 +91,11 @@ Full specifications for all twenty-six systems (problem, method, KPIs and formul
 
 - Names, companies, people and amounts shown in the demos are invented. No employer data is included.
 - Contact: https://www.linkedin.com/in/athar-karim/ or https://github.com/athar-karim
+
+## Pillar Guides and KPI Glossary
+
+- [FP&A and Revenue Forecasting](https://athar-karim.github.io/fpa-revenue-forecasting/): Pillar guide covering all 8 FP&A and revenue forecasting demos, decision matrix, WAPE/bias formulas, and FAQs.
+- [Revenue Operations and Billing Assurance](https://athar-karim.github.io/revenue-operations/): Pillar guide covering order-to-billing reconciliation, billing code uptake, managed-services checks, and the Revenue Ops Manager case study.
+- [People Analytics and Compensation](https://athar-karim.github.io/people-analytics/): Pillar guide covering the 4 hand-built 2022–2025 Excel/PowerPoint models plus recruitment, nine-box budget weighting, and position priority scoring.
+- [Operations and Decision Systems](https://athar-karim.github.io/operations-decision-systems/): Pillar guide covering the Problem Register, Month-End Task Board, Decision Split for Reports, Key-Person Capacity Check, C-STEAM Task Delegation Kit, plus Hisab and Data Dummifier.
+- [KPI Glossary and Formulas](https://athar-karim.github.io/kpi-glossary/): 29 verified KPI definitions and exact formulas linked to the demos that compute them, plus the complete 26-system "Which Report or Dashboard Do You Need?" decision matrix.

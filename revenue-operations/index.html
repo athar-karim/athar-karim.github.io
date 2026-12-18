@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revenue Operations and Billing Assurance Systems · Guide by Athar Karim</title>
+<meta name="description" content="Four live Revenue Operations and billing assurance demos on synthetic data: order-to-billing reconciliation, leakage checks, billing code uptake, and managed-services checks.">
+<link rel="canonical" href="https://athar-karim.github.io/revenue-operations/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athar Karim">
+<meta property="og:title" content="Revenue Operations and Billing Assurance Systems · Guide by Athar Karim">
+<meta property="og:description" content="Four live Revenue Operations and billing assurance demos on synthetic data: order-to-billing reconciliation, leakage checks, billing code uptake, and managed-services checks.">
+<meta property="og:url" content="https://athar-karim.github.io/revenue-operations/">
+<meta property="og:image" content="https://athar-karim.github.io/img/og/revenue-operations.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Revenue Operations and Billing Assurance · Pillar Guide by Athar Karim">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Revenue Operations and Billing Assurance Systems · Guide by Athar Karim">
+<meta name="twitter:description" content="Four live Revenue Operations and billing assurance demos on synthetic data: order-to-billing reconciliation, leakage checks, billing code uptake, and managed-services checks.">
+<meta name="twitter:image" content="https://athar-karim.github.io/img/og/revenue-operations.png">
+<meta name="author" content="Athar Karim">
+<link rel="icon" type="image/png" href="../img/avatar.png">
+<link rel="apple-touch-icon" href="../img/avatar.png">
+<link rel="preload" href="../fonts/manrope-var-latin-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/jetbrainsmono-var-latin-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/pillar/pillar.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://athar-karim.github.io/revenue-operations/","name":"Revenue Operations and Billing Assurance","headline":"Revenue Operations and Billing Assurance","description":"Four live Revenue Operations and billing assurance demos on synthetic data: order-to-billing reconciliation, leakage checks, billing code uptake, and managed-services checks.","url":"https://athar-karim.github.io/revenue-operations/","image":"https://athar-karim.github.io/img/og/revenue-operations.png","dateModified":"2026-12-18","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"},"mainEntity":{"@type":"ItemList","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"name":"Order to Billing Check","url":"https://athar-karim.github.io/order-to-billing-check/"},{"@type":"ListItem","position":2,"name":"Billing Code Tree and Uptake Map","url":"https://athar-karim.github.io/billing-code-and-uptake-map/"},{"@type":"ListItem","position":3,"name":"Managed-Services Revenue Check","url":"https://athar-karim.github.io/managed-services-revenue-check/"},{"@type":"ListItem","position":4,"name":"Revenue Ops Manager Case Study","url":"https://athar-karim.github.io/revenue-ops-case-study/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://athar-karim.github.io/"},{"@type":"ListItem","position":2,"name":"Revenue Operations and Billing Assurance","item":"https://athar-karim.github.io/revenue-operations/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does an order-to-billing check catch revenue leakage that standard AR reports miss?","acceptedAnswer":{"@type":"Answer","text":"Accounts receivable reports only track issued invoices. The Order to Billing Check starts from signed orders and active contract schedules and compares them line by line against issued invoices so unbilled commitments and wrong rates stand out immediately."}},{"@type":"Question","name":"What is a billing code uptake map used for?","acceptedAnswer":{"@type":"Answer","text":"The Billing Code Tree and Uptake Map organizes complex fee schedules into a product tree and shows which clients use each code, helping revenue assurance spot missing charges and account teams identify cross-sell."}},{"@type":"Question","name":"Why track an audit trail for every cleared billing flag?","acceptedAnswer":{"@type":"Answer","text":"Without a recorded reason, owner, and timestamp, the same billing discrepancy gets re-investigated every month or silently dismissed. Logging every cleared flag makes month-end close repeatable and auditable."}},{"@type":"Question","name":"Are the billing schedules and client names real?","acceptedAnswer":{"@type":"Answer","text":"No. All four demos use synthetic client names, invented fee codes, and fictional dollar totals so every filter and drill-down can be inspected safely."}}]}]}</script>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+
+<header class="p-hero">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="../">Home</a></li>
+        <li>Revenue Operations and Billing Assurance</li>
+      </ol>
+    </nav>
+    <p class="p-eyebrow">Pillar Guide · Revenue Operations and Billing Assurance</p>
+    <h1>Revenue Operations and Billing Assurance</h1>
+    <p class="lead">Four working systems built to stop silent revenue leakage: reconciling signed orders and contract schedules against live invoices, mapping billing code adoption across the client base, auditing managed-services billing, and structuring a full month-end Revenue Ops workflow.</p>
+    <div class="p-stats">
+      <span class="p-stat"><b>4 Live Systems</b></span>
+      <span class="p-stat"><b>100%</b> Synthetic Data</span>
+      <span class="p-stat"><b>Interactive</b> Controls Open</span>
+    </div>
+    <div class="p-jumps">
+      <a class="p-jump pri" href="#systems">Explore Systems</a>
+      <a class="p-jump" href="#decision-matrix">Which Dashboard Do You Need?</a>
+      <a class="p-jump" href="#key-kpis">Key KPIs</a>
+      <a class="p-jump" href="#faq">Frequently Asked Questions</a>
+    </div>
+  </div>
+</header>
+
+<nav class="p-hubbar" aria-label="Portfolio Guides">
+  <div class="wrap">
+    <div class="p-hubnav">
+      <span class="p-hublabel">Guides:</span>
+      <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a><a href="../revenue-operations/" aria-current="page">Revenue Operations</a><a href="../people-analytics/">People Analytics</a><a href="../operations-decision-systems/">Operations and Decision Systems</a><a href="../kpi-glossary/">KPI Glossary and 26-System Matrix</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="p-sec" id="systems" aria-labelledby="systems-h">
+    <div class="eyebrow">Live Interactive Demos</div>
+    <h2 id="systems-h">Systems in This Pillar</h2>
+    <p class="lede">Every system below opens in your browser with interactive filters, assumptions, and audit checks on synthetic data.</p>
+    <div class="sys-grid">
+      
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../order-to-billing-check/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/order-to-billing-check-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/order-to-billing-check-400.webp">
+          <img src="../img/order-to-billing-check.png" alt="Order to Billing Check Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../order-to-billing-check/">Order to Billing Check</a></h3>
+        <p class="sys-desc">Reconciles signed order schedules against billed invoices to surface unbilled lines, rate mismatches, expired promotions, and timing slippage before close.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Order-to-Billing Variance, Unbilled Revenue Leakage, Rate Mismatch Count, Flag Resolution Status</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../order-to-billing-check/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/order-to-billing-revenue-assurance" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../billing-code-and-uptake-map/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/billing-code-and-uptake-map-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/billing-code-and-uptake-map-400.webp">
+          <img src="../img/billing-code-and-uptake-map.png" alt="Billing Code Tree and Uptake Map Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../billing-code-and-uptake-map/">Billing Code Tree and Uptake Map</a></h3>
+        <p class="sys-desc">Maps the full hierarchy of billing codes against client adoption so commercial and finance teams spot white-space cross-sell opportunities and dormant codes.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Billing Code Uptake Rate %, Active Client Penetration, Revenue per Code Family, Dormant Code Count</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../billing-code-and-uptake-map/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/billing-code-and-uptake-map" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../managed-services-revenue-check/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/managed-services-revenue-check-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/managed-services-revenue-check-400.webp">
+          <img src="../img/managed-services-revenue-check.png" alt="Managed-Services Revenue Check Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../managed-services-revenue-check/">Managed-Services Revenue Check</a></h3>
+        <p class="sys-desc">Audits contracted managed-services tiers, pass-throughs, and recurring fees against billed totals to catch scope creep and unbilled deliverables.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Contracted vs. Billed Variance, Scope Coverage %, Recurring Fee Realisation</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../managed-services-revenue-check/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/managed-services-revenue-check" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../revenue-ops-case-study/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/revenue-ops-case-study-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/revenue-ops-case-study-400.webp">
+          <img src="../img/revenue-ops-case-study.png" alt="Revenue Ops Manager Case Study Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../revenue-ops-case-study/">Revenue Ops Manager Case Study</a></h3>
+        <p class="sys-desc">End-to-end case study showing how a structured Revenue Operations workspace replaced scattered spreadsheets, logged every cleared flag, and tied headline totals to the cent.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Deck-to-Data Reconciliation Variance ($0.00), Flag Closure Audit Trail, Close Cycle Speed</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../revenue-ops-case-study/">Open Live Demo →</a>
+          
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  
+
+  <section class="p-sec" aria-labelledby="method-h">
+    <div class="callout">
+      <h3 id="method-h">The Core Principle: Put Two Independent Sources Side by Side</h3>
+      <p>Revenue assurance fails when billing teams only inspect the invoice register—missing lines never show up on an invoice. Every system in this pillar pairs an upstream source of truth (signed order form, contract schedule, or product catalogue) against downstream billed output so unbilled services, expired discounts, and rate mismatches surface before month-end close.</p>
+    <p>See the <a href="../order-to-billing-check/">Order to Billing Check</a> for line-level leakage flags and the <a href="../revenue-ops-case-study/">Revenue Ops Manager Case Study</a> for how a unified workflow reconciled a month-end deck to the cent.</p>
+    </div>
+  </section>
+
+  <section class="p-sec" id="decision-matrix" aria-labelledby="matrix-h">
+    <div class="eyebrow">Decision Matrix</div>
+    <h2 id="matrix-h">Which Report or Dashboard Do You Need?</h2>
+    <p class="lede">Match the business question in front of you to the exact working system, the KPIs it computes, and the primary audience.</p>
+    <div class="tbl-wrap">
+      <table class="p-table">
+        <thead>
+          <tr>
+            <th>Business Question</th>
+            <th>System</th>
+            <th>Key KPIs</th>
+            <th>Primary Audience</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+    <tr>
+      <td class="col-q">Are we missing billable items or billing the wrong rate versus signed orders?</td>
+      <td class="col-sys"><a href="../order-to-billing-check/">Order to Billing Check</a></td>
+      <td>Order-to-Billing Variance, Unbilled Leakage, Rate Mismatches</td>
+      <td class="col-aud">Revenue Ops, Billing Manager, Controller</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">Which billing codes are widely adopted, dormant, or prime for client expansion?</td>
+      <td class="col-sys"><a href="../billing-code-and-uptake-map/">Billing Code Tree and Uptake Map</a></td>
+      <td>Billing Code Uptake Rate %, Revenue per Code Family</td>
+      <td class="col-aud">Commercial Finance, Product, Account Management</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">Do our managed-services invoices match contracted tiers and deliverables?</td>
+      <td class="col-sys"><a href="../managed-services-revenue-check/">Managed-Services Revenue Check</a></td>
+      <td>Contracted vs. Billed Variance, Fee Realisation %</td>
+      <td class="col-aud">Revenue Assurance, Delivery Lead, FP&amp;A</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">How do we turn scattered month-end billing checks into an auditable workflow?</td>
+      <td class="col-sys"><a href="../revenue-ops-case-study/">Revenue Ops Manager Case Study</a></td>
+      <td>Headline Tie-Out ($0.00), Cleared Flag Audit Log</td>
+      <td class="col-aud">CFO, Head of Revenue Ops, Finance Transformation</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-foot">Need to compare across all four domains? See the <a href="../kpi-glossary/#decision-matrix">Complete 26-System Decision Matrix</a> and full <a href="../kpi-glossary/">KPI Glossary and Formulas</a>.</p>
+  </section>
+
+  <section class="p-sec" id="key-kpis" aria-labelledby="kpis-h">
+    <div class="eyebrow">Formulas Used in the Demos</div>
+    <h2 id="kpis-h">Key KPIs Covered in This Pillar</h2>
+    <p class="lede">Exact formulas computed inside the live demos above, with links to full definitions in the KPI Glossary.</p>
+    <div class="kpi-grid">
+      
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Order-to-Billing Reconciliation Variance</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Leakage Variance = Expected Billed from Signed Orders - Actual Invoiced Amount</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../order-to-billing-check/">Order to Billing Check</a> · <a href="../kpi-glossary/#order-to-billing-variance">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Billing Code Uptake Rate</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Uptake Rate % = Active Clients Billed on Code / Eligible Client Base</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../billing-code-and-uptake-map/">Billing Code Tree and Uptake Map</a> · <a href="../kpi-glossary/#billing-code-uptake">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Managed-Services Fee Realisation</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Fee Realisation % = Billed Managed-Services Revenue / Contracted Schedule Total</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../managed-services-revenue-check/">Managed-Services Revenue Check</a> · <a href="../kpi-glossary/#managed-services-variance">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Flag Closure Audit Rate</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Audit Rate % = Cleared Flags with Reason, Owner, and Timestamp / Total Cleared Flags</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../revenue-ops-case-study/">Revenue Ops Manager Case Study</a> · <a href="../kpi-glossary/#flag-audit-rate">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="p-sec" id="faq" aria-labelledby="faq-h">
+    <div class="eyebrow">Buyer and Reviewer Questions</div>
+    <h2 id="faq-h">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      
+    <article class="faq-item">
+      <h3>How does an order-to-billing check catch revenue leakage that standard AR reports miss?</h3>
+      <p>Accounts receivable reports only track invoices that were actually issued. The <a href="../order-to-billing-check/">Order to Billing Check</a> starts from signed orders and active contract schedules, then compares them line by line against issued invoices so unbilled commitments and wrong rates stand out immediately.</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>What is a billing code uptake map used for?</h3>
+      <p>The <a href="../billing-code-and-uptake-map/">Billing Code Tree and Uptake Map</a> organizes complex fee schedules into a clear product tree and shows which clients use each code—helping both revenue assurance teams spot missing charges and account teams identify white-space cross-sell.</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>Why track an audit trail for every cleared billing flag?</h3>
+      <p>Without a recorded reason, owner, and timestamp, the same billing discrepancy gets re-investigated every month—or worse, silently dismissed. As shown in the <a href="../revenue-ops-case-study/">Revenue Ops Manager Case Study</a>, logging every cleared flag turns month-end close into a repeatable, auditable control.</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>Are the billing schedules and client names real?</h3>
+      <p>No. All four demos use synthetic client names, invented fee codes, and fictional dollar totals so every filter and reconciliation drill-down can be inspected safely in the browser.</p>
+    </article>
+    </div>
+  </section>
+
+  <div class="note-box">
+    <b>Synthetic Data and Build Framing:</b> All demos run on invented synthetic data—no employer, client, or confidential figures are published. The four 2022–2025 people-analytics models (Compensation Review Model, Benefits Design Toolkit, Attrition and Replacement Cost Model, and Workforce and Engagement Dashboard) were designed and built by hand in Excel and PowerPoint with no AI. For the newer web demos, the idea and method are mine; an AI coding assistant helped execute, and I refined the result against the checks.
+  </div>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap">
+    <div>
+      <h2>Explore the Full Portfolio</h2>
+      <p>26 working systems by Athar Karim · FP&amp;A Manager, Analytics and Dashboard Systems.</p>
+    </div>
+    <div class="p-foot-links">
+      <a class="pri" href="../">All 26 Systems</a>
+      <a href="../kpi-glossary/">KPI Glossary</a>
+      <a href="../Athar-Karim-CV.pdf">Download CV</a>
+      <a href="https://www.linkedin.com/in/athar-karim/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/athar-karim" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
