@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>People Analytics and Compensation Systems · Guide by Athar Karim</title>
+<meta name="description" content="Seven live People Analytics and Compensation demos: merit calibration, benefits costing, attrition replacement cost, workforce engagement, recruitment, nine-box weights, and vacancy priority.">
+<link rel="canonical" href="https://athar-karim.github.io/people-analytics/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athar Karim">
+<meta property="og:title" content="People Analytics and Compensation Systems · Guide by Athar Karim">
+<meta property="og:description" content="Seven live People Analytics and Compensation demos: merit calibration, benefits costing, attrition replacement cost, workforce engagement, recruitment, nine-box weights, and vacancy priority.">
+<meta property="og:url" content="https://athar-karim.github.io/people-analytics/">
+<meta property="og:image" content="https://athar-karim.github.io/img/og/people-analytics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="People Analytics and Compensation · Pillar Guide by Athar Karim">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="People Analytics and Compensation Systems · Guide by Athar Karim">
+<meta name="twitter:description" content="Seven live People Analytics and Compensation demos: merit calibration, benefits costing, attrition replacement cost, workforce engagement, recruitment, nine-box weights, and vacancy priority.">
+<meta name="twitter:image" content="https://athar-karim.github.io/img/og/people-analytics.png">
+<meta name="author" content="Athar Karim">
+<link rel="icon" type="image/png" href="../img/avatar.png">
+<link rel="apple-touch-icon" href="../img/avatar.png">
+<link rel="preload" href="../fonts/manrope-var-latin-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/jetbrainsmono-var-latin-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/pillar/pillar.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://athar-karim.github.io/people-analytics/","name":"People Analytics and Compensation","headline":"People Analytics and Compensation","description":"Seven live People Analytics and Compensation demos: merit calibration, benefits costing, attrition replacement cost, workforce engagement, recruitment, nine-box weights, and vacancy priority.","url":"https://athar-karim.github.io/people-analytics/","image":"https://athar-karim.github.io/img/og/people-analytics.png","dateModified":"2026-12-18","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"},"mainEntity":{"@type":"ItemList","numberOfItems":7,"itemListElement":[{"@type":"ListItem","position":1,"name":"Compensation Review Model","url":"https://athar-karim.github.io/compensation-review/"},{"@type":"ListItem","position":2,"name":"Benefits Design Toolkit","url":"https://athar-karim.github.io/benefits-toolkit/"},{"@type":"ListItem","position":3,"name":"Attrition and Replacement Cost Model","url":"https://athar-karim.github.io/attrition-cost/"},{"@type":"ListItem","position":4,"name":"Workforce and Engagement Dashboard","url":"https://athar-karim.github.io/workforce-dashboard/"},{"@type":"ListItem","position":5,"name":"Recruitment Dashboard","url":"https://athar-karim.github.io/recruitment-dashboard/"},{"@type":"ListItem","position":6,"name":"Nine-Box Talent Grid with Budget Weights","url":"https://athar-karim.github.io/nine-box-talent-grid/"},{"@type":"ListItem","position":7,"name":"Position Priority Score","url":"https://athar-karim.github.io/position-priority-score/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://athar-karim.github.io/"},{"@type":"ListItem","position":2,"name":"People Analytics and Compensation","item":"https://athar-karim.github.io/people-analytics/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the Compensation Review Model enforce both calibration and budget discipline?","acceptedAnswer":{"@type":"Answer","text":"The Compensation Review Model links performance distribution targets, grade compa-ratio bands, and merit guidelines directly to the total payroll budget roll-up so every exception shows its dollar impact immediately."}},{"@type":"Question","name":"What makes the Attrition Replacement Cost model better than using a flat '1.5x salary' rule of thumb?","acceptedAnswer":{"@type":"Answer","text":"Flat rules of thumb rarely hold up in a CFO review. The Attrition and Replacement Cost Model builds the cost line by line across recruiting, interview time, onboarding, cover, and ramp-up productivity loss."}},{"@type":"Question","name":"Were the People Analytics models built with AI?","acceptedAnswer":{"@type":"Answer","text":"Four of them—Compensation Review Model, Benefits Design Toolkit, Attrition and Replacement Cost Model, and Workforce and Engagement Dashboard—were designed and built by hand in Excel and PowerPoint between 2022 and 2025 with no AI."}},{"@type":"Question","name":"How does Position Priority Score prevent subjective bias in hiring queues?","acceptedAnswer":{"@type":"Answer","text":"In Position Priority Score, every vacancy is scored on seven explicit factors with a built-in leave-one-factor-out test that shows whether a single weight is dominating the ranking."}}]}]}</script>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+
+<header class="p-hero">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="../">Home</a></li>
+        <li>People Analytics and Compensation</li>
+      </ol>
+    </nav>
+    <p class="p-eyebrow">Pillar Guide · People Analytics and Compensation</p>
+    <h1>People Analytics and Compensation</h1>
+    <p class="lead">Seven working HR finance and people-analytics systems—including four 2022–2025 models originally designed and built by hand in Excel and PowerPoint with no AI—covering annual merit calibration, benefits costing, attrition replacement cost, workforce health, recruitment funnels, nine-box budget weighting, and vacancy prioritisation.</p>
+    <div class="p-stats">
+      <span class="p-stat"><b>7 Live Systems</b></span>
+      <span class="p-stat"><b>100%</b> Synthetic Data</span>
+      <span class="p-stat"><b>Interactive</b> Controls Open</span>
+    </div>
+    <div class="p-jumps">
+      <a class="p-jump pri" href="#systems">Explore Systems</a>
+      <a class="p-jump" href="#decision-matrix">Which Dashboard Do You Need?</a>
+      <a class="p-jump" href="#key-kpis">Key KPIs</a>
+      <a class="p-jump" href="#faq">Frequently Asked Questions</a>
+    </div>
+  </div>
+</header>
+
+<nav class="p-hubbar" aria-label="Portfolio Guides">
+  <div class="wrap">
+    <div class="p-hubnav">
+      <span class="p-hublabel">Guides:</span>
+      <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a><a href="../revenue-operations/">Revenue Operations</a><a href="../people-analytics/" aria-current="page">People Analytics</a><a href="../operations-decision-systems/">Operations and Decision Systems</a><a href="../kpi-glossary/">KPI Glossary and 26-System Matrix</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="p-sec" id="systems" aria-labelledby="systems-h">
+    <div class="eyebrow">Live Interactive Demos</div>
+    <h2 id="systems-h">Systems in This Pillar</h2>
+    <p class="lede">Every system below opens in your browser with interactive filters, assumptions, and audit checks on synthetic data.</p>
+    <div class="sys-grid">
+      
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../compensation-review/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/compensation-review-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/compensation-review-400.webp">
+          <img src="../img/compensation-review.png" alt="Compensation Review Model Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge hand">Hand-Built in Excel, 2022–2025</span>
+        <h3><a href="../compensation-review/">Compensation Review Model</a></h3>
+        <p class="sys-desc">End-to-end annual pay review covering merit calibration bell curves, compa-ratio parity, market positioning, budget roll-up, and long-term incentive planning.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Compa-Ratio, Merit Increase %, Calibration Bell-Curve Fit, Total Pay Budget Variance</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../compensation-review/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/compensation-review-model" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../benefits-toolkit/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/benefits-toolkit-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/benefits-toolkit-400.webp">
+          <img src="../img/benefits-toolkit.png" alt="Benefits Design Toolkit Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge hand">Hand-Built in Excel, 2022–2025</span>
+        <h3><a href="../benefits-toolkit/">Benefits Design Toolkit</a></h3>
+        <p class="sys-desc">Costs four benefit designs side by side for both employee and company, showing cash impact, P&amp;L charge, tax treatment, and exit/vesting rules.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Company P&amp;L Cost, Employee Net Cash Value, Tax Shield Impact, Vesting &amp; Exit Liability</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../benefits-toolkit/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/benefits-toolkit" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../attrition-cost/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/attrition-cost-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/attrition-cost-400.webp">
+          <img src="../img/attrition-cost.png" alt="Attrition and Replacement Cost Model Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge hand">Hand-Built in Excel, 2022–2025</span>
+        <h3><a href="../attrition-cost/">Attrition and Replacement Cost Model</a></h3>
+        <p class="sys-desc">Tracks voluntary and involuntary turnover by team and tenure, then builds up the true line-by-line cost of replacing a departing employee.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Annualised Turnover Rate %, Replacement Cost per Departure, Ramp-Up Productivity Loss</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../attrition-cost/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/attrition-cost" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../workforce-dashboard/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/workforce-dashboard-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/workforce-dashboard-400.webp">
+          <img src="../img/workforce-dashboard.png" alt="Workforce and Engagement Dashboard Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge hand">Hand-Built in Excel, 2022–2025</span>
+        <h3><a href="../workforce-dashboard/">Workforce and Engagement Dashboard</a></h3>
+        <p class="sys-desc">Unites headcount movement, tenure bands, new-joiner 90-day feedback, and annual engagement survey scores so weak spots surface by team.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Active Headcount, Net Movement, Engagement Score, New-Joiner Pulse Score</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../workforce-dashboard/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/workforce-analytics-dashboard" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../recruitment-dashboard/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/recruitment-dashboard-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/recruitment-dashboard-400.webp">
+          <img src="../img/recruitment-dashboard.png" alt="Recruitment Dashboard Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../recruitment-dashboard/">Recruitment Dashboard</a></h3>
+        <p class="sys-desc">Tracks open requisitions, hiring funnel conversion by stage, time to fill, offer acceptance rate, and recruiter workload across departments.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Time to Fill, Stage-to-Stage Funnel Yield %, Offer Acceptance Rate, Requisition Ageing</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../recruitment-dashboard/">Open Live Demo →</a>
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../nine-box-talent-grid/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/nine-box-talent-grid-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/nine-box-talent-grid-400.webp">
+          <img src="../img/nine-box-talent-grid.png" alt="Nine-Box Talent Grid with Budget Weights Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge fw">Own Framework</span>
+        <h3><a href="../nine-box-talent-grid/">Nine-Box Talent Grid with Budget Weights</a></h3>
+        <p class="sys-desc">Extends the classic 9-box performance-vs-potential matrix with explicit merit-budget multipliers so pay dollars concentrate where talent impact is highest.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> 9-Box Headcount Distribution, Budget Weight Multiplier, Weighted Merit Share %</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../nine-box-talent-grid/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/nine-box-talent-grid" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../position-priority-score/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/position-priority-score-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/position-priority-score-400.webp">
+          <img src="../img/position-priority-score.png" alt="Position Priority Score Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge fw">Own Framework</span>
+        <h3><a href="../position-priority-score/">Position Priority Score</a></h3>
+        <p class="sys-desc">Original 7-factor weighted scoring framework that ranks open vacancies when demand exceeds recruiter capacity, with live weight sensitivity and leave-one-out checks.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Composite Priority Score, Recruiter Capacity Allocation, Leave-One-Factor-Out Sensitivity</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../position-priority-score/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/position-priority-score" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  
+
+  <section class="p-sec" aria-labelledby="method-h">
+    <div class="callout">
+      <h3 id="method-h">Four Hand-Built Models (2022–2025, No AI) + Three Interactive Systems</h3>
+      <p>The <a href="../compensation-review/">Compensation Review Model</a>, <a href="../benefits-toolkit/">Benefits Design Toolkit</a>, <a href="../attrition-cost/">Attrition and Replacement Cost Model</a>, and <a href="../workforce-dashboard/">Workforce and Engagement Dashboard</a> were designed and built by hand in Excel and PowerPoint between 2022 and 2025 with no AI, then converted to interactive web demos on synthetic data.</p>
+    <p>Alongside them sit two original decision frameworks—<a href="../nine-box-talent-grid/">Nine-Box Talent Grid with Budget Weights</a> and <a href="../position-priority-score/">Position Priority Score</a>—plus the <a href="../recruitment-dashboard/">Recruitment Dashboard</a>.</p>
+    </div>
+  </section>
+
+  <section class="p-sec" id="decision-matrix" aria-labelledby="matrix-h">
+    <div class="eyebrow">Decision Matrix</div>
+    <h2 id="matrix-h">Which Report or Dashboard Do You Need?</h2>
+    <p class="lede">Match the business question in front of you to the exact working system, the KPIs it computes, and the primary audience.</p>
+    <div class="tbl-wrap">
+      <table class="p-table">
+        <thead>
+          <tr>
+            <th>Business Question</th>
+            <th>System</th>
+            <th>Key KPIs</th>
+            <th>Primary Audience</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+    <tr>
+      <td class="col-q">How do we run an annual merit cycle within budget while checking pay parity and compa-ratios?</td>
+      <td class="col-sys"><a href="../compensation-review/">Compensation Review Model</a></td>
+      <td>Compa-Ratio, Merit %, Budget Variance, Bell-Curve Fit</td>
+      <td class="col-aud">Total Rewards, CFO, HRBP</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">What do four candidate benefit schemes really cost on cash, P&amp;L, tax, and exits?</td>
+      <td class="col-sys"><a href="../benefits-toolkit/">Benefits Design Toolkit</a></td>
+      <td>P&amp;L Cost, Employee Net Value, Tax Impact, Exit Cost</td>
+      <td class="col-aud">CHRO, CFO, Total Rewards</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">Where is attrition concentrated and what is the full line-by-line cost of replacing a leaver?</td>
+      <td class="col-sys"><a href="../attrition-cost/">Attrition and Replacement Cost Model</a></td>
+      <td>Turnover Rate %, Replacement Cost per Departure, Ramp Loss</td>
+      <td class="col-aud">HR Leadership, Finance, Department Heads</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">Which teams show warning signs across headcount movement, onboarding, and engagement?</td>
+      <td class="col-sys"><a href="../workforce-dashboard/">Workforce and Engagement Dashboard</a></td>
+      <td>Headcount Movement, Engagement Score, 90-Day Pulse</td>
+      <td class="col-aud">CHRO, People Analytics, Business Leaders</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">Where are bottlenecks in our hiring funnel and how long does each role take to fill?</td>
+      <td class="col-sys"><a href="../recruitment-dashboard/">Recruitment Dashboard</a></td>
+      <td>Time to Fill, Funnel Conversion %, Offer Acceptance Rate</td>
+      <td class="col-aud">Talent Acquisition Lead, Hiring Managers</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">How do we link 9-box talent ratings to fair, differentiated merit-budget weights?</td>
+      <td class="col-sys"><a href="../nine-box-talent-grid/">Nine-Box Talent Grid with Budget Weights</a></td>
+      <td>9-Box Share %, Budget Weight Multiplier, Merit Allocation</td>
+      <td class="col-aud">Total Rewards, Executive Team, HRBP</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">We have more open vacancies than recruiter capacity—which roles should we work first?</td>
+      <td class="col-sys"><a href="../position-priority-score/">Position Priority Score</a></td>
+      <td>7-Factor Priority Score, Capacity Allocation, Sensitivity Check</td>
+      <td class="col-aud">Head of Talent Acquisition, COO, HR</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-foot">Need to compare across all four domains? See the <a href="../kpi-glossary/#decision-matrix">Complete 26-System Decision Matrix</a> and full <a href="../kpi-glossary/">KPI Glossary and Formulas</a>.</p>
+  </section>
+
+  <section class="p-sec" id="key-kpis" aria-labelledby="kpis-h">
+    <div class="eyebrow">Formulas Used in the Demos</div>
+    <h2 id="kpis-h">Key KPIs Covered in This Pillar</h2>
+    <p class="lede">Exact formulas computed inside the live demos above, with links to full definitions in the KPI Glossary.</p>
+    <div class="kpi-grid">
+      
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Compa-Ratio</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Compa-Ratio = Employee Base Salary / Market Midpoint for Grade</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../compensation-review/">Compensation Review Model</a> · <a href="../kpi-glossary/#compa-ratio">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Annualised Turnover Rate</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Turnover Rate % = (Departures in Period / Average Headcount) * (12 / Months)</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../attrition-cost/">Attrition and Replacement Cost Model</a> · <a href="../kpi-glossary/#turnover-rate">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Full Replacement Cost per Departure</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Replacement Cost = Separation + Recruiting + Onboarding + Vacancy &amp; Ramp Productivity Loss</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../attrition-cost/">Attrition and Replacement Cost Model</a> · <a href="../kpi-glossary/#replacement-cost">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Time to Fill</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Time to Fill = Offer Acceptance Date - Requisition Approval Date (Days)</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../recruitment-dashboard/">Recruitment Dashboard</a> · <a href="../kpi-glossary/#time-to-fill">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Nine-Box Budget Weighting</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Weighted Pool = sum(Eligible Payroll_box * Weight_box); Scaled to Approved Budget</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../nine-box-talent-grid/">Nine-Box Talent Grid with Budget Weights</a> · <a href="../kpi-glossary/#nine-box-weight">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Position Priority Score</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Priority Score = sum(Factor_k * Weight_k) across 7 Weighted Vacancy Factors</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../position-priority-score/">Position Priority Score</a> · <a href="../kpi-glossary/#position-priority">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="p-sec" id="faq" aria-labelledby="faq-h">
+    <div class="eyebrow">Buyer and Reviewer Questions</div>
+    <h2 id="faq-h">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      
+    <article class="faq-item">
+      <h3>How does the Compensation Review Model enforce both calibration and budget discipline?</h3>
+      <p>The <a href="../compensation-review/">Compensation Review Model</a> links performance distribution targets (bell curve), grade compa-ratio bands, and merit guidelines directly to the total payroll budget roll-up—so any manager exception immediately shows its dollar impact on the remaining pool.</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>What makes the Attrition Replacement Cost model better than using a flat '1.5x salary' rule of thumb?</h3>
+      <p>Flat rules of thumb rarely hold up in a CFO review. The <a href="../attrition-cost/">Attrition and Replacement Cost Model</a> builds the cost line by line—recruiting fees, interview time, onboarding, temporary cover, and role-specific productivity ramp—so finance and HR can agree on every assumption.</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>Were the People Analytics models built with AI?</h3>
+      <p>Four of them—Compensation Review Model, Benefits Design Toolkit, Attrition and Replacement Cost Model, and Workforce and Engagement Dashboard—were designed and built completely by hand in Excel and PowerPoint between 2022 and 2025 with no AI. Only the interactive web showcase conversions and the newer web demos used an AI coding assistant under my method and checks.</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>How does Position Priority Score prevent subjective bias in hiring queues?</h3>
+      <p>In <a href="../position-priority-score/">Position Priority Score</a>, every vacancy is scored on seven explicit factors (department, team and grade turnover, vacancy share, grade seniority, recruitment difficulty, and special request) with a built-in leave-one-factor-out test that shows whether a single weight is dominating the ranking.</p>
+    </article>
+    </div>
+  </section>
+
+  <div class="note-box">
+    <b>Synthetic Data and Build Framing:</b> All demos run on invented synthetic data—no employer, client, or confidential figures are published. The four 2022–2025 people-analytics models (Compensation Review Model, Benefits Design Toolkit, Attrition and Replacement Cost Model, and Workforce and Engagement Dashboard) were designed and built by hand in Excel and PowerPoint with no AI. For the newer web demos, the idea and method are mine; an AI coding assistant helped execute, and I refined the result against the checks.
+  </div>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap">
+    <div>
+      <h2>Explore the Full Portfolio</h2>
+      <p>26 working systems by Athar Karim · FP&amp;A Manager, Analytics and Dashboard Systems.</p>
+    </div>
+    <div class="p-foot-links">
+      <a class="pri" href="../">All 26 Systems</a>
+      <a href="../kpi-glossary/">KPI Glossary</a>
+      <a href="../Athar-Karim-CV.pdf">Download CV</a>
+      <a href="https://www.linkedin.com/in/athar-karim/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/athar-karim" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -188,3 +188,9 @@ a.row:hover .arw,.feat:hover .go{background:var(--teal);color:#fff;border-color:
 .lbc-qrbox{flex:0 0 auto;background:#fff;border-radius:10px;padding:5px;line-height:0;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .lbc-qr{display:block;width:112px;height:112px}
 @media (max-width:420px){.lbc{gap:12px;padding:14px 12px 14px 16px}.lbc-qr{width:100px;height:100px}.lbc-name{font-size:18px}.lbc-role{font-size:12.5px}.lbc-url{font-size:10.5px;letter-spacing:-.02em}}
+
+/* Pillar Guides & KPI Glossary Strip */
+.guides-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 18px;padding:12px 14px;border-radius:14px;background:var(--surf);border:1px solid var(--rule);box-shadow:var(--sh)}
+.guides-label{font:600 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--teal);margin-right:4px}
+.guides-strip a{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;font:600 13px/1.2 var(--sans);text-decoration:none;color:var(--ink2);background:var(--surf2);border:1px solid transparent;transition:all .15s}
+.guides-strip a:hover{color:var(--ink);border-color:var(--teal);background:var(--tealbg)}

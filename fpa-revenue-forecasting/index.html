@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FP&amp;A and Revenue Forecasting Systems · Guide by Athar Karim</title>
+<meta name="description" content="Eight live FP&amp;A and revenue forecasting demos on synthetic data: line-level back-testing, WAPE scorecards, revenue flash, bridges, pricing, and cohort payback.">
+<link rel="canonical" href="https://athar-karim.github.io/fpa-revenue-forecasting/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athar Karim">
+<meta property="og:title" content="FP&amp;A and Revenue Forecasting Systems · Guide by Athar Karim">
+<meta property="og:description" content="Eight live FP&amp;A and revenue forecasting demos on synthetic data: line-level back-testing, WAPE scorecards, revenue flash, bridges, pricing, and cohort payback.">
+<meta property="og:url" content="https://athar-karim.github.io/fpa-revenue-forecasting/">
+<meta property="og:image" content="https://athar-karim.github.io/img/og/fpa-revenue-forecasting.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FP&amp;A and Revenue Forecasting · Pillar Guide by Athar Karim">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FP&amp;A and Revenue Forecasting Systems · Guide by Athar Karim">
+<meta name="twitter:description" content="Eight live FP&amp;A and revenue forecasting demos on synthetic data: line-level back-testing, WAPE scorecards, revenue flash, bridges, pricing, and cohort payback.">
+<meta name="twitter:image" content="https://athar-karim.github.io/img/og/fpa-revenue-forecasting.png">
+<meta name="author" content="Athar Karim">
+<link rel="icon" type="image/png" href="../img/avatar.png">
+<link rel="apple-touch-icon" href="../img/avatar.png">
+<link rel="preload" href="../fonts/manrope-var-latin-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/jetbrainsmono-var-latin-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/pillar/pillar.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://athar-karim.github.io/fpa-revenue-forecasting/","name":"FP&A and Revenue Forecasting","headline":"FP&A and Revenue Forecasting","description":"Eight live FP&A and revenue forecasting demos on synthetic data: line-level back-testing, WAPE scorecards, revenue flash, bridges, pricing, and cohort payback.","url":"https://athar-karim.github.io/fpa-revenue-forecasting/","image":"https://athar-karim.github.io/img/og/fpa-revenue-forecasting.png","dateModified":"2026-12-18","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"},"mainEntity":{"@type":"ItemList","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"Line-Level Revenue Forecaster","url":"https://athar-karim.github.io/forecasting-engine/"},{"@type":"ListItem","position":2,"name":"Forecast Accuracy Scorecard","url":"https://athar-karim.github.io/forecast-accuracy-scorecard/"},{"@type":"ListItem","position":3,"name":"Revenue Flash","url":"https://athar-karim.github.io/revenue-flash/"},{"@type":"ListItem","position":4,"name":"Client Revenue Executive Summary","url":"https://athar-karim.github.io/executive-summary/"},{"@type":"ListItem","position":5,"name":"Invoice Variance Commentary","url":"https://athar-karim.github.io/invoice-variance-commentary/"},{"@type":"ListItem","position":6,"name":"Revenue Ambition Planner","url":"https://athar-karim.github.io/revenue-ambition-bridge/"},{"@type":"ListItem","position":7,"name":"Price-Increase Impact and Letter Campaign","url":"https://athar-karim.github.io/price-increase-impact/"},{"@type":"ListItem","position":8,"name":"Acquisition Cost and Payback by Cohort","url":"https://athar-karim.github.io/acquisition-payback/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://athar-karim.github.io/"},{"@type":"ListItem","position":2,"name":"FP&A and Revenue Forecasting","item":"https://athar-karim.github.io/fpa-revenue-forecasting/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why use WAPE instead of MAPE for line-level revenue forecasting?","acceptedAnswer":{"@type":"Answer","text":"MAPE blows up or breaks when small or zero-revenue billing lines appear. WAPE weights every error by actual revenue volume, so a small miss on a low-value line does not distort the scoreboard."}},{"@type":"Question","name":"How do you benchmark a revenue forecast before trusting it for a budget?","acceptedAnswer":{"@type":"Answer","text":"Every forecast in the Line-Level Revenue Forecaster is back-tested against flat last-month and trailing run-rate baselines at both line level and total monthly MRR level. If a method cannot beat the flat baseline at the horizon you act on, do not adopt it."}},{"@type":"Question","name":"How does the Revenue Flash stay reconciled to the general ledger?","acceptedAnswer":{"@type":"Answer","text":"The Revenue Flash tracks a gross-to-invoiced-to-net waterfall alongside a versions ladder and a dedicated flash-to-ledger bridge so every adjustment between preliminary flash and posted ledger is visible."}},{"@type":"Question","name":"Can these FP&A dashboards be adapted to real ERP or billing exports?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every demo runs on synthetic data for public viewing, while the reconciliation logic, waterfall structure, and back-test engine follow standard line-item billing, CRM, and GL extracts."}},{"@type":"Question","name":"How do you model realised vs. headline price increases?","acceptedAnswer":{"@type":"Answer","text":"In the Price-Increase Impact and Letter Campaign demo, headline rate changes are stepped down by contractual carve-outs, delayed notice dates, negotiated concessions, and expected churn to show realised revenue."}}]}]}</script>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+
+<header class="p-hero">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="../">Home</a></li>
+        <li>FP&amp;A and Revenue Forecasting</li>
+      </ol>
+    </nav>
+    <p class="p-eyebrow">Pillar Guide · FP&amp;A and Revenue Forecasting</p>
+    <h1>FP&amp;A and Revenue Forecasting</h1>
+    <p class="lead">Eight working FP&amp;A systems built to answer the hardest monthly and annual revenue questions: how accurate is our forecast by horizon, what moved between gross and net revenue, how do we bridge top-down targets to bottom-up plans, and when do pricing or acquisition cohorts pay back.</p>
+    <div class="p-stats">
+      <span class="p-stat"><b>8 Live Systems</b></span>
+      <span class="p-stat"><b>100%</b> Synthetic Data</span>
+      <span class="p-stat"><b>Interactive</b> Controls Open</span>
+    </div>
+    <div class="p-jumps">
+      <a class="p-jump pri" href="#systems">Explore Systems</a>
+      <a class="p-jump" href="#decision-matrix">Which Dashboard Do You Need?</a>
+      <a class="p-jump" href="#key-kpis">Key KPIs</a>
+      <a class="p-jump" href="#faq">Frequently Asked Questions</a>
+    </div>
+  </div>
+</header>
+
+<nav class="p-hubbar" aria-label="Portfolio Guides">
+  <div class="wrap">
+    <div class="p-hubnav">
+      <span class="p-hublabel">Guides:</span>
+      <a href="../fpa-revenue-forecasting/" aria-current="page">FP&amp;A and Revenue Forecasting</a><a href="../revenue-operations/">Revenue Operations</a><a href="../people-analytics/">People Analytics</a><a href="../operations-decision-systems/">Operations and Decision Systems</a><a href="../kpi-glossary/">KPI Glossary and 26-System Matrix</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="p-sec" id="systems" aria-labelledby="systems-h">
+    <div class="eyebrow">Live Interactive Demos</div>
+    <h2 id="systems-h">Systems in This Pillar</h2>
+    <p class="lede">Every system below opens in your browser with interactive filters, assumptions, and audit checks on synthetic data.</p>
+    <div class="sys-grid">
+      
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../forecasting-engine/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/forecasting-engine-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/forecasting-engine-400.webp">
+          <img src="../img/forecasting-engine.png" alt="Line-Level Revenue Forecaster Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../forecasting-engine/">Line-Level Revenue Forecaster</a></h3>
+        <p class="sys-desc">Forecasts recurring revenue at the client and billing-item level, back-tests statistical selection against flat and run-rate baselines, and exposes directional bias by horizon.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Line-Level WAPE, Mean Monthly Total MRR Error, Directional Bias, Horizon Back-Test</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../forecasting-engine/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/revenue-forecasting-engine" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../forecast-accuracy-scorecard/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/forecast-accuracy-scorecard-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/forecast-accuracy-scorecard-400.webp">
+          <img src="../img/forecast-accuracy-scorecard.png" alt="Forecast Accuracy Scorecard Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../forecast-accuracy-scorecard/">Forecast Accuracy Scorecard</a></h3>
+        <p class="sys-desc">Grades forecast accuracy over time by client, stream, and horizon, separating random noise from persistent over-forecasting or under-forecasting bias.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> WAPE, Signed Bias %, Accuracy Band Distribution, Forecast Value Added vs. Flat Baseline</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../forecast-accuracy-scorecard/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/forecast-accuracy-scorecard" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../revenue-flash/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/revenue-flash-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/revenue-flash-400.webp">
+          <img src="../img/revenue-flash.png" alt="Revenue Flash Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../revenue-flash/">Revenue Flash</a></h3>
+        <p class="sys-desc">Month-end revenue flash moving from gross billing to invoiced and net revenue, with a versions ladder, flash-to-ledger bridge, and slide-ready export.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Gross-to-Net Waterfall, Flash-to-Ledger Variance, Version Delta, MoM &amp; vs. Forecast Variance</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../revenue-flash/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/revenue-flash-dashboard" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../executive-summary/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/executive-summary-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/executive-summary-400.webp">
+          <img src="../img/executive-summary.png" alt="Client Revenue Executive Summary Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../executive-summary/">Client Revenue Executive Summary</a></h3>
+        <p class="sys-desc">Board-ready client revenue summary uniting headline totals, concentration risk, net movement drivers, and top client narratives on one screen.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Total Recurring Revenue, Top-Client Concentration %, MoM &amp; YoY Growth, Net Expansion vs. Contraction</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../executive-summary/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/executive-summary" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../invoice-variance-commentary/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/invoice-variance-commentary-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/invoice-variance-commentary-400.webp">
+          <img src="../img/invoice-variance-commentary.png" alt="Invoice Variance Commentary Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../invoice-variance-commentary/">Invoice Variance Commentary</a></h3>
+        <p class="sys-desc">Decomposes month-over-month invoice movements into volume, rate, new items, and drop-offs so analysts write verifiable commentary instead of guessing.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Invoice MoM Variance, Price vs. Volume Mix Split, Materiality Threshold Coverage</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../invoice-variance-commentary/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/invoice-variance-commentary" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../revenue-ambition-bridge/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/revenue-ambition-bridge-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/revenue-ambition-bridge-400.webp">
+          <img src="../img/revenue-ambition-bridge.png" alt="Revenue Ambition Planner Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../revenue-ambition-bridge/">Revenue Ambition Planner</a></h3>
+        <p class="sys-desc">Reconciles leadership's top-down revenue ambition against the teams' bottom-up operating plan, quantifying what is already covered and the exact stretch gap.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Top-Down Target, Bottom-Up Coverage %, Stretch Gap, Initiative Bridge Contribution</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../revenue-ambition-bridge/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/revenue-ambition-bridge" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../price-increase-impact/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/price-increase-impact-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/price-increase-impact-400.webp">
+          <img src="../img/price-increase-impact.png" alt="Price-Increase Impact and Letter Campaign Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../price-increase-impact/">Price-Increase Impact and Letter Campaign</a></h3>
+        <p class="sys-desc">Models headline vs. realised revenue uplift from a price-increase campaign, tracking client notices, carve-outs, churn risk, and effective-date phasing.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Headline Uplift, Realised Price Uplift, Exemption Leakage, Effective-Date Phasing</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../price-increase-impact/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/price-increase-impact" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card">
+      
+      <a class="sys-shot" href="../acquisition-payback/">
+        <picture>
+          <source type="image/avif" srcset="../img/thumbs/acquisition-payback-400.avif">
+          <source type="image/webp" srcset="../img/thumbs/acquisition-payback-400.webp">
+          <img src="../img/acquisition-payback.png" alt="Acquisition Cost and Payback by Cohort Preview" width="400" height="225" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="sys-body">
+        <span class="badge ai">Own Method, AI-Assisted Build</span>
+        <h3><a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a></h3>
+        <p class="sys-desc">Tracks customer acquisition cost, onboarding spend, gross margin, and cumulative contribution by cohort to show exact payback months and NRR.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> CAC, Payback Months, Net Revenue Retention (NRR), Cohort Gross Margin Recovery</p>
+        <div class="sys-links">
+          <a class="btn-demo" href="../acquisition-payback/">Open Live Demo →</a>
+          <a class="btn-repo" href="https://github.com/athar-karim/acquisition-payback" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  
+
+  <section class="p-sec" aria-labelledby="method-h">
+    <div class="callout">
+      <h3 id="method-h">Worked Decision Example: Why a Revenue Forecast Can Win on Detail and Lose on the Total</h3>
+      <p>In the <a href="../forecasting-engine/#decision-example">Line-Level Revenue Forecaster Back-Test Pilot</a> (FY26 synthetic dataset, 8 months ahead, 1,735 evaluated line forecasts), Statistical Selection beat both Run Rate and Flat baselines on line-by-line WAPE (8.6% vs. 8.7% and 8.9%), yet finished worst on mean monthly total MRR percentage error (12.5% vs. 10.0% Run Rate and 10.7% Flat).</p>
+    <p>The decision rule: pick the error measure for the number you will act on. Use line-level WAPE for account and price-item triage; check total billed revenue error and directional bias before locking a budget.</p>
+    </div>
+  </section>
+
+  <section class="p-sec" id="decision-matrix" aria-labelledby="matrix-h">
+    <div class="eyebrow">Decision Matrix</div>
+    <h2 id="matrix-h">Which Report or Dashboard Do You Need?</h2>
+    <p class="lede">Match the business question in front of you to the exact working system, the KPIs it computes, and the primary audience.</p>
+    <div class="tbl-wrap">
+      <table class="p-table">
+        <thead>
+          <tr>
+            <th>Business Question</th>
+            <th>System</th>
+            <th>Key KPIs</th>
+            <th>Primary Audience</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+    <tr>
+      <td class="col-q">How do we forecast recurring revenue at the line level and prove it beats a flat baseline?</td>
+      <td class="col-sys"><a href="../forecasting-engine/">Line-Level Revenue Forecaster</a></td>
+      <td>Line-Level WAPE, Total MRR Error, Directional Bias</td>
+      <td class="col-aud">FP&amp;A Manager, CFO</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">Which accounts or horizons are consistently over-forecast or under-forecast?</td>
+      <td class="col-sys"><a href="../forecast-accuracy-scorecard/">Forecast Accuracy Scorecard</a></td>
+      <td>WAPE, Signed Bias %, Horizon Accuracy</td>
+      <td class="col-aud">FP&amp;A Team, Commercial Finance</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">What is our month-end gross-to-net revenue flash and how does it bridge to the ledger?</td>
+      <td class="col-sys"><a href="../revenue-flash/">Revenue Flash</a></td>
+      <td>Gross-to-Net Waterfall, Flash-to-Ledger Variance, Version Delta</td>
+      <td class="col-aud">CFO, Controller, FP&amp;A</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">How do we brief leadership on client revenue concentration and growth in one view?</td>
+      <td class="col-sys"><a href="../executive-summary/">Client Revenue Executive Summary</a></td>
+      <td>Total Revenue, Concentration %, Net Expansion vs. Contraction</td>
+      <td class="col-aud">CEO, CFO, Executive Team</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">Why did a client's invoice move this month—was it volume, rate, or item changes?</td>
+      <td class="col-sys"><a href="../invoice-variance-commentary/">Invoice Variance Commentary</a></td>
+      <td>MoM Invoice Variance, Price vs. Volume Split, Materiality Coverage</td>
+      <td class="col-aud">FP&amp;A Analyst, Billing Lead</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">How big is the gap between leadership's top-down target and our bottom-up plan?</td>
+      <td class="col-sys"><a href="../revenue-ambition-bridge/">Revenue Ambition Planner</a></td>
+      <td>Bottom-Up Coverage %, Stretch Gap, Bridge Initiatives</td>
+      <td class="col-aud">CFO, Strategy, Business Unit Leads</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">How much of a planned price increase will actually land after exemptions and timing?</td>
+      <td class="col-sys"><a href="../price-increase-impact/">Price-Increase Impact and Letter Campaign</a></td>
+      <td>Headline vs. Realised Uplift, Exemption Leakage, Phasing</td>
+      <td class="col-aud">Commercial Finance, Pricing, Account Management</td>
+    </tr>
+
+    <tr>
+      <td class="col-q">How many months until each customer cohort pays back its acquisition cost?</td>
+      <td class="col-sys"><a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a></td>
+      <td>CAC, Payback Months, Net Revenue Retention (NRR)</td>
+      <td class="col-aud">CFO, Growth Finance, Sales Leadership</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-foot">Need to compare across all four domains? See the <a href="../kpi-glossary/#decision-matrix">Complete 26-System Decision Matrix</a> and full <a href="../kpi-glossary/">KPI Glossary and Formulas</a>.</p>
+  </section>
+
+  <section class="p-sec" id="key-kpis" aria-labelledby="kpis-h">
+    <div class="eyebrow">Formulas Used in the Demos</div>
+    <h2 id="kpis-h">Key KPIs Covered in This Pillar</h2>
+    <p class="lede">Exact formulas computed inside the live demos above, with links to full definitions in the KPI Glossary.</p>
+    <div class="kpi-grid">
+      
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Weighted Absolute Percentage Error (WAPE)</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">WAPE = sum(|Actual_i - Forecast_i|) / sum(|Actual_i|)</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../forecasting-engine/">Line-Level Revenue Forecaster</a> · <a href="../kpi-glossary/#wape">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Directional Forecast Bias</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Bias % = sum(Forecast_i - Actual_i) / sum(Actual_i)</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../forecast-accuracy-scorecard/">Forecast Accuracy Scorecard</a> · <a href="../kpi-glossary/#directional-bias">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Flash-to-Ledger Variance</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Variance = Flash Net Revenue - Posted Ledger Revenue</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../revenue-flash/">Revenue Flash</a> · <a href="../kpi-glossary/#flash-to-ledger">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Cohort Payback Months</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Payback Months = CAC / (Monthly Net Revenue * Gross Margin %)</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a> · <a href="../kpi-glossary/#payback-months">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Net Revenue Retention (NRR)</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">NRR = (Starting MRR + Expansion - Contraction - Churn) / Starting MRR</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a> · <a href="../kpi-glossary/#nrr">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <h3>Revenue Ambition Gap</h3>
+        <span class="kpi-cat">Formula</span>
+      </div>
+      <pre class="kpi-formula">Stretch Gap = Top-Down Target - Bottom-Up Committed Plan</pre>
+      <div class="kpi-meta">
+        <span>Computed in <a href="../revenue-ambition-bridge/">Revenue Ambition Planner</a> · <a href="../kpi-glossary/#ambition-gap">Full Glossary Entry →</a></span>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="p-sec" id="faq" aria-labelledby="faq-h">
+    <div class="eyebrow">Buyer and Reviewer Questions</div>
+    <h2 id="faq-h">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      
+    <article class="faq-item">
+      <h3>Why use WAPE instead of MAPE for line-level revenue forecasting?</h3>
+      <p>MAPE blows up or breaks when small or zero-revenue billing lines appear. <a href="../kpi-glossary/#wape">WAPE</a> weights every error by actual revenue volume, so a $500 miss on a $1,000,000 account does not distort the scoreboard the way an unweighted percentage would.</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>How do you benchmark a revenue forecast before trusting it for a budget?</h3>
+      <p>Every forecast in the <a href="../forecasting-engine/">Line-Level Revenue Forecaster</a> is back-tested against two simple baselines—flat last-month and trailing run rate—at both the line level and total monthly MRR level. If a complex method cannot beat the flat baseline at the horizon you act on, you should not adopt it.</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>How does the Revenue Flash stay reconciled to the general ledger?</h3>
+      <p>The <a href="../revenue-flash/">Revenue Flash</a> tracks an explicit gross-to-invoiced-to-net waterfall alongside a versions ladder and a dedicated flash-to-ledger bridge, so every adjustment between preliminary flash and posted ledger has a visible line item.</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>Can these FP&amp;A dashboards be adapted to real ERP or billing exports?</h3>
+      <p>Yes. Every demo runs on synthetic data for public viewing, but the underlying reconciliation logic, waterfall structure, and back-test engine are designed around standard line-item billing, CRM, and GL extracts.</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>How do you model realised vs. headline price increases?</h3>
+      <p>In the <a href="../price-increase-impact/">Price-Increase Impact and Letter Campaign</a> demo, headline rate changes are stepped down by contractual carve-outs, delayed notice dates, negotiated concessions, and expected churn so leadership sees realised revenue rather than theoretical uplift.</p>
+    </article>
+    </div>
+  </section>
+
+  <div class="note-box">
+    <b>Synthetic Data and Build Framing:</b> All demos run on invented synthetic data—no employer, client, or confidential figures are published. The four 2022–2025 people-analytics models (Compensation Review Model, Benefits Design Toolkit, Attrition and Replacement Cost Model, and Workforce and Engagement Dashboard) were designed and built by hand in Excel and PowerPoint with no AI. For the newer web demos, the idea and method are mine; an AI coding assistant helped execute, and I refined the result against the checks.
+  </div>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap">
+    <div>
+      <h2>Explore the Full Portfolio</h2>
+      <p>26 working systems by Athar Karim · FP&amp;A Manager, Analytics and Dashboard Systems.</p>
+    </div>
+    <div class="p-foot-links">
+      <a class="pri" href="../">All 26 Systems</a>
+      <a href="../kpi-glossary/">KPI Glossary</a>
+      <a href="../Athar-Karim-CV.pdf">Download CV</a>
+      <a href="https://www.linkedin.com/in/athar-karim/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/athar-karim" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
