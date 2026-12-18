@@ -21,6 +21,37 @@ CV (PDF): https://athar-karim.github.io/Athar-Karim-CV.pdf
 - The three decision frameworks (position priority score, problem register, nine-box extension) are his own designs from the same period, turned into working tools here.
 - The finance systems, the recruitment dashboard, the task board and the Hisab app are his ideas and methods. An AI coding assistant helped execute them, and he refined each one against the big picture and his own checks.
 
+## Which System Answers Which Question
+
+- How do I forecast every revenue line for every client, and which forecast method should I trust? [Line-Level Revenue Forecaster](https://athar-karim.github.io/forecasting-engine/)
+- How is every client's revenue, and the decisions waiting on it, shown on one page for leadership? [Client Revenue Executive Summary](https://athar-karim.github.io/executive-summary/)
+- Which revenue number is right this month, and how does gross revenue become invoiced and net revenue? [Revenue Flash](https://athar-karim.github.io/revenue-flash/)
+- Are signed orders and implementation project IDs reaching billing correctly? [Order to Billing Check](https://athar-karim.github.io/order-to-billing-check/)
+- Is the billing-code master right, and which clients are real upsell opportunities? [Billing Code Tree and Uptake Map](https://athar-karim.github.io/billing-code-and-uptake-map/)
+- Were managed services billed as they should have been, and why was a user not billed? [Managed-Services Revenue Check](https://athar-karim.github.io/managed-services-revenue-check/)
+- Which account owners forecast accurately, and who tends to forecast high or low? [Forecast Accuracy Scorecard](https://athar-karim.github.io/forecast-accuracy-scorecard/)
+- Why did each client's invoice change from last month? [Invoice Variance Commentary](https://athar-karim.github.io/invoice-variance-commentary/)
+- Does the bottom-up plan reach leadership's revenue target, and what stretch remains? [Revenue Ambition Planner](https://athar-karim.github.io/revenue-ambition-bridge/)
+- What is a yearly price increase worth after contract caps, and were the notice letters sent on time? [Price-Increase Impact and Letter Campaign](https://athar-karim.github.io/price-increase-impact/)
+- What does it cost to win a client, and how long do new deals take to pay back? [Acquisition Cost and Payback by Cohort](https://athar-karim.github.io/acquisition-payback/)
+- How should the annual pay review set each increase, within budget and fairly against peers and the market? [Compensation Review Model](https://athar-karim.github.io/compensation-review/)
+- What does a benefit design cost the company, and what does it save the employee? [Benefits Design Toolkit](https://athar-karim.github.io/benefits-toolkit/)
+- Who leaves, why, and what does replacing a person cost? [Attrition and Replacement Cost Model](https://athar-karim.github.io/attrition-cost/)
+- How are headcount, turnover and engagement changing? [Workforce and Engagement Dashboard](https://athar-karim.github.io/workforce-dashboard/)
+- Is hiring keeping up with the plan, and where do candidates stall? [Recruitment Dashboard](https://athar-karim.github.io/recruitment-dashboard/)
+- Which open positions should recruiters work on first? [Position Priority Score](https://athar-karim.github.io/position-priority-score/)
+- Are the department's problems fixed at the root cause, or likely to recur? [Problem Register](https://athar-karim.github.io/problem-register/)
+- Who sits where on the talent grid, and how should the development budget follow? [Nine-Box Talent Grid with Budget Weights](https://athar-karim.github.io/nine-box-talent-grid/)
+- Is late delegated work the doer's fault or the hand-over's? [C-STEAM Task Delegation Kit](https://athar-karim.github.io/c-steam-delegation/)
+- Is the one expert everyone depends on structurally overloaded? [Key-Person Capacity Check](https://athar-karim.github.io/key-person-capacity/)
+- Which decisions in a report belong to the analyst, and which to the manager? [Decision Split for Reports](https://athar-karim.github.io/decision-split/)
+- How can a revenue operations team run its monthly work securely on locked-down laptops? [Revenue Ops Manager (Case Study)](https://athar-karim.github.io/revenue-ops-case-study/)
+- How do I keep track of every task from mail, chats and calendar, and know when work was really done? [Month-End Task Board](https://athar-karim.github.io/task-board/)
+- How much money will be left at the end of the month after everything already committed? [Hisab: Personal Finance App for Android](https://athar-karim.github.io/hisab/)
+- How can confidential files be shared with an AI assistant without exposing real names? Data Dummifier (private tool, no public page).
+
+Full specifications for all twenty-six systems (problem, method, KPIs and formulas, inputs and outputs, and build framing): https://athar-karim.github.io/llms-full.txt
+
 ## Systems
 
 - [Line-level revenue forecaster](https://athar-karim.github.io/forecasting-engine/): forecasts every revenue line for every client. It runs eight candidate methods, including smoothing and seasonal time-series methods, replays past months as a back-test, and selects per line the method that would have been right. It flags one-off jumps and usage spikes for review and shows its own accuracy range.
