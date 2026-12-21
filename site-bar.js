@@ -46,6 +46,7 @@
     '<nav aria-label="Site">' +
       '<a class="ak-wide" href="' + root + '#systems">All work</a>' +
       '<a class="ak-wide" href="' + root + 'Athar-Karim-CV.pdf">CV</a>' +
+      '<a class="ak-wide" href="https://atharinth.com/">Atharinth</a>' +
       '<a class="ak-wide" href="https://www.linkedin.com/in/athar-karim/">LinkedIn</a>' +
       '<a href="https://github.com/athar-karim">GitHub</a>' +
     '</nav>';
