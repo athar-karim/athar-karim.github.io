@@ -46,9 +46,154 @@
     '<nav aria-label="Site">' +
       '<a class="ak-wide" href="' + root + '#systems">All work</a>' +
       '<a class="ak-wide" href="' + root + 'Athar-Karim-CV.pdf">CV</a>' +
+      '<a class="ak-wide" href="https://atharinth.com/">Atharinth</a>' +
       '<a class="ak-wide" href="https://www.linkedin.com/in/athar-karim/">LinkedIn</a>' +
       '<a href="https://github.com/athar-karim">GitHub</a>' +
     '</nav>';
+  // Keep the reading link in the existing bar so full-screen demos retain their workspace.
+  var essays = {
+  "forecasting-engine": [
+    "https://atharinth.com/articles/tl-0114-forecast-horizon-is-part-of-the-requirement/",
+    "A Forecast Horizon Is Part Of The Requirement",
+    "Forecast Horizons"
+  ],
+  "executive-summary": [
+    "https://atharinth.com/articles/tl-0041-sending-vs-understanding/",
+    "Sending Is Not The Same As Being Understood",
+    "Making A Message Clear"
+  ],
+  "revenue-flash": [
+    "https://atharinth.com/articles/tl-0080-when-should-a-dashboard-interrupt-attention/",
+    "When Should A Dashboard Interrupt You?",
+    "When To Flag A Change"
+  ],
+  "order-to-billing-check": [
+    "https://atharinth.com/articles/tl-0105-polished-dashboard-not-yet-tested-workflow/",
+    "A Polished Dashboard Is Not Yet A Tested Workflow",
+    "Testing The Workflow"
+  ],
+  "billing-code-and-uptake-map": [
+    "https://atharinth.com/articles/tl-0108-kpis-reward-activity-instead-of-impact/",
+    "What Gets Missed When KPIs Reward Activity Instead Of Impact?",
+    "What KPIs Miss"
+  ],
+  "managed-services-revenue-check": [
+    "https://atharinth.com/articles/tl-0053-failure-is-collective-solutions-stop-at-80/",
+    "Failure Is Collective; Solutions Stop At 80%",
+    "Unresolved Exceptions"
+  ],
+  "forecast-accuracy-scorecard": [
+    "https://atharinth.com/articles/tl-0113-backtesting-the-rule-that-picks-a-forecast/",
+    "Backtesting The Rule That Picks A Forecast",
+    "Forecast Backtesting"
+  ],
+  "invoice-variance-commentary": [
+    "https://atharinth.com/articles/tl-0090-a-good-edit-preserves-what-was-already-right/",
+    "A Good Edit Preserves What Was Already Right",
+    "Editing Commentary"
+  ],
+  "revenue-ambition-bridge": [
+    "https://atharinth.com/articles/tl-0079-record-why-a-decision-made-sense/",
+    "Record Why A Decision Made Sense, Not Just What Was Decided",
+    "Recording Assumptions"
+  ],
+  "price-increase-impact": [
+    "https://atharinth.com/articles/tl-0091-high-price-vs-premium-quality/",
+    "A High Price Does Not Make A Product Premium",
+    "Price And Quality"
+  ],
+  "acquisition-payback": [
+    "https://atharinth.com/articles/tl-0079-record-why-a-decision-made-sense/",
+    "Record Why A Decision Made Sense, Not Just What Was Decided",
+    "Investment Decisions"
+  ],
+  "revenue-ops-case-study": [
+    "https://atharinth.com/articles/tl-0105-polished-dashboard-not-yet-tested-workflow/",
+    "A Polished Dashboard Is Not Yet A Tested Workflow",
+    "Testing The Workflow"
+  ],
+  "compensation-review": [
+    "https://atharinth.com/articles/tl-0069-fair-score-vs-fair-competition/",
+    "A Fair Score Does Not Guarantee A Fair Race",
+    "Fair Comparisons"
+  ],
+  "recruitment-dashboard": [
+    "https://atharinth.com/articles/tl-0009-assessing-ethical-reasoning-in-interviews/",
+    "Assessing Ethical Reasoning In Interviews And Teaching It To Juniors",
+    "Interview Questions"
+  ],
+  "benefits-toolkit": [
+    "https://atharinth.com/articles/tl-0077-visibility-vs-representativeness/",
+    "What You See Most Isn't Always What Happens Most",
+    "Visible And Hidden Needs"
+  ],
+  "attrition-cost": [
+    "https://atharinth.com/articles/tl-0083-exit-interview-after-the-tipping-point/",
+    "An Exit Interview Tells You What Happened After The Tipping Point",
+    "Why People Leave"
+  ],
+  "workforce-dashboard": [
+    "https://atharinth.com/articles/tl-0131-away-status-misses-quiet-work/",
+    "An Away Status Can't See Quiet Work",
+    "Invisible Work"
+  ],
+  "position-priority-score": [
+    "https://atharinth.com/articles/tl-0087-professional-judgment-one-negative-outweighs-positives/",
+    "Professional Judgment: Why One Negative Can Outweigh Several Positives",
+    "Weighing Risks"
+  ],
+  "nine-box-talent-grid": [
+    "https://atharinth.com/articles/tl-0069-fair-score-vs-fair-competition/",
+    "A Fair Score Does Not Guarantee A Fair Race",
+    "Fair Scoring"
+  ],
+  "problem-register": [
+    "https://atharinth.com/articles/tl-0053-failure-is-collective-solutions-stop-at-80/",
+    "Failure Is Collective; Solutions Stop At 80%",
+    "Unresolved Problems"
+  ],
+  "c-steam-delegation": [
+    "https://atharinth.com/articles/tl-0056-main-quests-side-quests-and-management-layers/",
+    "Main Quests, Side Quests And The Layers Between Makers And Executives",
+    "Delegation"
+  ],
+  "key-person-capacity": [
+    "https://atharinth.com/articles/tl-0056-main-quests-side-quests-and-management-layers/",
+    "Main Quests, Side Quests And The Layers Between Makers And Executives",
+    "Management Layers"
+  ],
+  "decision-split": [
+    "https://atharinth.com/articles/tl-0079-record-why-a-decision-made-sense/",
+    "Record Why A Decision Made Sense, Not Just What Was Decided",
+    "Recording Decisions"
+  ],
+  "hisab": [
+    "https://atharinth.com/articles/tl-0078-powerful-tool-loses-you-before-first-result/",
+    "A Powerful Tool Can Lose You Before The First Result",
+    "First-Time Use"
+  ],
+  "task-board": [
+    "https://atharinth.com/articles/tl-0108-kpis-reward-activity-instead-of-impact/",
+    "What Gets Missed When KPIs Reward Activity Instead Of Impact?",
+    "Activity And Impact"
+  ]
+};
+  var essay = essays[location.pathname.split('/').filter(Boolean)[0]];
+  if (essay) {
+    var reading = document.createElement('a');
+    reading.className = 'ak-reading';
+    reading.href = essay[0];
+    reading.title = essay[1];
+    reading.setAttribute('aria-label', 'Read on Atharinth: ' + essay[1]);
+    reading.innerHTML = 'Read<span class="ak-topic"> · </span><span class="ak-narrow"> Essay</span>';
+    reading.querySelector('.ak-topic').appendChild(document.createTextNode(essay[2]));
+    bar.querySelector('nav').insertBefore(reading, bar.querySelector('nav').firstChild);
+    style.textContent += '#ak-bar nav .ak-reading{background:#e3f4f2;color:#07574e;font-weight:700}#ak-bar .ak-narrow{display:none}' +
+      '@media(max-width:1060px){#ak-bar .ak-topic{display:none}#ak-bar .ak-narrow{display:inline}}' +
+      '@media(max-width:850px){#ak-bar .ak-wide{display:none}}' +
+      '@media(max-width:480px){#ak-bar .ak-me{display:none}}' +
+      '@media(max-width:360px){#ak-bar nav a{padding-inline:6px}#ak-bar{gap:4px;padding-inline:5px}}';
+  }
   var space = document.createElement('div');
   space.id = 'ak-bar-space';
   var b = document.body;
