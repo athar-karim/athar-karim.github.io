@@ -24,3 +24,8 @@ https://athar-karim.github.io/acquisition-payback/
 https://athar-karim.github.io/revenue-ops-case-study/
 https://athar-karim.github.io/task-board/
 https://athar-karim.github.io/workforce-dashboard/
+https://athar-karim.github.io/fpa-revenue-forecasting/
+https://athar-karim.github.io/revenue-operations/
+https://athar-karim.github.io/people-analytics/
+https://athar-karim.github.io/operations-decision-systems/
+https://athar-karim.github.io/kpi-glossary/
