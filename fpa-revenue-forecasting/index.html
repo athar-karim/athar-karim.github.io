@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FP&amp;A and Revenue Forecasting Systems · Guide by Athar Karim</title>
-<meta name="description" content="Eight live FP&amp;A and revenue forecasting demos on synthetic data: line-level back-testing, WAPE scorecards, revenue flash, bridges, pricing, and cohort payback.">
+<meta name="description" content="Eight live FP&amp;A and revenue forecasting demos on synthetic data: line-level back-testing, accuracy scorecards, revenue flash, bridges, pricing, and cohort payback.">
 <link rel="canonical" href="https://athar-karim.github.io/fpa-revenue-forecasting/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athar Karim">
 <meta property="og:title" content="FP&amp;A and Revenue Forecasting Systems · Guide by Athar Karim">
-<meta property="og:description" content="Eight live FP&amp;A and revenue forecasting demos on synthetic data: line-level back-testing, WAPE scorecards, revenue flash, bridges, pricing, and cohort payback.">
+<meta property="og:description" content="Eight live FP&amp;A and revenue forecasting demos on synthetic data: line-level back-testing, accuracy scorecards, revenue flash, bridges, pricing, and cohort payback.">
 <meta property="og:url" content="https://athar-karim.github.io/fpa-revenue-forecasting/">
 <meta property="og:image" content="https://athar-karim.github.io/img/og/fpa-revenue-forecasting.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="FP&amp;A and Revenue Forecasting · Pillar Guide by Athar Karim">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FP&amp;A and Revenue Forecasting Systems · Guide by Athar Karim">
-<meta name="twitter:description" content="Eight live FP&amp;A and revenue forecasting demos on synthetic data: line-level back-testing, WAPE scorecards, revenue flash, bridges, pricing, and cohort payback.">
+<meta name="twitter:description" content="Eight live FP&amp;A and revenue forecasting demos on synthetic data: line-level back-testing, accuracy scorecards, revenue flash, bridges, pricing, and cohort payback.">
 <meta name="twitter:image" content="https://athar-karim.github.io/img/og/fpa-revenue-forecasting.png">
 <meta name="author" content="Athar Karim">
 <link rel="icon" type="image/png" href="../img/avatar.png">
@@ -25,7 +25,7 @@
 <link rel="preload" href="../fonts/manrope-var-latin-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jetbrainsmono-var-latin-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/pillar/pillar.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://athar-karim.github.io/fpa-revenue-forecasting/","name":"FP&A and Revenue Forecasting","headline":"FP&A and Revenue Forecasting","description":"Eight live FP&A and revenue forecasting demos on synthetic data: line-level back-testing, WAPE scorecards, revenue flash, bridges, pricing, and cohort payback.","url":"https://athar-karim.github.io/fpa-revenue-forecasting/","image":"https://athar-karim.github.io/img/og/fpa-revenue-forecasting.png","dateModified":"2026-12-18","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"},"mainEntity":{"@type":"ItemList","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"Line-Level Revenue Forecaster","url":"https://athar-karim.github.io/forecasting-engine/"},{"@type":"ListItem","position":2,"name":"Forecast Accuracy Scorecard","url":"https://athar-karim.github.io/forecast-accuracy-scorecard/"},{"@type":"ListItem","position":3,"name":"Revenue Flash","url":"https://athar-karim.github.io/revenue-flash/"},{"@type":"ListItem","position":4,"name":"Client Revenue Executive Summary","url":"https://athar-karim.github.io/executive-summary/"},{"@type":"ListItem","position":5,"name":"Invoice Variance Commentary","url":"https://athar-karim.github.io/invoice-variance-commentary/"},{"@type":"ListItem","position":6,"name":"Revenue Ambition Planner","url":"https://athar-karim.github.io/revenue-ambition-bridge/"},{"@type":"ListItem","position":7,"name":"Price-Increase Impact and Letter Campaign","url":"https://athar-karim.github.io/price-increase-impact/"},{"@type":"ListItem","position":8,"name":"Acquisition Cost and Payback by Cohort","url":"https://athar-karim.github.io/acquisition-payback/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://athar-karim.github.io/"},{"@type":"ListItem","position":2,"name":"FP&A and Revenue Forecasting","item":"https://athar-karim.github.io/fpa-revenue-forecasting/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why use WAPE instead of MAPE for line-level revenue forecasting?","acceptedAnswer":{"@type":"Answer","text":"MAPE blows up or breaks when small or zero-revenue billing lines appear. WAPE weights every error by actual revenue volume, so a small miss on a low-value line does not distort the scoreboard."}},{"@type":"Question","name":"How do you benchmark a revenue forecast before trusting it for a budget?","acceptedAnswer":{"@type":"Answer","text":"Every forecast in the Line-Level Revenue Forecaster is back-tested against flat last-month and trailing run-rate baselines at both line level and total monthly MRR level. If a method cannot beat the flat baseline at the horizon you act on, do not adopt it."}},{"@type":"Question","name":"How does the Revenue Flash stay reconciled to the general ledger?","acceptedAnswer":{"@type":"Answer","text":"The Revenue Flash tracks a gross-to-invoiced-to-net waterfall alongside a versions ladder and a dedicated flash-to-ledger bridge so every adjustment between preliminary flash and posted ledger is visible."}},{"@type":"Question","name":"Can these FP&A dashboards be adapted to real ERP or billing exports?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every demo runs on synthetic data for public viewing, while the reconciliation logic, waterfall structure, and back-test engine follow standard line-item billing, CRM, and GL extracts."}},{"@type":"Question","name":"How do you model realised vs. headline price increases?","acceptedAnswer":{"@type":"Answer","text":"In the Price-Increase Impact and Letter Campaign demo, headline rate changes are stepped down by contractual carve-outs, delayed notice dates, negotiated concessions, and expected churn to show realised revenue."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://athar-karim.github.io/fpa-revenue-forecasting/","name":"FP&A and Revenue Forecasting","headline":"FP&A and Revenue Forecasting","description":"Eight live FP&A and revenue forecasting demos on synthetic data: line-level back-testing, accuracy scorecards, revenue flash, bridges, pricing, and cohort payback.","url":"https://athar-karim.github.io/fpa-revenue-forecasting/","image":"https://athar-karim.github.io/img/og/fpa-revenue-forecasting.png","dateModified":"2026-12-23","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"},"mainEntity":{"@type":"ItemList","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"Line-Level Revenue Forecaster","url":"https://athar-karim.github.io/forecasting-engine/"},{"@type":"ListItem","position":2,"name":"Forecast Accuracy Scorecard","url":"https://athar-karim.github.io/forecast-accuracy-scorecard/"},{"@type":"ListItem","position":3,"name":"Revenue Flash","url":"https://athar-karim.github.io/revenue-flash/"},{"@type":"ListItem","position":4,"name":"Client Revenue Executive Summary","url":"https://athar-karim.github.io/executive-summary/"},{"@type":"ListItem","position":5,"name":"Invoice Variance Commentary","url":"https://athar-karim.github.io/invoice-variance-commentary/"},{"@type":"ListItem","position":6,"name":"Revenue Ambition Planner","url":"https://athar-karim.github.io/revenue-ambition-bridge/"},{"@type":"ListItem","position":7,"name":"Price-Increase Impact and Letter Campaign","url":"https://athar-karim.github.io/price-increase-impact/"},{"@type":"ListItem","position":8,"name":"Acquisition Cost and Payback by Cohort","url":"https://athar-karim.github.io/acquisition-payback/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://athar-karim.github.io/"},{"@type":"ListItem","position":2,"name":"FP&A and Revenue Forecasting","item":"https://athar-karim.github.io/fpa-revenue-forecasting/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why use WAPE instead of MAPE for line-level revenue forecasting?","acceptedAnswer":{"@type":"Answer","text":"MAPE blows up or breaks when small or zero-revenue billing lines appear. WAPE weights every error by actual revenue volume, so a small miss on a low-value line does not distort the scoreboard."}},{"@type":"Question","name":"How do you benchmark a revenue forecast before trusting it for a budget?","acceptedAnswer":{"@type":"Answer","text":"Every forecast in the Line-Level Revenue Forecaster is back-tested against flat-at-last-month and run-rate baselines at both line level and total monthly MRR level. If a method cannot beat the flat baseline at the horizon you act on, do not adopt it."}},{"@type":"Question","name":"How does the Revenue Flash stay reconciled to the general ledger?","acceptedAnswer":{"@type":"Answer","text":"The Revenue Flash tracks a gross-to-invoiced-to-net waterfall alongside a versions ladder and a dedicated flash-to-ledger bridge so every adjustment between preliminary flash and posted ledger is visible."}},{"@type":"Question","name":"Can these FP&A dashboards be adapted to real ERP or billing exports?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every demo runs on synthetic data for public viewing, while the reconciliation logic, waterfall structure, and back-test engine follow standard line-item billing, CRM, and GL extracts."}},{"@type":"Question","name":"How do you value a price increase before the letters go out?","acceptedAnswer":{"@type":"Answer","text":"In the Price-Increase Impact and Letter Campaign demo, each client's increase is the lower of the chosen percent and its contract cap, applied to recurring revenue for the months in scope. The result is set against the increase the forecast already assumes, and a missed notice deadline counts as lost for the year."}}]}]}</script>
 </head>
 <body>
 <script src="../site-bar.js"></script>
@@ -104,8 +104,8 @@
       <div class="sys-body">
         <span class="badge ai">Own Method, AI-Assisted Build</span>
         <h3><a href="../forecast-accuracy-scorecard/">Forecast Accuracy Scorecard</a></h3>
-        <p class="sys-desc">Grades forecast accuracy over time by client, stream, and horizon, separating random noise from persistent over-forecasting or under-forecasting bias.</p>
-        <p class="sys-kpis"><b>Key KPIs:</b> WAPE, Signed Bias %, Accuracy Band Distribution, Forecast Value Added vs. Flat Baseline</p>
+        <p class="sys-desc">Ranks account owners each month on how close their forecasts for each client came to actuals, using absolute error so over- and under-forecasts cannot cancel, and sets the finance team's forecast beside the owners'.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Accuracy (1 - Absolute Variance / Forecast), Absolute vs. Net Variance, Under- and Over-Estimation, Owners on Target, Year-to-Date Accuracy</p>
         <div class="sys-links">
           <a class="btn-demo" href="../forecast-accuracy-scorecard/">Open Live Demo →</a>
           <a class="btn-repo" href="https://github.com/athar-karim/forecast-accuracy-scorecard" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
@@ -126,7 +126,7 @@
         <span class="badge ai">Own Method, AI-Assisted Build</span>
         <h3><a href="../revenue-flash/">Revenue Flash</a></h3>
         <p class="sys-desc">Month-end revenue flash moving from gross billing to invoiced and net revenue, with a versions ladder, flash-to-ledger bridge, and slide-ready export.</p>
-        <p class="sys-kpis"><b>Key KPIs:</b> Gross-to-Net Waterfall, Flash-to-Ledger Variance, Version Delta, MoM &amp; vs. Forecast Variance</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Gross-to-Invoiced-to-Net Waterfall, Versions Ladder, Flash-to-Ledger Bridge, Variance vs. Last Month and Forecast</p>
         <div class="sys-links">
           <a class="btn-demo" href="../revenue-flash/">Open Live Demo →</a>
           <a class="btn-repo" href="https://github.com/athar-karim/revenue-flash-dashboard" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
@@ -146,8 +146,8 @@
       <div class="sys-body">
         <span class="badge ai">Own Method, AI-Assisted Build</span>
         <h3><a href="../executive-summary/">Client Revenue Executive Summary</a></h3>
-        <p class="sys-desc">Board-ready client revenue summary uniting headline totals, concentration risk, net movement drivers, and top client narratives on one screen.</p>
-        <p class="sys-kpis"><b>Key KPIs:</b> Total Recurring Revenue, Top-Client Concentration %, MoM &amp; YoY Growth, Net Expansion vs. Contraction</p>
+        <p class="sys-desc">Leadership view of every client's monthly recurring revenue with the events that moved it, the full-year forecast against plan, and the open decisions ranked by the revenue riding on them.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> FY Forecast vs. Plan, FY MRR Growth on Prior Year, Latest Month vs. Same Month Last Year, Clients by Trend (Growing to Exiting), Open Decisions and Their FY Impact</p>
         <div class="sys-links">
           <a class="btn-demo" href="../executive-summary/">Open Live Demo →</a>
           <a class="btn-repo" href="https://github.com/athar-karim/executive-summary" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
@@ -167,8 +167,8 @@
       <div class="sys-body">
         <span class="badge ai">Own Method, AI-Assisted Build</span>
         <h3><a href="../invoice-variance-commentary/">Invoice Variance Commentary</a></h3>
-        <p class="sys-desc">Decomposes month-over-month invoice movements into volume, rate, new items, and drop-offs so analysts write verifiable commentary instead of guessing.</p>
-        <p class="sys-kpis"><b>Key KPIs:</b> Invoice MoM Variance, Price vs. Volume Mix Split, Materiality Threshold Coverage</p>
+        <p class="sys-desc">Pairs two months of invoices for every client, compares them line by line, and drafts one comment per client in a fixed house style, with a size rule and flags for the billing team.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Invoice Movement by Driver (Volumes, Tier Rates, Minimum Top-Ups, One-Offs), No-Major-Change Share, Flags for Billing, Pairs Tied to the Cent</p>
         <div class="sys-links">
           <a class="btn-demo" href="../invoice-variance-commentary/">Open Live Demo →</a>
           <a class="btn-repo" href="https://github.com/athar-karim/invoice-variance-commentary" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
@@ -189,7 +189,7 @@
         <span class="badge ai">Own Method, AI-Assisted Build</span>
         <h3><a href="../revenue-ambition-bridge/">Revenue Ambition Planner</a></h3>
         <p class="sys-desc">Reconciles leadership's top-down revenue ambition against the teams' bottom-up operating plan, quantifying what is already covered and the exact stretch gap.</p>
-        <p class="sys-kpis"><b>Key KPIs:</b> Top-Down Target, Bottom-Up Coverage %, Stretch Gap, Initiative Bridge Contribution</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Target by Stream, Bottom-Up Coverage %, Stretch by Stream and Owner, Exit Run Rate</p>
         <div class="sys-links">
           <a class="btn-demo" href="../revenue-ambition-bridge/">Open Live Demo →</a>
           <a class="btn-repo" href="https://github.com/athar-karim/revenue-ambition-bridge" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
@@ -209,8 +209,8 @@
       <div class="sys-body">
         <span class="badge ai">Own Method, AI-Assisted Build</span>
         <h3><a href="../price-increase-impact/">Price-Increase Impact and Letter Campaign</a></h3>
-        <p class="sys-desc">Models headline vs. realised revenue uplift from a price-increase campaign, tracking client notices, carve-outs, churn risk, and effective-date phasing.</p>
-        <p class="sys-kpis"><b>Key KPIs:</b> Headline Uplift, Realised Price Uplift, Exemption Leakage, Effective-Date Phasing</p>
+        <p class="sys-desc">Values a yearly price increase client by client against what the forecast already assumes, applying contract caps and notice deadlines, then tracks the notice letters in batches.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> First-Year and Full-Year Impact, Forecast Already Assumes, Net Change vs. Forecast, Letters Sent vs. Notice Deadlines</p>
         <div class="sys-links">
           <a class="btn-demo" href="../price-increase-impact/">Open Live Demo →</a>
           <a class="btn-repo" href="https://github.com/athar-karim/price-increase-impact" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
@@ -230,8 +230,8 @@
       <div class="sys-body">
         <span class="badge ai">Own Method, AI-Assisted Build</span>
         <h3><a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a></h3>
-        <p class="sys-desc">Tracks customer acquisition cost, onboarding spend, gross margin, and cumulative contribution by cohort to show exact payback months and NRR.</p>
-        <p class="sys-kpis"><b>Key KPIs:</b> CAC, Payback Months, Net Revenue Retention (NRR), Cohort Gross Margin Recovery</p>
+        <p class="sys-desc">Measures what it costs to win a client by signing year, how many of those deals are still alive, and how long each year's deals take to pay back, stated three ways.</p>
+        <p class="sys-kpis"><b>Key KPIs:</b> Cost per Signed Deal, Payback Months (Contract Value, Delivered Revenue, Benchmark), Deal Survival, Cost as % of Locked-In Contract Value</p>
         <div class="sys-links">
           <a class="btn-demo" href="../acquisition-payback/">Open Live Demo →</a>
           <a class="btn-repo" href="https://github.com/athar-karim/acquisition-payback" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
@@ -275,51 +275,51 @@
     </tr>
 
     <tr>
-      <td class="col-q">Which accounts or horizons are consistently over-forecast or under-forecast?</td>
+      <td class="col-q">Which account owners forecast their clients accurately, and who is consistently cautious or optimistic?</td>
       <td class="col-sys"><a href="../forecast-accuracy-scorecard/">Forecast Accuracy Scorecard</a></td>
-      <td>WAPE, Signed Bias %, Horizon Accuracy</td>
+      <td>Accuracy, Absolute vs. Net Variance, Under- and Over-Estimation, Owners on Target</td>
       <td class="col-aud">FP&amp;A Team, Commercial Finance</td>
     </tr>
 
     <tr>
       <td class="col-q">What is our month-end gross-to-net revenue flash and how does it bridge to the ledger?</td>
       <td class="col-sys"><a href="../revenue-flash/">Revenue Flash</a></td>
-      <td>Gross-to-Net Waterfall, Flash-to-Ledger Variance, Version Delta</td>
+      <td>Gross-to-Invoiced-to-Net Waterfall, Versions Ladder, Flash-to-Ledger Bridge</td>
       <td class="col-aud">CFO, Controller, FP&amp;A</td>
     </tr>
 
     <tr>
-      <td class="col-q">How do we brief leadership on client revenue concentration and growth in one view?</td>
+      <td class="col-q">How do we brief leadership on every client's revenue, what moved it, and the decisions waiting on an owner?</td>
       <td class="col-sys"><a href="../executive-summary/">Client Revenue Executive Summary</a></td>
-      <td>Total Revenue, Concentration %, Net Expansion vs. Contraction</td>
+      <td>FY Forecast vs. Plan, FY MRR Growth, Clients by Trend, Open Decisions and FY Impact</td>
       <td class="col-aud">CEO, CFO, Executive Team</td>
     </tr>
 
     <tr>
-      <td class="col-q">Why did a client's invoice move this month—was it volume, rate, or item changes?</td>
+      <td class="col-q">Why did a client's invoice move this month—volumes, tier rates, minimum top-ups, or one-offs?</td>
       <td class="col-sys"><a href="../invoice-variance-commentary/">Invoice Variance Commentary</a></td>
-      <td>MoM Invoice Variance, Price vs. Volume Split, Materiality Coverage</td>
+      <td>Movement by Driver, No-Major-Change Share (Size Rule), Flags for Billing</td>
       <td class="col-aud">FP&amp;A Analyst, Billing Lead</td>
     </tr>
 
     <tr>
       <td class="col-q">How big is the gap between leadership's top-down target and our bottom-up plan?</td>
       <td class="col-sys"><a href="../revenue-ambition-bridge/">Revenue Ambition Planner</a></td>
-      <td>Bottom-Up Coverage %, Stretch Gap, Bridge Initiatives</td>
+      <td>Bottom-Up Coverage %, Stretch by Stream and Owner, Exit Run Rate</td>
       <td class="col-aud">CFO, Strategy, Business Unit Leads</td>
     </tr>
 
     <tr>
-      <td class="col-q">How much of a planned price increase will actually land after exemptions and timing?</td>
+      <td class="col-q">How much will a yearly price increase add after contract caps and notice deadlines, and does the forecast already assume it?</td>
       <td class="col-sys"><a href="../price-increase-impact/">Price-Increase Impact and Letter Campaign</a></td>
-      <td>Headline vs. Realised Uplift, Exemption Leakage, Phasing</td>
+      <td>First-Year Impact After Caps, Forecast Already Assumes, Net Change, Letters vs. Deadlines</td>
       <td class="col-aud">Commercial Finance, Pricing, Account Management</td>
     </tr>
 
     <tr>
       <td class="col-q">How many months until each customer cohort pays back its acquisition cost?</td>
       <td class="col-sys"><a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a></td>
-      <td>CAC, Payback Months, Net Revenue Retention (NRR)</td>
+      <td>Cost per Signed Deal, Payback Months (Three Methods), Deal Survival</td>
       <td class="col-aud">CFO, Growth Finance, Sales Leadership</td>
     </tr>
         </tbody>
@@ -350,18 +350,18 @@
         <h3>Directional Forecast Bias</h3>
         <span class="kpi-cat">Formula</span>
       </div>
-      <pre class="kpi-formula">Bias % = sum(Forecast_i - Actual_i) / sum(Actual_i)</pre>
+      <pre class="kpi-formula">Bias % = sum(Forecast_i - Actual_i) / sum(|Actual_i|)</pre>
       <div class="kpi-meta">
-        <span>Computed in <a href="../forecast-accuracy-scorecard/">Forecast Accuracy Scorecard</a> · <a href="../kpi-glossary/#directional-bias">Full Glossary Entry →</a></span>
+        <span>Computed in <a href="../forecasting-engine/">Line-Level Revenue Forecaster</a> · <a href="../kpi-glossary/#directional-bias">Full Glossary Entry →</a></span>
       </div>
     </article>
 
     <article class="kpi-card">
       <div class="kpi-top">
-        <h3>Flash-to-Ledger Variance</h3>
+        <h3>Flash-to-Ledger Bridge</h3>
         <span class="kpi-cat">Formula</span>
       </div>
-      <pre class="kpi-formula">Variance = Flash Net Revenue - Posted Ledger Revenue</pre>
+      <pre class="kpi-formula">Billing-Ledger Revenue = Flash Total + sum(Treatment Differences); Difference to the Ledger Extract = 0</pre>
       <div class="kpi-meta">
         <span>Computed in <a href="../revenue-flash/">Revenue Flash</a> · <a href="../kpi-glossary/#flash-to-ledger">Full Glossary Entry →</a></span>
       </div>
@@ -372,7 +372,7 @@
         <h3>Cohort Payback Months</h3>
         <span class="kpi-cat">Formula</span>
       </div>
-      <pre class="kpi-formula">Payback Months = CAC / (Monthly Net Revenue * Gross Margin %)</pre>
+      <pre class="kpi-formula">Payback Months = Acquisition Cost / (Total Contract Value / Term * Margin) * 12</pre>
       <div class="kpi-meta">
         <span>Computed in <a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a> · <a href="../kpi-glossary/#payback-months">Full Glossary Entry →</a></span>
       </div>
@@ -380,12 +380,12 @@
 
     <article class="kpi-card">
       <div class="kpi-top">
-        <h3>Net Revenue Retention (NRR)</h3>
+        <h3>Forecast Accuracy (Absolute, Non-Offsetting)</h3>
         <span class="kpi-cat">Formula</span>
       </div>
-      <pre class="kpi-formula">NRR = (Starting MRR + Expansion - Contraction - Churn) / Starting MRR</pre>
+      <pre class="kpi-formula">Accuracy = 1 - sum(|Actual - Forecast|) / sum(Forecast)</pre>
       <div class="kpi-meta">
-        <span>Computed in <a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a> · <a href="../kpi-glossary/#nrr">Full Glossary Entry →</a></span>
+        <span>Computed in <a href="../forecast-accuracy-scorecard/">Forecast Accuracy Scorecard</a> · <a href="../kpi-glossary/#forecast-accuracy">Full Glossary Entry →</a></span>
       </div>
     </article>
 
@@ -394,7 +394,7 @@
         <h3>Revenue Ambition Gap</h3>
         <span class="kpi-cat">Formula</span>
       </div>
-      <pre class="kpi-formula">Stretch Gap = Top-Down Target - Bottom-Up Committed Plan</pre>
+      <pre class="kpi-formula">Target = Last Year * (1 + Target Growth); Stretch = Target - Bottom-Up Plan, per Stream</pre>
       <div class="kpi-meta">
         <span>Computed in <a href="../revenue-ambition-bridge/">Revenue Ambition Planner</a> · <a href="../kpi-glossary/#ambition-gap">Full Glossary Entry →</a></span>
       </div>
@@ -414,7 +414,7 @@
 
     <article class="faq-item">
       <h3>How do you benchmark a revenue forecast before trusting it for a budget?</h3>
-      <p>Every forecast in the <a href="../forecasting-engine/">Line-Level Revenue Forecaster</a> is back-tested against two simple baselines—flat last-month and trailing run rate—at both the line level and total monthly MRR level. If a complex method cannot beat the flat baseline at the horizon you act on, you should not adopt it.</p>
+      <p>Every forecast in the <a href="../forecasting-engine/">Line-Level Revenue Forecaster</a> is back-tested against two simple baselines—flat at last month and run rate—at both the line level and total monthly MRR level. If a complex method cannot beat the flat baseline at the horizon you act on, you should not adopt it.</p>
     </article>
 
     <article class="faq-item">
@@ -428,8 +428,8 @@
     </article>
 
     <article class="faq-item">
-      <h3>How do you model realised vs. headline price increases?</h3>
-      <p>In the <a href="../price-increase-impact/">Price-Increase Impact and Letter Campaign</a> demo, headline rate changes are stepped down by contractual carve-outs, delayed notice dates, negotiated concessions, and expected churn so leadership sees realised revenue rather than theoretical uplift.</p>
+      <h3>How do you value a price increase before the letters go out?</h3>
+      <p>In the <a href="../price-increase-impact/">Price-Increase Impact and Letter Campaign</a> demo, each client's increase is the lower of the chosen percent and its contract cap, applied to recurring revenue for the months in scope. The result is set against the increase the forecast already assumes, every difference is reconciled, and a missed notice deadline counts as lost for the year.</p>
     </article>
     </div>
   </section>

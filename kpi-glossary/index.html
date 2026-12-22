@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KPI Glossary and Formulas · FP&amp;A, Revenue Ops, and People Analytics</title>
-<meta name="description" content="Exact formulas for 29 KPIs—WAPE, NRR, payback months, compa-ratio, turnover rate, time to fill, and more—each linked to the live demo by Athar Karim that computes it.">
+<meta name="description" content="Exact formulas for 29 KPIs—WAPE, forecast accuracy, payback months, compa-ratio, turnover rate, time to hire, and more—each linked to the live demo by Athar Karim that computes it.">
 <link rel="canonical" href="https://athar-karim.github.io/kpi-glossary/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athar Karim">
 <meta property="og:title" content="KPI Glossary and Formulas · FP&amp;A, Revenue Ops, and People Analytics">
-<meta property="og:description" content="Exact formulas for 29 KPIs—WAPE, NRR, payback months, compa-ratio, turnover rate, time to fill, and more—each linked to the live demo that computes it.">
+<meta property="og:description" content="Exact formulas for 29 KPIs—WAPE, forecast accuracy, payback months, compa-ratio, turnover rate, time to hire, and more—each linked to the live demo that computes it.">
 <meta property="og:url" content="https://athar-karim.github.io/kpi-glossary/">
 <meta property="og:image" content="https://athar-karim.github.io/img/og/kpi-glossary.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="KPI Glossary and Formulas · Reference Guide by Athar Karim">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KPI Glossary and Formulas · FP&amp;A, Revenue Ops, and People Analytics">
-<meta name="twitter:description" content="Exact formulas for 29 KPIs—WAPE, NRR, payback months, compa-ratio, turnover rate, time to fill, and more—each linked to the live demo that computes it.">
+<meta name="twitter:description" content="Exact formulas for 29 KPIs—WAPE, forecast accuracy, payback months, compa-ratio, turnover rate, time to hire, and more—each linked to the live demo that computes it.">
 <meta name="twitter:image" content="https://athar-karim.github.io/img/og/kpi-glossary.png">
 <meta name="author" content="Athar Karim">
 <link rel="icon" type="image/png" href="../img/avatar.png">
@@ -25,7 +25,7 @@
 <link rel="preload" href="../fonts/manrope-var-latin-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jetbrainsmono-var-latin-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/pillar/pillar.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","DefinedTermSet"],"@id":"https://athar-karim.github.io/kpi-glossary/","name":"KPI Glossary and Formulas for FP&A, Revenue Ops, and People Analytics","headline":"KPI Glossary and Formulas for FP&A, Revenue Ops, and People Analytics","description":"Exact formulas for 29 KPIs—WAPE, NRR, payback months, compa-ratio, turnover rate, time to fill, and more—linked to 26 live demos by Athar Karim.","url":"https://athar-karim.github.io/kpi-glossary/","image":"https://athar-karim.github.io/img/og/kpi-glossary.png","dateModified":"2026-12-18","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"},"hasDefinedTerm":[{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#wape","name":"Weighted Absolute Percentage Error (WAPE)","description":"Measures total absolute forecast error as a share of total actual revenue, weighting every line item by its dollar size. Formula: WAPE = sum(|Actual_i - Forecast_i|) / sum(|Actual_i|)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#total-mrr-error","name":"Mean Monthly Total MRR Percentage Error","description":"Measures how far the aggregated monthly revenue total missed actuals, capturing cancelling or compounding bias across lines. Formula: Total MRR Error % = mean(|sum(Actual_m) - sum(Forecast_m)| / sum(Actual_m))","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#directional-bias","name":"Directional Forecast Bias","description":"Signed error showing whether a forecast systematically overshoots (positive bias) or undershoots (negative bias) actual revenue. Formula: Bias % = sum(Forecast_i - Actual_i) / sum(Actual_i)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#gross-to-net-waterfall","name":"Gross-to-Net Revenue Waterfall","description":"Bridges raw gross billing to invoiced and recognised net revenue step by step at month-end close. Formula: Net Revenue = Gross Billed - Credits - Discounts - Deferrals +/- Manual Accruals","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#flash-to-ledger","name":"Flash-to-Ledger Variance","description":"Quantifies the exact difference between the early month-end revenue flash and final general-ledger close. Formula: Flash-to-Ledger Variance = Preliminary Flash Net Revenue - Final Posted GL Revenue","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#client-concentration","name":"Top-Client Revenue Concentration","description":"Share of recurring revenue held by the largest accounts, highlighting renewal and pricing sensitivity. Formula: Top-N Concentration % = Revenue from Top N Clients / Total Recurring Revenue","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#invoice-variance-split","name":"Invoice Price vs. Volume Variance Split","description":"Decomposes month-over-month client invoice movement into exact price, volume, addition, and cancellation buckets. Formula: MoM Delta = Volume Effect + Rate Effect + New Billing Items - Dropped Items","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#ambition-gap","name":"Revenue Ambition Gap (Stretch Gap)","description":"Quantifies the exact dollar gap between executive revenue targets and what operating teams have already planned. Formula: Stretch Gap = Leadership Top-Down Target - Bottom-Up Committed Plan","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#realised-price-uplift","name":"Realised Price-Increase Uplift","description":"Net incremental revenue that actually hits the P&L from a price-increase campaign after contractual and commercial leakage. Formula: Realised Uplift = Headline Uplift - Carve-Outs - Concessions - Churn - Timing Delay","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#nrr","name":"Net Revenue Retention (NRR)","description":"Measures how much recurring revenue a cohort retains and expands over time, excluding new-logo sales. Formula: NRR % = (Starting Cohort MRR + Expansion - Contraction - Churn) / Starting Cohort MRR","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#payback-months","name":"Cohort Payback Months","description":"Number of months required for cumulative gross profit from a customer cohort to recover its acquisition and onboarding cost. Formula: Payback Months = Cohort CAC / (Monthly Net Revenue per Cohort * Gross Margin %)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#order-to-billing-variance","name":"Order-to-Billing Reconciliation Variance","description":"Dollar gap between what active contracts and signed orders say should be billed and what actually appeared on invoices. Formula: Leakage Variance = Expected Billed from Signed Orders - Actual Invoiced Amount","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#billing-code-uptake","name":"Billing Code Uptake Rate","description":"Share of eligible accounts actively generating revenue on a specific billing code or product family. Formula: Uptake Rate % = Active Clients Billed on Code / Eligible Client Base","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#managed-services-variance","name":"Managed-Services Fee Realisation","description":"Ratio of actual billed managed-services fees and pass-throughs to contracted service schedules. Formula: Fee Realisation % = Billed Managed-Services Revenue / Contracted Schedule Total","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#flag-audit-rate","name":"Flag Closure Audit Rate","description":"Share of month-end billing exceptions closed with a complete, reviewable audit trail. Formula: Audit Rate % = Cleared Flags with Reason, Owner, and Timestamp / Total Cleared Flags","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#compa-ratio","name":"Compa-Ratio","description":"Positions an employee's pay relative to the market midpoint of their grade (1.00 = at midpoint, <0.90 = lagging, >1.10 = leading). Formula: Compa-Ratio = Employee Base Salary / Market Midpoint for Grade","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#merit-budget-variance","name":"Merit Calibration Budget Variance","description":"Remaining headroom or overspend across departments as managers calibrate merit increases and promotions. Formula: Budget Variance = Approved Merit Pool - sum(Proposed Salary Increases + On-Costs)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#benefits-total-cost","name":"Total Cost of Benefits (Cash, P&L, and Tax)","description":"Compares candidate benefit designs on both true employer P&L cost and net post-tax value received by the employee. Formula: Net Company Cost = Cash Outflow + Accrual/P&L Charge - Corporate Tax Shield + Exit Liability","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#turnover-rate","name":"Annualised Turnover Rate (Attrition Rate)","description":"Percentage of the workforce leaving on an annualised basis, segmented by voluntary vs. involuntary, team, and tenure. Formula: Turnover Rate % = (Departures in Period / Average Headcount) * (12 / Months in Period)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#replacement-cost","name":"Full Replacement Cost per Departure","description":"Line-by-line financial cost of replacing a departing employee, built from explicit operational assumptions rather than a flat multiplier. Formula: Replacement Cost = Separation + Recruiting + Interview Time + Onboarding + Vacancy & Ramp Loss","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#engagement-index","name":"Workforce Engagement and 90-Day Pulse Score","description":"Combines annual survey favourability with new-joiner 90-day feedback to surface team-level morale dips early. Formula: Engagement % = Favourable Responses (4 or 5 on 5-Point Scale) / Total Survey Responses","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#time-to-fill","name":"Time to Fill and Funnel Conversion Yield","description":"Measures end-to-end hiring speed alongside stage-by-stage pass-through rates from screen to accepted offer. Formula: Time to Fill = Offer Acceptance Date - Requisition Approval Date (Calendar Days)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#nine-box-weight","name":"Nine-Box Budget Weighting","description":"Translates 9-box performance-and-potential placement into explicit merit-pool multipliers while locking total spend to budget. Formula: Box Allocation = (Eligible Payroll_box * Weight_box) / sum(Eligible Payroll * Weight) * Total Pool","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#position-priority","name":"Position Priority Score","description":"Weighted composite score ranking open vacancies across seven objective factors to allocate limited recruiter capacity. Formula: Priority Score = sum(Normalised Factor_k * Weight_k), k = 1..7","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#task-payoff","name":"Task Automation Payoff Score","description":"Ranks month-end improvement and automation ideas by monthly team time returned per hour of build effort. Formula: Payoff = (Hours Saved per Month * People Helped) / Hours to Build","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#hidden-call-rate","name":"Hidden Call vs. Raised Fact Rate","description":"Audits decision-right discipline between analysts and managers alongside sign-off days and rework rounds. Formula: Hidden Call = Policy/Risk Item Settled Without Escalation; Raised Fact = Routine Item Escalated","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#key-person-concentration","name":"Key-Person Concentration Risk","description":"Measures how much of a team's recurring reporting load depends on a single specialist with no trained backup. Formula: Concentration % = Unbacked Critical Deliverable Hours / Total Team Deliverable Hours","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#c-steam-score","name":"C-STEAM Hand-Over Completeness Score","description":"Tracks whether an assigner confirmed Compensation, Support, Tools & Time, Expectations, Autonomy, and Motivation before task start. Formula: Completeness = Confirmed Pre-Start Elements (C, S, T, E, A, M) / 6","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#hisab-closing","name":"Expected Month-End Closing Cash Position","description":"Forecasts exact month-end personal cash position using integer-millionths arithmetic (zero floating-point rounding) and scenario toggles. Formula: Closing = Current Balance + Future Actuals + Unpaid Confirmed Plans (+ Tentative if Scenario On)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://athar-karim.github.io/"},{"@type":"ListItem","position":2,"name":"KPI Glossary and Formulas","item":"https://athar-karim.github.io/kpi-glossary/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these KPI formulas actually calculated inside the live demos?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every KPI listed on this page links directly to the live interactive demo that computes it on synthetic data."}},{"@type":"Question","name":"How do I choose between WAPE, MAPE, and Bias for a revenue forecast?","acceptedAnswer":{"@type":"Answer","text":"Use WAPE for weighted line-level accuracy without zero-division blow-ups, Mean Monthly Total MRR Error for budget-level accuracy, and Directional Bias to catch systematic over- or under-forecasting."}},{"@type":"Question","name":"Which of the 26 systems were built by hand in Excel with no AI?","acceptedAnswer":{"@type":"Answer","text":"Four people-analytics models—Compensation Review Model, Benefits Design Toolkit, Attrition and Replacement Cost Model, and Workforce and Engagement Dashboard—were designed and built by hand in Excel and PowerPoint (2022–2025) with no AI."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","DefinedTermSet"],"@id":"https://athar-karim.github.io/kpi-glossary/","name":"KPI Glossary and Formulas for FP&A, Revenue Ops, and People Analytics","headline":"KPI Glossary and Formulas for FP&A, Revenue Ops, and People Analytics","description":"Exact formulas for 29 KPIs—WAPE, forecast accuracy, payback months, compa-ratio, turnover rate, time to hire, and more—each linked to the live demo by Athar Karim that computes it.","url":"https://athar-karim.github.io/kpi-glossary/","image":"https://athar-karim.github.io/img/og/kpi-glossary.png","dateModified":"2026-12-23","author":{"@type":"Person","@id":"https://athar-karim.github.io/#athar-karim","name":"Athar Karim","url":"https://athar-karim.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://athar-karim.github.io/","url":"https://athar-karim.github.io/","name":"Athar Karim"},"hasDefinedTerm":[{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#wape","name":"Weighted Absolute Percentage Error (WAPE)","description":"Measures total absolute forecast error as a share of total actual revenue, weighting every line item by its dollar size. Formula: WAPE = sum(|Actual_i - Forecast_i|) / sum(|Actual_i|)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#total-mrr-error","name":"Mean Monthly Total MRR Percentage Error","description":"Measures how far the aggregated monthly revenue total missed actuals, capturing cancelling or compounding bias across lines. Formula: Total MRR Error % = mean(|sum(Actual_m) - sum(Forecast_m)| / sum(Actual_m))","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#directional-bias","name":"Directional Forecast Bias","description":"Signed error showing whether a forecast systematically overshoots (positive bias) or undershoots (negative bias) actual revenue. Formula: Bias % = sum(Forecast_i - Actual_i) / sum(|Actual_i|)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#forecast-accuracy","name":"Forecast Accuracy (Absolute, Non-Offsetting)","description":"Scores each account owner on how close their forecasts for each client came to actuals. Misses are summed in absolute terms at the lowest level, so an over-forecast on one client cannot cancel an under-forecast on another. Formula: Accuracy = 1 - sum(|Actual - Forecast|) / sum(Forecast)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#gross-to-net-waterfall","name":"Gross-to-Net Revenue Waterfall","description":"Walks gross revenue down to invoiced and then net revenue one named line at a time at month end, with a check line against the flash total. Formula: Invoiced = Gross - On-Invoice Discounts; Net = Invoiced - Rebate Accruals - Concession and Billing-Error Credit Notes - Rebilled Costs","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#flash-to-ledger","name":"Flash-to-Ledger Bridge","description":"Starts from the flash total and adds one line per treatment difference (rebilled-cost income, rebate timing and reclasses, small corrections reversed next month, rounding) to reach billing-ledger revenue. Formula: Billing-Ledger Revenue = Flash Total + sum(Treatment Differences); Difference to the Ledger Extract = 0","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#forecast-vs-plan","name":"Forecast Against Plan and Open-Decision Impact","description":"Sets the full-year forecast built from every client's page against the plan, and totals how far the open decisions could raise or lower it. Formula: Forecast vs. Plan = FY Forecast (All Client Pages) - FY Plan; Decision Range = sum(FY Impact of Each Open Decision)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#invoice-variance-split","name":"Invoice Movement by Driver","description":"Compares two months of invoices line by line for every client and groups each change by what drove it, so the comment drafted for each client states what moved. Formula: Invoice Change = sum(Line Changes), Grouped by Driver (Volumes, Tier Rates, Minimum Top-Ups, One-Offs, New or Not-Invoiced Clients)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#ambition-gap","name":"Revenue Ambition Gap (Stretch Gap)","description":"Quantifies the dollar gap between leadership's top-down target and what the teams' bottom-up plan already covers, stream by stream. Formula: Target = Last Year * (1 + Target Growth); Stretch = Target - Bottom-Up Plan, per Stream","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#price-increase-impact","name":"Price-Increase Impact After Caps","description":"Values a yearly price increase client by client: each client's increase is the lower of the chosen percent and its contract cap, applied to recurring revenue for the months in scope. Formula: Increase Used = min(Selected %, Contract Cap); First-Year Impact = Recurring Revenue for the Months in Scope * Increase Used","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#payback-months","name":"Cohort Payback Months","description":"Months for a signing year's deals to earn back what they cost to win, stated three ways: on contract value, on revenue actually delivered, and against what an existing client earns. Formula: Payback Months = Acquisition Cost / (Total Contract Value / Term * Margin) * 12","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#open-recurring-value","name":"Open Recurring Value Not Yet Billing","description":"Monthly value of signed recurring services that have not started billing: open orders in full, and partly billing orders for the share still waiting. Formula: Open Recurring Value = sum(Monthly Value of Signed Recurring Codes Not Yet Billing)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#months-to-billing","name":"Median Months to Billing","description":"How long a signed order takes to reach its first bill: months from the project ID's issue to billing start, taking the slowest recurring code per ID and the median across IDs. One-off fees are left out of the benchmark. Formula: Implementation Time = Months from ID Issue to Billing Start, per ID the Slowest of Its Recurring Codes","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#billing-code-uptake","name":"Billing Code Uptake and Opportunity Test","description":"For each client and recurring service, the share of the client's peers (same main product line) that take the service. A service the client does not take is a real opportunity only when no listed reason explains the gap and enough peers take it. Formula: Peer Share = Peers Taking the Service / Peers; Opportunity: at Least 5 Peers and Peer Share at or Above the Chosen Share (40%, 50% or 60%)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#managed-services-variance","name":"Managed-Services Billing Gap","description":"Difference between what each managed service should have billed, from volumes at contract rates, and what was billed net of credit notes. Formula: Gap = Should Have Been Billed - Net Billed (Invoiced + Credit Notes)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#compa-ratio","name":"Compa-Ratio","description":"Positions an employee's pay against the median pay of their peers: 1.00 is at the peer median, and percentile cuts mark who is below, within, or above par. Formula: Compa-Ratio = Pay / Peer Median (Peers: Same Population, Grade, and Career Path)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#pay-review-budget","name":"Pay Review Budget Build-Up","description":"Splits the approved increase in payroll into its performance part, its across-the-board part, and rounding and other changes. Formula: Performance = sum(Performance Factor * Pay); Across-the-Board = sum(Pay * Rate); Other = Approved Payroll - Current Payroll - Both","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#benefits-total-cost","name":"Benefit Saving vs. Company Cost (Home-Loan Design)","description":"Sets what the employee saves under each home-loan option against what the option costs the company, including the return the company gives up on the money it puts in. Formula: Saving = Commercial Payback - Option Payback; Opportunity Loss = Company Contribution * ((1 + Opportunity Rate)^Tenure - 1)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#turnover-rate","name":"Annual Turnover Rate (Attrition Rate)","description":"Share of the workforce leaving in a year, built by adding up the monthly rates. The model also offers leavers over average headcount and an annualised run rate for comparison. Formula: Monthly Turnover = Leavers / Headcount; Annual Rate = sum(Monthly Turnover over the Year)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#replacement-cost","name":"Full Replacement Cost per Departure","description":"Line-by-line cost of replacing one leaver, from hiring through the months before the new hire is fully productive, built from stated assumptions instead of a flat multiple of salary. Formula: Cost to Replace One = Monthly Cost (Subscriptions + Process + Onboarding + New Hire's Pay + Coaching Time) * (Time to Hire + Ramp-Up Months)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#net-satisfaction","name":"Survey Net Satisfaction and New-Joiner Net Score","description":"Two net measures of how people feel: the annual survey's net satisfaction by question and theme, and the net score from new-joiner check-ins at 30, 60, and 90 days. Formula: Net Satisfaction = (Agree + Strongly Agree) % - (Disagree + Strongly Disagree) %; New-Joiner Net Score = Promoter % - Detractor %","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#time-to-hire","name":"Time to Hire, Days to Fill, and Offer Acceptance","description":"Measures hiring speed two ways (screening to offer for hires, requisition to joining for seats filled) beside the share of offers that end in acceptance. Formula: Time to Hire = median(Offer Date - Screening Date); Days to Fill = median(Joining Date - Requisition Date); Offer Acceptance = Accepted / (Accepted + Declined + Reneged + Revoked)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#nine-box-weight","name":"Nine-Box Budget Weighting","description":"Turns nine-box placement into an explicit budget split: 100 points are shared across the boxes, rising with the total score, and each box's amount is divided equally a head or in proportion to pay. Formula: Box Budget = Total Budget * Box Points / Total Points (100 Points Across Nine Boxes)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#position-priority","name":"Position Priority Score","description":"Weighted composite score ranking open vacancies across seven objective factors to allocate limited recruiter capacity. Formula: Priority Score = sum(Normalised Factor_k * Weight_k), k = 1..7","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#task-payoff","name":"Task Automation Payoff Score","description":"Ranks month-end improvement and automation ideas by monthly team time returned per hour of build effort. Formula: Payoff = (Hours Saved per Month * People Helped) / Hours to Build","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#hidden-call-rate","name":"Hidden Call vs. Raised Fact Rate","description":"Audits decision-right discipline between analysts and managers alongside sign-off days and rework rounds. Formula: Hidden Call = Policy/Risk Item Settled Without Escalation; Raised Fact = Routine Item Escalated","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#load-ratio","name":"Key-Person Load Ratio","description":"Compares the criticality-weighted hours asked of one expert with the hours they can really give: below 0.9 there is room, 0.9 to 1.1 is full, and above 1.1 overtime is structural. Formula: Load Ratio = Weighted Demand / Usable Hours; Usable Hours = (Contracted - Meetings - Admin) * Focus Factor","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#c-steam-score","name":"C-STEAM Hand-Over Completeness Score","description":"Tracks whether an assigner confirmed Compensation, Support, Tools & Time, Expectations, Autonomy, and Motivation before task start. Formula: Completeness = Confirmed Pre-Start Elements (C, S, T, E, A, M) / 6","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"},{"@type":"DefinedTerm","@id":"https://athar-karim.github.io/kpi-glossary/#hisab-closing","name":"Expected Month-End Closing Cash Position","description":"Forecasts exact month-end personal cash position using integer-millionths arithmetic (zero floating-point rounding) and scenario toggles. Formula: Closing = Current Balance + Future Actuals + Unpaid Confirmed Plans (+ Tentative if Scenario On)","inDefinedTermSet":"https://athar-karim.github.io/kpi-glossary/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://athar-karim.github.io/"},{"@type":"ListItem","position":2,"name":"KPI Glossary and Formulas","item":"https://athar-karim.github.io/kpi-glossary/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these KPI formulas actually calculated inside the live demos?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every KPI listed on this page links directly to the live interactive demo that computes it on synthetic data."}},{"@type":"Question","name":"How do I choose between WAPE, MAPE, and Bias for a revenue forecast?","acceptedAnswer":{"@type":"Answer","text":"Use WAPE for weighted line-level accuracy without zero-division blow-ups, Mean Monthly Total MRR Error for budget-level accuracy, and Directional Bias to catch systematic over- or under-forecasting."}},{"@type":"Question","name":"Which of the 26 systems were built by hand in Excel with no AI?","acceptedAnswer":{"@type":"Answer","text":"Four people-analytics models—Compensation Review Model, Benefits Design Toolkit, Attrition and Replacement Cost Model, and Workforce and Engagement Dashboard—were designed and built by hand in Excel and PowerPoint (2022–2025) with no AI."}}]}]}</script>
 </head>
 <body>
 <script src="../site-bar.js"></script>
@@ -101,9 +101,22 @@
       <h3>Directional Forecast Bias</h3>
       <span class="kpi-cat">FP&amp;A and Forecasting</span>
     </div>
-    <pre class="kpi-formula">Bias % = sum(Forecast_i - Actual_i) / sum(Actual_i)</pre>
+    <pre class="kpi-formula">Bias % = sum(Forecast_i - Actual_i) / sum(|Actual_i|)</pre>
     <p class="kpi-def">Signed error showing whether a forecast systematically overshoots (positive bias) or undershoots (negative bias) actual revenue.</p>
     <p class="kpi-def"><b>Decision Check:</b> Separate persistent directional bias from random variance before adjusting commercial targets.</p>
+    <div class="kpi-meta">
+      <span>Computed in <a href="../forecasting-engine/">Line-Level Revenue Forecaster</a> · Pillar: <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a></span>
+    </div>
+  </article>
+
+  <article class="kpi-card" id="forecast-accuracy">
+    <div class="kpi-top">
+      <h3>Forecast Accuracy (Absolute, Non-Offsetting)</h3>
+      <span class="kpi-cat">FP&amp;A and Forecasting</span>
+    </div>
+    <pre class="kpi-formula">Accuracy = 1 - sum(|Actual - Forecast|) / sum(Forecast)</pre>
+    <p class="kpi-def">Scores each account owner on how close their forecasts for each client came to actuals. Misses are summed in absolute terms at the lowest level, so an over-forecast on one client cannot cancel an under-forecast on another.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Read accuracy beside net variance: a net variance near zero can hide a large absolute miss, and the split into under- and over-estimation shows whether an owner is cautious or optimistic.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../forecast-accuracy-scorecard/">Forecast Accuracy Scorecard</a> · Pillar: <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a></span>
     </div>
@@ -114,9 +127,9 @@
       <h3>Gross-to-Net Revenue Waterfall</h3>
       <span class="kpi-cat">FP&amp;A and Forecasting</span>
     </div>
-    <pre class="kpi-formula">Net Revenue = Gross Billed - Credits - Discounts - Deferrals +/- Manual Accruals</pre>
-    <p class="kpi-def">Bridges raw gross billing to invoiced and recognised net revenue step by step at month-end close.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Every step between gross and net must tie to an auditable schedule or journal entry.</p>
+    <pre class="kpi-formula">Invoiced = Gross - On-Invoice Discounts; Net = Invoiced - Rebate Accruals - Concession and Billing-Error Credit Notes - Rebilled Costs</pre>
+    <p class="kpi-def">Walks gross revenue down to invoiced and then net revenue one named line at a time at month end, with a check line against the flash total.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Every step between gross and net must be a named line, and the check line (net minus the flash total) must be zero.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../revenue-flash/">Revenue Flash</a> · Pillar: <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a></span>
     </div>
@@ -124,25 +137,25 @@
 
   <article class="kpi-card" id="flash-to-ledger">
     <div class="kpi-top">
-      <h3>Flash-to-Ledger Variance</h3>
+      <h3>Flash-to-Ledger Bridge</h3>
       <span class="kpi-cat">FP&amp;A and Forecasting</span>
     </div>
-    <pre class="kpi-formula">Flash-to-Ledger Variance = Preliminary Flash Net Revenue - Final Posted GL Revenue</pre>
-    <p class="kpi-def">Quantifies the exact difference between the early month-end revenue flash and final general-ledger close.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Track recurring flash-to-ledger variances by root cause so early flash versions tighten each quarter.</p>
+    <pre class="kpi-formula">Billing-Ledger Revenue = Flash Total + sum(Treatment Differences); Difference to the Ledger Extract = 0</pre>
+    <p class="kpi-def">Starts from the flash total and adds one line per treatment difference (rebilled-cost income, rebate timing and reclasses, small corrections reversed next month, rounding) to reach billing-ledger revenue.</p>
+    <p class="kpi-def"><b>Decision Check:</b> The difference to the ledger extract must be zero, and each bridge line is marked as a timing or a permanent difference.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../revenue-flash/">Revenue Flash</a> · Pillar: <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a></span>
     </div>
   </article>
 
-  <article class="kpi-card" id="client-concentration">
+  <article class="kpi-card" id="forecast-vs-plan">
     <div class="kpi-top">
-      <h3>Top-Client Revenue Concentration</h3>
+      <h3>Forecast Against Plan and Open-Decision Impact</h3>
       <span class="kpi-cat">FP&amp;A and Forecasting</span>
     </div>
-    <pre class="kpi-formula">Top-N Concentration % = Revenue from Top N Clients / Total Recurring Revenue</pre>
-    <p class="kpi-def">Share of recurring revenue held by the largest accounts, highlighting renewal and pricing sensitivity.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Review concentration alongside net expansion so growth in one whale account does not mask broad base churn.</p>
+    <pre class="kpi-formula">Forecast vs. Plan = FY Forecast (All Client Pages) - FY Plan; Decision Range = sum(FY Impact of Each Open Decision)</pre>
+    <p class="kpi-def">Sets the full-year forecast built from every client's page against the plan, and totals how far the open decisions could raise or lower it.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Rank open decisions by the revenue riding on them so the largest are answered first, and read the forecast together with that range.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../executive-summary/">Client Revenue Executive Summary</a> · Pillar: <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a></span>
     </div>
@@ -150,12 +163,12 @@
 
   <article class="kpi-card" id="invoice-variance-split">
     <div class="kpi-top">
-      <h3>Invoice Price vs. Volume Variance Split</h3>
+      <h3>Invoice Movement by Driver</h3>
       <span class="kpi-cat">FP&amp;A and Forecasting</span>
     </div>
-    <pre class="kpi-formula">MoM Delta = Volume Effect + Rate Effect + New Billing Items - Dropped Items</pre>
-    <p class="kpi-def">Decomposes month-over-month client invoice movement into exact price, volume, addition, and cancellation buckets.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Eliminates vague commentary by forcing every material invoice swing to reconcile to zero unexplained residual.</p>
+    <pre class="kpi-formula">Invoice Change = sum(Line Changes), Grouped by Driver (Volumes, Tier Rates, Minimum Top-Ups, One-Offs, New or Not-Invoiced Clients)</pre>
+    <p class="kpi-def">Compares two months of invoices line by line for every client and groups each change by what drove it, so the comment drafted for each client states what moved.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Below both floors (amount and percent) the comment is the standing phrase "No major change"; anything larger is named, and the page counts how many pairs tie to the cent.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../invoice-variance-commentary/">Invoice Variance Commentary</a> · Pillar: <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a></span>
     </div>
@@ -166,37 +179,24 @@
       <h3>Revenue Ambition Gap (Stretch Gap)</h3>
       <span class="kpi-cat">FP&amp;A and Forecasting</span>
     </div>
-    <pre class="kpi-formula">Stretch Gap = Leadership Top-Down Target - Bottom-Up Committed Plan</pre>
-    <p class="kpi-def">Quantifies the exact dollar gap between executive revenue targets and what operating teams have already planned.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Break the stretch gap into named, probability-weighted bridge initiatives rather than spreading it blindly.</p>
+    <pre class="kpi-formula">Target = Last Year * (1 + Target Growth); Stretch = Target - Bottom-Up Plan, per Stream</pre>
+    <p class="kpi-def">Quantifies the dollar gap between leadership's top-down target and what the teams' bottom-up plan already covers, stream by stream.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Give every stream's stretch a named owner, and test the plan against the starting run rate times twelve before accepting it.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../revenue-ambition-bridge/">Revenue Ambition Planner</a> · Pillar: <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a></span>
     </div>
   </article>
 
-  <article class="kpi-card" id="realised-price-uplift">
+  <article class="kpi-card" id="price-increase-impact">
     <div class="kpi-top">
-      <h3>Realised Price-Increase Uplift</h3>
+      <h3>Price-Increase Impact After Caps</h3>
       <span class="kpi-cat">FP&amp;A and Forecasting</span>
     </div>
-    <pre class="kpi-formula">Realised Uplift = Headline Uplift - Carve-Outs - Concessions - Churn - Timing Delay</pre>
-    <p class="kpi-def">Net incremental revenue that actually hits the P&amp;L from a price-increase campaign after contractual and commercial leakage.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Compare realised uplift against headline rate % to spot where notice delays or account exemptions erode value.</p>
+    <pre class="kpi-formula">Increase Used = min(Selected %, Contract Cap); First-Year Impact = Recurring Revenue for the Months in Scope * Increase Used</pre>
+    <p class="kpi-def">Values a yearly price increase client by client: each client's increase is the lower of the chosen percent and its contract cap, applied to recurring revenue for the months in scope.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Net the result against the increase the forecast already assumes, and count a missed notice deadline as lost for the year.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../price-increase-impact/">Price-Increase Impact and Letter Campaign</a> · Pillar: <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a></span>
-    </div>
-  </article>
-
-  <article class="kpi-card" id="nrr">
-    <div class="kpi-top">
-      <h3>Net Revenue Retention (NRR)</h3>
-      <span class="kpi-cat">FP&amp;A and Forecasting</span>
-    </div>
-    <pre class="kpi-formula">NRR % = (Starting Cohort MRR + Expansion - Contraction - Churn) / Starting Cohort MRR</pre>
-    <p class="kpi-def">Measures how much recurring revenue a cohort retains and expands over time, excluding new-logo sales.</p>
-    <p class="kpi-def"><b>Decision Check:</b> An NRR above 100% indicates existing cohorts grow faster than they churn.</p>
-    <div class="kpi-meta">
-      <span>Computed in <a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a> · Pillar: <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a></span>
     </div>
   </article>
 
@@ -205,22 +205,35 @@
       <h3>Cohort Payback Months</h3>
       <span class="kpi-cat">FP&amp;A and Forecasting</span>
     </div>
-    <pre class="kpi-formula">Payback Months = Cohort CAC / (Monthly Net Revenue per Cohort * Gross Margin %)</pre>
-    <p class="kpi-def">Number of months required for cumulative gross profit from a customer cohort to recover its acquisition and onboarding cost.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Always calculate payback on gross-margin dollars, not top-line revenue.</p>
+    <pre class="kpi-formula">Payback Months = Acquisition Cost / (Total Contract Value / Term * Margin) * 12</pre>
+    <p class="kpi-def">Months for a signing year's deals to earn back what they cost to win, stated three ways: on contract value, on revenue actually delivered, and against what an existing client earns.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Calculate payback on margin, not revenue, and compare the contract-value answer with the delivered-revenue one: the gap shows how much of the signed value has arrived.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a> · Pillar: <a href="../fpa-revenue-forecasting/">FP&amp;A and Revenue Forecasting</a></span>
     </div>
   </article>
 
-  <article class="kpi-card" id="order-to-billing-variance">
+  <article class="kpi-card" id="open-recurring-value">
     <div class="kpi-top">
-      <h3>Order-to-Billing Reconciliation Variance</h3>
+      <h3>Open Recurring Value Not Yet Billing</h3>
       <span class="kpi-cat">Revenue Operations</span>
     </div>
-    <pre class="kpi-formula">Leakage Variance = Expected Billed from Signed Orders - Actual Invoiced Amount</pre>
-    <p class="kpi-def">Dollar gap between what active contracts and signed orders say should be billed and what actually appeared on invoices.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Run before invoices lock so unbilled lines and expired discounts are fixed before cash is lost.</p>
+    <pre class="kpi-formula">Open Recurring Value = sum(Monthly Value of Signed Recurring Codes Not Yet Billing)</pre>
+    <p class="kpi-def">Monthly value of signed recurring services that have not started billing: open orders in full, and partly billing orders for the share still waiting.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Age each open project ID against its expected conclusion (not yet due, in range, past range) and chase the ones past range first.</p>
+    <div class="kpi-meta">
+      <span>Computed in <a href="../order-to-billing-check/">Order to Billing Check</a> · Pillar: <a href="../revenue-operations/">Revenue Operations</a></span>
+    </div>
+  </article>
+
+  <article class="kpi-card" id="months-to-billing">
+    <div class="kpi-top">
+      <h3>Median Months to Billing</h3>
+      <span class="kpi-cat">Revenue Operations</span>
+    </div>
+    <pre class="kpi-formula">Implementation Time = Months from ID Issue to Billing Start, per ID the Slowest of Its Recurring Codes</pre>
+    <p class="kpi-def">How long a signed order takes to reach its first bill: months from the project ID's issue to billing start, taking the slowest recurring code per ID and the median across IDs. One-off fees are left out of the benchmark.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Set the expected conclusion from the client's own past IDs of the same kind when it has at least three; otherwise from similar IDs scaled by the client's readiness.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../order-to-billing-check/">Order to Billing Check</a> · Pillar: <a href="../revenue-operations/">Revenue Operations</a></span>
     </div>
@@ -228,12 +241,12 @@
 
   <article class="kpi-card" id="billing-code-uptake">
     <div class="kpi-top">
-      <h3>Billing Code Uptake Rate</h3>
+      <h3>Billing Code Uptake and Opportunity Test</h3>
       <span class="kpi-cat">Revenue Operations</span>
     </div>
-    <pre class="kpi-formula">Uptake Rate % = Active Clients Billed on Code / Eligible Client Base</pre>
-    <p class="kpi-def">Share of eligible accounts actively generating revenue on a specific billing code or product family.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Highlights both white-space commercial expansion opportunities and dormant fee codes that clutter billing tables.</p>
+    <pre class="kpi-formula">Peer Share = Peers Taking the Service / Peers; Opportunity: at Least 5 Peers and Peer Share at or Above the Chosen Share (40%, 50% or 60%)</pre>
+    <p class="kpi-def">For each client and recurring service, the share of the client's peers (same main product line) that take the service. A service the client does not take is a real opportunity only when no listed reason explains the gap and enough peers take it.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Give every gap exactly one reason from a fixed, ordered list, so real upsell opportunities are separated from gaps explained by how the client is billed.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../billing-code-and-uptake-map/">Billing Code Tree and Uptake Map</a> · Pillar: <a href="../revenue-operations/">Revenue Operations</a></span>
     </div>
@@ -241,27 +254,14 @@
 
   <article class="kpi-card" id="managed-services-variance">
     <div class="kpi-top">
-      <h3>Managed-Services Fee Realisation</h3>
+      <h3>Managed-Services Billing Gap</h3>
       <span class="kpi-cat">Revenue Operations</span>
     </div>
-    <pre class="kpi-formula">Fee Realisation % = Billed Managed-Services Revenue / Contracted Schedule Total</pre>
-    <p class="kpi-def">Ratio of actual billed managed-services fees and pass-throughs to contracted service schedules.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Catches silent scope creep and unbilled recurring deliverables across multi-tier managed accounts.</p>
+    <pre class="kpi-formula">Gap = Should Have Been Billed - Net Billed (Invoiced + Credit Notes)</pre>
+    <p class="kpi-def">Difference between what each managed service should have billed, from volumes at contract rates, and what was billed net of credit notes.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Give every unbilled item one reason code; the unexplained gap is what remains with reason Unknown, billed below the contract rate, or as a bundle fee not billed.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../managed-services-revenue-check/">Managed-Services Revenue Check</a> · Pillar: <a href="../revenue-operations/">Revenue Operations</a></span>
-    </div>
-  </article>
-
-  <article class="kpi-card" id="flag-audit-rate">
-    <div class="kpi-top">
-      <h3>Flag Closure Audit Rate</h3>
-      <span class="kpi-cat">Revenue Operations</span>
-    </div>
-    <pre class="kpi-formula">Audit Rate % = Cleared Flags with Reason, Owner, and Timestamp / Total Cleared Flags</pre>
-    <p class="kpi-def">Share of month-end billing exceptions closed with a complete, reviewable audit trail.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Target 100% so no billing discrepancy is dismissed without an accountable owner and recorded reason.</p>
-    <div class="kpi-meta">
-      <span>Computed in <a href="../revenue-ops-case-study/">Revenue Ops Manager Case Study</a> · Pillar: <a href="../revenue-operations/">Revenue Operations</a></span>
     </div>
   </article>
 
@@ -270,22 +270,22 @@
       <h3>Compa-Ratio</h3>
       <span class="kpi-cat">People Analytics</span>
     </div>
-    <pre class="kpi-formula">Compa-Ratio = Employee Base Salary / Market Midpoint for Grade</pre>
-    <p class="kpi-def">Positions an employee's pay relative to the market midpoint of their grade (1.00 = at midpoint, &lt;0.90 = lagging, &gt;1.10 = leading).</p>
-    <p class="kpi-def"><b>Decision Check:</b> Pair compa-ratio with performance rating during merit reviews so low-compa high performers get prioritised.</p>
+    <pre class="kpi-formula">Compa-Ratio = Pay / Peer Median (Peers: Same Population, Grade, and Career Path)</pre>
+    <p class="kpi-def">Positions an employee's pay against the median pay of their peers: 1.00 is at the peer median, and percentile cuts mark who is below, within, or above par.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Pair compa-ratio with the performance band during the pay review so strong performers below par are reviewed first.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../compensation-review/">Compensation Review Model</a> · Pillar: <a href="../people-analytics/">People Analytics</a></span>
     </div>
   </article>
 
-  <article class="kpi-card" id="merit-budget-variance">
+  <article class="kpi-card" id="pay-review-budget">
     <div class="kpi-top">
-      <h3>Merit Calibration Budget Variance</h3>
+      <h3>Pay Review Budget Build-Up</h3>
       <span class="kpi-cat">People Analytics</span>
     </div>
-    <pre class="kpi-formula">Budget Variance = Approved Merit Pool - sum(Proposed Salary Increases + On-Costs)</pre>
-    <p class="kpi-def">Remaining headroom or overspend across departments as managers calibrate merit increases and promotions.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Track in real time during calibration so exceptions stay funded within the CFO-approved envelope.</p>
+    <pre class="kpi-formula">Performance = sum(Performance Factor * Pay); Across-the-Board = sum(Pay * Rate); Other = Approved Payroll - Current Payroll - Both</pre>
+    <p class="kpi-def">Splits the approved increase in payroll into its performance part, its across-the-board part, and rounding and other changes.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Compare the approved increase with the model's increase as a share of payroll, and count the bands set by hand.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../compensation-review/">Compensation Review Model</a> · Pillar: <a href="../people-analytics/">People Analytics</a></span>
     </div>
@@ -293,12 +293,12 @@
 
   <article class="kpi-card" id="benefits-total-cost">
     <div class="kpi-top">
-      <h3>Total Cost of Benefits (Cash, P&amp;L, and Tax)</h3>
+      <h3>Benefit Saving vs. Company Cost (Home-Loan Design)</h3>
       <span class="kpi-cat">People Analytics</span>
     </div>
-    <pre class="kpi-formula">Net Company Cost = Cash Outflow + Accrual/P&amp;L Charge - Corporate Tax Shield + Exit Liability</pre>
-    <p class="kpi-def">Compares candidate benefit designs on both true employer P&amp;L cost and net post-tax value received by the employee.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Never compare benefit options on headline cash cost alone—vesting and tax rules often flip the ranking.</p>
+    <pre class="kpi-formula">Saving = Commercial Payback - Option Payback; Opportunity Loss = Company Contribution * ((1 + Opportunity Rate)^Tenure - 1)</pre>
+    <p class="kpi-def">Sets what the employee saves under each home-loan option against what the option costs the company, including the return the company gives up on the money it puts in.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Never compare benefit options on headline cash alone: read cash out, profit-and-loss cost, and the early-exit rules together.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../benefits-toolkit/">Benefits Design Toolkit</a> · Pillar: <a href="../people-analytics/">People Analytics</a></span>
     </div>
@@ -306,12 +306,12 @@
 
   <article class="kpi-card" id="turnover-rate">
     <div class="kpi-top">
-      <h3>Annualised Turnover Rate (Attrition Rate)</h3>
+      <h3>Annual Turnover Rate (Attrition Rate)</h3>
       <span class="kpi-cat">People Analytics</span>
     </div>
-    <pre class="kpi-formula">Turnover Rate % = (Departures in Period / Average Headcount) * (12 / Months in Period)</pre>
-    <p class="kpi-def">Percentage of the workforce leaving on an annualised basis, segmented by voluntary vs. involuntary, team, and tenure.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Always split first-year attrition from tenured attrition—each points to a different root cause.</p>
+    <pre class="kpi-formula">Monthly Turnover = Leavers / Headcount; Annual Rate = sum(Monthly Turnover over the Year)</pre>
+    <p class="kpi-def">Share of the workforce leaving in a year, built by adding up the monthly rates. The model also offers leavers over average headcount and an annualised run rate for comparison.</p>
+    <p class="kpi-def"><b>Decision Check:</b> State which method a quoted rate uses, and split leavers by tenure and by reason before acting: each points to a different cause.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../attrition-cost/">Attrition and Replacement Cost Model</a> · Pillar: <a href="../people-analytics/">People Analytics</a></span>
     </div>
@@ -322,35 +322,35 @@
       <h3>Full Replacement Cost per Departure</h3>
       <span class="kpi-cat">People Analytics</span>
     </div>
-    <pre class="kpi-formula">Replacement Cost = Separation + Recruiting + Interview Time + Onboarding + Vacancy &amp; Ramp Loss</pre>
-    <p class="kpi-def">Line-by-line financial cost of replacing a departing employee, built from explicit operational assumptions rather than a flat multiplier.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Gives finance and HR a defensible ROI baseline for retention and compensation investments.</p>
+    <pre class="kpi-formula">Cost to Replace One = Monthly Cost (Subscriptions + Process + Onboarding + New Hire's Pay + Coaching Time) * (Time to Hire + Ramp-Up Months)</pre>
+    <p class="kpi-def">Line-by-line cost of replacing one leaver, from hiring through the months before the new hire is fully productive, built from stated assumptions instead of a flat multiple of salary.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Gives finance and HR a baseline both can defend when weighing the cost of a raise against the attrition cost it would avoid.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../attrition-cost/">Attrition and Replacement Cost Model</a> · Pillar: <a href="../people-analytics/">People Analytics</a></span>
     </div>
   </article>
 
-  <article class="kpi-card" id="engagement-index">
+  <article class="kpi-card" id="net-satisfaction">
     <div class="kpi-top">
-      <h3>Workforce Engagement and 90-Day Pulse Score</h3>
+      <h3>Survey Net Satisfaction and New-Joiner Net Score</h3>
       <span class="kpi-cat">People Analytics</span>
     </div>
-    <pre class="kpi-formula">Engagement % = Favourable Responses (4 or 5 on 5-Point Scale) / Total Survey Responses</pre>
-    <p class="kpi-def">Combines annual survey favourability with new-joiner 90-day feedback to surface team-level morale dips early.</p>
-    <p class="kpi-def"><b>Decision Check:</b> View alongside team attrition and manager span of control to pinpoint root causes.</p>
+    <pre class="kpi-formula">Net Satisfaction = (Agree + Strongly Agree) % - (Disagree + Strongly Disagree) %; New-Joiner Net Score = Promoter % - Detractor %</pre>
+    <p class="kpi-def">Two net measures of how people feel: the annual survey's net satisfaction by question and theme, and the net score from new-joiner check-ins at 30, 60, and 90 days.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Read both beside turnover for the same department, and hide any figure based on fewer than five answers.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../workforce-dashboard/">Workforce and Engagement Dashboard</a> · Pillar: <a href="../people-analytics/">People Analytics</a></span>
     </div>
   </article>
 
-  <article class="kpi-card" id="time-to-fill">
+  <article class="kpi-card" id="time-to-hire">
     <div class="kpi-top">
-      <h3>Time to Fill and Funnel Conversion Yield</h3>
+      <h3>Time to Hire, Days to Fill, and Offer Acceptance</h3>
       <span class="kpi-cat">People Analytics</span>
     </div>
-    <pre class="kpi-formula">Time to Fill = Offer Acceptance Date - Requisition Approval Date (Calendar Days)</pre>
-    <p class="kpi-def">Measures end-to-end hiring speed alongside stage-by-stage pass-through rates from screen to accepted offer.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Pair Time to Fill with Offer Acceptance Rate so fast hiring does not hide late-stage offer declines.</p>
+    <pre class="kpi-formula">Time to Hire = median(Offer Date - Screening Date); Days to Fill = median(Joining Date - Requisition Date); Offer Acceptance = Accepted / (Accepted + Declined + Reneged + Revoked)</pre>
+    <p class="kpi-def">Measures hiring speed two ways (screening to offer for hires, requisition to joining for seats filled) beside the share of offers that end in acceptance.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Pair hiring speed with offer acceptance and step-by-step funnel conversion so fast hiring does not hide late-stage losses.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../recruitment-dashboard/">Recruitment Dashboard</a> · Pillar: <a href="../people-analytics/">People Analytics</a></span>
     </div>
@@ -361,9 +361,9 @@
       <h3>Nine-Box Budget Weighting</h3>
       <span class="kpi-cat">People Analytics</span>
     </div>
-    <pre class="kpi-formula">Box Allocation = (Eligible Payroll_box * Weight_box) / sum(Eligible Payroll * Weight) * Total Pool</pre>
-    <p class="kpi-def">Translates 9-box performance-and-potential placement into explicit merit-pool multipliers while locking total spend to budget.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Verify that top-right talent boxes receive visibly differentiated increases over average-tier boxes.</p>
+    <pre class="kpi-formula">Box Budget = Total Budget * Box Points / Total Points (100 Points Across Nine Boxes)</pre>
+    <p class="kpi-def">Turns nine-box placement into an explicit budget split: 100 points are shared across the boxes, rising with the total score, and each box's amount is divided equally a head or in proportion to pay.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Check that the per-head amount rises with the total score, and review by hand anyone within two points of a cut-off.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../nine-box-talent-grid/">Nine-Box Talent Grid with Budget Weights</a> · Pillar: <a href="../people-analytics/">People Analytics</a></span>
     </div>
@@ -408,14 +408,14 @@
     </div>
   </article>
 
-  <article class="kpi-card" id="key-person-concentration">
+  <article class="kpi-card" id="load-ratio">
     <div class="kpi-top">
-      <h3>Key-Person Concentration Risk</h3>
+      <h3>Key-Person Load Ratio</h3>
       <span class="kpi-cat">Operations and Decisions</span>
     </div>
-    <pre class="kpi-formula">Concentration % = Unbacked Critical Deliverable Hours / Total Team Deliverable Hours</pre>
-    <p class="kpi-def">Measures how much of a team's recurring reporting load depends on a single specialist with no trained backup.</p>
-    <p class="kpi-def"><b>Decision Check:</b> Pair with monthly capacity utilisation to decide which deliverables need cross-training or retirement first.</p>
+    <pre class="kpi-formula">Load Ratio = Weighted Demand / Usable Hours; Usable Hours = (Contracted - Meetings - Admin) * Focus Factor</pre>
+    <p class="kpi-def">Compares the criticality-weighted hours asked of one expert with the hours they can really give: below 0.9 there is room, 0.9 to 1.1 is full, and above 1.1 overtime is structural.</p>
+    <p class="kpi-def"><b>Decision Check:</b> Count critical tasks with no backup person and no documentation as single-point risks, and accept a new request only if the load ratio stays at or below 1.1.</p>
     <div class="kpi-meta">
       <span>Computed in <a href="../key-person-capacity/">Key-Person Capacity Check</a> · Pillar: <a href="../operations-decision-systems/">Operations and Decision Systems</a></span>
     </div>
@@ -476,9 +476,9 @@
 
   <tr>
     <td class="col-aud">2</td>
-    <td class="col-q">Which accounts or horizons are consistently over-forecast or under-forecast?</td>
+    <td class="col-q">Which account owners forecast their clients accurately, and who is consistently cautious or optimistic?</td>
     <td class="col-sys"><a href="../forecast-accuracy-scorecard/">Forecast Accuracy Scorecard</a></td>
-    <td>WAPE, Signed Bias %, Horizon Accuracy</td>
+    <td>Accuracy, Absolute vs. Net Variance, Under- and Over-Estimation, Owners on Target</td>
     <td class="col-aud">FP&amp;A Team, Commercial Finance</td>
   </tr>
 
@@ -486,23 +486,23 @@
     <td class="col-aud">3</td>
     <td class="col-q">What is our month-end gross-to-net revenue flash and how does it bridge to the ledger?</td>
     <td class="col-sys"><a href="../revenue-flash/">Revenue Flash</a></td>
-    <td>Gross-to-Net Waterfall, Flash-to-Ledger Variance, Version Delta</td>
+    <td>Gross-to-Invoiced-to-Net Waterfall, Versions Ladder, Flash-to-Ledger Bridge</td>
     <td class="col-aud">CFO, Controller, FP&amp;A</td>
   </tr>
 
   <tr>
     <td class="col-aud">4</td>
-    <td class="col-q">How do we brief leadership on client revenue concentration and growth in one view?</td>
+    <td class="col-q">How do we brief leadership on every client's revenue, what moved it, and the decisions waiting on an owner?</td>
     <td class="col-sys"><a href="../executive-summary/">Client Revenue Executive Summary</a></td>
-    <td>Total Revenue, Concentration %, Net Expansion vs. Contraction</td>
+    <td>FY Forecast vs. Plan, FY MRR Growth, Clients by Trend, Open Decisions and FY Impact</td>
     <td class="col-aud">CEO, CFO, Executive Team</td>
   </tr>
 
   <tr>
     <td class="col-aud">5</td>
-    <td class="col-q">Why did a client's invoice move this month—volume, rate, or item changes?</td>
+    <td class="col-q">Why did a client's invoice move this month—volumes, tier rates, minimum top-ups, or one-offs?</td>
     <td class="col-sys"><a href="../invoice-variance-commentary/">Invoice Variance Commentary</a></td>
-    <td>MoM Invoice Variance, Price vs. Volume Split, Materiality Coverage</td>
+    <td>Movement by Driver, No-Major-Change Share (Size Rule), Flags for Billing</td>
     <td class="col-aud">FP&amp;A Analyst, Billing Lead</td>
   </tr>
 
@@ -510,15 +510,15 @@
     <td class="col-aud">6</td>
     <td class="col-q">How big is the gap between leadership's top-down target and our bottom-up plan?</td>
     <td class="col-sys"><a href="../revenue-ambition-bridge/">Revenue Ambition Planner</a></td>
-    <td>Bottom-Up Coverage %, Stretch Gap, Bridge Initiatives</td>
+    <td>Bottom-Up Coverage %, Stretch by Stream and Owner, Exit Run Rate</td>
     <td class="col-aud">CFO, Strategy, BU Leads</td>
   </tr>
 
   <tr>
     <td class="col-aud">7</td>
-    <td class="col-q">How much of a planned price increase will actually land after exemptions and timing?</td>
+    <td class="col-q">How much will a yearly price increase add after contract caps and notice deadlines, and does the forecast already assume it?</td>
     <td class="col-sys"><a href="../price-increase-impact/">Price-Increase Impact and Letter Campaign</a></td>
-    <td>Headline vs. Realised Uplift, Exemption Leakage, Phasing</td>
+    <td>First-Year Impact After Caps, Forecast Already Assumes, Net Change, Letters vs. Deadlines</td>
     <td class="col-aud">Commercial Finance, Pricing</td>
   </tr>
 
@@ -526,31 +526,31 @@
     <td class="col-aud">8</td>
     <td class="col-q">How many months until each customer cohort pays back its acquisition cost?</td>
     <td class="col-sys"><a href="../acquisition-payback/">Acquisition Cost and Payback by Cohort</a></td>
-    <td>CAC, Payback Months, Net Revenue Retention (NRR)</td>
+    <td>Cost per Signed Deal, Payback Months (Three Methods), Deal Survival</td>
     <td class="col-aud">CFO, Growth Finance, Sales</td>
   </tr>
 
   <tr>
     <td class="col-aud">9</td>
-    <td class="col-q">Are we missing billable items or billing the wrong rate versus signed orders?</td>
+    <td class="col-q">Which signed orders have not started billing, and does the delivery team's register agree with our own records?</td>
     <td class="col-sys"><a href="../order-to-billing-check/">Order to Billing Check</a></td>
-    <td>Order-to-Billing Variance, Unbilled Leakage, Rate Mismatches</td>
+    <td>Median Months to Billing, Open Recurring Value Not Yet Billing, Rows Needing a Ruling</td>
     <td class="col-aud">Revenue Ops, Billing, Controller</td>
   </tr>
 
   <tr>
     <td class="col-aud">10</td>
-    <td class="col-q">Which billing codes are widely adopted, dormant, or prime for client expansion?</td>
+    <td class="col-q">Which billing codes are really in use, and which clients are a real opportunity for a service their peers take?</td>
     <td class="col-sys"><a href="../billing-code-and-uptake-map/">Billing Code Tree and Uptake Map</a></td>
-    <td>Billing Code Uptake Rate %, Revenue per Code Family</td>
+    <td>Codes Used vs. Unused, Real Opportunities (Peer Test), Explained Gaps</td>
     <td class="col-aud">Commercial Finance, Product</td>
   </tr>
 
   <tr>
     <td class="col-aud">11</td>
-    <td class="col-q">Do our managed-services invoices match contracted tiers and deliverables?</td>
+    <td class="col-q">Did each managed service bill what it should have, and is every unbilled item explained?</td>
     <td class="col-sys"><a href="../managed-services-revenue-check/">Managed-Services Revenue Check</a></td>
-    <td>Contracted vs. Billed Variance, Fee Realisation %</td>
+    <td>Should-Have-Been-Billed Gap, Unexplained Gap, Share of Recurring Revenue</td>
     <td class="col-aud">Revenue Assurance, Delivery</td>
   </tr>
 
@@ -566,15 +566,15 @@
     <td class="col-aud">13</td>
     <td class="col-q">How do we run an annual merit cycle within budget while checking pay parity?</td>
     <td class="col-sys"><a href="../compensation-review/">Compensation Review Model</a></td>
-    <td>Compa-Ratio, Merit %, Budget Variance, Bell-Curve Fit</td>
+    <td>Compa-Ratio, Performance Factor, Approved vs. Model Increase, Bell-Curve Fit</td>
     <td class="col-aud">Total Rewards, CFO, HRBP</td>
   </tr>
 
   <tr>
     <td class="col-aud">14</td>
-    <td class="col-q">What do four candidate benefit schemes really cost on cash, P&amp;L, tax, and exits?</td>
+    <td class="col-q">What does each of four benefit designs really cost the company, and what is it worth to the employee?</td>
     <td class="col-sys"><a href="../benefits-toolkit/">Benefits Design Toolkit</a></td>
-    <td>P&amp;L Cost, Employee Net Value, Tax Impact, Exit Cost</td>
+    <td>Employee Saving, Company Cash and P&amp;L Cost, Opportunity Loss, Package Multiple</td>
     <td class="col-aud">CHRO, CFO, Total Rewards</td>
   </tr>
 
@@ -582,7 +582,7 @@
     <td class="col-aud">15</td>
     <td class="col-q">Where is attrition concentrated and what is the full line-by-line cost of replacing a leaver?</td>
     <td class="col-sys"><a href="../attrition-cost/">Attrition and Replacement Cost Model</a></td>
-    <td>Turnover Rate %, Replacement Cost per Departure, Ramp Loss</td>
+    <td>Annual Turnover, Cost to Replace One, Raise Cost vs. Avoided Cost</td>
     <td class="col-aud">HR Leadership, Finance</td>
   </tr>
 
@@ -590,7 +590,7 @@
     <td class="col-aud">16</td>
     <td class="col-q">Which teams show warning signs across headcount movement, onboarding, and engagement?</td>
     <td class="col-sys"><a href="../workforce-dashboard/">Workforce and Engagement Dashboard</a></td>
-    <td>Headcount Movement, Engagement Score, 90-Day Pulse</td>
+    <td>Net Hire, Turnover, New-Joiner Net Score, Survey Net Satisfaction</td>
     <td class="col-aud">CHRO, People Analytics</td>
   </tr>
 
@@ -598,15 +598,15 @@
     <td class="col-aud">17</td>
     <td class="col-q">Where are bottlenecks in our hiring funnel and how long does each role take to fill?</td>
     <td class="col-sys"><a href="../recruitment-dashboard/">Recruitment Dashboard</a></td>
-    <td>Time to Fill, Funnel Conversion %, Offer Acceptance Rate</td>
+    <td>Fill Rate, Step Conversion, Time to Hire, Days to Fill, Offer Acceptance</td>
     <td class="col-aud">Talent Acquisition, Managers</td>
   </tr>
 
   <tr>
     <td class="col-aud">18</td>
-    <td class="col-q">How do we link 9-box talent ratings to fair, differentiated merit-budget weights?</td>
+    <td class="col-q">How do we place people on a nine-box from evidence and turn the grid into a budget split?</td>
     <td class="col-sys"><a href="../nine-box-talent-grid/">Nine-Box Talent Grid with Budget Weights</a></td>
-    <td>9-Box Share %, Budget Weight Multiplier, Merit Allocation</td>
+    <td>People per Box, Budget Points per Box, Per-Head Budget, Borderline Cases</td>
     <td class="col-aud">Total Rewards, Executive Team</td>
   </tr>
 
@@ -622,7 +622,7 @@
     <td class="col-aud">20</td>
     <td class="col-q">How do we track recurring operational issues until the root cause is permanently fixed?</td>
     <td class="col-sys"><a href="../problem-register/">Problem Register</a></td>
-    <td>Open Problems, Recurrence Rate, Root-Cause Ageing</td>
+    <td>Open Problems by Severity and Age, Closed but Likely to Recur, Procedures Written</td>
     <td class="col-aud">Ops Manager, FP&amp;A Lead</td>
   </tr>
 
@@ -630,7 +630,7 @@
     <td class="col-aud">21</td>
     <td class="col-q">Which month-end tasks should we automate first for the highest time payback?</td>
     <td class="col-sys"><a href="../task-board/">Month-End Task Board</a></td>
-    <td>Automation Payoff Score, Routine vs. Impact Mix</td>
+    <td>Payoff Score, Four Task Types (Asked, Routine, Improve, Impact)</td>
     <td class="col-aud">FP&amp;A Manager, Finance Ops</td>
   </tr>
 
@@ -644,9 +644,9 @@
 
   <tr>
     <td class="col-aud">23</td>
-    <td class="col-q">Where do we have single-person bottlenecks or unbacked recurring reports?</td>
+    <td class="col-q">Which experts are overloaded, and which critical tasks have no backup and no documentation?</td>
     <td class="col-sys"><a href="../key-person-capacity/">Key-Person Capacity Check</a></td>
-    <td>Key-Person Concentration %, Capacity Load, Backup Coverage</td>
+    <td>Load Ratio, Structural Overload, Single-Point Critical Tasks</td>
     <td class="col-aud">Department Head, COO</td>
   </tr>
 
@@ -668,10 +668,10 @@
 
   <tr>
     <td class="col-aud">26</td>
-    <td class="col-q">How do you anonymise sensitive datasets before building public portfolio demos?</td>
+    <td class="col-q">How do we give confidential files to an AI assistant without exposing real names and values?</td>
     <td class="col-sys"><a href="../#systems">Data Dummifier</a></td>
-    <td>Synthetic Data Replacement (Internal Utility)</td>
-    <td class="col-aud">Analysts, Portfolio Builders</td>
+    <td>Protected Copies, Answers Mapped Back to Real Names (Private Tool)</td>
+    <td class="col-aud">Analysts, Finance Teams</td>
   </tr>
         </tbody>
       </table>
