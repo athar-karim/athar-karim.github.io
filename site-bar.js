@@ -26,9 +26,10 @@
     '#ak-bar nav{margin-left:auto;display:flex;gap:2px}' +
     '#ak-bar nav a{padding:8px 11px;border-radius:8px;font-weight:600;color:#4b5266;white-space:nowrap}' +
     '#ak-bar nav a:hover{background:#eef0f3;color:#1e222b}' +
+    '#ak-bar nav a[aria-current]{background:#e3f4f2;color:#07574e;font-weight:700}' +
     '#ak-bar a:focus-visible{outline:2.5px solid #0e9f8a;outline-offset:2px}' +
     '@media (max-width:720px){#ak-bar{gap:10px;padding:0 10px}#ak-bar .ak-wide{display:none}#ak-bar .ak-me img{display:none}}' +
-    '@media (max-width:420px){#ak-bar .ak-back .ak-word{display:none}}' +
+    '@media (max-width:880px){#ak-bar .ak-wide{display:none}}@media (max-width:520px){#ak-bar .ak-mid{display:none}}@media (max-width:420px){#ak-bar .ak-back .ak-word{display:none}}' +
     '@media print{#ak-bar,#ak-bar-space{display:none}}';
 
   var style = document.createElement('style');
@@ -44,7 +45,9 @@
     '<a class="ak-back" href="' + root + '">' + arrow + '<span>Back to <span class="ak-word">the </span>portfolio</span></a>' +
     '<a class="ak-me" href="' + root + '"><img src="' + root + 'img/avatar.png" width="28" height="28" alt="">Athar Karim</a>' +
     '<nav aria-label="Site">' +
-      '<a class="ak-wide" href="' + root + '#systems">All work</a>' +
+      '<a class="ak-mid"' + (/\/methods\//.test(location.pathname) ? ' aria-current="page"' : '') + ' href="' + root + 'methods/">Methods</a>' +
+      '<a class="ak-wide" href="' + root + '#systems">Systems</a>' +
+      '<a class="ak-wide" href="' + root + '#career">Career</a>' +
       '<a class="ak-wide" href="' + root + 'Athar-Karim-CV.pdf">CV</a>' +
       '<a class="ak-wide" href="https://atharinth.com/">Atharinth</a>' +
       '<a class="ak-wide" href="https://www.linkedin.com/in/athar-karim/">LinkedIn</a>' +
@@ -190,8 +193,8 @@
     bar.querySelector('nav').insertBefore(reading, bar.querySelector('nav').firstChild);
     style.textContent += '#ak-bar nav .ak-reading{background:#e3f4f2;color:#07574e;font-weight:700}#ak-bar .ak-narrow{display:none}' +
       '@media(max-width:1060px){#ak-bar .ak-topic{display:none}#ak-bar .ak-narrow{display:inline}}' +
-      '@media(max-width:850px){#ak-bar .ak-wide{display:none}}' +
-      '@media(max-width:480px){#ak-bar .ak-me{display:none}}' +
+      '@media(max-width:960px){#ak-bar .ak-wide{display:none}}@media(max-width:600px){#ak-bar .ak-mid{display:none}}' +
+      '@media(max-width:480px){#ak-bar nav .ak-reading{display:none}}' +
       '@media(max-width:360px){#ak-bar nav a{padding-inline:6px}#ak-bar{gap:4px;padding-inline:5px}}';
   }
   var space = document.createElement('div');

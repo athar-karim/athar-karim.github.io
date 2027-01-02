@@ -859,6 +859,7 @@ My idea and method; an AI coding assistant helped execute, and I refined the res
 - [People Analytics and Compensation](https://athar-karim.github.io/people-analytics/): Pillar guide covering the 4 hand-built 2022–2025 Excel/PowerPoint models plus recruitment, nine-box budget weighting, and position priority scoring.
 - [Operations and Decision Systems](https://athar-karim.github.io/operations-decision-systems/): Pillar guide covering the Problem Register, Month-End Task Board, Decision Split for Reports, Key-Person Capacity Check, C-STEAM Task Delegation Kit, plus Hisab and Data Dummifier.
 - [KPI Glossary and Formulas](https://athar-karim.github.io/kpi-glossary/): 29 verified KPI definitions and exact formulas linked to the demos that compute them, plus the complete 26-system "Which Report or Dashboard Do You Need?" decision matrix.
+- [Methods Library](https://athar-karim.github.io/methods/): 177 finance and people methods from real work (124 used at work, 45 designed, 8 drafts). 166 are written out in full, each with the decisions a person makes, a brief ready to give an AI assistant, an answer on invented numbers that changes with those decisions, the steps, how to read the result, the checks before trusting it and when to use or skip it. On 2 January 2027, 21 of them were tried with and without the brief, one run each, and every result is shown. Five questions are also answered two ways, to show why the method matters.
 
 ## Which Report or Dashboard Do You Need? (All 26 Systems)
 

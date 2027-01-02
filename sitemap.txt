@@ -29,3 +29,4 @@ https://athar-karim.github.io/revenue-operations/
 https://athar-karim.github.io/people-analytics/
 https://athar-karim.github.io/operations-decision-systems/
 https://athar-karim.github.io/kpi-glossary/
+https://athar-karim.github.io/methods/
